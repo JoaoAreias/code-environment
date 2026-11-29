@@ -32,8 +32,8 @@ Design smells checked in every codebase (Fowler, *Refactoring*, ch. 3, plus two 
 - **Mysterious Name**: a name that does not reveal what the thing does or holds. → Rename; if no honest name comes, the design is murky.
 - **Duplicated Code**: the same logic shape in more than one place in the change. → Extract the shared shape and call it from both.
 - **Feature Envy**: a function that works on another object's data more than its own. → Move it to the data it envies.
-- **Data Clumps**: the same few fields or parameters keep travelling together. → Bundle them into one type.
-- **Primitive Obsession**: a primitive or string standing in for a domain concept. → Give the concept its own small type.
+- **Data Clumps**: the same few fields or parameters keep travelling together. → Bundle them into one type. Judged only in the core named by the spec, because its fix adds a type; not raised in the periphery, and not raised at all when no spec names a core.
+- **Primitive Obsession**: a primitive or string standing in for a domain concept. → Give the concept its own small type. Judged only in the core named by the spec, because its fix adds a type; not raised in the periphery, and not raised at all when no spec names a core.
 - **Repeated Switches**: the same `switch`/`if` cascade on the same type recurs. → Polymorphism, or one map both sites share.
 - **Shotgun Surgery**: one logical change forces scattered edits across many files. → Gather what changes together into one module.
 - **Divergent Change**: one module is edited for several unrelated reasons. → Split it so each module changes for one reason.

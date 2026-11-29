@@ -634,7 +634,7 @@ none
 | DES-05 | P1: Design puts architecture where the purpose is | Execute | Implementing |
 | DES-06 | P1: Design puts architecture where the purpose is | Execute | Implementing |
 | DES-07 | P1: Design puts architecture where the purpose is | Execute | Implementing |
-| DES-08 | P1: Design puts architecture where the purpose is | Tasks | In Tasks |
+| DES-08 | P1: Design puts architecture where the purpose is | Execute | Implementing |
 | TST-01 | P1: Tests check behaviour through real code | Tasks | In Tasks |
 | TST-02 | P1: Tests check behaviour through real code | Tasks | In Tasks |
 | TST-03 | P1: Tests check behaviour through real code | Tasks | In Tasks |

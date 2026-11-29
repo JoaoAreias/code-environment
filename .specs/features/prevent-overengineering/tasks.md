@@ -286,8 +286,8 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Each Then step of DES-08.S1 is stated in the file
-- [ ] Gate check passes: build gate
+- [x] Each Then step of DES-08.S1 is stated in the file
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: DES-08.S1
