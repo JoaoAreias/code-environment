@@ -775,7 +775,7 @@ none
 | FIX-02 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-03 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-04 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-05 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-05 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-06 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | FIX-07 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | FIX-08 | P1: Every file agrees with the new rules | Execute | Implementing |

@@ -93,15 +93,12 @@ Run the interview by the `grilling` rules, at every scope, Small included. They 
 
 **After "decide the rest".** Write nothing to `spec.md` until the user replies to the list of defaults. The scope question and the shared-understanding check still follow.
 
-**Write the Grilling Record as you go.** Follow `GRILLING-RECORD-FORMAT.md` in `domain-modeling`. The record is what survives a compaction, a crash or a pause, so it is never written from memory at the end.
+**Write the Grilling Record as you go**, by the rules `domain-modeling` and its `GRILLING-RECORD-FORMAT.md` set: when the record is created, what each answer appends, and what a finished record holds. They are not restated here. The record is what survives a compaction, a crash or a pause, so it is never written from memory at the end. Two points are specific to a spec:
 
-- **First answer: create the record.** As soon as the user answers the first question, create `.specs/decisions/<slug>.md` with the header line `Status: draft` and `Specs` naming the feature. Its Context holds what step 1 found, and its Session path holds that first question, its options, the recommendation and the answer. The slug is 2 to 4 words, normally the feature's name, and no existing record may use it: list `.specs/decisions/` first. If `<slug>.md` already exists and belongs to other work (an earlier feature, another grill), create the record under a different slug and leave the existing file unchanged.
-- **Every later answer: append before you ask again.** Append the question, every option offered, the recommendation and the answer to the Session path, and add the Decision the answer settles, before the next question is shown. After the third answer the file holds three answered questions; the fourth question comes after that write.
-- **Rejected options stay.** The Session path lists every option that was offered, including the ones the user turned down and any question that had to be asked a second time.
-- **One choice per Decision**, each with choice, reason, trade-off, Binds and Decided by.
-- **Cite the outside sources you used.** Every plan, RFC or document from another flow that shaped a question or an answer is cited in the record's Context, by path with its commit or date.
+- The record's `Specs` header names the feature, and its slug is normally the feature's name.
+- Its Context holds what step 1 found, and cites every plan, RFC or document from another flow that shaped a question or an answer.
 
-**Keep the scope fixed.** The grill clarifies the feature the user asked for; it does not add capabilities. When the user or you raise an idea that belongs to another feature, say so, note it as a deferred idea, and return to the current branch. Deferred ideas become rows of the spec's Out of Scope table with reason `deferred`. Products or behaviors the user points at ("I want it like X") go into the spec's optional `## References` section.
+**Keep the feature's boundary fixed.** The grill clarifies the feature the user asked for; it does not add capabilities. When the user or you raise an idea that belongs to another feature, say so, note it as a deferred idea, and return to the current branch. Deferred ideas become rows of the spec's Out of Scope table with reason `deferred`. Products or behaviors the user points at ("I want it like X") go into the spec's optional `## References` section.
 
 **The private risk check.** At every scope, read the feature against the implicit-requirement dimensions above, silently. Ask about a dimension only when you can name a concrete case in this feature: who or what triggers it, and what goes wrong. Otherwise move on; a dimension you skip leaves no trace, no row and no `N/A`. A named case becomes one grill question with two options:
 
@@ -337,7 +334,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: test
 
-2. **[FEAT]-02**: IF [invalid input / failure] THEN the system SHALL [graceful handling] (only for a risk the Grilling Record says to handle)
+2. **[FEAT]-02**: IF [invalid input / failure] THEN the system SHALL [concrete outcome, e.g. reject the request with error `X`] (only for a risk the Grilling Record says to handle)
 
    ```gherkin
    Scenario: [FEAT]-02.S1
@@ -402,7 +399,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
 Edge cases are usually unwanted-behavior (IF/THEN) or boundary (WHEN) criteria, written like any other criterion: ID, EARS rule, Scenarios.
 
-1. **[FEAT]-05**: IF [error scenario] THEN the system SHALL [graceful handling]
+1. **[FEAT]-05**: IF [error scenario] THEN the system SHALL [concrete outcome, e.g. return status 409 and save nothing]
 
    ```gherkin
    Scenario: [FEAT]-05.S1

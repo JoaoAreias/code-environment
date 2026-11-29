@@ -653,9 +653,9 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Each Then step of FIX-05.S1 holds for the file
-- [ ] `rg -n "graceful handling|Keep the scope fixed" skills/spec-driven/references/specify.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] Each Then step of FIX-05.S1 holds for the file
+- [x] `rg -n "graceful handling|Keep the scope fixed" skills/spec-driven/references/specify.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: FIX-05.S1
