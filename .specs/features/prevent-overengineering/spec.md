@@ -4,7 +4,7 @@
 
 **Grilling Record**: [`.specs/decisions/prevent-overengineering.md`](../../decisions/prevent-overengineering.md)
 
-**Spec Reviews**: [`spec-review-1.md`](spec-review-1.md), [`spec-review-2.md`](spec-review-2.md) (Dispositions recorded; changes applied in place)
+**Spec Reviews**: [`spec-review-1.md`](spec-review-1.md), [`spec-review-2.md`](spec-review-2.md), [`spec-review-3.md`](spec-review-3.md) (Dispositions recorded; changes applied in place)
 
 ## Problem Statement
 
@@ -96,8 +96,8 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-prevent-overengineering.35](../../decisions/prevent-overengineering.md#d-prevent-overengineering35--broken-tests-that-break-the-rules-are-removed) | Rule-breaking broken tests | removed, recorded as a Claim; Scenarios re-proven by real tests | no implementation-coupled coverage kept alive | user | project |
 | [D-prevent-overengineering.36](../../decisions/prevent-overengineering.md#d-prevent-overengineering36--what-to-build-improvements-in-specify-how-to-build-in-design) | Where improvements are raised | what-to-build in Specify; patterns, libraries, structure in Design | how to build waits for the domain | user | project |
 | [D-prevent-overengineering.37](../../decisions/prevent-overengineering.md#d-prevent-overengineering37--grilling-decides-what-to-ask-domain-modeling-what-is-written) | grilling and domain-modeling | `grilling` decides what to ask, `domain-modeling` what is written; its scenario habit follows the filter | its edge-case rule escaped the filter | user | project |
-| [D-prevent-overengineering.38](../../decisions/prevent-overengineering.md#d-prevent-overengineering38--time-is-a-faked-dependency) | Time in tests | a `Clock` `Protocol` the code receives, faked by the test; not patched | consistent with the other test rules | user | project |
-| [D-prevent-overengineering.39](../../decisions/prevent-overengineering.md#d-prevent-overengineering39--scope-means-the-size) | "Scope" | the size only; what a feature includes is its boundary | one meaning per word | agent | project |
+| [D-prevent-overengineering.38](../../decisions/prevent-overengineering.md#d-prevent-overengineering38--collaborators-are-passed-in-runtime-facilities-are-mocked) | What a test fakes, and how | collaborators passed in and faked through a `Protocol`; runtime facilities read directly and mocked with the test framework | one question decides the mechanism | user | project |
+| [D-prevent-overengineering.39](../../decisions/prevent-overengineering.md#d-prevent-overengineering39--the-scope-means-the-size) | "The scope" | the bare noun means the size; established phrases keep their meaning | one meaning per word without churn | user | project |
 
 none
 
@@ -338,7 +338,7 @@ none
 
 ### P1: Design puts architecture where the purpose is ⭐ MVP
 
-**User Story**: As a developer reading a design, I want the core domain to get deliberate, typed architecture and the periphery to stay one line each, so that structure appears only where it pays.
+**User Story**: As a developer reading a design, I want the core, the part that answers the purpose, to get deliberate, typed architecture and the periphery to stay one line each, so that structure appears only where it pays.
 
 **Why P1**: the design template produced components, interfaces and data models for peripheral code (D-prevent-overengineering.13 to .16, .20, .27).
 
@@ -655,26 +655,27 @@ none
 
    **Proof**: inspect
 
-4. **FIX-04**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each say that time comes from a small `Clock` `Protocol` the code receives as a typed dependency and the test fakes, and `mocking.md` SHALL forbid only parameters whose sole purpose is to let a test swap something.
+4. **FIX-04**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each say that collaborators (repositories, gateways, HTTP clients, other core services) are passed in and faked through a structural `Protocol`, and that runtime facilities (the clock, sleeping, randomness, environment variables) are read directly and mocked with the test framework, never passed as parameters.
 
    ```gherkin
-   Scenario: FIX-04.S1 time is a faked dependency
+   Scenario: FIX-04.S1 collaborators passed in, runtime facilities mocked
      Given the final mocking.md, standards.md and implement.md
-     When a reader looks for how a test controls time
-     Then all three say time comes from a Clock Protocol the code receives and the test fakes
-     And mocking.md no longer tells the reader to patch time with the test framework
-     And mocking.md's ban names test hooks such as sleep=asyncio.sleep and transport=None, not a required typed dependency such as clock: Clock
+     When a reader looks for what a test fakes and how
+     Then all three say collaborators are passed in and faked through a structural Protocol
+     And all three say the clock, sleeping, randomness and environment variables are read directly and mocked with the test framework
+     And none of them lists clocks among the dependencies faked through a Protocol
+     And mocking.md still bans sleep=, clock=, transport= and now= parameters
    ```
 
    **Proof**: inspect
 
-5. **FIX-05**: The `specify.md` reference SHALL use "scope" only for the Small, Medium, Large or Complex size, SHALL call what a feature includes its boundary, SHALL point to `domain-modeling` for writing the Grilling Record instead of restating its rules, and SHALL contain no "[graceful handling]" placeholder.
+5. **FIX-05**: The `specify.md` reference SHALL use "the scope", as a noun on its own, only for the Small, Medium, Large or Complex size, SHALL call what a feature includes its boundary, SHALL point to `domain-modeling` for writing the Grilling Record instead of restating its rules, and SHALL contain no "[graceful handling]" placeholder.
 
    ```gherkin
    Scenario: FIX-05.S1 specify.md wording
      Given the final skills/spec-driven/references/specify.md
      When a reader looks for "scope", the record-writing passage and the template placeholders
-     Then "Keep the scope fixed" reads "Keep the feature's boundary fixed" and no other sentence uses "scope" for the boundary
+     Then "Keep the scope fixed" reads "Keep the feature's boundary fixed" and no sentence uses "the scope" on its own for the boundary
      And the record-writing passage points to domain-modeling instead of restating its rules
      And "[graceful handling]" no longer appears
    ```
@@ -716,7 +717,18 @@ none
 
    **Proof**: inspect
 
-**Independent Test**: grep every skill and agent file for test-double rules and the word "scope", and find each one in agreement with `mocking.md` and D-prevent-overengineering.39.
+9. **FIX-09**: The `CONTEXT.md` glossary SHALL say that a touched Grandfathered Test that breaks the test rule is removed, not claimed.
+
+   ```gherkin
+   Scenario: FIX-09.S1 glossary agrees on touched tests
+     Given the final CONTEXT.md
+     When a reader looks at the Grandfathered Test definition
+     Then it says a touched test is claimed or treated as Unclaimed, or removed when it breaks the test rule, pointing to standards.md section 3
+   ```
+
+   **Proof**: inspect
+
+**Independent Test**: grep every skill and agent file and `CONTEXT.md` for test-double rules and the bare noun "the scope", and find each one in agreement with `mocking.md` and D-prevent-overengineering.39.
 
 ---
 
@@ -767,5 +779,6 @@ none
 | FIX-06 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | FIX-07 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | FIX-08 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-09 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 
-**Coverage:** 43 total, 43 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
+**Coverage:** 44 total, 44 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.

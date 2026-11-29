@@ -15,7 +15,7 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 **Spec**: `.specs/features/prevent-overengineering/spec.md`
 **Design**: `.specs/features/prevent-overengineering/design.md`
 **Grilling Record**: `.specs/decisions/prevent-overengineering.md`
-**Spec Reviews**: `.specs/features/prevent-overengineering/spec-review-1.md`, `.specs/features/prevent-overengineering/spec-review-2.md` (Dispositions applied)
+**Spec Reviews**: `.specs/features/prevent-overengineering/spec-review-1.md`, `.specs/features/prevent-overengineering/spec-review-2.md`, `.specs/features/prevent-overengineering/spec-review-3.md` (Dispositions applied)
 **Status**: Draft
 
 ---
@@ -76,10 +76,10 @@ No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is
 **Tasks**: T12, T13, T14
 
 ### K6: Fix Verifier round 1
-**Delivers**: every skill and agent file that states a test rule, the time rule or the meaning of "scope" agrees with the new rules, and the leftover old wording is gone.
-**Covers**: FIX-01, FIX-02, FIX-03, FIX-04, FIX-05, FIX-06, FIX-07, FIX-08 · FIX-01.S1, FIX-02.S1, FIX-03.S1, FIX-04.S1, FIX-05.S1, FIX-06.S1, FIX-07.S1, FIX-08.S1
+**Delivers**: every skill and agent file, and the glossary, that states a test rule, the fake-or-mock rule or the meaning of "the scope" agrees with the new rules, and the leftover old wording is gone.
+**Covers**: FIX-01, FIX-02, FIX-03, FIX-04, FIX-05, FIX-06, FIX-07, FIX-08, FIX-09 · FIX-01.S1, FIX-02.S1, FIX-03.S1, FIX-04.S1, FIX-05.S1, FIX-06.S1, FIX-07.S1, FIX-08.S1, FIX-09.S1
 **Blocked by**: K1, K2, K4, K5
-**Tasks**: T15, T16, T17, T18, T19, T20, T21, T22, T23
+**Tasks**: T15, T16, T17, T18, T19, T20, T21, T22, T23, T24
 
 ---
 
@@ -120,7 +120,7 @@ T12 → T13 → T14
 ### Phase 6: K6 Fix Verifier round 1
 
 ```
-T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
+T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24
 ```
 
 ---
@@ -561,12 +561,12 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 **Commit**: `fix(agents): accept rule-breaking test removals in the Change Reviewer`
 
 ---
-#### T18: Make time a faked dependency in mocking.md
+#### T18: Split collaborators from runtime facilities in mocking.md
 
-**What**: Replace the advice to patch time with a `Clock` `Protocol` the code receives and the test fakes, and narrow the parameter ban to test hooks such as `sleep=asyncio.sleep` and `transport=None`, with a required `clock: Clock` named as a dependency.
+**What**: State that collaborators are passed in and faked through a structural `Protocol`, and that runtime facilities (the clock, sleeping, randomness, environment variables) are read directly and mocked with the test framework; remove clocks from the list of faked dependencies; keep the parameter ban and the advice to patch time.
 **Where**: `skills/tdd/mocking.md`
 **Depends on**: T17
-**Reuses**: the existing parameter-ban and Protocol sections
+**Reuses**: the "When to Mock" list and the existing parameter-ban and Protocol sections
 **Requirement**: FIX-04
 **Fixes**: Verifier round 1 gap (validation.md ranked gaps and batch reports): mocking.md:25,37
 
@@ -583,12 +583,12 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 **Tests**: inspect
 **Scenarios**: FIX-04.S1
 **Gate**: build
-**Commit**: `fix(tdd): take time as a Clock dependency instead of patching it`
+**Commit**: `fix(tdd): mock runtime facilities and pass collaborators in`
 
 ---
-#### T19: State the time rule in standards.md
+#### T19: State the fake-or-mock split in standards.md
 
-**What**: Say in section 3 that time comes from a `Clock` `Protocol` the code receives and the test fakes.
+**What**: In section 3, remove clocks from the list of dependencies faked through a `Protocol` and say that runtime facilities (the clock, sleeping, randomness, environment variables) are read directly and mocked with the test framework.
 **Where**: `skills/spec-driven/references/standards.md`
 **Depends on**: T18
 **Reuses**: section 3, "What a test runs and asserts"
@@ -602,18 +602,18 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 **Done when**:
 
-- [ ] The file states the time rule of FIX-04.S1
+- [ ] The file states the split of FIX-04.S1
 - [ ] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: FIX-04.S1
 **Gate**: build
-**Commit**: `docs(spec-driven): state the time rule in the test standards`
+**Commit**: `docs(spec-driven): state the fake-or-mock split in the test standards`
 
 ---
-#### T20: State the time rule and the new removal label in implement.md
+#### T20: State the fake-or-mock split and the new removal label in implement.md
 
-**What**: Say in test rule 4 that time comes from a `Clock` `Protocol` the code receives and the test fakes, and relabel the example `Removed test:` line for a mock-call test as breaking the test rule.
+**What**: In test rule 4, remove clocks from the list of faked dependencies and say that runtime facilities are read directly and mocked with the test framework, and relabel the example `Removed test:` line for a mock-call test as breaking the test rule.
 **Where**: `skills/spec-driven/references/implement.md`
 **Depends on**: T19
 **Reuses**: test rule 4 and the example commit body
@@ -627,19 +627,19 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 **Done when**:
 
-- [ ] The file states the time rule of FIX-04.S1
+- [ ] The file states the split of FIX-04.S1
 - [ ] Each Then step of FIX-08.S1 holds for the file
 - [ ] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: FIX-04.S1, FIX-08.S1
 **Gate**: build
-**Commit**: `docs(spec-driven): state the time rule and relabel the example removal`
+**Commit**: `docs(spec-driven): state the fake-or-mock split and relabel the removal`
 
 ---
 #### T21: Give "scope" one meaning in specify.md and remove leftover wording
 
-**What**: Rename "Keep the scope fixed" to "Keep the feature's boundary fixed" and any other boundary use of "scope", make the record-writing passage point to `domain-modeling` instead of restating its rules, and replace the "[graceful handling]" placeholders with a concrete-outcome placeholder.
+**What**: Rename "Keep the scope fixed" to "Keep the feature's boundary fixed" and any other use of the bare noun "the scope" for the boundary (established phrases such as "scope creep" stay), make the record-writing passage point to `domain-modeling` instead of restating its rules, and replace the "[graceful handling]" placeholders with a concrete-outcome placeholder.
 **Where**: `skills/spec-driven/references/specify.md`
 **Depends on**: T20
 **Reuses**: the grill section and the spec templates
@@ -714,6 +714,32 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ---
 
+#### T24: Add the removal rule to the glossary
+
+**What**: Add to the Grandfathered Test definition that a touched test which breaks the test rule is removed, not claimed, pointing to `standards.md` section 3.
+**Where**: `CONTEXT.md`
+**Depends on**: T23
+**Reuses**: the existing Grandfathered Test entry
+**Requirement**: FIX-09
+**Fixes**: spec-review-3 SR3-F3: CONTEXT.md:132
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-09.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-09.S1
+**Gate**: build
+**Commit**: `docs(context): remove rule-breaking grandfathered tests`
+
+---
+
 ## Phase Execution Map
 
 ```
@@ -724,7 +750,7 @@ Phase 2:  T4 → T5
 Phase 3:  T6 → T7
 Phase 4:  T8 → T9 → T10 → T11
 Phase 5:  T12 → T13 → T14
-Phase 6:  T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
+Phase 6:  T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24
 ```
 
-Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents. Phase 6, the fix Ticket for Verifier round 1, holds 9 tasks in one phase, so it runs as one batch.
+Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents. Phase 6, the fix Ticket for Verifier round 1, holds 10 tasks in one phase, so it runs as one batch.

@@ -20,7 +20,7 @@ graph TD
     DM[skills/domain-modeling/SKILL.md<br/>what is written: glossary, record;<br/>scenario habit under the grill's filter] --> S & GWD & D
     SK[spec-driven/SKILL.md<br/>Critical Rule: the need test<br/>scope at the end of the grill] --> S & D & SR & CR
     SP[references/specify.md<br/>spec-specific steps only: order, risk check,<br/>what-to-build improvements, template] --> S
-    DS[references/design.md<br/>three structures, Middle Out from the core domain,<br/>coupling, Postel, typed, split rule] --> D
+    DS[references/design.md<br/>three structures, Middle Out from the core,<br/>coupling, Postel, typed, split rule] --> D
     ST[references/standards.md<br/>smells in the core only, behaviour tests,<br/>rule-breaking tests removed, failure modes from the record] --> D & SR & CR & E[Execute]
     MK[tdd/mocking.md<br/>real dependencies, the Scenario draws the line,<br/>fakes typed by Protocol] --> E
     CP[references/coding-principles.md<br/>rule-breaking tests removed] --> D & E
@@ -154,8 +154,9 @@ The Verifier passed every Scenario but listed files the plan never named that st
 | `skills/tdd/SKILL.md` | the Implementation-coupled anti-pattern no longer bans fakes on its own; a test fakes what lies outside the Scenario's behaviour, pointing to `mocking.md` | FIX-01 |
 | `skills/tdd/tests.md` | good and bad examples and red flags follow the Scenario's line; a charge sent to a payment service may be asserted | FIX-02 |
 | `agents/change-reviewer.md` | a deleted test may be unclaimed or rule-breaking, with a `Removed test:` Claim; the Decisions check sits under Practical Judgment | FIX-03 |
-| `skills/tdd/mocking.md`, `standards.md`, `implement.md` | time comes from a `Clock` `Protocol` the code receives and the test fakes (D-prevent-overengineering.38); the parameter ban covers test hooks only | FIX-04 |
-| `skills/spec-driven/references/specify.md` | "scope" means the size, the feature's boundary is its boundary (D-prevent-overengineering.39); record writing points to `domain-modeling`; no "[graceful handling]" | FIX-05 |
+| `skills/tdd/mocking.md`, `standards.md`, `implement.md` | collaborators are passed in and faked through a `Protocol`; runtime facilities (clock, sleeping, randomness, environment variables) are read directly and mocked with the test framework (D-prevent-overengineering.38); the parameter ban stands | FIX-04 |
+| `skills/spec-driven/references/specify.md` | "the scope" on its own means the size, the feature's boundary is its boundary (D-prevent-overengineering.39); record writing points to `domain-modeling`; no "[graceful handling]" | FIX-05 |
 | `skills/spec-driven/SKILL.md` | the Auto-Sizing Design cells name the core and the three structures | FIX-06 |
 | `skills/spec-driven/references/finding-format.md` | the example report cites real template sections and its counts agree | FIX-07 |
 | `skills/spec-driven/references/implement.md` | the example `Removed test:` line labels a mock-call test as breaking the test rule | FIX-08 |
+| `CONTEXT.md` | a touched Grandfathered Test that breaks the test rule is removed, not claimed | FIX-09 |

@@ -110,6 +110,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: .specs/features/prevent-overengineering/spec-review-2.md SR2-F5 (skills/spec-driven)
 - last seen: 2026-11-29T21:58:12Z
 
+### L-017 - When a user's answer is ambiguous, restate it and ask how it fits the existing rules before recording a Decision.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `.specs/decisions` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-3.md SR3-F1 (.specs/decisions)
+- last seen: 2026-11-29T23:25:45Z
+
+### L-018 - When auditing where a rule is restated, include CONTEXT.md and the legacy ADRs, not only skill and agent files.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `CONTEXT.md` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-3.md SR3-F3 (CONTEXT.md)
+- last seen: 2026-11-29T23:25:45Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
