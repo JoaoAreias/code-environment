@@ -820,8 +820,8 @@ T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Each Then step of FIX-12.S1 holds for the file
-- [ ] Gate check passes: build gate
+- [x] Each Then step of FIX-12.S1 holds for the file
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: FIX-12.S1

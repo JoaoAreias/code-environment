@@ -44,7 +44,7 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking g
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at agreed seams.** The seams are agreed during planning, not in this loop. The Task's Scenarios say what is observed and through which interface, and `design.md` names the components and their interfaces. The human approved both, so that approval is the seam confirmation: do not ask the user to confirm those seams again.
+**Test only at agreed seams.** The seams are agreed during planning, not in this loop. The Task's Scenarios say what is observed and through which interface, and `design.md` names the core and its public interfaces. The human approved both, so that approval is the seam confirmation: do not ask the user to confirm those seams again.
 
 Ask the user only about an interface that neither the Scenarios nor the Design names. Then ask one question about that interface ("the Scenario does not say where this is observed; I would test it through `X`. Is that the right interface?") and wait for the answer. No test is written at a seam that is neither named in the plan nor confirmed this way.
 
