@@ -645,6 +645,6 @@ none
 | REV-04 | P1: Reviews can shrink a plan | Tasks | In Tasks |
 | REV-05 | P1: Reviews can shrink a plan | Tasks | In Tasks |
 | REV-06 | P1: Reviews can shrink a plan | Tasks | In Tasks |
-| REV-07 | P1: Reviews can shrink a plan | Tasks | In Tasks |
+| REV-07 | P1: Reviews can shrink a plan | Execute | Implementing |
 
 **Coverage:** 35 total, 35 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.

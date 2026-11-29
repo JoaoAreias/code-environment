@@ -62,6 +62,13 @@ def test_rejects_expired_card():
 
 `python3 <skill-dir>/scripts/validate_scenarios.py <feature>` enforces the mechanics: unknown IDs, drifted text, missing proofs, tests that claim more than one Scenario, and (with `--since <base>`) Unclaimed Tests the Change touched.
 
+### What a test runs and asserts
+
+Every test proves one piece of core functionality, the behaviour one Scenario names, by running that functionality for real and asserting what it produces. The Scenario draws the line. Everything its behaviour includes runs for real. Everything outside it (repositories, gateways, clients, clocks, other core functionality the Scenario is not about) is replaced by a simple fake typed by a small structural `Protocol`. `<skill-dir>/../tdd/mocking.md` holds the full rule and the `GenerateInvoices` example.
+
+- A test asserts what a fake received only when the behaviour is a message sent outside the system, such as a charge sent to the payment gateway or an email sent.
+- No test only asserts a configuration value, and no test exists only to call a mock.
+
 ### Behavior Test or Implementation-Coupled Test
 
 A **Behavior Test** exercises the public interface, asserts the outcome the Scenario names, and survives any refactor that keeps that outcome. Two questions decide it:
@@ -73,7 +80,7 @@ A useful test fails in case 1 and passes in case 2.
 
 Red flags for Implementation-Coupled Tests:
 
-- Mocks internal collaborators, or asserts call counts or call order on them. Mocks belong at system boundaries: network, clock, randomness, third-party APIs.
+- Fakes code the Scenario's behaviour includes, or asserts call counts or call order on a fake when the behaviour is not a message sent outside the system.
 - Calls private methods or reads private state.
 - Verifies through a side door (a raw DB query, a log line) when the public interface can show the outcome.
 - Its name or Scenario describes *how* ("calls paymentService.process"), not *what* ("payment is declined").
@@ -83,7 +90,13 @@ Shallow-test red flags: no assertion, tautologies, "does not throw" as the only 
 
 ### Scenario quality (proposed tests, judged at planning)
 
-A Scenario is a good proposed test when it uses concrete values, names one observable outcome reachable through the public interface, and describes behavior a user or caller cares about. Where the Spec's implicit-requirement dimensions apply (partial failure, rollback, retries and idempotency, concurrency, external-dependency failure), at least one Scenario covers the failure mode.
+A Scenario is a good proposed test when it uses concrete values, names one observable outcome reachable through the public interface, and describes behavior a user or caller cares about.
+
+Failure modes (partial failure, rollback, retries and idempotency, concurrency, external-dependency failure) follow the feature's Grilling Records, so read them first:
+
+- A risk the grill decided to accept needs no Scenario and is not raised.
+- A risk the grill decided to handle needs at least one Scenario that covers its failure mode. A missing one is a Major Finding.
+- A risk that applies to the feature and that no record addresses is not a Scenario to add. Raise it as a Thought Partnership Finding that names the concrete case and asks the user to grill it.
 
 ### Touch it, claim it or drop it
 
@@ -93,6 +106,8 @@ Tests written before Scenarios existed are **Grandfathered** while no Change tou
 - be rewritten or removed as an **Unclaimed Test**.
 
 Never keep old production code alive to satisfy an unclaimed test. Record each removal as a Claim in the commit body: `Removed test: <file>::<name> - unclaimed; asserted <what it checked>`.
+
+A test that a Change modifies or breaks and that does not follow "What a test runs and asserts" (it only asserts a configuration value, only calls a mock, or asserts what a fake received when the behaviour is not an outbound message) is removed. It is not repaired, and it is not claimed by a back-filled Scenario. Record the removal as a Claim in the commit body: `Removed test: <file>::<name> - breaks the test rule; asserted <what it checked>`. When the behaviour it touched is part of a Scenario, a new test that follows the rule proves that Scenario.
 
 ---
 

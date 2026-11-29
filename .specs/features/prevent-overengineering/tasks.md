@@ -338,8 +338,8 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] The file states the rules of TST-03.S1 and TST-04.S1, and the record-first failure-mode rule of REV-07.S1
-- [ ] Gate check passes: build gate
+- [x] The file states the rules of TST-03.S1 and TST-04.S1, and the record-first failure-mode rule of REV-07.S1
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: TST-03.S1, TST-04.S1, REV-07.S1
