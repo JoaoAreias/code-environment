@@ -3,7 +3,9 @@
 Every test proves one piece of core functionality: the behaviour one Scenario names. The Scenario draws the line of what is under test.
 
 - Everything the Scenario's behaviour includes runs for real. When the Scenario describes a flow across several pieces of core functionality, all of them run for real.
-- Everything outside it is replaced by a simple fake: repositories and databases, gateways and clients, clocks, and other core functionality the Scenario is not about.
+- Everything outside it is replaced by a simple fake. What the thing is decides how the fake gets in:
+  - **Collaborators** are objects the project or a third party provides with behaviour of their own: repositories and databases, gateways and HTTP clients, and other core functionality the Scenario is not about, such as `MakePayment`. They are passed in as typed dependencies and faked through a small structural `Protocol`.
+  - **Runtime facilities** are part of the language itself: the clock, sleeping, randomness and environment variables. The code reads them directly, for example `datetime.now()`, and the test mocks them with the test framework, for example `unittest.mock.patch` or `freezegun`. They are never parameters and need no `Protocol`.
 
 Example: `GenerateInvoices` reads contracts through a `ContractRepository` and charges each invoice through `MakePayment`, which is also core functionality. A Scenario says that generating invoices creates one invoice per active contract. Its test runs the real `GenerateInvoices` with a fake `ContractRepository` and a fake `MakePayment`, so nobody is paid. Another Scenario says that generating invoices charges each one. Its behaviour includes the payment, so its test runs `GenerateInvoices` and `MakePayment` for real and fakes only the database and the payment gateway.
 
@@ -34,7 +36,7 @@ async def download_rates(client: httpx.AsyncClient, url: str) -> pd.DataFrame:
     ...
 ```
 
-The test for the good version builds a real `httpx.AsyncClient` on an `httpx.MockTransport` that returns a recorded response, and asserts a value in the returned frame. When behaviour depends on the time or on a sleep that no real dependency carries, patch it with the test framework instead of adding a parameter.
+The test for the good version builds a real `httpx.AsyncClient` on an `httpx.MockTransport` that returns a recorded response, and asserts a value in the returned frame. When behaviour depends on the time, a sleep, randomness or an environment variable, the code reads it directly and the test patches it with the test framework instead of adding a parameter.
 
 ## Fakes are typed by a structural Protocol
 

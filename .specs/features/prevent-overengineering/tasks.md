@@ -577,8 +577,8 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Each Then step of FIX-04.S1 holds for the file
-- [ ] Gate check passes: build gate
+- [x] Each Then step of FIX-04.S1 holds for the file
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: FIX-04.S1
