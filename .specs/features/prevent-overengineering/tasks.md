@@ -362,9 +362,9 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Each Then step of TST-03.S1 and TST-04.S1 holds for the file
-- [ ] `rg -n "Both may be needed" skills/spec-driven/references/implement.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] Each Then step of TST-03.S1 and TST-04.S1 holds for the file
+- [x] `rg -n "Both may be needed" skills/spec-driven/references/implement.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: TST-03.S1, TST-04.S1

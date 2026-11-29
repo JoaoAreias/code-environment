@@ -85,7 +85,7 @@ If the task includes tests (per the Tests field and **Test Coverage Matrix** in 
 1. Write one test per `test` Scenario listed in the task's `Scenarios` field. Each test proves exactly one Scenario. A Scenario marked `**Proof**: inspect` in `spec.md` gets no test: the Verifier checks it once, after the last task ([validate.md](validate.md) section 2).
 2. Put the Scenario's ID and its Given/When/Then text, **copied verbatim from `spec.md`**, in the test's docstring or a comment directly above it ([standards.md](standards.md) section 3).
 3. The test asserts the outcome the Scenario names, through the public interface - **never** what the code currently does. Where the spec does not define a precise outcome, note it as a **spec-precision gap** rather than writing a vague assertion and passing silently.
-4. Mock only at system boundaries (network, clock, randomness, third-party APIs). A test that mocks internal collaborators or asserts their call counts is Implementation-Coupled; rewrite it.
+4. The Scenario draws the line of what the test runs, as `<skill-dir>/../tdd/mocking.md` and [standards.md](standards.md) section 3 say. The test proves one piece of core functionality, the behaviour the Scenario names, by running it for real and asserting what it produces. Everything outside that behaviour (repositories, gateways, clients, clocks, other core functionality the Scenario is not about) is a simple fake typed by a small structural `Protocol`. Never write a test that only asserts a configuration value or only calls a mock. Assert what a fake received only when the behaviour is a message sent outside the system. A test that fakes code the Scenario's behaviour includes is Implementation-Coupled; rewrite it.
 
 **HARD CONSTRAINTS (test integrity - never violate):**
 
@@ -93,6 +93,7 @@ If the task includes tests (per the Tests field and **Test Coverage Matrix** in 
 - Do NOT delete or skip a test that proves a Scenario
 - Do NOT use the test framework's skip/disable/pending mechanism to bypass failing tests
 - **Touch it, claim it or drop it:** a pre-existing test without a Scenario that this task modifies or breaks is either claimed by a Scenario you back-fill into `spec.md` (ask the user to confirm the new Scenario), or rewritten or removed as an Unclaimed Test. Never keep old production code alive just to keep such a test green (a Legacy Path). Record each removal in the commit body: `Removed test: <file>::<name> - unclaimed; asserted <what it checked>`.
+- **Rule-breaking tests are removed:** a test this task modifies or breaks that does not follow rule 4 (it only asserts a configuration value, only calls a mock, or asserts what a fake received when the behaviour is not an outbound message) is removed, not repaired and not claimed by a back-filled Scenario. Record the removal in the commit body: `Removed test: <file>::<name> - breaks the test rule; asserted <what it checked>`. When the behaviour it touched is part of a Scenario, write a new test that follows rule 4 and proves that Scenario ([standards.md](standards.md) section 3).
 
 If a test that proves a Scenario looks wrong, the Scenario is the question: STOP and ask the user before changing either. Never silently change a Scenario-proving test.
 
@@ -182,7 +183,7 @@ After the gate check passes:
    1. Open the constructed object at its `file:line` and confirm the field is present in the assertion.
    2. Confirm the assertion targets the field's **value or state**, not just the call that produced it.
    3. A present `emit(...)` / `return ...` / `save(...)` call does NOT prove the field - only an assertion on the result does.
-   4. Asserting a method was called (spy/mock) != asserting the resulting state. Both may be needed; neither substitutes for the other.
+   4. Asserting a method was called (spy/mock) != asserting the resulting state. Assert the resulting state. Assert a call only when the outcome is a message sent outside the system, such as a charge sent to the payment gateway or an email sent.
 
    Apply this check to every payload-bearing criterion before marking it covered.
 
