@@ -42,18 +42,19 @@ With `--no-spec` there is no Spec and no feature. The read rule still applies to
 - **Functional Correctness**
   - Read `validation.md`. Spot-check two or three of the riskiest Scenarios yourself by tracing the code path.
   - Hunt for bugs outside the Acceptance Criteria: boundaries, empty and null inputs, error paths, concurrency, time zones, rounding, resource leaks.
-- **Practical Judgment**: scope creep and unrequested behavior (diff against Spec and `tasks.md`); drift from the plan the Spec Review saw (`git diff <spec-review commit> HEAD -- .specs/features/<feature>/`).
-- **The Change against active Decisions**: compare the Change with every Decision you opened in "Read first" step 4.
-  - **A contradicted Decision that was not rewritten**: the code does something an active Decision rules out, and the Decision's text still states the old choice (no `Changed` line covers this Change). Raise a Finding under Practical Judgment that cites the Decision by its ID and the contradicting code by `file:line`, quoting both. Example: active `D-money.1` says "money is stored as integer cents" with Areas `*`, and the Change stores an export total as a float: the Finding cites `D-money.1` and the `file:line` where the float is stored. Severity follows `finding-format.md`: wrong money, data or state is a Blocker.
-  - A Decision that *was* rewritten to the choice the Change implements is not a Finding. Read the Decision as it stands now, not as an older Spec quotes it.
-  - A contradicted active legacy decision is raised the same way, cited by its file name or entry number.
-  - A project-binding choice the Change makes on its own, which no Decision records, belongs under Thought Partnership.
+- **Practical Judgment**
+  - Scope creep and unrequested behavior (diff against Spec and `tasks.md`); drift from the plan the Spec Review saw (`git diff <spec-review commit> HEAD -- .specs/features/<feature>/`).
+  - **The Change against active Decisions**: compare the Change with every Decision you opened in "Read first" step 4.
+    - **A contradicted Decision that was not rewritten**: the code does something an active Decision rules out, and the Decision's text still states the old choice (no `Changed` line covers this Change). Raise a Finding under Practical Judgment that cites the Decision by its ID and the contradicting code by `file:line`, quoting both. Example: active `D-money.1` says "money is stored as integer cents" with Areas `*`, and the Change stores an export total as a float: the Finding cites `D-money.1` and the `file:line` where the float is stored. Severity follows `finding-format.md`: wrong money, data or state is a Blocker.
+    - A Decision that *was* rewritten to the choice the Change implements is not a Finding. Read the Decision as it stands now, not as an older Spec quotes it.
+    - A contradicted active legacy decision is raised the same way, cited by its file name or entry number.
+    - A project-binding choice the Change makes on its own, which no Decision records, belongs under Thought Partnership.
 - **Thought Partnership**: ambiguity the implementer settled alone. Check each `SPEC_DEVIATION` marker for whether a human confirmed it.
 - **Verification**: judge every test the Change adds, modifies or deletes against standards.md section 3.
   - The Scenario check already covers the mechanics (IDs, drift, Unclaimed Tests); do not repeat it, but cite it.
   - Ask whether each test is a Behavior Test or an Implementation-Coupled Test. Does it assert the exact outcome its Scenario names? Would it pass under a plausible wrong implementation?
   - **Failure modes follow the Grilling Records** (standards.md section 3). Where the code has a failure mode (partial failure, rollback, retries and idempotency, concurrency, external-dependency failure), first read what the feature's Grilling Records decided about that risk. A risk the grill accepted is not raised. A risk the grill decided to handle that no Scenario covers is a Major Finding. A risk that applies and that no record addresses is a Thought Partnership Finding that names the concrete case and asks the user to grill it, never a Scenario to add.
-  - **Deleted tests**: each needs a `Removed test:` Claim in a commit body, must have been unclaimed, and must not hide a regression.
+  - **Deleted tests**: a deleted test must have been unclaimed or have broken the test rule (standards.md section 3). Either way it needs a `Removed test:` Claim in a commit body, and it must not hide a regression.
   - **Legacy Paths**: run `python3 SD/scripts/graph_queries.py --root . test-only --since <base>`, and look for old-next-to-new implementations (`legacy_`, `old_`, `v1`/`v2`, flags that keep both alive).
 - **Engineering Craft**
   - **Semantic Duplicates**: run `graph_queries.py --root . dup-candidates --since <base>`, then search each new symbol by concept (`symbols --match`, `graphify query`, `rg`) and read the candidates.
