@@ -617,7 +617,7 @@ none
 | GRL-05 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
 | GRL-06 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
 | GRL-07 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
-| GRL-08 | P1: The grill asks what matters, in the domain's language | Tasks | In Tasks |
+| GRL-08 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
 | SPC-01 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
 | SPC-02 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
 | SPC-03 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |

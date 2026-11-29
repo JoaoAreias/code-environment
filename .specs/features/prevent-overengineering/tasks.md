@@ -181,9 +181,9 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Each Then step of GRL-08.S1 holds for the file
-- [ ] `rg -n "Invent scenarios that probe edge cases" skills/domain-modeling/SKILL.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] Each Then step of GRL-08.S1 holds for the file
+- [x] `rg -n "Invent scenarios that probe edge cases" skills/domain-modeling/SKILL.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: GRL-08.S1
