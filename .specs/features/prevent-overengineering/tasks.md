@@ -261,9 +261,9 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Each Then step of DES-01.S1 to DES-07.S1 is stated in the file
-- [ ] `rg -n "Interfaces first|3\+ things" skills/spec-driven/references/design.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] Each Then step of DES-01.S1 to DES-07.S1 is stated in the file
+- [x] `rg -n "Interfaces first|3\+ things" skills/spec-driven/references/design.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: DES-01.S1, DES-02.S1, DES-03.S1, DES-04.S1, DES-05.S1, DES-06.S1, DES-07.S1

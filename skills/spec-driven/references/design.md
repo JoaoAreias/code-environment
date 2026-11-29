@@ -1,13 +1,13 @@
 # Design
 
-**Goal**: Define HOW to build it. Architecture, components, what to reuse.
+**Goal**: Define HOW to build it. The core's architecture, the three structures, what to reuse.
 
 **Design is required at Medium scope and above.** A Medium, Large or Complex feature always gets a `design.md`; `/spec-review` stops when it is missing. A Small feature skips Design when the change holds no architectural choice; if a Small change does force one (a new pattern, a new component, a choice between two structures), run Design for it.
 
 How deep it goes depends on the scope:
 
-- **Medium**: `design.md` holds the components, the reuse table and the links to its Decisions. The other template sections are filled only when they have content. The approach question (step 2) is asked only when real alternatives exist.
-- **Large / Complex**: every template section, and the approach question is always asked.
+- **Medium**: `design.md` holds the core, the three structures, the reuse table and the links to its Decisions. Risks & Concerns is written only when a concern was found. The approach question (step 2) is asked only when real alternatives exist.
+- **Large / Complex**: the same sections, and the approach question is always asked.
 
 Design makes choices, and every choice is a **Decision**. Design does not keep a decision log of its own: it writes each Decision into the feature's **Grilling Record**, under a `## Design` section, and `design.md` links to it. Design never writes an ADR file, never writes to `docs/adr/`, and never adds an `AD-NNN` entry to `.specs/STATE.md`. Those are legacy decision sources: they are read, and never written to again.
 
@@ -34,7 +34,9 @@ Silently ignoring an active Decision is not an option - it creates invisible inc
 
 **1.4 Load the two sibling skills.** Design asks its questions by the `grilling` rules and writes Decisions in the format `domain-modeling` owns. Load `grilling` and `domain-modeling` by name with your harness's skill tool. If the harness offers no such tool, or the load fails, read `<skill-dir>/../grilling/SKILL.md`, `<skill-dir>/../domain-modeling/SKILL.md` and `<skill-dir>/../domain-modeling/GRILLING-RECORD-FORMAT.md` instead.
 
-### 1.5. Research (Optional but Recommended)
+**1.5 Read the Simplicity rules.** Read the Simplicity section of [coding-principles.md](coding-principles.md) before the first design choice. Its rules hold for the design as they hold for the code.
+
+### 1.6. Research (Optional but Recommended)
 
 If the feature involves unfamiliar technology, patterns, or integrations, research before designing. Document findings briefly in the design doc or as inline notes. This prevents incorrect assumptions from propagating into tasks.
 
@@ -62,12 +64,16 @@ Every flagged concern MUST include a mitigation - how the design (or a follow-up
 
 **Design questions are grill questions.** Whenever a design choice is the user's to make, ask it by the `grilling` rules: one question per turn, concrete options, exactly one recommended option with its reasoning, and what the answer would bind (`project` or `feature`, by the Binds test in [decisions.md](decisions.md) section 5). "You decide" and "decide the rest" work as they do in Specify. Facts you can look up (what the code does, what a library offers) you look up through the Knowledge Verification Chain; you do not ask them.
 
+**Map the core to modules first.** The spec's Problem Statement names the core: the part of the feature that answers its purpose, in the glossary's terms. Map it to modules (the units of code that will hold it) and put the mapping to the user as one grill question, because it decides where the architecture goes and is hard to reverse. Everything outside the core is periphery.
+
+**How to build is asked here.** Ideas for improvement about how to build (a design pattern, a library, a code structure) are raised in Design, by the `grilling` rules for ideas for improvement.
+
 **The approach choice is one question.** Present 2-3 viable approaches as the options of a single question, with their trade-offs, and lead with your recommendation to avoid analysis paralysis. All approaches must deliver the same scoped thing (no alternative scopes). Wait for the answer before detailing components.
 
 - **Large / Complex:** always ask it.
 - **Medium:** ask it only when real alternatives exist. When one approach is plainly right, take it and record it as a Decision with `Decided by: agent`.
 
-Then write the overview of how the components interact. Use mermaid diagrams when helpful.
+Then describe the three structures (step 4). Use mermaid diagrams when helpful.
 
 ### 3. Identify Code Reuse
 
@@ -75,15 +81,25 @@ Then write the overview of how the components interact. Use mermaid diagrams whe
 
 The design also conforms to the Repo Standards listed in the spec's `## Standards` section.
 
-Flag any concerns found here per step 1.5 into `## Risks & Concerns`.
+Flag any concerns found here per step 1.6 into `## Risks & Concerns`.
 
-### 4. Define Components and Interfaces
+### 4. Describe the three structures, Middle Out
 
-Each component: Purpose, Location, Interfaces, Dependencies, What it reuses.
+Describe the feature through three structures. Weigh them Middle Out: the core gets the best architecture you can give it, and the periphery (I/O, glue, CRUD, adapters) stays as simple as it can.
 
-### 5. Define Data Models
+- **Modules**: the units of code (packages, files, functions) and the functional responsibility of each. Core modules get typed public interfaces. Each peripheral module or function gets one typed line, for example `load_rates(client: httpx.Client, start: date, end: date) -> pd.DataFrame` downloads the daily rates.
+- **Components and connectors**: the parts that behave at run time and how they communicate. The connectors touching the core are explicit, each with its coupling (step 5). Peripheral parts are wired the simplest way.
+- **Allocation**: where the software meets what is not software: environments, build, tests, deployment. It is often one line.
 
-If the feature involves data, define models before implementation.
+Record only the public side of each element: its typed signatures, what it returns or emits, and what it depends on. Private implementation details (helper functions, internal state, the algorithm inside a function) are not design; they are left to Execute.
+
+Every signature carries types, in the project's language. Type annotations are never overengineering.
+
+### 5. State the core's coupling, and follow Postel's law at the edge
+
+**Coupling.** For each connector that touches the core, state the kinds of coupling it creates (operational, development, semantic, functional) and the dependency direction: the periphery depends on the core, never the reverse. Add an abstraction in exactly two cases: where the core would otherwise depend on an outside system or on volatile periphery, and where a Scenario's test must fake the dependency (`<skill-dir>/../tdd/mocking.md`). In both cases the abstraction is a small structural `Protocol` that lists only the methods the caller uses, so the real class and the fake satisfy it without inheritance. Add no abstraction anywhere else. No coupling metric is computed.
+
+**Postel's law.** At connectors to the outside (external systems, files, user input), outputs follow their contract exactly. Inputs tolerate only what costs no extra code: unknown fields are ignored, documented optional fields may be absent, and whitespace and field order do not matter. Design no handling for input variants nobody has seen; that needs a stated need. Calls between the project's own modules stay strict and type-checked.
 
 ### 6. Record every Design Decision in the Grilling Record
 
@@ -129,105 +145,62 @@ Every choice Design makes goes into the feature's Grilling Record, the same file
 
 ---
 
-## Architecture Overview
+## Core
 
-[Brief description of the architecture approach]
+[The core the spec's Problem Statement names, in the glossary's terms, and the modules that hold it, as confirmed with the user. One or two sentences.]
+
+## Modules
+
+### Core modules
+
+#### `[path/to/core_module.py]`
+
+[Its functional responsibility, in one sentence.]
+
+- `[run_backtest](strategy: Strategy, rates: pd.DataFrame) -> BacktestResult` - [what it returns]
+- `[other_public_function](param: Type) -> ReturnType` - [what it returns]
+
+### Peripheral modules
+
+One typed line per module or function.
+
+- `[path/to/io.py]`: `[load_rates](client: httpx.Client, start: date, end: date) -> pd.DataFrame` - [what it does]
+- `[path/to/cli.py]`: `[main](argv: list[str]) -> int` - [what it does]
+
+## Components and Connectors
 
 ```mermaid
-graph TD
-    A[User Action] --> B[Component A]
-    B --> C[Service Layer]
-    C --> D[Data Store]
-    B --> E[Component B]
+graph LR
+    CLI[cli.main] --> CORE[core: run_backtest]
+    IO[io.load_rates] --> CORE
+    IO --> EXT[(External API)]
 ```
-````
 
----
+| Connector touching the core | Kinds of coupling | Direction | Abstraction |
+| --------------------------- | ----------------- | --------- | ----------- |
+| [periphery] → [core] | [operational / development / semantic / functional] | periphery depends on core | none, or `[Name]` `Protocol` (outside system, or faked by a Scenario's test) |
+
+[Outside connectors: the contract each output follows exactly, and the zero-cost input tolerance each one accepts.]
+
+## Allocation
+
+[Where it runs, how it is built, where its tests run, how it is deployed. Often one line.]
 
 ## Code Reuse Analysis
 
-### Reuse Table (one row per planned component)
+### Reuse Table (one row per planned module or component)
 
-| Planned component | Searched (terms / queries) | Nearest existing equivalent | Decision | Why |
-| ----------------- | -------------------------- | --------------------------- | -------- | --- |
-| [ComponentName]   | `symbols --match a,b,c`; `graphify query "..."` | `src/path/file.ts:42` [symbol] or none | Reuse / Extend / New | [what differs, if New] |
-
-### Integration Points
-
-| System         | Integration Method                      |
-| -------------- | --------------------------------------- |
-| [Existing API] | [How new feature connects]              |
-| [Database]     | [How data connects to existing schemas] |
-
----
-
-## Components
-
-### [Component Name]
-
-- **Purpose**: [What this component does - one sentence]
-- **Location**: `src/path/to/component/`
-- **Interfaces**:
-  - `methodName(param: Type): ReturnType` - [description]
-  - `methodName(param: Type): ReturnType` - [description]
-- **Dependencies**: [What it needs to function]
-- **Reuses**: [Existing code this builds upon]
-
-### [Component Name]
-
-- **Purpose**: [What this component does]
-- **Location**: `src/path/to/component/`
-- **Interfaces**:
-  - `methodName(param: Type): ReturnType`
-- **Dependencies**: [Dependencies]
-- **Reuses**: [Existing code]
-
----
-
-## Data Models (if applicable)
-
-### [Model Name]
-
-```typescript
-interface ModelName {
-  id: string
-  field1: string
-  field2: number
-  createdAt: Date
-}
-```
-
-**Relationships**: [How this relates to other models]
-
-### [Model Name]
-
-```typescript
-interface AnotherModel {
-  id: string
-  // ...
-}
-```
-
----
-
-## Error Handling Strategy
-
-| Error Scenario | Handling      | User Impact      |
-| -------------- | ------------- | ---------------- |
-| [Scenario 1]   | [How handled] | [What user sees] |
-| [Scenario 2]   | [How handled] | [What user sees] |
-
----
+| Planned module or component | Searched (terms / queries) | Nearest existing equivalent | Decision | Why |
+| --------------------------- | -------------------------- | --------------------------- | -------- | --- |
+| [name]   | `symbols --match a,b,c`; `graphify query "..."` | `src/path/file.py:42` [symbol] or none | Reuse / Extend / New | [what differs, if New] |
 
 ## Risks & Concerns
 
+[Only when a concern was found; leave the section out otherwise.]
+
 | Concern | Location (file:line) | Impact | Mitigation |
 | ------- | -------------------- | ------ | ---------- |
-| [Fragile code / tech debt / security / perf / test gap] | `src/path/file.ts:42` | [What breaks or degrades] | [How the design or a follow-up task addresses it] |
-
-> None found - is a valid entry.
-
----
+| [Fragile code / tech debt / security / perf / test gap] | `src/path/file.py:42` | [What breaks or degrades] | [How the design or a follow-up task addresses it] |
 
 ## Tech Decisions
 
@@ -237,6 +210,7 @@ Links only. The full text of each Decision (choice, reason, trade-off, Binds, De
 | ----------------- | --- |
 | [What was decided, in a few words] | [D-[slug].7](../../decisions/[slug].md#[anchor]) |
 | [A Decision of another record this design changed] | [D-[other-slug].2](../../decisions/[other-slug].md#[anchor]) |
+````
 
 **The Decision link.** A row links to the Decision's heading in the record. For the heading `### D-csv-export.7 · Rows are streamed to the response` the link is `../../decisions/csv-export.md#d-csv-export7--rows-are-streamed-to-the-response`: the heading in lowercase, punctuation dropped, each space turned into a hyphen.
 
@@ -249,9 +223,8 @@ Links only. The full text of each Decision (choice, reason, trade-off, Binds, De
 - **Change a Decision where it lives** - rewrite it in its own record with a `Changed` line; never write a newer one beside it
 - **Research when uncertain** - 5 minutes of research prevents hours of rework
 - **Reuse is king** - Every component should reference existing patterns
-- **Interfaces first** - Define contracts before implementation
 - **Keep it visual** - Diagrams save 1000 words
-- **Small components** - If component does 3+ things, split it
+- **Split for a reason** - split a part only when it is reused elsewhere, a Scenario must test it alone, or its parts change for unrelated reasons
 - **Flag concerns inline** - Risks found during research go in Risks & Concerns with a mitigation
 - **Search before you design** - every "New" row in the reuse table cites the search that found no equivalent
 - **Agreement is provisional** - the user agreeing to the design means "continue to Tasks", never "build"; building waits for `/spec-review` and Execution Approval ([review.md](review.md))

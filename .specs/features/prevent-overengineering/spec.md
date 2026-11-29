@@ -627,13 +627,13 @@ none
 | SPC-07 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
 | SPC-08 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
 | SPC-09 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
-| DES-01 | P1: Design puts architecture where the purpose is | Tasks | In Tasks |
-| DES-02 | P1: Design puts architecture where the purpose is | Tasks | In Tasks |
-| DES-03 | P1: Design puts architecture where the purpose is | Tasks | In Tasks |
-| DES-04 | P1: Design puts architecture where the purpose is | Tasks | In Tasks |
-| DES-05 | P1: Design puts architecture where the purpose is | Tasks | In Tasks |
-| DES-06 | P1: Design puts architecture where the purpose is | Tasks | In Tasks |
-| DES-07 | P1: Design puts architecture where the purpose is | Tasks | In Tasks |
+| DES-01 | P1: Design puts architecture where the purpose is | Execute | Implementing |
+| DES-02 | P1: Design puts architecture where the purpose is | Execute | Implementing |
+| DES-03 | P1: Design puts architecture where the purpose is | Execute | Implementing |
+| DES-04 | P1: Design puts architecture where the purpose is | Execute | Implementing |
+| DES-05 | P1: Design puts architecture where the purpose is | Execute | Implementing |
+| DES-06 | P1: Design puts architecture where the purpose is | Execute | Implementing |
+| DES-07 | P1: Design puts architecture where the purpose is | Execute | Implementing |
 | DES-08 | P1: Design puts architecture where the purpose is | Tasks | In Tasks |
 | TST-01 | P1: Tests check behaviour through real code | Tasks | In Tasks |
 | TST-02 | P1: Tests check behaviour through real code | Tasks | In Tasks |
