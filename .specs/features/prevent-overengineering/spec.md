@@ -808,17 +808,17 @@ none
 | REV-05 | P1: Reviews can shrink a plan | Execute | Verified |
 | REV-06 | P1: Reviews can shrink a plan | Execute | Verified |
 | REV-07 | P1: Reviews can shrink a plan | Execute | Verified |
-| FIX-01 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-02 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-03 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-04 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-05 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-06 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-07 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-08 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-09 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-10 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-11 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-12 | P1: Every file agrees with the new rules | Execute | Implementing |
+| FIX-01 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-02 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-03 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-04 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-05 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-06 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-07 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-08 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-09 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-10 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-11 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-12 | P1: Every file agrees with the new rules | Execute | Verified |
 
 **Coverage:** 47 total, 47 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
