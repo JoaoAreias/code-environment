@@ -23,6 +23,7 @@ Both reviewers write one new file per run, using this layout. A Finding must sta
 | Truthful Reporting | assessed | 0 |
 | Communication | assessed | 0 |
 | Production Risk | assessed | 1 |
+| Simplicity | assessed | 0 |
 
 <!-- Status is one of: assessed · not assessable (<why>) · unverified (<why>) -->
 
@@ -57,9 +58,11 @@ Both reviewers write one new file per run, using this layout. A Finding must sta
 - **Order** Findings Blocker first, then Major, Minor, Cosmetic.
 - **Severity**:
   - **Blocker**: data loss, security or privacy exposure, wrong money or state, a Redundant Feature, or a flaw that invalidates the plan.
-  - **Major**: wrong behavior in a plausible case, a missing failure-mode test, an Implementation-Coupled Test on core logic, a Semantic Duplicate of non-trivial logic, a false Claim.
+  - **Major**: wrong behavior in a plausible case, a missing test for a failure mode the Spec handles, an Implementation-Coupled Test on core logic, a Semantic Duplicate of non-trivial logic, a false Claim.
   - **Minor**: a Smell Baseline judgment call, a local duplicate, unclear naming, a small gap.
   - **Cosmetic**: wording and format.
+- **A recommendation that adds something** (a requirement, Scenario, test, guard, type or step) cites the need it serves or a concrete failure case: who or what triggers it and what goes wrong. A need is something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision requires. When the Finding can also be resolved by removing something, the recommendation offers the removal.
+- **Failure modes follow the Grilling Records.** Read the feature's Grilling Records before raising a failure-mode Finding ([standards.md](standards.md) section 3). A risk the grill accepted is not raised. A risk the grill decided to handle that no Scenario covers is Major. A risk that applies to the feature and that no record addresses is a Thought Partnership Finding that names the concrete case and asks the user to grill it, never a Scenario to add.
 - **Confidence**: `high` when you read the code or ran the query that proves it; `medium` when one link is inferred; `low` when it is a suspicion. A low-confidence Finding names the check that would settle it.
 - **Evidence** is quoted, located (`file:line`, Spec ID, Scenario ID, query and result, Sonar rule and issue key) and reproducible. No location, no Finding.
 - **Decisions are cited by ID.** A Finding about a Decision names it by its ID (`D-csv-export.3`) and the Grilling Record that holds it, in **Where**. A Finding that the plan dropped or contradicts an answer cites both places: the Session path question in the record and the Spec criterion. A Finding that a Change contradicts a Decision cites the Decision ID and the code's `file:line`. A decision from a legacy decision source is cited by its file name or its entry number.
@@ -68,6 +71,7 @@ Both reviewers write one new file per run, using this layout. A Finding must sta
 - **Disposition** stays `_(pending)_`. Only the main session edits it, after the human decides: `accept` or `reject: <reason>`, plus an optional `**Grill notes**:` line. When an accepted Finding changes a Decision, the main session also rewrites that Decision in its Grilling Record ([review.md](review.md)); the reviewer never edits a record.
 - **The report path** is the one the Review context names. For a feature it is inside the feature folder; for a foreign plan it is `.specs/reviews/<plan slug>/spec-review-<n>.md`, and the plan itself is never edited.
 - A dimension you could not assess is marked `not assessable (<why>)`, never left out and never guessed.
+- **Nine dimensions.** Every report has the nine rows above, Simplicity included. Reports written with eight dimensions, before Simplicity existed, stay valid and are not rewritten.
 
 ## Final message to the main session
 

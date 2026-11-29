@@ -639,9 +639,9 @@ none
 | TST-02 | P1: Tests check behaviour through real code | Execute | Implementing |
 | TST-03 | P1: Tests check behaviour through real code | Execute | Implementing |
 | TST-04 | P1: Tests check behaviour through real code | Execute | Implementing |
-| REV-01 | P1: Reviews can shrink a plan | Tasks | In Tasks |
+| REV-01 | P1: Reviews can shrink a plan | Execute | Implementing |
 | REV-02 | P1: Reviews can shrink a plan | Tasks | In Tasks |
-| REV-03 | P1: Reviews can shrink a plan | Tasks | In Tasks |
+| REV-03 | P1: Reviews can shrink a plan | Execute | Implementing |
 | REV-04 | P1: Reviews can shrink a plan | Tasks | In Tasks |
 | REV-05 | P1: Reviews can shrink a plan | Tasks | In Tasks |
 | REV-06 | P1: Reviews can shrink a plan | Tasks | In Tasks |

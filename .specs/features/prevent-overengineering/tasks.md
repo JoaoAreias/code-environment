@@ -413,8 +413,8 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Each Then step of REV-01.S1 (for this file), REV-03.S1 and REV-07.S1 (for this file) is stated in the file
-- [ ] Gate check passes: build gate
+- [x] Each Then step of REV-01.S1 (for this file), REV-03.S1 and REV-07.S1 (for this file) is stated in the file
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: REV-01.S1, REV-03.S1, REV-07.S1
