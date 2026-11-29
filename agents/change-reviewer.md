@@ -52,7 +52,7 @@ With `--no-spec` there is no Spec and no feature. The read rule still applies to
 - **Verification**: judge every test the Change adds, modifies or deletes against standards.md section 3.
   - The Scenario check already covers the mechanics (IDs, drift, Unclaimed Tests); do not repeat it, but cite it.
   - Ask whether each test is a Behavior Test or an Implementation-Coupled Test. Does it assert the exact outcome its Scenario names? Would it pass under a plausible wrong implementation?
-  - Check that failure-mode Scenarios exist where the code has failure modes.
+  - **Failure modes follow the Grilling Records** (standards.md section 3). Where the code has a failure mode (partial failure, rollback, retries and idempotency, concurrency, external-dependency failure), first read what the feature's Grilling Records decided about that risk. A risk the grill accepted is not raised. A risk the grill decided to handle that no Scenario covers is a Major Finding. A risk that applies and that no record addresses is a Thought Partnership Finding that names the concrete case and asks the user to grill it, never a Scenario to add.
   - **Deleted tests**: each needs a `Removed test:` Claim in a commit body, must have been unclaimed, and must not hide a regression.
   - **Legacy Paths**: run `python3 SD/scripts/graph_queries.py --root . test-only --since <base>`, and look for old-next-to-new implementations (`legacy_`, `old_`, `v1`/`v2`, flags that keep both alive).
 - **Engineering Craft**
@@ -69,6 +69,13 @@ With `--no-spec` there is no Spec and no feature. The read rule still applies to
   - security and privacy: authorization, injection, secrets, sensitive data in logs and errors, plus Sonar vulnerabilities and hotspots
   - data: migrations reversible, destructive operations guarded, transactions, idempotency, acknowledging before persisting
   - operations: timeouts, retries with backoff, observability, rollback path, unbounded queries or loops, N+1 queries
+- **Simplicity**: the Change holds only what a need requires. A need is something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision requires (Critical Rule 13 in `SD/SKILL.md`). Judge only code the Change adds or modifies. Raise a Simplicity Finding for:
+  - **Anything that serves no need**: a type, parameter, module, abstraction, guard, Scenario, test or process step the Change adds that no need asks for, including Speculative Generality (abstractions, parameters or hooks for needs the Spec does not have).
+  - **An option chosen for rigor**: an option picked as "more rigorous", "more robust", "best practice", "future-proof" or "reusable later" when no need called for it.
+  - **Periphery with core-level structure**: code outside the core the Spec names (I/O, glue, CRUD, adapters) built with interfaces, components, connectors or types beyond what one typed line in the design gives it. Not raised with `--no-spec`, where no Spec names a core.
+  - **Coupling, both ways**: incidental coupling (parts that must change together for no good reason), and abstractions that decouple parts that never change separately and that no Scenario's test fakes.
+  - Type annotations are never a Simplicity Finding.
+  - The recommendation removes or merges something, or applies a design pattern or refactoring that removes more code than it adds. It says what it removes, and it refactors only code the Change adds or modifies. A larger refactoring of existing code that would simplify the Change is reported as one deferred line after the Findings, not as a Finding.
 
 ## Output
 

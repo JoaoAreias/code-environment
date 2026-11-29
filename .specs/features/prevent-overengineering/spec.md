@@ -642,7 +642,7 @@ none
 | REV-01 | P1: Reviews can shrink a plan | Execute | Implementing |
 | REV-02 | P1: Reviews can shrink a plan | Execute | Implementing |
 | REV-03 | P1: Reviews can shrink a plan | Execute | Implementing |
-| REV-04 | P1: Reviews can shrink a plan | Tasks | In Tasks |
+| REV-04 | P1: Reviews can shrink a plan | Execute | Implementing |
 | REV-05 | P1: Reviews can shrink a plan | Execute | Implementing |
 | REV-06 | P1: Reviews can shrink a plan | Execute | Implementing |
 | REV-07 | P1: Reviews can shrink a plan | Execute | Implementing |
