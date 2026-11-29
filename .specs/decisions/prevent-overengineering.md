@@ -188,6 +188,17 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **How a test controls time**. Options: (a) time is an outside dependency: code receives a small `Clock` `Protocol` and the test passes a fake clock; (b) time is patched with the test framework, and clocks leave the list of faked dependencies. Recommended (a), the same rule as `ContractRepository` and `MakePayment`. The user asked what this meant and why it mattered; the agent showed the "contracts active today" example and the two contradicting lines. **Answer**: the user would not care to patch this kind of thing, but it has to be consistent with the rest of the rules. → D-prevent-overengineering.38 (option (a), the consistent one)
 - The agent decided the "scope" naming itself, as a menial detail settled for consistency, and told the user: "scope" keeps meaning the Small, Medium, Large or Complex size, and the feature's boundary is called its boundary. → D-prevent-overengineering.39
 
+### Spec Review SR3 grill (2026-11-29)
+- **SR3-F1** (D-prevent-overengineering.38 makes time a `clock: Clock` dependency, while D-prevent-overengineering.17 and the verified TST-01 ban `clock=` and `now=`). Options: (a) keep D-prevent-overengineering.38, define a test hook by its purpose, rewrite D-prevent-overengineering.17 and amend TST-01; (b) reverse D-prevent-overengineering.38: time is patched with the test framework and clocks leave the faked-dependency lists. Recommended (a). **Answer**: the user asked why time is being passed in at all: they had said they wanted it mocked. The agent had misread the earlier answer ("the type of thing I would not care to patch, but it must be consistent") as asking for a passed-in clock. → (b); D-prevent-overengineering.38 rewritten
+
+- **SR3-F1, reopened**: the user said F1 was not settled: they wanted time mocked and fitting the rest of the rules, and the agent should have grilled how it fits. The agent explained that D-prevent-overengineering.17 and .18 pass in and fake whatever lies outside the behaviour under test, while mocking time is a different mechanism, and that randomness, sleeping and environment variables behave like time. Question: where is the line between "pass in and fake" and "mock with the test framework"? Options: (a) split by what the thing is: collaborators (repositories, gateways, HTTP clients, other core services) are passed in as typed dependencies and faked; runtime facilities (the clock, sleeping, randomness, environment variables) are read directly and mocked with the test framework, never passed as parameters; both are outside the Scenario's line; (b) mock everything with the test framework, collaborators included; (c) only time is mocked, everything else passed in. Recommended (a). **Answer**: agreed, (a). → D-prevent-overengineering.38 rewritten
+
+- **SR3-F2** (D-prevent-overengineering.39 binds every skill, but K6 changes only `specify.md`; `implement.md` and `change-reviewer.md` use "scope" for the boundary in established phrases). Options: (a) narrow the rule: "the scope" as a noun on its own means the size, established phrases keep their everyday meaning, only "Keep the scope fixed" changes; (b) apply the rule everywhere with one or two more Tasks. Recommended (a). **Answer**: (a). → D-prevent-overengineering.39 rewritten
+
+- **SR3-F3** (the `CONTEXT.md` Grandfathered Test definition still says a touched test is claimed or treated as Unclaimed, against D-prevent-overengineering.35). Options: (a) accept with one small Task adding the removal clause, and note in Related that D-prevent-overengineering.35 narrows ADR 0002; (b) reject. Recommended (a). **Answer**: (a).
+
+- **SR3-F4** (the index row, the Consequences, `design.md:23` and `spec.md:341` describe superseded choices). Options: (a) accept as a wording fix with no Task; (b) reject. Recommended (a). **Answer**: (a).
+
 ## Decisions
 
 ### D-prevent-overengineering.1 · Simplicity by default, with a need test instead of a mode
@@ -432,17 +443,19 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Trade-off**: a concept boundary that seems minor but later matters surfaces only as a one-line default the user must notice.
 - **Binds**: project · **Decided by**: user
 
-### D-prevent-overengineering.38 · Time is a faked dependency
-- **Choice**: code that needs the current time, or needs to wait, receives a small `Clock` `Protocol` as a typed dependency, and the test passes a fake clock, the same way it fakes `ContractRepository`. Time is not patched with the test framework. A required typed dependency such as `clock: Clock` is not a test hook; the ban in `mocking.md` covers only parameters whose sole purpose is to let a test swap something, such as `sleep=asyncio.sleep` or `transport=None`.
-- **Reason**: the user wants it consistent with the rest of the test rules (D-prevent-overengineering.17, .18, .20), and `standards.md` and `implement.md` already list clocks among the faked dependencies while `mocking.md` said to patch time.
-- **Trade-off**: date-dependent code carries one more parameter, even where patching would have been shorter.
+### D-prevent-overengineering.38 · Collaborators are passed in, runtime facilities are mocked
+- **Choice**: everything outside the behaviour a Scenario describes is faked (D-prevent-overengineering.18), by one of two mechanisms chosen by what the thing is. Collaborators, objects the project or a third party provides with behaviour of their own (repositories, gateways, HTTP clients, other core services such as `MakePayment`), are passed in as typed dependencies and faked through a structural `Protocol` (D-prevent-overengineering.17, .20). Runtime facilities, part of the language itself (the clock, sleeping, randomness, environment variables), are read directly in the code and mocked with the test framework (for example `unittest.mock.patch` or `freezegun`); they are never parameters and need no `Protocol`. The ban on `sleep=`, `clock=`, `transport=` and `now=` parameters stands.
+- **Reason**: the user wants time mocked and the rule consistent; one question, "an object with its own behaviour, or part of the runtime?", decides the mechanism for every case and keeps dependency injection for what matters.
+- **Trade-off**: a test that mocks a runtime facility is tied to where the code reads it, for example the module path given to `patch`.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-3 SR3-F1): reversed from a passed-in `Clock` `Protocol`, which came from the agent misreading the user's answer; then widened from time alone to all runtime facilities, split from collaborators.
 
-### D-prevent-overengineering.39 · "Scope" means the size
-- **Choice**: in the skills, "scope" means only the Small, Medium, Large or Complex size of a feature. What a feature includes and excludes is its boundary; `specify.md`'s "Keep the scope fixed" becomes "Keep the feature's boundary fixed".
-- **Reason**: `specify.md` used "scope" for both, and the size meaning is the one `SKILL.md`, the spec header and every template already use.
-- **Trade-off**: "Out of Scope", the spec section, keeps its established name although it lists what is outside the boundary.
-- **Binds**: project · **Decided by**: agent
+### D-prevent-overengineering.39 · "The scope" means the size
+- **Choice**: "the scope", as a noun on its own, means the Small, Medium, Large or Complex size of a feature. What a feature includes and excludes is its boundary; `specify.md`'s "Keep the scope fixed" becomes "Keep the feature's boundary fixed". Established phrases keep their everyday meaning: "in scope", "out of scope", the spec section "Out of Scope", "scope creep" and "Scope Guardrail".
+- **Reason**: the bare word "scope" meant two things in `specify.md`; the established phrases are standard English that nobody misreads, and renaming them would be churn.
+- **Trade-off**: "scope" still appears in boundary phrases, so a reader has to tell "the scope" apart from "in scope".
+- **Binds**: project · **Decided by**: user
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-3 SR3-F2): narrowed from every use of "scope" in the skills to the bare noun; now decided by the user.
 
 ## Consequences
 
@@ -453,7 +466,8 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - `skills/grilling/SKILL.md` stops asking "relentlessly about every aspect": every grill starts from the purpose, asks only about the purpose, hard-to-reverse decisions and same-or-lower-cost improvements, settles menial branches as one-line defaults, and recommends the simplest option meeting the need. This changes `/grill-with-docs` and every other skill that loads `grilling`.
 - `skills/spec-driven/references/specify.md` loses the implicit-requirement sweep as a form: no sweep table, no `N/A` rows, no one-question-per-dimension rule. The dimensions stay as a private risk check. The agent proposes the scope and the user confirms it; every later change is asked.
 - `skills/spec-driven/references/design.md` is reframed around modules, component-connector and allocation, with Middle Out weighting, typed public interfaces for the core, one typed line per peripheral part, only the public side recorded, coupling stated for the core, and Postel's law at outside connectors. The 3+-things split tip and "Interfaces first" go.
-- `skills/tdd/mocking.md` keeps dependency injection of real dependencies, bans test-only parameters, puts doubles at the wire, adds the outcome rule, and drops the SDK-wrapper section.
+- Everything outside a Scenario's behaviour is faked: collaborators (repositories, gateways, HTTP clients, other core services) are passed in and faked through a structural `Protocol`; runtime facilities (the clock, sleeping, randomness, environment variables) are read directly and mocked with the test framework (D-prevent-overengineering.38). Test-only parameters stay banned.
+- "The scope" on its own means the Small, Medium, Large or Complex size; what a feature includes is its boundary; established phrases such as "scope creep" keep their meaning (D-prevent-overengineering.39).
 - Both reviewers judge a ninth dimension, Simplicity, which can remove, merge or simplify; every additive Finding must cite a need or a concrete case.
 - `skills/spec-driven/SKILL.md` gains a Critical Rule stating the need test, and its scope table loses the sweep column.
 - Off-limits from now on: recommending an option because it is more rigorous; adding a requirement, type, guard or Scenario without a named need; test-only parameters; core-level structure in the periphery; changing a confirmed scope without asking.
@@ -463,6 +477,6 @@ Each question was asked alone, with a recommendation, and answered before the ne
 ## Related
 
 - Spec: `.specs/features/prevent-overengineering/spec.md`
-- Reviews: `.specs/features/prevent-overengineering/spec-review-1.md` (SR1; changed D-prevent-overengineering.15, .18, .19, .22, .23, .24, .27 and added .32 to .36), `.specs/features/prevent-overengineering/spec-review-2.md` (SR2; changed .15, .17, .18, .20, .24, .26, .33 and added .37), `.specs/features/prevent-overengineering/validation.md` (Verifier round 1 gaps; added .38 and .39)
+- Reviews: `.specs/features/prevent-overengineering/spec-review-1.md` (SR1; changed D-prevent-overengineering.15, .18, .19, .22, .23, .24, .27 and added .32 to .36), `.specs/features/prevent-overengineering/spec-review-2.md` (SR2; changed .15, .17, .18, .20, .24, .26, .33 and added .37), `.specs/features/prevent-overengineering/validation.md` (Verifier round 1 gaps; added .38 and .39), `.specs/features/prevent-overengineering/spec-review-3.md` (SR3; changed .38 and .39)
 - Glossary terms added or changed in `CONTEXT.md`: Need (changed by SR1-F7), Core, Periphery
-- Other records and legacy decision sources this one builds on or changes: `.specs/decisions/grill-in-spec-driven.md`: D-grill-in-spec-driven.29 (the sweep closes the grill) and the sweep clause of D-grill-in-spec-driven.14 were rewritten in place by spec-review-1 SR1-F1; its other Decisions stand, including the Binds test D-grill-in-spec-driven.10; `docs/adr/0001-only-execution-approval-authorizes-building.md` (unchanged); `docs/adr/0002-scenarios-not-tests-are-the-contract.md` (D-prevent-overengineering.18 builds on it)
+- Other records and legacy decision sources this one builds on or changes: `.specs/decisions/grill-in-spec-driven.md`: D-grill-in-spec-driven.29 (the sweep closes the grill) and the sweep clause of D-grill-in-spec-driven.14 were rewritten in place by spec-review-1 SR1-F1; its other Decisions stand, including the Binds test D-grill-in-spec-driven.10; `docs/adr/0001-only-execution-approval-authorizes-building.md` (unchanged); `docs/adr/0002-scenarios-not-tests-are-the-contract.md` (D-prevent-overengineering.18 builds on it; D-prevent-overengineering.35 narrows its claim-or-drop rule for touched tests that break the test rule)
