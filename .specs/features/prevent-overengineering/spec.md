@@ -818,7 +818,7 @@ none
 | FIX-08 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-09 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-10 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-11 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-11 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-12 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 
 **Coverage:** 47 total, 47 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.

@@ -128,12 +128,7 @@ When the feature grows out of a Grilling Record whose `Specs` is `none`, Specify
 
 ### 2.5 Close the record, then write the spec
 
-When the user confirms shared understanding, finish the record **before** writing `spec.md`:
-
-1. **Complete the record.** Every Decision has its choice, reason, trade-off, Binds and Decided by, and holds exactly one choice. The record has all five required sections: Context, Session path, Decisions, Consequences and Related. Write Consequences and Related now.
-2. **Set the header to `Status: active`.**
-3. **Add the record's row to `.specs/decisions/summary.md`**, at its place in Date order (after every row with an earlier Date, then by File). The row holds File, Date, a one-to-two-sentence Summary, Status `active`, Binds, Areas, and Specs naming the feature.
-4. **If this is the first Grilling Record in the repository**, create `summary.md` with it and add the legacy lines under `## Legacy decision sources`: one line naming `docs/adr/` when that directory exists (one per context that has its own), and one line naming `.specs/STATE.md` when it has a `## Decisions` section.
+When the user confirms shared understanding, finish the record as `domain-modeling` and its `GRILLING-RECORD-FORMAT.md` say, including its row in `.specs/decisions/summary.md`, **before** writing `spec.md`. The spec links a finished record, so the record comes first.
 
 Then write `.specs/features/[feature]/spec.md` from the template below:
 
@@ -459,7 +454,7 @@ How we know the feature is successful:
 - **Requirement IDs are mandatory** - Every story maps to trackable IDs
 - **Out of Scope prevents creep** - If it's not here, it doesn't get built; deferred ideas land here, not in a side file
 - **One question per turn** - with options and one recommendation; "you decide" and "decide the rest" keep trivial branches cheap
-- **The record is written as you go** - created at the first answer, appended after every answer, finished and indexed before `spec.md` exists
+- **The record is written as you go** - by `domain-modeling`'s rules, and finished before `spec.md` exists
 - **Closure gate before confirm** - Three checks: unambiguity + precision, open-questions/assumptions closure, agent-made choices marked; scope-tiered; bounded to the feature's behavior; never invents requirements
 - **Scenarios are the test contract** - every AC has an ID and at least one concrete Given/When/Then Scenario, each with its proof type
 - **Search before you specify** - `## Existing Capabilities` records the graph search; a Redundant Feature is raised before anything else
