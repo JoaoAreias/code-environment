@@ -15,15 +15,15 @@ Both reviewers write one new file per run, using this layout. A Finding must sta
 
 | Dimension | Status | Findings |
 | --- | --- | --- |
-| Functional Correctness | assessed | 1 |
+| Functional Correctness | assessed | 0 |
 | Practical Judgment | assessed | 0 |
-| Thought Partnership | assessed | 1 |
+| Thought Partnership | assessed | 0 |
 | Verification | assessed | 2 |
-| Engineering Craft | assessed | 1 |
+| Engineering Craft | assessed | 0 |
 | Truthful Reporting | assessed | 0 |
 | Communication | assessed | 0 |
 | Production Risk | assessed | 1 |
-| Simplicity | assessed | 0 |
+| Simplicity | assessed | 1 |
 
 <!-- Status is one of: assessed · not assessable (<why>) · unverified (<why>) -->
 
@@ -31,7 +31,7 @@ Both reviewers write one new file per run, using this layout. A Finding must sta
 
 | Finding | Disposition | Now |
 | --- | --- | --- |
-| SR1-F2 | accept | resolved: design.md "Components" now reuses `Money.from_str` |
+| SR1-F2 | accept | resolved: design.md "Modules" now reuses `Money.from_str` |
 | SR1-F4 | reject: card data never stored | not re-raised |
 
 <!-- or: "First run." -->
@@ -50,6 +50,8 @@ Both reviewers write one new file per run, using this layout. A Finding must sta
 - **Recommendation**: Persist to the outbox first, then acknowledge; process asynchronously with internal retries.
 - **Would change my mind**: proof that middleware writes the outbox before this handler runs.
 - **Disposition**: _(pending)_
+
+<!-- SR2-F2 and SR2-F3 (Major, Verification) and SR2-F4 (Minor, Simplicity) follow in the same shape -->
 ````
 
 ## Rules
@@ -85,7 +87,9 @@ Report: `.specs/features/<feature>/spec-review-2.md`
 | ID | Severity | Dimension | Finding |
 | --- | --- | --- | --- |
 | SR2-F1 | Blocker | Production Risk | Webhook acknowledged before the event is persisted |
-| ... | | | |
+| SR2-F2 | Major | Verification | No Scenario covers duplicate delivery, which the grill decided to handle |
+| SR2-F3 | Major | Verification | Scenario PAY-02.S1 names the gateway call, not the outcome |
+| SR2-F4 | Minor | Simplicity | `WebhookConfig` holds one constant no need asks for |
 
 Not assessable: <dimensions and why, or "none">.
 Next: the main session collects Dispositions per `references/review.md`.
