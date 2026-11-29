@@ -74,6 +74,20 @@ _Avoid_: guideline, convention, style guide
 A fixed set of design smells checked in every codebase, each one a judgment call rather than a violation, suppressed where a Repo Standard endorses the pattern.
 _Avoid_: lint rules, code smells (alone)
 
+## Simplicity
+
+**Need**:
+What justifies adding anything to a plan or a Change: something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision already requires. "More rigorous", "more robust", "best practice" and "future-proof" are not needs.
+_Avoid_: requirement (alone), nice-to-have, best practice
+
+**Core**:
+The part of a feature that answers its purpose. It gets typed public interfaces, explicit connectors and a deliberate dependency direction.
+_Avoid_: domain layer, business logic (alone), main module
+
+**Periphery**:
+Every part of a feature outside its Core: I/O, glue, adapters, CRUD. It depends on the Core, never the reverse, and gets the simplest structure that works.
+_Avoid_: infrastructure, utils, support code
+
 ## Duplication
 
 **Redundant Feature**:

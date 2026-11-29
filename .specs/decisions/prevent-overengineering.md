@@ -1,0 +1,360 @@
+# prevent-overengineering · Stop spec-driven from pushing plans toward overengineering
+
+- **Date**: 2026-11-29
+- **Started from**: `/spec-driven` in Claude Code, main session, branch `feat/prevent-overengineering`
+- **Specs**: `prevent-overengineering`
+- **Binds**: project
+- **Areas**: `skills/spec-driven/`, `skills/grilling/`, `skills/tdd/`, `agents/`, `CONTEXT.md`
+- **Status**: active
+
+## Context
+
+The user finds that spec-driven encourages overengineering: "the best line is the one not written." In another session, a research script the user had asked to be a fast prototype grew into a Large-scope plan with walk-forward validation, Romano-Wolf correction, a PTAX fallback, Source objects and injected test seams. That session's agent wrote a self-assessment and a draft "Complexity Budget" section. The user pasted both into this session as a reference starting point for the grill, not as the source of truth, and said they disagree with some of its ideas.
+
+What the skill showed at the start:
+
+- `skills/spec-driven/SKILL.md` (Auto-Sizing table) has the agent pick the scope. No step asks the user to confirm it, and the scope unlocks the sweep depth, the closure gate and the Design depth.
+- `skills/grilling/SKILL.md:6` says "Interview me relentlessly about every aspect of this ... Walk down each branch of the decision tree". Nothing bounds the number of questions or asks whether an answer would change the result.
+- `skills/spec-driven/references/specify.md:80` says "Challenge vagueness. Never accept fuzzy answers."
+- `skills/spec-driven/references/specify.md:117`: at Large and Complex scope the sweep goes through all nine implicit-requirement dimensions and asks one question per turn about each one it cannot resolve.
+- `skills/spec-driven/references/specify.md:203-215`: the Requirement Closure Gate is full at Large and Complex scope.
+- `agents/spec-reviewer.md` (What to check, Verification) asks for missing failure-mode Scenarios; the only check against excess is one mention of Speculative Generality under Engineering Craft. `skills/spec-driven/references/finding-format.md` has no Finding type whose recommendation removes something.
+- `skills/spec-driven/references/design.md:164-219`: the design template has Components with typed Interfaces, Data Models written as TypeScript `interface`s and an Error Handling Strategy table. Its Tips say "Interfaces first" and "Small components - If component does 3+ things, split it" (`design.md:252-254`).
+- `skills/tdd/mocking.md:16-35`: "Designing for Mockability" makes dependency injection its first rule. This is the source of injected seams such as `transport=` and `sleep=` parameters. `skills/spec-driven/references/standards.md:76` only says mocks belong at system boundaries.
+- `skills/spec-driven/references/coding-principles.md` (Simplicity) already says "No features beyond what was asked" and "No abstractions for single-use code", but it is read only at Execute, after the plan is already large.
+- `skills/spec-driven/references/standards.md` (Smell Baseline) already lists Speculative Generality.
+- `skills/grilling/SKILL.md` ("Say what each decision binds") makes every recommendation state its binding; nothing argues against `project`.
+
+Forces and constraints:
+
+- The user works alone with an agent on small local projects and in teams on large shared work repos, across opencode, Claude Code and omp.
+- Approving a planning artifact is provisional; only an explicit Execution Approval authorizes building (`docs/adr/0001-only-execution-approval-authorizes-building.md`).
+- Vendored skills are starting points the user edits freely.
+- Active project Decisions in `.specs/decisions/grill-in-spec-driven.md` govern this area (the grill inside Specify, one question per turn, mandatory Tasks, Design at Medium scope and above).
+
+Outside sources used:
+
+- The other session's self-assessment and draft "Complexity Budget" section, pasted by the user into this session on 2026-11-29 (not committed anywhere).
+- `~/Downloads/MBA-Arquitetura_de_software.pdf` ("Fundamentos de Arquitetura de Software", Full Cycle MBA slides, 49 pages), read 2026-11-29, outside the repository. Used for Q11 onward: architecture as the relation between business goals and constraints and the components and their responsibilities; only the public side of an element's interface is architectural, private implementation details are not (Bass, Clements, Kazman); the three structures (component-connector, modules, allocation); Middle Out (the core and business rules get the best architecture possible, peripheral and supporting parts need not carry the same weight, for all three structures); fitness functions; kinds of coupling (Nygard), afferent and efferent coupling and instability (Martin); Postel's law; Lehman's law that complexity grows unless explicit effort reduces it.
+
+## Session path
+
+Each question was asked alone, with a recommendation, and answered before the next.
+
+### Q1 · How should the skill know how much rigor a feature deserves?
+- **Options**: (a) Simplicity is the default, with no mode: every phase starts from the smallest plan that meets the stated need, and every addition (a requirement, a type, a guard, a Scenario, a review Finding that adds something) must name the need it serves, in the user's words or in an existing criterion. (b) Add a complexity class, Prototype or Production, asked first and set beside scope, with a lean and a full variant of each phase (the other session's proposal). (c) Fold it into scope: the user confirms the scope, the scope alone sets the rigor, and a prototype is Small or Medium by definition.
+- **Recommended**: (a), binds the project. A mode is itself extra machinery: every phase would get two variants to maintain, and "Production" would become today's "do everything" setting again. A need test works at any scope and removes the failure where options were recommended for being "more rigorous" rather than needed. Whether the user confirms the scope is a separate question.
+- **Answer**: (a). → D-prevent-overengineering.1
+
+### Q2 · What counts as a need that justifies adding something to the plan?
+- **Options**: (a) A need the user stated, or one an existing criterion, Repo Standard or active Decision already requires; a need the agent suspects but nobody stated (for example idempotency for a webhook) is raised as a question for the user and never added as a default. (b) Only what the user said, word for word; existing criteria and Repo Standards do not count unless the user repeats them. (c) What the user stated plus needs the agent infers from the domain, recorded as `Decided by: agent` (close to today's behavior).
+- **Recommended**: (a), binds the project. (b) ignores rules that are already decided; (c) is today's behavior, where the agent invents requirements and records them as its own defaults. With (a) the agent can still raise a real production risk, but only the user turns it into scope.
+- **Answer**: (a). The user added: the agent should also raise questions about design patterns that would simplify a part of the job in that particular feature. → D-prevent-overengineering.2, D-prevent-overengineering.3
+
+### Q3 · When does a pattern count as simplifying, so the agent may propose it?
+- **Options**: (a) It must remove something compared with the direct approach (lines, files, concepts or cases to handle), for example a lookup table instead of an if-chain, an existing library call instead of hand-written code, or one generic function instead of three near-copies; each proposal says what it removes, concretely ("about 40 lines and 2 functions fewer"); a pattern that adds a layer for flexibility never qualifies. (b) Any well-known pattern that fits the problem, proposed whenever the agent recognises the shape; the user judges whether it is simpler. (c) Only reuse: an existing capability in the codebase, the standard library or an installed dependency; no structural patterns.
+- **Recommended**: (a), binds the project. (b) brings overengineering back under the label of patterns; (c) is safe but misses simplifications that are not reuse, such as the lookup table. Under (a) the proposal carries the burden of proof: if it cannot name what it removes, it is not asked.
+- **Answer**: (a). → D-prevent-overengineering.4
+
+### Q4 · What happens to the implicit-requirement sweep?
+- **Options**: (a) It becomes a private checklist: the agent scans the nine dimensions silently at every scope and asks about a dimension only when it can name a concrete risk in this feature (D-prevent-overengineering.2); the spec loses the sweep table and its `N/A` rows; the Spec Reviewer stops re-checking `N/A`s but can still raise an evidenced risk. (b) Delete the sweep; production risks surface only if the user or a reviewer raises them. (c) Keep the sweep tiered by scope, require every sweep question to name a concrete risk, and keep the table with its `N/A` rows.
+- **Recommended**: (a), binds the project. The nine dimensions are a useful memory aid for production code; the damage comes from treating them as a form where each dimension becomes a question and each row a requirement. (c) still makes the agent write nine rows for a research script.
+- **Answer**: the user asked what (a) would look like. The agent showed draft text replacing `specify.md:115-121` (a private "Risk check": name the case, who or what triggers it and what goes wrong, or move on; a named case becomes a grill question with "handle it" and "accept the risk"; only "handle it" becomes a criterion), the edits that come with it (sweep table out of the spec template, sweep column out of the `SKILL.md` scope table, the reviewer's `N/A` re-check removed), and two examples: a research script that gets one question (an API rate limit, solved by bulk requests) instead of nine rows, and a payment webhook that gets three questions (duplicate delivery, partial failure, unsigned requests). It named the cost: nothing on disk proves the check ran. The question was asked again with the same options.
+
+### Q4 · What happens to the implicit-requirement sweep? (second round)
+- **Options**: (a) A private checklist; the agent asks only about concrete cases, as shown. (b) Delete the sweep. (c) Keep it tiered by scope, every question naming a concrete risk, with the table and its `N/A` rows.
+- **Recommended**: (a), binds the project. The script gets one question instead of nine rows, and the webhook still gets the three questions that matter.
+- **Answer**: (a). → D-prevent-overengineering.5
+
+### Q5 · Which questions does the Specify grill ask?
+- **Options**: (a) Only questions whose answer changes the result (what is built, what it outputs, or what the user will decide from it); the agent settles every other branch with the simplest rule (a missing value, an empty group) and lists those defaults one line each at the shared-understanding check, so the user can override any in one reply; "Challenge vagueness" is narrowed to vagueness that changes the result; no numeric cap. (b) The same filter plus a fixed cap per scope (for example Small 3, Medium 8, Large 15), switching to "decide the rest" when the cap is hit. (c) Keep today's grill and rely on the user saying "you decide" or "decide the rest".
+- **Recommended**: (a), binds the project. A cap is arbitrary: it cuts a Large feature short when every question matters and still lets a Small one spend its questions on trivia. The filter targets the real waste, and the one-line defaults keep the user in control without costing turns. (c) puts the burden on the user, which is what failed in the other session.
+- **Answer**: (a). → D-prevent-overengineering.6
+
+### Q6 · Where does the result-changing filter (D-prevent-overengineering.6) live?
+- **Options**: (a) In `specify.md` and `design.md` as an explicit override of `grilling`'s "every aspect"; `grilling` stays relentless for `/grill-with-docs`. (b) In `skills/grilling/SKILL.md` itself, so every grill in every skill asks only result-changing questions. (c) In `grilling` as an option the caller switches on; spec-driven switches it on, `/grill-with-docs` leaves it off.
+- **Recommended**: (a), binds the project. It changes only the flow that produced the overengineering and leaves the thorough grill alone; (c) adds a switch to maintain; (b) changes tools that did not cause the problem.
+- **Answer**: (b). The user said that agents usually grill them a lot on unimportant matters and give little attention to what usually matters, so the filter should help every grill ask better questions, not only spec-driven's. → D-prevent-overengineering.7
+
+### Q7 · How does the grill find out what matters most and give it the attention?
+- **Options**: (a) A ranked map confirmed by the user: before the first real question, the agent shows the 3 to 7 decisions it thinks matter most, ranked by how much they change the result and how hard they are to reverse, and asks whether the ranking is right and anything is missing; high-ranked branches get depth, low-ranked ones become defaults. (b) The same ranking kept private: asked highest first, never shown. (c) No ranking: the D-prevent-overengineering.6 filter is enough and the order stays dependency-only.
+- **Recommended**: (a), binds the project. The failure is the agent's sense of importance; a private ranking carries the same blind spot, and showing the map costs one turn where the user can say "you missed X".
+- **Answer**: none of them. The user said the agent must be really clear on why the thing is being built, and ask clarifying questions when that is not clear. It should then ask the questions that directly affect this purpose. Hard-to-reverse decisions and ideas for improvement should also be grilled; menial details should not. → D-prevent-overengineering.8; D-prevent-overengineering.6 rewritten.
+
+### Q8 · What counts as an "idea for improvement" the grill may raise?
+- **Options**: (a) An idea that serves the stated purpose better at the same or lower cost: a simpler approach (D-prevent-overengineering.4), dropping a requirement that does not serve the purpose, a cheaper way to the same answer; an idea that adds a capability is mentioned in one line as deferred and never grilled. (b) Any idea that serves the purpose better, new capabilities included, each naming what it adds; the user decides. (c) Only simplifications: D-prevent-overengineering.4 patterns and cuts.
+- **Recommended**: (a), binds the project. It keeps the grill open to good ideas ("one split answers your question instead of walk-forward") while blocking the main way scope grows; (b) invites "while we're here" features into every grill; (c) misses improvements that are neither patterns nor cuts, such as a cheaper data source.
+- **Answer**: (a). → D-prevent-overengineering.9
+
+### Q9 · How do the reviewers push back on overengineering?
+- **Options**: (a) A new dimension, Simplicity, in both reviewers' dimension tables, always marked `assessed`; it raises Findings for any type, parameter, module, abstraction, guard, Scenario or process step that serves no need (D-prevent-overengineering.2) and for options chosen as "more rigorous" with no need; its recommendation removes or merges something; every additive Finding in any dimension must cite a need or a concrete failure case; a Finding resolvable by adding or by removing offers the removal. (b) The same checks folded into Engineering Craft and Practical Judgment, no new dimension. (c) Only constrain additive Findings with the need test; no removal checks.
+- **Recommended**: (a), binds the project. Speculative Generality already sits inside Engineering Craft (`agents/spec-reviewer.md`) and did not fire in the other session; a dimension of its own forces a status line in every report. (c) stops growth but never shrinks a plan.
+- **Answer**: (a), and Simplicity can also recommend a design pattern or a refactoring when implementing it simplifies the design or removes more code than it adds. → D-prevent-overengineering.10, D-prevent-overengineering.11
+
+### Q10 · In a Change Review, which code may Simplicity recommend refactoring?
+- **Options**: (a) Only code the Change adds or modifies; a larger refactoring of existing code that would simplify the Change is reported in one line as a deferred idea, not as a Finding to fix now. (b) The Change plus the code it directly calls or extends, when the refactoring makes the Change smaller. (c) Any code, as long as the refactoring removes more than it adds.
+- **Recommended**: (a), binds the project. It resolves the conflict with `coding-principles.md` (Surgical Changes: "Don't refactor things that aren't broken"): a fix Ticket from a Change Review should make the Change smaller, not start a codebase cleanup; "directly calls" in (b) can reach most of a module; the deferred note keeps the idea. It does not apply to the Spec Review, where the whole plan is in scope.
+- **Answer**: agreed, (a). → D-prevent-overengineering.12
+
+### Q11 · What does `design.md` become?
+- **Options**: (a) A short core with everything else included only when needed: an approach overview tied to the purpose, a list of new or changed modules and functions with signatures and run order, reuse rows only for "New" items, and the Decision links; Data Models, Error Handling, Integration Points and Risks only when a criterion or named risk needs them; "Interfaces first" and "split at 3+ things" removed from the Tips, replaced by a plain-by-default rule (plain functions in flat modules, no new class, config object, custom exception or injected parameter unless a criterion needs it; the caller passes real objects). (b) Keep the template and add the plain-by-default rule. (c) Two templates: lean for Medium, full for Large and Complex.
+- **Recommended**: (a), binds the project. The empty sections and the counting tip pull in structure; a rule on top of the form, as in (b), fights it; (c) brings back the prototype/production split rejected in Q1, tied to scope.
+- **Answer**: the user asked for a better explanation of the "split at 3+ things" tip, both as it is and under (a). The agent explained that the tip (`design.md:254`) counts "things", so the FX script's download step (build the URL, fetch, parse, write a CSV) splits into four components with Interfaces, a reuse row each and a `Rate` type to pass data between them, which is roughly how the other session got Source objects; under (a) the step is one line in a function list, and the agent offered to replace the tip with reason-based splitting (split only when a part is reused elsewhere, a Scenario must test it alone, or the parts change for unrelated reasons). The question was asked again with the same options.
+
+### Q11 · What does `design.md` become? (second round)
+- **Options**: (a) The short core as above, plain functions by default, and the 3+ tip replaced by the reason-based split rule. (b) Keep the template and add the plain-by-default rule. (c) Two templates by scope.
+- **Recommended**: (a), binds the project, for the same reason as before.
+- **Answer**: none of them. The user agrees Design must be simplified but does not like (a). They like type hints and believe static typing gives a project stability and confidence. They think it is good practice to think about the modules, the components, the connectors and the allocations. They pointed to `~/Downloads/MBA-Arquitetura_de_software.pdf` as the way they would like the skill to behave. → D-prevent-overengineering.13, D-prevent-overengineering.14
+
+### Q12 · How does Design decide how much architecture each part gets?
+- **Options**: (a) Middle Out, anchored on the purpose: Design names the core (the part that answers the purpose of D-prevent-overengineering.8), and naming it is one grill question because it is hard to reverse; the core gets typed public interfaces, explicit connectors and a deliberate coupling direction; the periphery gets one typed line per module or function, wired the simplest way; only the public side is written down. (b) The same depth for every part: typed signatures and a place in all three structures, nothing more elaborate. (c) Agent judgment case by case, no core/periphery rule.
+- **Recommended**: (a), binds the project. It is the reference deck's own answer (Middle Out, slides 24-27; only the public side is architectural, slide 13), and it makes "simplify" checkable: periphery written with core-level structure becomes a Simplicity Finding. The agent showed a sketch `design.md` for the FX backtest with a typed core (`run_backtest`), one-line peripheral modules, a connector diagram and a one-line allocation.
+- **Answer**: (a). The user added that the skill should follow Postel's law. → D-prevent-overengineering.15, D-prevent-overengineering.16
+
+### Q13 · Where and how far does "liberal in what you accept" apply?
+- **Options**: (a) At connectors to the outside, and only where tolerance costs no extra code: incoming data from external systems, files and users tolerates unknown fields, absent documented optional fields, whitespace and field order; no handling is built for variants nobody has seen (that needs a stated need, D-prevent-overengineering.2); outputs follow the contract exactly; calls between the project's own modules stay strict and type-checked (D-prevent-overengineering.13). (b) At outside connectors, including normalisation of plausible variants (alternative formats, case, encodings) nobody has seen yet. (c) Everywhere, internal module calls included.
+- **Recommended**: (a), binds the project. It keeps the law's real benefit (a provider adding a field does not break you) while keeping D-prevent-overengineering.2; internal calls need no tolerance because the type checker enforces their contract.
+- **Answer**: (a). → D-prevent-overengineering.16 completed.
+
+### Q14 · What does `skills/tdd/mocking.md` say about designing for tests?
+- **Options**: (a) A function takes as a typed parameter only what it really uses (the HTTP client), never a parameter that exists only for tests (`sleep=`, `clock=`, `transport=`, `now=`); tests build the real object with a test double inside (`httpx.AsyncClient(transport=MockTransport(...))`) or patch the boundary with the test framework; the SDK-style wrapper section is removed, since a wrapper per endpoint is a peripheral layer D-prevent-overengineering.15 gives no weight. (b) Keep dependency injection as written, drop the SDK-style section. (c) Remove all guidance on designing for mockability; tests patch what they need.
+- **Recommended**: (a), binds the project. Passing the real client in is still dependency injection, the honest kind; (a) bans only parameters that serve the test; (c) loses the rule that keeps code from building its clients internally.
+- **Answer**: the user asked what (b) would look like. They fear tests that mock objects and then test the mocks; they like dependency injection but think it was badly implemented in the other session. The agent showed that under (b) the rule "pass external dependencies in", together with "Time/randomness" as a boundary (`mocking.md:3-8`), produces `download_rates(url, *, transport=None, sleep=asyncio.sleep)`: the function still builds its own client, injects hooks, and the test asserts `sleeps == [1, 2]`, which tests the mock. Under (a) the function takes `client: httpx.AsyncClient`, the test builds the client on a `MockTransport` and asserts the resulting DataFrame value. The agent proposed adding one rule to (a): a test asserts on the outcome, never on what a double received, unless the outcome itself is a message sent outside. The question was asked again.
+
+### Q14 · What does `skills/tdd/mocking.md` say about designing for tests? (second round)
+- **Options**: (a) Dependency injection of real dependencies only (typed parameters for what the function really uses; no test-only parameters; doubles at the wire inside the real object), plus the outcome rule, and the SDK-wrapper section removed. (b) Keep the current dependency-injection rule and drop the SDK section. (c) Remove all guidance on designing for mockability.
+- **Recommended**: (a), binds the project. It keeps the dependency injection the user likes and closes both holes the example showed: injected hooks and assertions on mocks.
+- **Answer**: (a). → D-prevent-overengineering.17, D-prevent-overengineering.18
+
+### Q15 · Who sets the scope?
+- **Options**: (a) The agent proposes a scope with one line of reasoning tied to the purpose and the user confirms or corrects it; the agent may lower it later on its own, but raises it only by asking, as a hard-to-reverse question. (b) The agent decides and states the scope in its first message; the user corrects it only if they notice. (c) The user sets it unprompted; the agent never proposes one.
+- **Recommended**: (a), binds the project. Scope sets how much process a feature gets (Design required, the approach question, closure-gate depth, Ticket granularity), so it is a hard-to-reverse decision of the kind D-prevent-overengineering.6 grills; down-freely, up-only-by-asking prevents a silent "Large".
+- **Answer**: (a), but the agent cannot lower it either: every change after the user confirms or corrects the scope must be asked. → D-prevent-overengineering.19
+
+### Q16 · Shared-understanding check (first attempt)
+- The agent summarised D-prevent-overengineering.1 to .19 and listed defaults for the branches never asked: (A) `grilling` recommends the simplest option meeting the need, and "more rigorous", "more robust", "best practice", "future-proof" are not needs; (B) Binds defaults to `feature`, `project` only when a named future feature must follow; (C) the spec's Problem Statement states the purpose and Design names the core from it; (D) spec sections required by `validate_spec.py` stay, Goals, Success Criteria, Edge Cases and References only with content; (E) the closure gate stays, scope-tiered; (F) Data Clumps and Primitive Obsession are judged only in the core; (G) `coding-principles.md` Simplicity is also loaded at Design; (H) inline edits plus one Critical Rule in `SKILL.md`, no new reference file; (I) Speculative Generality moves into Simplicity, `finding-format.md` and `prep_review.py` get nine dimensions, old eight-dimension reports stay valid; (J) deferred to Out of Scope: voiding Execution Approval on post-approval plan edits, fitness functions and coupling metrics from the deck, a prototype mode; (K) Tasks, Tickets, Execute, the Verifier and lessons unchanged. It proposed scope Medium (about 12 prompt files across `spec-driven`, `grilling`, `tdd`, `agents/`, plus `skills/spec-driven/scripts/prep_review.py`, which lists the review dimensions).
+- **Answer**: not confirmed. The user asked to grill default J, because they think coupling is also a concern here.
+
+### Q17 · How does the skill handle coupling?
+- **Options**: (a) Design states coupling deliberately for the core only, in words, with no metrics: for each connector touching the core, the kinds of coupling it creates (operational, development, semantic, functional) and the dependency direction (periphery depends on core, never the reverse); an abstraction (a `Protocol`, an interface) only where the core would otherwise depend on an outside system or volatile periphery; Simplicity Findings cover incidental coupling and abstractions that decouple parts that never change separately. (b) (a) plus a `graph_queries.py` fan-out/instability command (Martin's I = Ce / (Ca + Ce)) used by reviewers as a fitness function. (c) Keep coupling deferred; Middle Out and Simplicity cover it implicitly.
+- **Recommended**: (a), binds the project. Coupling becomes a visible, grillable design decision where it matters, without a script and metric to maintain; (b) only pays if coupling problems slip past a reading of the design; (c) leaves the core-to-periphery direction unstated. Fact noted: `graph_queries.py callers NAME` already counts fan-in; nothing counts fan-out.
+- **Answer**: (a). → D-prevent-overengineering.20
+
+### Shared-understanding check (second attempt)
+- The agent restated default J with coupling removed from it (now D-prevent-overengineering.20): deferred to Out of Scope are voiding Execution Approval on post-approval plan edits, fitness functions and coupling metrics, and a prototype mode. Defaults A to I and K stood as first listed, and the scope proposal stood at Medium.
+- **Answer**: "Yes". The user confirmed shared understanding, the Medium scope and defaults A to K unchanged. → D-prevent-overengineering.21 to D-prevent-overengineering.30
+- Correction found while writing the spec: default I said `skills/spec-driven/scripts/prep_review.py` lists the review dimensions. It does not; it only names Truthful Reporting once (`prep_review.py:465`). The dimension list lives in `skills/spec-driven/references/finding-format.md`, `agents/spec-reviewer.md` and `agents/change-reviewer.md`, so no script changes. D-prevent-overengineering.30 is written to the facts.
+
+### Design (2026-11-29)
+- No question was asked. The approach was plainly right (inline edits, D-prevent-overengineering.29). One agent decision was recorded. → D-prevent-overengineering.31
+
+## Decisions
+
+### D-prevent-overengineering.1 · Simplicity by default, with a need test instead of a mode
+- **Choice**: spec-driven has no complexity class or prototype mode. Every phase starts from the smallest plan that meets the stated need, and every addition to the plan (a requirement, a type, a guard, a Scenario, a review Finding that adds something) must name the need it serves.
+- **Reason**: a mode doubles the rules each phase must carry and lets a "Production" label switch the full process back on; a need test applies at every scope and blocks additions justified only by rigor.
+- **Trade-off**: there is no single switch the user can flip to say "this is throwaway"; leanness depends on the need test being applied well at each step.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.2 · What counts as a need
+- **Choice**: a need is something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision already requires. A need the agent suspects but nobody stated is put to the user as a question; the agent never adds it to the plan as a default.
+- **Reason**: rules already decided keep their force, and the agent can still surface a real risk, but only the user turns it into scope.
+- **Trade-off**: a real production risk the agent does not think to ask about stays out of the plan; nothing adds it automatically.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.3 · The agent proposes simplifying patterns
+- **Choice**: the agent raises, as questions, design patterns that would simplify a part of the job in the feature at hand. The need test cuts additions; this rule looks for ways to remove work.
+- **Reason**: the user wants the skill to look actively for simpler ways to do the job, not only to stop adding things.
+- **Trade-off**: each such proposal costs a question turn.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.4 · A simplifying pattern must name what it removes
+- **Choice**: the agent proposes a pattern only when it removes something compared with the direct approach: lines, files, concepts or cases to handle. The proposal states concretely what it removes. A pattern that adds a layer to gain flexibility never qualifies.
+- **Reason**: "design pattern" is the usual route by which Strategy classes, Repositories and Factories enter small code; requiring a named removal keeps only real simplifications.
+- **Trade-off**: a pattern whose benefit is clarity rather than less code (for example naming a concept) is not proposed under this rule.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.5 · The sweep becomes a private risk check
+- **Choice**: the implicit-requirement dimensions become a private checklist the agent reads the feature against at every scope. The agent asks about a dimension only when it can name a concrete case (who or what triggers it, what goes wrong); the question offers "handle it" with the simplest handling and "accept the risk". Only "handle it" becomes a criterion; "accept the risk" becomes a Decision; a skipped dimension leaves no trace. The spec has no sweep table and no `N/A` rows, the `SKILL.md` scope table loses its sweep column, and the Spec Reviewer no longer re-checks `N/A`s.
+- **Reason**: the dimensions are a useful memory aid, but as a form they turned every dimension into a question and every row into a requirement.
+- **Trade-off**: nothing on disk proves the check ran; a dimension skipped carelessly leaves no row, so the reviewer must find the risk on its own merits.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.6 · The grill asks only questions that matter
+- **Choice**: the grill asks three kinds of question: questions that directly affect the purpose (D-prevent-overengineering.8), hard-to-reverse decisions, and ideas for improvement. Menial details are not asked: the agent settles them with the simplest rule and lists those defaults, one line each, at the shared-understanding check for the user to override. "Challenge vagueness" applies only to vagueness that bears on one of the three kinds. There is no numeric question cap.
+- **Reason**: the waste was turns spent on details that did not matter, while what mattered got little attention; a filter anchored on the purpose targets that directly, where a cap would be arbitrary.
+- **Trade-off**: the agent judges what is menial; a branch it wrongly judges menial surfaces only as a one-line default the user must notice.
+- **Binds**: project · **Decided by**: user
+- **Changed**: 2026-11-29 by prevent-overengineering (Specify Q7): the filter was "changes what is built, what it outputs, or what the user will decide from it"; it is now anchored on the purpose, plus hard-to-reverse decisions and ideas for improvement.
+
+### D-prevent-overengineering.7 · The filter lives in the grilling skill
+- **Choice**: the result-changing filter of D-prevent-overengineering.6 is written into `skills/grilling/SKILL.md`, replacing "relentlessly about every aspect", so it holds for every grill (`/grill-with-docs`, spec-driven Specify and Design, and the other skills that call `grilling`). Outside a spec, "the result" means the plan, decision or idea being grilled. `specify.md` states no override of its own.
+- **Reason**: the user finds that grills in general spend turns on unimportant matters and too little on what matters; the fix belongs where the interview rules live.
+- **Trade-off**: `/grill-with-docs` and the other grills become less exhaustive; a branch the agent wrongly judges minor is settled as a default there too.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.8 · The grill starts from the purpose
+- **Choice**: before anything else, the grill makes the purpose clear: why the thing is being built. When the purpose is not clear from the request and what the agent found, the first questions clarify it, and no other question is asked until it is clear. Every later question is judged against that purpose.
+- **Reason**: without a clear why, the agent cannot tell what matters from what is menial, so it asks about everything.
+- **Trade-off**: a request whose purpose seems obvious to the user may still cost a clarifying turn or two up front.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.9 · Ideas for improvement cost the same or less
+- **Choice**: an idea for improvement the grill may raise serves the stated purpose better at the same or lower cost: a simpler approach, dropping a requirement that does not serve the purpose, or a cheaper way to the same answer. An idea that adds a capability is mentioned in one line as deferred (an Out of Scope row) and is never grilled.
+- **Reason**: improvement ideas are welcome, but "while we're here" capabilities are the main way scope grows.
+- **Trade-off**: a genuinely valuable new capability is only noted, never discussed, in this grill; the user has to start it as its own feature.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.10 · Simplicity is a review dimension
+- **Choice**: both the Spec Reviewer and the Change Reviewer judge a ninth dimension, Simplicity, which every report marks `assessed` (or `not assessable` with a reason). It raises a Finding for any type, parameter, module, abstraction, guard, Scenario or process step that serves no need (D-prevent-overengineering.2), and for any option chosen for being "more rigorous" when no need called for it. Its recommendation removes or merges something, or applies a design pattern or refactoring that simplifies the design or removes more code than it adds.
+- **Reason**: a check buried in a broad dimension gets skipped, as Speculative Generality under Engineering Craft was; a dimension of its own forces the reviewer to look in every run, and reviews must be able to shrink a plan, not only grow it.
+- **Trade-off**: every report gets one more dimension to assess, and the review takes longer.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.11 · Additive Findings must cite a need
+- **Choice**: a Finding in any dimension whose recommendation adds something (a requirement, Scenario, test, guard, type or step) cites the need it serves (D-prevent-overengineering.2) or a concrete failure case, with who or what triggers it and what goes wrong. When a Finding can be resolved either by adding or by removing, its recommendation offers the removal as an option.
+- **Reason**: in the other session every Finding was "missing rule, missing Scenario, missing test", and each review cycle made the plan bigger.
+- **Trade-off**: a reviewer's real but hard-to-articulate concern may go unraised because it cannot name a concrete case.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.12 · Change Review refactorings stay inside the Change
+- **Choice**: in a Change Review, Simplicity recommends refactoring only code the Change adds or modifies. A larger refactoring of existing code that would simplify the Change is reported in one line as a deferred idea and is not a Finding to fix now. In a Spec Review the whole plan is in scope.
+- **Reason**: it keeps D-prevent-overengineering.10 consistent with Surgical Changes in `coding-principles.md`; a fix Ticket should shrink the Change, not open a cleanup of the codebase.
+- **Trade-off**: a refactoring of neighbouring code that would remove a lot waits for its own feature, even when the Change shows it is needed.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.13 · Static typing is not overengineering
+- **Choice**: Design writes typed signatures, and the code uses type hints and static typing. The need test (D-prevent-overengineering.2) and the Simplicity dimension (D-prevent-overengineering.10) never count type annotations as something to remove.
+- **Reason**: the user holds that static typing gives a project stability and confidence; types describe the code that exists rather than adding code.
+- **Trade-off**: typed signatures cost some writing in throwaway code, and the line between a type annotation and a new type definition still has to be drawn.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.14 · Design thinks in modules, components, connectors and allocations
+- **Choice**: Design describes the feature through the three architectural structures of the user's reference: the module structure (units of code, packages, functional responsibilities), the component-connector structure (the parts that behave at run time and how they communicate), and the allocation structure (where the software meets non-software: environments, build, tests, deployment). This replaces the current template's sections as the frame of `design.md`.
+- **Reason**: the user considers thinking in these structures good practice and wants the skill to behave like their architecture reference, rather than dropping structure altogether.
+- **Trade-off**: every Design must say something about three structures, even when one of them is trivial for the feature.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.15 · Middle Out: the core gets the architecture, the periphery stays simple
+- **Choice**: Design names the core, the part that answers the purpose (D-prevent-overengineering.8), and asks the user to confirm it as one grill question. The core gets typed public interfaces, explicit connectors and a deliberate coupling direction. Peripheral parts (I/O, glue, CRUD, adapters) get one typed line per module or function, wired the simplest way. For core and periphery alike, `design.md` records only the public side of each element; private implementation details are not design.
+- **Reason**: the reference deck's Middle Out puts architectural effort where the purpose is and nowhere else; the other session spent core-level structure on peripheral parts and designed internals.
+- **Trade-off**: a peripheral part that later turns out to matter more gets its structure only when a later feature revisits it.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.16 · Follow Postel's law
+- **Choice**: designs and code follow Postel's law at connectors to the outside (external systems, files, user input). Outputs follow their contract exactly. Inputs tolerate what costs no extra code: unknown fields are ignored, documented optional fields may be absent, whitespace and field order do not matter. No handling is built for input variants nobody has seen; that needs a stated need (D-prevent-overengineering.2). Calls between the project's own modules stay strict and type-checked (D-prevent-overengineering.13).
+- **Reason**: the user asked for it as part of their architecture reference; bounding "liberal" to zero-cost tolerance keeps the law's benefit (a provider adding a field breaks nothing) without parsers and fallbacks for imagined variants.
+- **Trade-off**: an input variant that does turn up in practice (a second date format) fails until a feature handles it.
+- **Binds**: project · **Decided by**: user
+- **Changed**: 2026-11-29 by prevent-overengineering (Specify Q13): the scope of "liberal in what you accept", left open at Q12, is now bounded to outside connectors and zero-cost tolerance.
+
+### D-prevent-overengineering.17 · Inject real dependencies, never test hooks
+- **Choice**: a function receives as a typed parameter each dependency it really uses (an HTTP client, a DB session, a repository) instead of building it internally. It never receives a parameter that exists only for tests (`sleep=`, `clock=`, `transport=`, `now=`). Tests put the test double at the wire, inside the real object (for example `httpx.AsyncClient(transport=httpx.MockTransport(...))`), or patch the boundary with the test framework. The SDK-style wrapper section of `skills/tdd/mocking.md` is removed.
+- **Reason**: the user likes dependency injection but saw it done badly: the function built its own client and took hooks instead. Injecting the real dependency keeps the seam honest and adds no test-only surface.
+- **Trade-off**: some boundaries (time, sleep) can only be faked by patching, which ties the test to where the call is made.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.18 · Tests assert outcomes, not what a double received
+- **Choice**: a test asserts on the outcome its Scenario names. It never asserts on what a test double received (calls, arguments, counts), unless that outcome is itself a message sent outside the system (the email sent, the request posted).
+- **Reason**: the user fears tests that mock objects and then test the mocks; `skills/spec-driven/references/standards.md:76` already flags call assertions on internal collaborators, and this extends the rule to boundary doubles.
+- **Trade-off**: behaviour visible only through calls to a double, such as a retry delay, is not tested unless a Scenario makes it an outcome.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.19 · The user sets the scope
+- **Choice**: the agent proposes a scope (Small, Medium, Large, Complex) with one line of reasoning tied to the purpose, and the user confirms or corrects it. After that, the agent never changes the scope on its own, up or down; every change is put to the user as a question.
+- **Reason**: scope decides how much process the feature gets, and in the other session the agent's own "Large" label switched on the full process; the user wants every scope change in their hands.
+- **Trade-off**: a feature that turns out smaller than planned keeps its heavier process until the user is asked and agrees to lower it, at the cost of a question turn.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.20 · Coupling is stated for the core, in words
+- **Choice**: Design states, for each connector that touches the core, the kinds of coupling it creates (operational, development, semantic, functional) and the direction of dependency: the periphery depends on the core, never the reverse. An abstraction (a `Protocol`, an interface) is added only where the core would otherwise depend on an outside system or on volatile periphery; nowhere else. The Simplicity dimension raises Findings for incidental coupling (parts that must change together for no good reason) and for abstractions that decouple parts that never change separately. No coupling metric is computed.
+- **Reason**: over-decoupling is overengineering and ignoring coupling lets the core depend on volatile periphery; stating coupling where it matters, as the user's reference recommends, handles both without a script to maintain.
+- **Trade-off**: coupling problems a reader of the design does not notice go unmeasured; there is no fitness function to catch drift.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.21 · This change is Medium scope
+- **Choice**: the `prevent-overengineering` feature is planned at Medium scope: a clear feature of prompt edits across `skills/spec-driven/`, `skills/grilling/`, `skills/tdd/` and `agents/`, with a `design.md`.
+- **Reason**: about a dozen prose files change, the behaviour is well understood after the grill, and no new script is needed.
+- **Trade-off**: the approach question in Design is asked only if real alternatives appear.
+- **Binds**: feature · **Decided by**: user
+
+### D-prevent-overengineering.22 · Recommend the simplest option
+- **Choice**: `grilling` gains a rule: the recommended option is the simplest one that meets the stated need; a more complex option is recommended only when it names the need it serves. "More rigorous", "more robust", "best practice", "future-proof" and "reusable later" are not needs.
+- **Reason**: it applies D-prevent-overengineering.1 and .2 at the point where the other session went wrong, its recommendations.
+- **Trade-off**: the user has to ask for the more thorough option when they want it.
+- **Binds**: project · **Decided by**: agent
+
+### D-prevent-overengineering.23 · Binds defaults to feature
+- **Choice**: a recommendation states `Binds: feature` unless a named future feature has to follow the decision; only then does it state `project`.
+- **Reason**: the other session marked choices in a one-off research script as binding the project, turning them into firm-wide protocol.
+- **Trade-off**: a decision that later proves project-wide has to be re-marked by the feature that discovers it.
+- **Binds**: project · **Decided by**: agent
+
+### D-prevent-overengineering.24 · The purpose lives in the Problem Statement
+- **Choice**: the spec's Problem Statement states the purpose settled by the grill (D-prevent-overengineering.8), and Design names the core (D-prevent-overengineering.15) from that statement.
+- **Reason**: the spec already has the section; no new section is needed for the purpose.
+- **Trade-off**: none beyond a sharper Problem Statement, because the section exists already.
+- **Binds**: project · **Decided by**: agent
+
+### D-prevent-overengineering.25 · Optional spec sections only with content
+- **Choice**: the sections `validate_spec.py` requires stay in the spec template; Goals, Success Criteria, Edge Cases and References appear only when they have content.
+- **Reason**: an empty template section looks like a gap and pulls the agent to fill it, the same effect D-prevent-overengineering.14 and .15 remove from Design.
+- **Trade-off**: a reader cannot tell a deliberately omitted section from a forgotten one.
+- **Binds**: project · **Decided by**: agent
+
+### D-prevent-overengineering.26 · The closure gate stays as it is
+- **Choice**: the Requirement Closure Gate in `specify.md` is unchanged, still tiered by scope.
+- **Reason**: it only clarifies existing criteria and logs assumptions; it never adds requirements, so it was not a source of overengineering.
+- **Trade-off**: Large and Complex specs still pay for the full gate.
+- **Binds**: project · **Decided by**: agent
+
+### D-prevent-overengineering.27 · Type-adding smells are judged only in the core
+- **Choice**: the Smell Baseline's Data Clumps and Primitive Obsession, whose fixes add a type, are judged only in the core (D-prevent-overengineering.15); in the periphery they are not raised.
+- **Reason**: their fixes create the small types and dataclasses that bloated the other session's periphery.
+- **Trade-off**: a periphery that grows real data clumps is not flagged until it is promoted to core.
+- **Binds**: project · **Decided by**: agent
+
+### D-prevent-overengineering.28 · Coding principles are loaded at Design
+- **Choice**: Design reads the Simplicity section of `coding-principles.md` before its first design choice, as Execute already does.
+- **Reason**: the simplicity rules existed but were read only after the plan was already large.
+- **Trade-off**: Design loads one more short reference.
+- **Binds**: project · **Decided by**: agent
+
+### D-prevent-overengineering.29 · Rules live inline, plus one Critical Rule
+- **Choice**: these Decisions are written as edits to the files they govern, plus one Critical Rule in `skills/spec-driven/SKILL.md` stating the need test. No new reference file is created.
+- **Reason**: a separate "complexity budget" file would itself be extra process; each phase reads its own file.
+- **Trade-off**: the simplicity rules are spread over several files instead of one place.
+- **Binds**: project · **Decided by**: agent
+
+### D-prevent-overengineering.30 · Nine review dimensions
+- **Choice**: the dimension table in `finding-format.md`, `agents/spec-reviewer.md` and `agents/change-reviewer.md` gains Simplicity as a ninth row; the Spec Reviewer's Speculative Generality clause moves from Engineering Craft into Simplicity. Review reports written with eight dimensions stay valid and are not rewritten.
+- **Reason**: it implements D-prevent-overengineering.10 where the dimensions are defined; no script holds the list.
+- **Trade-off**: reports before and after the change have different tables.
+- **Binds**: project · **Decided by**: agent
+
+## Design
+
+### D-prevent-overengineering.31 · Execute does not run the installer
+- **Choice**: Execute edits the repository only. It does not run `./install.sh`, so the installed copies under `~/.claude/` and the opencode config keep the old rules until the user runs the installer.
+- **Reason**: the installer writes outside the repository into the user's harness configuration; Execution Approval authorizes local implementation and commits, not changes to the user's tools.
+- **Trade-off**: the new rules take effect only after the user runs `./install.sh` themselves.
+- **Binds**: feature · **Decided by**: agent
+
+## Consequences
+
+- `skills/grilling/SKILL.md` stops asking "relentlessly about every aspect": every grill starts from the purpose, asks only about the purpose, hard-to-reverse decisions and same-or-lower-cost improvements, settles menial branches as one-line defaults, and recommends the simplest option meeting the need. This changes `/grill-with-docs` and every other skill that loads `grilling`.
+- `skills/spec-driven/references/specify.md` loses the implicit-requirement sweep as a form: no sweep table, no `N/A` rows, no one-question-per-dimension rule. The dimensions stay as a private risk check. The agent proposes the scope and the user confirms it; every later change is asked.
+- `skills/spec-driven/references/design.md` is reframed around modules, component-connector and allocation, with Middle Out weighting, typed public interfaces for the core, one typed line per peripheral part, only the public side recorded, coupling stated for the core, and Postel's law at outside connectors. The 3+-things split tip and "Interfaces first" go.
+- `skills/tdd/mocking.md` keeps dependency injection of real dependencies, bans test-only parameters, puts doubles at the wire, adds the outcome rule, and drops the SDK-wrapper section.
+- Both reviewers judge a ninth dimension, Simplicity, which can remove, merge or simplify; every additive Finding must cite a need or a concrete case.
+- `skills/spec-driven/SKILL.md` gains a Critical Rule stating the need test, and its scope table loses the sweep column.
+- Off-limits from now on: recommending an option because it is more rigorous; adding a requirement, type, guard or Scenario without a named need; test-only parameters; core-level structure in the periphery; changing a confirmed scope without asking.
+- Unchanged: Tasks and Tickets, Execute, the Verifier, the lessons layer and the closure gate.
+- Deferred: voiding Execution Approval when the plan is edited after approval; fitness functions and coupling metrics; a prototype mode.
+
+## Related
+
+- Spec: `.specs/features/prevent-overengineering/spec.md`
+- Reviews: none yet
+- Glossary terms added or changed in `CONTEXT.md`: Need, Core, Periphery
+- Other records and legacy decision sources this one builds on or changes: `.specs/decisions/grill-in-spec-driven.md` (its grill-inside-Specify and one-question-per-turn Decisions stand; this record narrows what the grill asks); `docs/adr/0001-only-execution-approval-authorizes-building.md` (unchanged); `docs/adr/0002-scenarios-not-tests-are-the-contract.md` (D-prevent-overengineering.18 builds on it)
