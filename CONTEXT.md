@@ -129,7 +129,7 @@ A test that asserts how the code works (internal calls, private state, structure
 _Avoid_: unit test (as a pejorative), brittle test, mock test
 
 **Grandfathered Test**:
-A test written before Scenarios existed that no Change has yet modified or broken. It keeps its protection until a Change touches it; then it must be claimed by a back-filled Scenario or treated as an Unclaimed Test.
+A test written before Scenarios existed that no Change has yet modified or broken. It keeps its protection until a Change touches it; then it must be claimed by a back-filled Scenario or treated as an Unclaimed Test. A touched one that breaks the test rule is removed instead, never claimed (`skills/spec-driven/references/standards.md` section 3).
 _Avoid_: legacy test, old test
 
 **Legacy Path**:
