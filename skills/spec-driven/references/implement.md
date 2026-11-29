@@ -85,7 +85,7 @@ If the task includes tests (per the Tests field and **Test Coverage Matrix** in 
 1. Write one test per `test` Scenario listed in the task's `Scenarios` field. Each test proves exactly one Scenario. A Scenario marked `**Proof**: inspect` in `spec.md` gets no test: the Verifier checks it once, after the last task ([validate.md](validate.md) section 2).
 2. Put the Scenario's ID and its Given/When/Then text, **copied verbatim from `spec.md`**, in the test's docstring or a comment directly above it ([standards.md](standards.md) section 3).
 3. The test asserts the outcome the Scenario names, through the public interface - **never** what the code currently does. Where the spec does not define a precise outcome, note it as a **spec-precision gap** rather than writing a vague assertion and passing silently.
-4. The Scenario draws the line of what the test runs, as `<skill-dir>/../tdd/mocking.md` and [standards.md](standards.md) section 3 say. The test proves one piece of core functionality, the behaviour the Scenario names, by running it for real and asserting what it produces. Everything outside that behaviour (repositories, gateways, clients, clocks, other core functionality the Scenario is not about) is a simple fake typed by a small structural `Protocol`. Never write a test that only asserts a configuration value or only calls a mock. Assert what a fake received only when the behaviour is a message sent outside the system. A test that fakes code the Scenario's behaviour includes is Implementation-Coupled; rewrite it.
+4. The Scenario draws the line of what the test runs, as `<skill-dir>/../tdd/mocking.md` and [standards.md](standards.md) section 3 say. The test proves one piece of core functionality, the behaviour the Scenario names, by running it for real and asserting what it produces. Everything outside that behaviour is a simple fake. Collaborators (repositories, gateways, HTTP clients, other core functionality the Scenario is not about) are passed in and faked through a small structural `Protocol`. Runtime facilities (the clock, sleeping, randomness, environment variables) are read directly in the code and mocked with the test framework, never passed as parameters. Never write a test that only asserts a configuration value or only calls a mock. Assert what a fake received only when the behaviour is a message sent outside the system. A test that fakes code the Scenario's behaviour includes is Implementation-Coupled; rewrite it.
 
 **HARD CONSTRAINTS (test integrity - never violate):**
 
@@ -292,7 +292,7 @@ for reuse across multiple endpoints.
 
 ```
 Searched: money,amount,parse -> reused Money.from_str
-Removed test: tests/test_cart.py::test_total_calls_sum - unclaimed; asserted sum() was called
+Removed test: tests/test_cart.py::test_total_calls_sum - breaks the test rule; asserted sum() was called
 ```
 
 **Rules:**
