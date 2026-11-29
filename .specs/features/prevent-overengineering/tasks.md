@@ -387,8 +387,8 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] The line about touched tests says a rule-breaking test is removed, never claimed, and points to `standards.md` section 3
-- [ ] Gate check passes: build gate
+- [x] The line about touched tests says a rule-breaking test is removed, never claimed, and points to `standards.md` section 3
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: TST-04.S1

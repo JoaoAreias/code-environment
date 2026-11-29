@@ -41,7 +41,7 @@ Behavioral bias, not checklist. Read before every implementation.
 - NEVER delete or skip a test that proves a Scenario to reduce failure count
 - NEVER use the test framework's skip/disable/pending mechanism to bypass a failing test
 - NEVER rewrite a task's Scenario-proving tests afterward to make the implementation pass
-- NEVER keep old code alive just to keep a test green (a Legacy Path). A test without a Scenario that your change touches is claimed by a back-filled Scenario or dropped ([standards.md](standards.md) section 3)
+- NEVER keep old code alive just to keep a test green (a Legacy Path). A test without a Scenario that your change touches is claimed by a back-filled Scenario or dropped. A touched test that breaks the test rule (it only asserts a configuration value, only calls a mock, or asserts what a fake received when the behaviour is not an outbound message) is removed, never repaired and never claimed ([standards.md](standards.md) section 3)
 - If a Scenario-proving test is genuinely wrong, STOP and confirm with the user before changing it
 
 ### Goal-Driven
