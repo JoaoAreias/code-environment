@@ -234,9 +234,9 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Each Then step of SPC-02.S1 and SPC-05.S1 to SPC-09.S1 is stated in the file
-- [ ] `rg -n "Never accept fuzzy|every piece of user-visible|Edge cases matter|Implicit-requirement sweep" skills/spec-driven/references/specify.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] Each Then step of SPC-02.S1 and SPC-05.S1 to SPC-09.S1 is stated in the file
+- [x] `rg -n "Never accept fuzzy|every piece of user-visible|Edge cases matter|Implicit-requirement sweep" skills/spec-driven/references/specify.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: SPC-02.S1, SPC-03.S1, SPC-04.S1, SPC-05.S1, SPC-06.S1, SPC-07.S1, SPC-08.S1, SPC-09.S1

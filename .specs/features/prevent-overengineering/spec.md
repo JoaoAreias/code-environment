@@ -619,14 +619,14 @@ none
 | GRL-07 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
 | GRL-08 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
 | SPC-01 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
-| SPC-02 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
+| SPC-02 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
 | SPC-03 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
 | SPC-04 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
-| SPC-05 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
-| SPC-06 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
-| SPC-07 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
-| SPC-08 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
-| SPC-09 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
+| SPC-05 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
+| SPC-06 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
+| SPC-07 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
+| SPC-08 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
+| SPC-09 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
 | DES-01 | P1: Design puts architecture where the purpose is | Tasks | In Tasks |
 | DES-02 | P1: Design puts architecture where the purpose is | Tasks | In Tasks |
 | DES-03 | P1: Design puts architecture where the purpose is | Tasks | In Tasks |
