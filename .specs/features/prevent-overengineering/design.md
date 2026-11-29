@@ -160,3 +160,6 @@ The Verifier passed every Scenario but listed files the plan never named that st
 | `skills/spec-driven/references/finding-format.md` | the example report cites real template sections and its counts agree | FIX-07 |
 | `skills/spec-driven/references/implement.md` | the example `Removed test:` line labels a mock-call test as breaking the test rule | FIX-08 |
 | `CONTEXT.md` | a touched Grandfathered Test that breaks the test rule is removed, not claimed | FIX-09 |
+| `skills/spec-driven/references/implement.md` | "rewrite it" names a test the Task writes; a touched rule-breaking test still goes to removal (K7) | FIX-10 |
+| `skills/spec-driven/references/specify.md` | step 2.5 and its Tip finish the record as `domain-modeling` says, without restating its steps (K7) | FIX-11 |
+| `skills/tdd/SKILL.md` | `design.md` names the core and its public interfaces (K7) | FIX-12 |

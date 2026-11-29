@@ -465,7 +465,7 @@ none
 
    **Proof**: inspect
 
-2. **TST-02**: The `mocking.md` guide SHALL let the Scenario draw the line of what is under test: everything the Scenario's behaviour includes runs for real, everything outside it (repositories, gateways, clients, clocks, other core functionality) is replaced by a simple fake typed by a structural `Protocol`, and the guide SHALL contain no SDK-style wrapper section.
+2. **TST-02**: The `mocking.md` guide SHALL let the Scenario draw the line of what is under test: everything the Scenario's behaviour includes runs for real, everything outside it is faked, with collaborators (repositories, gateways, clients, other core functionality) replaced by a simple fake typed by a structural `Protocol`, and the guide SHALL contain no SDK-style wrapper section.
 
    ```gherkin
    Scenario: TST-02.S1 the Scenario draws the line
@@ -728,6 +728,43 @@ none
 
    **Proof**: inspect
 
+10. **FIX-10**: The `implement.md` reference SHALL apply its "rewrite it" instruction only to a test the Task writes, and SHALL leave a touched pre-existing test that breaks the test rule to the removal rule.
+
+    ```gherkin
+    Scenario: FIX-10.S1 rewrite versus remove
+      Given the final skills/spec-driven/references/implement.md
+      When a reader looks at test rule 4 and the removal rule below it
+      Then the instruction to rewrite a test that fakes the behaviour under test names a test the Task writes
+      And a touched pre-existing test that breaks the rule is still sent to removal, not rewriting
+    ```
+
+    **Proof**: inspect
+
+11. **FIX-11**: The `specify.md` reference SHALL finish the Grilling Record as `domain-modeling` says before writing `spec.md`, without restating `domain-modeling`'s finishing steps in step 2.5 or in its Tips.
+
+    ```gherkin
+    Scenario: FIX-11.S1 finishing the record points to domain-modeling
+      Given the final skills/spec-driven/references/specify.md
+      When a reader looks at step 2.5 and the Tips
+      Then step 2.5 says to finish the record as domain-modeling says, before writing spec.md
+      And step 2.5 no longer lists the record's required sections, its Status change or the summary.md row format
+      And the Tip about writing the record as you go points to domain-modeling instead of restating its steps
+    ```
+
+    **Proof**: inspect
+
+12. **FIX-12**: The `skills/tdd/SKILL.md` skill SHALL say that `design.md` names the core and its public interfaces.
+
+    ```gherkin
+    Scenario: FIX-12.S1 tdd names the new design
+      Given the final skills/tdd/SKILL.md
+      When a reader looks at "Test only at agreed seams"
+      Then it says design.md names the core and its public interfaces
+      And it no longer says design.md "names the components and their interfaces"
+    ```
+
+    **Proof**: inspect
+
 **Independent Test**: grep every skill and agent file and `CONTEXT.md` for test-double rules and the bare noun "the scope", and find each one in agreement with `mocking.md` and D-prevent-overengineering.39.
 
 ---
@@ -780,5 +817,8 @@ none
 | FIX-07 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-08 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-09 | P1: Every file agrees with the new rules | Execute | Implementing |
+| FIX-10 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-11 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-12 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 
-**Coverage:** 44 total, 44 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
+**Coverage:** 47 total, 47 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.

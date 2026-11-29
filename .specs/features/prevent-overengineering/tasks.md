@@ -81,6 +81,12 @@ No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is
 **Blocked by**: K1, K2, K4, K5
 **Tasks**: T15, T16, T17, T18, T19, T20, T21, T22, T23, T24
 
+### K7: Fix K6 worker findings
+**Delivers**: the remaining restatements of the test rule and of the record-writing rule point to their owners, and `tdd` describes the new Design.
+**Covers**: FIX-10, FIX-11, FIX-12 · FIX-10.S1, FIX-11.S1, FIX-12.S1
+**Blocked by**: K6
+**Tasks**: T25, T26, T27
+
 ---
 
 ## Execution Plan
@@ -121,6 +127,12 @@ T12 → T13 → T14
 
 ```
 T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24
+```
+
+### Phase 7: K7 Fix K6 worker findings
+
+```
+T25 → T26 → T27
 ```
 
 ---
@@ -740,10 +752,88 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24
 
 ---
 
+### Phase 7: K7 Fix K6 worker findings
+
+#### T25: Limit implement.md's rewrite instruction to tests the Task writes
+
+**What**: Make the last sentence of test rule 4 name a test the Task writes, so a touched pre-existing rule-breaking test still goes to the removal rule.
+**Where**: `skills/spec-driven/references/implement.md`
+**Depends on**: None
+**Reuses**: test rule 4
+**Requirement**: FIX-10
+**Fixes**: K6 worker finding: implement.md:88
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-10.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-10.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): limit the rewrite instruction to tests the Task writes`
+
+---
+#### T26: Point specify.md's record finishing to domain-modeling
+
+**What**: Replace the four finishing steps of step 2.5 with one instruction to finish the record as `domain-modeling` says before writing `spec.md`, and make the Tip about writing the record as you go point to `domain-modeling`.
+**Where**: `skills/spec-driven/references/specify.md`
+**Depends on**: T25
+**Reuses**: step 2.5 and the Tips
+**Requirement**: FIX-11
+**Fixes**: K6 worker finding: specify.md:129-137,462
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-11.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-11.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): finish the record as domain-modeling says`
+
+---
+#### T27: Name the core in tdd's seam rule
+
+**What**: Change "`design.md` names the components and their interfaces" to say it names the core and its public interfaces.
+**Where**: `skills/tdd/SKILL.md`
+**Depends on**: T26
+**Reuses**: "Test only at agreed seams"
+**Requirement**: FIX-12
+**Fixes**: K6 worker finding: tdd/SKILL.md:47
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-12.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-12.S1
+**Gate**: build
+**Commit**: `docs(tdd): name the core in the seam rule`
+
+---
+
 ## Phase Execution Map
 
 ```
-Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6)
+Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7)
 
 Phase 1:  T1 → T2 → T3
 Phase 2:  T4 → T5
@@ -751,6 +841,7 @@ Phase 3:  T6 → T7
 Phase 4:  T8 → T9 → T10 → T11
 Phase 5:  T12 → T13 → T14
 Phase 6:  T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24
+Phase 7:  T25 → T26 → T27
 ```
 
 Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents. Phase 6, the fix Ticket for Verifier round 1, holds 10 tasks in one phase, so it runs as one batch.
