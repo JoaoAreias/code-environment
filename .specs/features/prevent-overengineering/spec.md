@@ -4,7 +4,7 @@
 
 **Grilling Record**: [`.specs/decisions/prevent-overengineering.md`](../../decisions/prevent-overengineering.md)
 
-**Spec Reviews**: [`spec-review-1.md`](spec-review-1.md) (Dispositions recorded; changes applied in place)
+**Spec Reviews**: [`spec-review-1.md`](spec-review-1.md), [`spec-review-2.md`](spec-review-2.md) (Dispositions recorded; changes applied in place)
 
 ## Problem Statement
 
@@ -47,9 +47,9 @@ Otherwise: Smell Baseline only.
 | Voiding Execution Approval when the plan is edited after approval | deferred: a separate change to `review.md` |
 | Fitness functions and coupling metrics (fan-out, instability) | deferred: D-prevent-overengineering.20 states coupling in words |
 | A prototype or complexity mode | deferred: rejected for now by D-prevent-overengineering.1 |
-| Tasks, Tickets, Execute flow, the Verifier, lessons, the closure gate's structure | unchanged by this feature, apart from the closure gate's ambiguity rule (SPC-07) |
+| Tasks, Tickets, the Execute flow, the Verifier, lessons | unchanged by this feature; the closure gate's ambiguity rule (SPC-07) and Execute's test rules (TST-03, TST-04) do change |
 | Rewriting review reports written with eight dimensions | old reports stay valid (D-prevent-overengineering.30) |
-| Changes to `domain-modeling`, `grill-with-docs` beyond its description, `improve-codebase-architecture` | not needed: they load `grilling`, which carries the shared core |
+| Changes to `grill-with-docs` beyond its description, `improve-codebase-architecture`, `codebase-design` | not needed: the first two load `grilling`, which carries the shared core; `codebase-design/DEEPENING.md`'s production-plus-test adapters already agree with TST-02 |
 
 ---
 
@@ -73,18 +73,18 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-prevent-overengineering.12](../../decisions/prevent-overengineering.md#d-prevent-overengineering12--change-review-refactorings-stay-inside-the-change) | Change Review refactoring | inside the Change only; larger ones deferred in one line | keeps Surgical Changes | user | project |
 | [D-prevent-overengineering.13](../../decisions/prevent-overengineering.md#d-prevent-overengineering13--static-typing-is-not-overengineering) | Static typing | typed signatures; never counted as overengineering | types give stability and confidence | user | project |
 | [D-prevent-overengineering.14](../../decisions/prevent-overengineering.md#d-prevent-overengineering14--design-thinks-in-modules-components-connectors-and-allocations) | Design frame | modules, component-connector, allocation | the user's architecture reference | user | project |
-| [D-prevent-overengineering.15](../../decisions/prevent-overengineering.md#d-prevent-overengineering15--middle-out-the-core-gets-the-architecture-the-periphery-stays-simple) | Architecture weight | Middle Out: the grill names the core domain, Design maps it; periphery one typed line; public side only | effort where the purpose is | user | project |
+| [D-prevent-overengineering.15](../../decisions/prevent-overengineering.md#d-prevent-overengineering15--middle-out-the-core-gets-the-architecture-the-periphery-stays-simple) | Architecture weight | Middle Out: the core is the part answering the purpose, named by the grill; Design maps it; periphery one typed line; public side only | effort where the purpose is | user | project |
 | [D-prevent-overengineering.16](../../decisions/prevent-overengineering.md#d-prevent-overengineering16--follow-postels-law) | Postel's law | at outside connectors, zero-cost tolerance only; strict outputs and internal calls | benefit without imagined variants | user | project |
-| [D-prevent-overengineering.17](../../decisions/prevent-overengineering.md#d-prevent-overengineering17--inject-real-dependencies-never-test-hooks) | Dependency injection | inject real dependencies; no test-only parameters; doubles at the wire; SDK section removed | honest seams | user | project |
-| [D-prevent-overengineering.18](../../decisions/prevent-overengineering.md#d-prevent-overengineering18--tests-check-behaviour-through-real-code) | Test rule | behaviour through real code; no config-only or mock-only tests; no assertions on what a double received except outbound messages | coverage must protect behaviour | user | project |
+| [D-prevent-overengineering.17](../../decisions/prevent-overengineering.md#d-prevent-overengineering17--inject-real-dependencies-never-test-hooks) | Dependency injection | inject real dependencies; no test-only parameters; SDK section removed | honest seams | user | project |
+| [D-prevent-overengineering.18](../../decisions/prevent-overengineering.md#d-prevent-overengineering18--tests-check-core-functionality-through-real-code) | Test rule | each test proves one core behaviour; the Scenario draws the line; everything outside is faked; no config-only or mock-only tests | what may be faked depends on what is tested | user | project |
 | [D-prevent-overengineering.19](../../decisions/prevent-overengineering.md#d-prevent-overengineering19--the-user-sets-the-scope) | Scope | order: Redundant Feature, purpose, domain, then scope as the last question; every later change is asked | scope sized from the modeled domain | user | project |
-| [D-prevent-overengineering.20](../../decisions/prevent-overengineering.md#d-prevent-overengineering20--coupling-is-stated-for-the-core-in-words) | Coupling | stated in words for the core's connectors; abstractions only at the core's edge; no metric | handles both over- and under-decoupling | user | project |
+| [D-prevent-overengineering.20](../../decisions/prevent-overengineering.md#d-prevent-overengineering20--coupling-is-stated-for-the-core-in-words) | Coupling | stated in words for the core's connectors; structural `Protocol` only toward outside systems or for faked dependencies; no metric | over- and under-decoupling; typed fakes | user | project |
 | [D-prevent-overengineering.21](../../decisions/prevent-overengineering.md#d-prevent-overengineering21--this-change-is-medium-scope) | This feature's scope | Medium | prose edits, clear behaviour, no script | user | feature |
 | [D-prevent-overengineering.22](../../decisions/prevent-overengineering.md#d-prevent-overengineering22--recommend-the-simplest-option) | Recommendations | simplest option meeting the need; rigor words never the agent's justification; the user's rigor words are asked about | where the other session went wrong | user | project |
 | [D-prevent-overengineering.23](../../decisions/prevent-overengineering.md#d-prevent-overengineering23--binds-defaults-to-feature-no-longer-applies) | Binds default | no longer applies; the existing Binds test stands | a named-feature test would hide project rules | user | project |
-| [D-prevent-overengineering.24](../../decisions/prevent-overengineering.md#d-prevent-overengineering24--the-purpose-and-the-core-live-in-the-problem-statement) | Problem Statement | states the purpose and names the core domain | section exists already | agent | project |
+| [D-prevent-overengineering.24](../../decisions/prevent-overengineering.md#d-prevent-overengineering24--the-purpose-and-the-core-live-in-the-problem-statement) | Problem Statement | states the purpose and names the core | section exists already | agent | project |
 | [D-prevent-overengineering.25](../../decisions/prevent-overengineering.md#d-prevent-overengineering25--optional-spec-sections-only-with-content) | Optional spec sections | Goals, Success Criteria, Edge Cases, References only with content | empty sections invite filling | agent | project |
-| [D-prevent-overengineering.26](../../decisions/prevent-overengineering.md#d-prevent-overengineering26--the-closure-gate-stays-as-it-is) | Closure gate | unchanged | it clarifies, never adds | agent | project |
+| [D-prevent-overengineering.26](../../decisions/prevent-overengineering.md#d-prevent-overengineering26--the-closure-gate-stays-with-a-narrower-ambiguity-rule) | Closure gate | stays tiered; asks about an ambiguity only when it bears on the purpose | it clarifies, never adds | agent | project |
 | [D-prevent-overengineering.27](../../decisions/prevent-overengineering.md#d-prevent-overengineering27--type-adding-smells-are-judged-only-in-the-core) | Type-adding smells | Data Clumps and Primitive Obsession only in the named core; not raised without one | their fixes add types to the periphery | agent | project |
 | [D-prevent-overengineering.28](../../decisions/prevent-overengineering.md#d-prevent-overengineering28--coding-principles-are-loaded-at-design) | Coding principles at Design | Simplicity section read before the first design choice | rules were read too late | agent | project |
 | [D-prevent-overengineering.29](../../decisions/prevent-overengineering.md#d-prevent-overengineering29--rules-live-inline-plus-one-critical-rule) | Where the rules live | inline edits plus one Critical Rule in `SKILL.md` | a separate budget file is extra process | agent | project |
@@ -95,6 +95,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-prevent-overengineering.34](../../decisions/prevent-overengineering.md#d-prevent-overengineering34--failure-mode-checks-consult-the-grilling-records) | Failure-mode checks | read the Grilling Records first: accepted risks not raised, unaddressed ones grilled | keep the safety net without growing the plan | user | project |
 | [D-prevent-overengineering.35](../../decisions/prevent-overengineering.md#d-prevent-overengineering35--broken-tests-that-break-the-rules-are-removed) | Rule-breaking broken tests | removed, recorded as a Claim; Scenarios re-proven by real tests | no implementation-coupled coverage kept alive | user | project |
 | [D-prevent-overengineering.36](../../decisions/prevent-overengineering.md#d-prevent-overengineering36--what-to-build-improvements-in-specify-how-to-build-in-design) | Where improvements are raised | what-to-build in Specify; patterns, libraries, structure in Design | how to build waits for the domain | user | project |
+| [D-prevent-overengineering.37](../../decisions/prevent-overengineering.md#d-prevent-overengineering37--grilling-decides-what-to-ask-domain-modeling-what-is-written) | grilling and domain-modeling | `grilling` decides what to ask, `domain-modeling` what is written; its scenario habit follows the filter | its edge-case rule escaped the filter | user | project |
 
 none
 
@@ -176,7 +177,7 @@ none
 
    **Proof**: inspect
 
-6. **GRL-07**: WHEN a grill keeps a glossary THEN the grilling skill SHALL have the agent read `CONTEXT.md` (and `CONTEXT-MAP.md`) before the first question, state the purpose in the glossary's terms, ask questions that model the domain (concepts, what each means, how they relate, which invariants hold, how they change over time), write each term to the glossary as soon as it is settled, and use tactical patterns (Aggregates, Value Objects, Repositories, Domain Events, Factories) only when a stated need calls for them.
+6. **GRL-07**: WHEN a grill keeps a glossary THEN the grilling skill SHALL have the agent read `CONTEXT.md` (and `CONTEXT-MAP.md`) before the first question, state the purpose in the glossary's terms, ask questions that model the domain (concepts, what each means, how they relate, which invariants hold, how they change over time), record terms and Decisions as `domain-modeling` says without restating its rules, and use tactical patterns (Aggregates, Value Objects, Repositories, Domain Events, Factories) only when a stated need calls for them.
 
    ```gherkin
    Scenario: GRL-07.S1 domain-driven grill
@@ -184,13 +185,28 @@ none
      When a reader looks for how the grill treats the domain
      Then the file says the glossary is read before the first question and the purpose is stated in its terms
      And it says the questions model concepts, their meaning, relationships, invariants and lifecycles
-     And it says each term is written to the glossary as soon as it is settled, not at the end
+     And it says terms and Decisions are recorded as domain-modeling says, without restating domain-modeling's rules
      And it says tactical patterns appear only when a stated need calls for them
    ```
 
    **Proof**: inspect
 
-**Independent Test**: read the final `skills/grilling/SKILL.md` alone and find every rule above.
+7. **GRL-08**: The `domain-modeling` skill SHALL say that `grilling` decides what is asked and `domain-modeling` decides what is written, and SHALL use a concrete scenario to test a concept's boundary only when that boundary bears on the purpose or a hard-to-reverse decision, settling any other boundary with the simplest rule as a one-line default.
+
+   ```gherkin
+   Scenario: GRL-08.S1 domain-modeling follows the grill's filter
+     Given the final skills/domain-modeling/SKILL.md
+     When a reader looks at "During the session"
+     Then it says grilling decides what is asked and domain-modeling decides what is written
+     And its scenario habit tests a concept's boundary only when the boundary bears on the purpose or a hard-to-reverse decision
+     And it says any other boundary is settled with the simplest rule as a one-line default
+     And the phrase "Invent scenarios that probe edge cases" no longer appears
+     And the rule to write each term as soon as it is settled is still stated here
+   ```
+
+   **Proof**: inspect
+
+**Independent Test**: read the final `skills/grilling/SKILL.md` and `skills/domain-modeling/SKILL.md` and find every rule above, each in one file only.
 
 ---
 
@@ -252,13 +268,13 @@ none
 
    **Proof**: inspect
 
-5. **SPC-05**: The spec templates' Problem Statement SHALL state the purpose settled by the grill and name the core domain in the glossary's terms.
+5. **SPC-05**: The spec templates' Problem Statement SHALL state the purpose settled by the grill and name the core, the part of the feature that answers the purpose, in the glossary's terms.
 
    ```gherkin
    Scenario: SPC-05.S1 purpose and core in the Problem Statement
      Given the final specify.md
      When a reader looks at the Problem Statement placeholder in both templates
-     Then the placeholder asks for the purpose and for the core domain in the glossary's terms
+     Then the placeholder asks for the purpose and for the core, the part of the feature that answers it, in the glossary's terms
    ```
 
    **Proof**: inspect
@@ -338,13 +354,13 @@ none
 
    **Proof**: inspect
 
-2. **DES-02**: WHEN Design starts THEN the agent SHALL map the core domain named in the spec to modules and put the mapping to the user as one grill question; the core SHALL get typed public interfaces, explicit connectors and a dependency direction, and each peripheral module or function SHALL get one typed line.
+2. **DES-02**: WHEN Design starts THEN the agent SHALL map the core named in the spec to modules and put the mapping to the user as one grill question; the core SHALL get typed public interfaces, explicit connectors and a dependency direction, and each peripheral module or function SHALL get one typed line.
 
    ```gherkin
    Scenario: DES-02.S1 Middle Out
      Given the final design.md
      When a reader looks for how much structure each part gets
-     Then the file says the agent maps the spec's core domain to modules and asks the user to confirm the mapping
+     Then the file says the agent maps the spec's core to modules and asks the user to confirm the mapping
      And the core gets typed public interfaces, explicit connectors and a dependency direction
      And each peripheral module or function gets one typed line
    ```
@@ -362,14 +378,15 @@ none
 
    **Proof**: inspect
 
-4. **DES-04**: For each connector touching the core, the design SHALL state the kinds of coupling and the dependency direction (periphery depends on core), and SHALL add an abstraction only where the core would otherwise depend on an outside system or volatile periphery.
+4. **DES-04**: For each connector touching the core, the design SHALL state the kinds of coupling and the dependency direction (periphery depends on core), and SHALL add an abstraction, a small structural `Protocol` listing only the methods the caller uses, only where the core would otherwise depend on an outside system or volatile periphery, or where a Scenario's test must fake the dependency.
 
    ```gherkin
    Scenario: DES-04.S1 coupling for the core
      Given the final design.md
      When a reader looks for coupling guidance
      Then it asks for the kinds of coupling and the dependency direction of each connector touching the core
-     And it allows an abstraction only at the core's edge toward an outside system or volatile periphery
+     And it allows an abstraction only toward an outside system or volatile periphery, or for a dependency a Scenario's test must fake
+     And it says the abstraction is a small structural Protocol listing only the methods the caller uses
    ```
 
    **Proof**: inspect
@@ -434,53 +451,56 @@ none
 
 **Acceptance Criteria**:
 
-1. **TST-01**: The `skills/tdd/mocking.md` guide SHALL tell a function to receive each dependency it really uses as a typed parameter and SHALL forbid parameters that exist only for tests (`sleep=`, `clock=`, `transport=`, `now=`).
+1. **TST-01**: The `skills/tdd/mocking.md` guide SHALL tell a function to receive each dependency it really uses as a typed parameter (a repository, a client, a gateway, another core service) and SHALL forbid parameters that exist only for tests (`sleep=`, `clock=`, `transport=`, `now=`).
 
    ```gherkin
    Scenario: TST-01.S1 real dependencies only
      Given the final skills/tdd/mocking.md
      When a reader looks for how dependencies reach a function
-     Then the file says the function receives the dependency it uses, for example the HTTP client
+     Then the file says the function receives the dependency it uses, for example a repository or a client
      And it forbids parameters that exist only for tests, naming sleep=, clock=, transport= and now=
    ```
 
    **Proof**: inspect
 
-2. **TST-02**: The `mocking.md` guide SHALL place test doubles at the wire, inside the real object, or patch the boundary with the test framework, and SHALL contain no SDK-style wrapper section.
+2. **TST-02**: The `mocking.md` guide SHALL let the Scenario draw the line of what is under test: everything the Scenario's behaviour includes runs for real, everything outside it (repositories, gateways, clients, clocks, other core functionality) is replaced by a simple fake typed by a structural `Protocol`, and the guide SHALL contain no SDK-style wrapper section.
 
    ```gherkin
-   Scenario: TST-02.S1 doubles at the wire
+   Scenario: TST-02.S1 the Scenario draws the line
      Given the final skills/tdd/mocking.md
-     When a reader looks for where a test double goes
-     Then the file shows a real client built on a test transport
+     When a reader looks for what a test may replace
+     Then the file says everything the Scenario's behaviour includes runs for real
+     And it says everything outside it, other core functionality included, is replaced by a simple fake
+     And it shows the GenerateInvoices example: a fake ContractRepository and a fake MakePayment, so nobody is paid
+     And it says a faked dependency is typed by a small structural Protocol
      And it has no section recommending a wrapper object with one function per endpoint
    ```
 
    **Proof**: inspect
 
-3. **TST-03**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each require a test to run real code and assert the behaviour its Scenario names, and SHALL forbid tests that only assert a configuration value, tests that only call a mock, and assertions on what a double received unless the outcome is a message sent outside the system.
+3. **TST-03**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each require every test to prove one piece of core functionality, the behaviour one Scenario names, by running that functionality for real and asserting what it produces, and SHALL forbid tests that only assert a configuration value, tests that only call a mock, and assertions on what a fake received unless the behaviour is a message sent outside the system.
 
    ```gherkin
    Scenario: TST-03.S1 behaviour through real code
      Given the final mocking.md, standards.md and implement.md
      When a reader looks for what a test may assert
-     Then all three say a test runs real code and asserts the Scenario's behaviour
+     Then all three say a test proves one piece of core functionality by running it for real and asserting what it produces
      And all three forbid config-only tests and tests that only call a mock
-     And all three forbid asserting what a double received unless the outcome is an outbound message
+     And all three forbid asserting what a fake received unless the behaviour is an outbound message
      And implement.md no longer says call and state assertions "may both be needed"
    ```
 
    **Proof**: inspect
 
-4. **TST-04**: WHEN a Change breaks a test that does not follow TST-03's rule THEN `standards.md` and `implement.md` SHALL require the test to be removed, not repaired or claimed, with a `Removed test:` Claim in the commit body, and a Scenario it touched SHALL be proven by a new test that follows the rule.
+4. **TST-04**: WHEN a Change breaks a test that does not follow TST-03's rule THEN `standards.md`, `implement.md`, `SKILL.md`'s Execution contract and `coding-principles.md` SHALL require the test to be removed, not repaired or claimed, with a `Removed test:` Claim in the commit body, and a Scenario it touched SHALL be proven by a new test that follows the rule.
 
    ```gherkin
    Scenario: TST-04.S1 rule-breaking broken tests are removed
-     Given the final standards.md and implement.md
+     Given the final standards.md, implement.md, SKILL.md and coding-principles.md
      When a reader looks for what happens to a broken test that asserts a config value or a mock call
-     Then both say the test is removed, not repaired and not claimed by a back-filled Scenario
-     And both say the removal is recorded as a "Removed test:" Claim in the commit body
-     And both say a Scenario it touched is proven by a new test that follows the rule
+     Then each says the test is removed, not repaired and not claimed by a back-filled Scenario, or points to standards.md section 3 for it
+     And standards.md and implement.md say the removal is recorded as a "Removed test:" Claim in the commit body
+     And standards.md and implement.md say a Scenario it touched is proven by a new test that follows the rule
    ```
 
    **Proof**: inspect
@@ -597,6 +617,7 @@ none
 | GRL-05 | P1: The grill asks what matters, in the domain's language | Tasks | In Tasks |
 | GRL-06 | P1: The grill asks what matters, in the domain's language | Tasks | In Tasks |
 | GRL-07 | P1: The grill asks what matters, in the domain's language | Tasks | In Tasks |
+| GRL-08 | P1: The grill asks what matters, in the domain's language | Tasks | In Tasks |
 | SPC-01 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
 | SPC-02 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
 | SPC-03 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
@@ -626,4 +647,4 @@ none
 | REV-06 | P1: Reviews can shrink a plan | Tasks | In Tasks |
 | REV-07 | P1: Reviews can shrink a plan | Tasks | In Tasks |
 
-**Coverage:** 34 total, 34 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
+**Coverage:** 35 total, 35 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.

@@ -92,6 +92,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: .specs/features/prevent-overengineering/spec-review-1.md SR1-F4 (agents)
 - last seen: 2026-11-29T20:45:48Z
 
+### L-014 - Before claiming a sibling skill inherits a rule, check how it is loaded; a skill loaded beside another does not inherit its rules.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `skills` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-2.md SR2-F1 (skills)
+- last seen: 2026-11-29T21:58:12Z
+
+### L-015 - State test-double rules by what the Scenario covers, not by where the double sits; fake everything outside the behaviour under test.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `skills/tdd` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-2.md SR2-F2 (skills/tdd)
+- last seen: 2026-11-29T21:58:12Z
+
+### L-016 - When a rule changes, update its restatements in always-read files (SKILL.md Execution contract, coding-principles.md) as well as the reference that owns it.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `skills/spec-driven` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-2.md SR2-F5 (skills/spec-driven)
+- last seen: 2026-11-29T21:58:12Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 14,
+  "next_id": 17,
   "lessons": [
     {
       "id": "L-001",
@@ -253,6 +253,63 @@
       ],
       "created": "2026-11-29T20:45:48Z",
       "last_seen": "2026-11-29T20:45:48Z"
+    },
+    {
+      "id": "L-014",
+      "key": "spec_review_finding::before claiming a sibling skill inherits a rule check how it is loaded a skill loaded beside another does not inherit its rules",
+      "text": "Before claiming a sibling skill inherits a rule, check how it is loaded; a skill loaded beside another does not inherit its rules.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "skills",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-2.md SR2-F1 (skills)"
+      ],
+      "created": "2026-11-29T21:58:12Z",
+      "last_seen": "2026-11-29T21:58:12Z"
+    },
+    {
+      "id": "L-015",
+      "key": "spec_review_finding::state test double rules by what the scenario covers not by where the double sits fake everything outside the behaviour under test",
+      "text": "State test-double rules by what the Scenario covers, not by where the double sits; fake everything outside the behaviour under test.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "skills/tdd",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-2.md SR2-F2 (skills/tdd)"
+      ],
+      "created": "2026-11-29T21:58:12Z",
+      "last_seen": "2026-11-29T21:58:12Z"
+    },
+    {
+      "id": "L-016",
+      "key": "spec_review_finding::when a rule changes update its restatements in always read files skill md execution contract coding principles md as well as the reference that owns it",
+      "text": "When a rule changes, update its restatements in always-read files (SKILL.md Execution contract, coding-principles.md) as well as the reference that owns it.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "skills/spec-driven",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-2.md SR2-F5 (skills/spec-driven)"
+      ],
+      "created": "2026-11-29T21:58:12Z",
+      "last_seen": "2026-11-29T21:58:12Z"
     }
   ]
 }

@@ -81,7 +81,7 @@ What justifies adding anything to a plan or a Change: something the user stated,
 _Avoid_: requirement (alone), nice-to-have, best practice
 
 **Core**:
-The part of a feature that answers its purpose. It gets typed public interfaces, explicit connectors and a deliberate dependency direction.
+The part of a feature that answers its purpose, named in the domain's terms. Every feature has one; when the feature touches the business's core domain, the Core usually lies there. It gets typed public interfaces, explicit connectors and a deliberate dependency direction.
 _Avoid_: domain layer, business logic (alone), main module
 
 **Periphery**:
