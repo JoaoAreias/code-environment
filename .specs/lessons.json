@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 11,
+  "next_id": 14,
   "lessons": [
     {
       "id": "L-001",
@@ -196,6 +196,63 @@
       ],
       "created": "2026-11-16T20:11:16Z",
       "last_seen": "2026-11-16T20:11:16Z"
+    },
+    {
+      "id": "L-011",
+      "key": "spec_review_finding::when a new decision contradicts an active decision in another grilling record plan the rewrite of that decision in its own record with a changed line",
+      "text": "When a new Decision contradicts an active Decision in another Grilling Record, plan the rewrite of that Decision in its own record with a Changed line.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": ".specs/decisions",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-1.md SR1-F1 (.specs/decisions)"
+      ],
+      "created": "2026-11-29T20:45:48Z",
+      "last_seen": "2026-11-29T20:45:48Z"
+    },
+    {
+      "id": "L-012",
+      "key": "spec_review_finding::when changing a rule in a shared skill read every file that restates or extends that rule and change them in the same plan",
+      "text": "When changing a rule in a shared skill, read every file that restates or extends that rule and change them in the same plan.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "skills",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-1.md SR1-F3 (skills)"
+      ],
+      "created": "2026-11-29T20:45:48Z",
+      "last_seen": "2026-11-29T20:45:48Z"
+    },
+    {
+      "id": "L-013",
+      "key": "spec_review_finding::when a plan removes or narrows a duty find every reviewer check and rubric entry that still enforces it before writing tasks",
+      "text": "When a plan removes or narrows a duty, find every reviewer check and rubric entry that still enforces it before writing Tasks.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "agents",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-1.md SR1-F4 (agents)"
+      ],
+      "created": "2026-11-29T20:45:48Z",
+      "last_seen": "2026-11-29T20:45:48Z"
     }
   ]
 }

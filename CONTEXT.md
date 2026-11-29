@@ -77,7 +77,7 @@ _Avoid_: lint rules, code smells (alone)
 ## Simplicity
 
 **Need**:
-What justifies adding anything to a plan or a Change: something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision already requires. "More rigorous", "more robust", "best practice" and "future-proof" are not needs.
+What justifies adding anything to a plan or a Change: something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision already requires. "More rigorous", "more robust", "best practice", "future-proof" and "reusable later" are never the agent's justification; when the user says one of them, the concrete case they mean is the need.
 _Avoid_: requirement (alone), nice-to-have, best practice
 
 **Core**:

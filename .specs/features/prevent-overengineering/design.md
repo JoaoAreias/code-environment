@@ -1,26 +1,29 @@
 # Prevent Overengineering Design
 
 **Spec**: `.specs/features/prevent-overengineering/spec.md`
-**Grilling Record**: `.specs/decisions/prevent-overengineering.md` (Design section: D-prevent-overengineering.31)
-**Status**: Draft
+**Grilling Record**: `.specs/decisions/prevent-overengineering.md` (Design section: D-prevent-overengineering.31; Review section: .32 to .36)
+**Status**: Draft (revised after Spec Review SR1)
 
 ---
 
 ## Architecture Overview
 
-The change is prose edits to existing skill and agent files, plus no script. Each rule has one home; the other files point to it. The approach was plainly right (inline edits, D-prevent-overengineering.29), so no approach question was asked.
+The change is prose edits to existing skill and agent files, with no script. Each rule has one home and the other files point to it. The approach was plainly right (inline edits, D-prevent-overengineering.29), so no approach question was asked.
+
+The core is `skills/grilling/SKILL.md`: the one interview that Specify, Design, `/grill-with-docs` and the architecture review all run (D-prevent-overengineering.32). It is domain-driven (D-prevent-overengineering.33). `specify.md` adds only spec-specific steps on top of it.
 
 ```mermaid
 graph TD
-    G[skills/grilling/SKILL.md<br/>purpose first, what to ask,<br/>simplest recommendation, Binds default,<br/>improvements and patterns] --> S[spec-driven Specify]
+    G[skills/grilling/SKILL.md<br/>core interview: glossary first, purpose first,<br/>domain questions, what to ask, simplest recommendation,<br/>improvements and patterns] --> S[spec-driven Specify]
     G --> GWD[grill-with-docs]
     G --> D[spec-driven Design]
-    SK[spec-driven/SKILL.md<br/>Critical Rule: the need test<br/>scope proposed, user confirms] --> S & D & SR & CR
-    SP[references/specify.md<br/>private risk check, scope question,<br/>template: purpose, optional sections] --> S
-    DS[references/design.md<br/>three structures, Middle Out, coupling,<br/>Postel, typed, split rule] --> D
-    ST[references/standards.md<br/>type-adding smells in core only,<br/>outcome assertions] --> D & SR & CR & E[Execute]
-    MK[tdd/mocking.md<br/>real dependencies, doubles at the wire,<br/>outcome assertions] --> E
-    FF[references/finding-format.md<br/>nine dimensions, additive Findings cite a need] --> SR[spec-reviewer] & CR[change-reviewer]
+    SK[spec-driven/SKILL.md<br/>Critical Rule: the need test<br/>scope at the end of the grill] --> S & D & SR & CR
+    SP[references/specify.md<br/>spec-specific steps only: order, risk check,<br/>what-to-build improvements, template] --> S
+    DS[references/design.md<br/>three structures, Middle Out from the core domain,<br/>coupling, Postel, typed, split rule] --> D
+    ST[references/standards.md<br/>smells in the core only, behaviour tests,<br/>rule-breaking tests removed, failure modes from the record] --> D & SR & CR & E[Execute]
+    MK[tdd/mocking.md<br/>real dependencies, doubles at the wire,<br/>behaviour through real code] --> E
+    IM[references/implement.md<br/>behaviour through real code,<br/>rule-breaking tests removed] --> E
+    FF[references/finding-format.md<br/>nine dimensions, additive Findings cite a need,<br/>failure modes from the record] --> SR[spec-reviewer] & CR[change-reviewer]
 ```
 
 Who reads what after the change:
@@ -29,7 +32,7 @@ Who reads what after the change:
 | --- | --- |
 | Specify | `grilling/SKILL.md`, `spec-driven/SKILL.md`, `specify.md` |
 | Design | `grilling/SKILL.md`, `design.md`, `coding-principles.md` (Simplicity), `standards.md` |
-| Execute (tdd loop) | `tdd/mocking.md`, `standards.md` |
+| Execute (tdd loop and adequacy checks) | `tdd/mocking.md`, `implement.md`, `standards.md` |
 | Spec Reviewer, Change Reviewer | their agent file, `finding-format.md`, `standards.md` |
 
 ---
@@ -41,11 +44,11 @@ Who reads what after the change:
 | Planned component | Searched (terms / queries) | Nearest existing equivalent | Decision | Why |
 | --- | --- | --- | --- | --- |
 | Need test | `symbols --match simplicity,overengineer,yagni`; `rg -i "speculative generality"` | `coding-principles.md` Simplicity; `standards.md:40` Speculative Generality | Extend | the rule exists for code at Execute; it becomes a Critical Rule for every phase |
-| Purpose-first grill | `rg -n "relentless\|every aspect"` | `grilling/SKILL.md:6` | Extend in place | the interview rules already live there |
+| Domain-driven, purpose-first grill | `rg -n "relentless\|every aspect"`; read `grilling/SKILL.md` and `specify.md` in full | `grilling/SKILL.md:6`; `specify.md:49` (read the glossary); `domain-modeling/SKILL.md` (glossary duties) | Extend in place | the interview rules already live in `grilling`; `specify.md`'s copies are removed |
 | Private risk check | `rg -n -i sweep` | `specify.md:16-30,115-121` | Extend in place | the dimension table stays as the checklist; the form goes |
 | Simplicity dimension | `rg -n "Speculative Generality\|seven dimensions"` | `agents/spec-reviewer.md:48`, `finding-format.md` dimension table | Extend | the Speculative Generality clause moves into it |
 | Middle Out design | `rg -n -i "interfaces first\|3\+ things"` | `design.md:121-257` template and Tips | Extend in place | the template is reframed, not replaced by a new file |
-| Honest seams | `rg -n -i "dependency injection\|SDK"` | `tdd/mocking.md:16-60`, `standards.md:76` | Extend in place | the boundary rule exists; the injection rule is corrected |
+| Behaviour tests through real code | `rg -n -i "dependency injection\|SDK\|Both may be needed"` | `tdd/mocking.md:16-60`, `standards.md:76,86`, `implement.md:88,185`, `standards.md` "Touch it, claim it or drop it" | Extend in place | the boundary rule and the removal Claim exist; the injection rule and the "both may be needed" line are corrected |
 
 No component is New.
 
@@ -55,52 +58,56 @@ No component is New.
 
 Each component is one existing file. Only the public side is listed: what the file must say when done.
 
-### `skills/grilling/SKILL.md`
-- **Says**: start from the purpose and clarify it before anything else; ask only about the purpose, hard-to-reverse decisions and improvements of the same or lower cost; settle menial branches as one-line defaults at the shared-understanding check; recommend the simplest option meeting the need ("more rigorous", "more robust", "best practice", "future-proof", "reusable later" are not needs); propose a pattern only when it names what it removes; capability ideas are deferred in one line; Binds defaults to `feature`. The description and line 6 lose "relentlessly about every aspect".
-- **Criteria**: GRL-01 to GRL-06.
+### `skills/grilling/SKILL.md` (core)
+- **Says**: when the session keeps a glossary, read `CONTEXT.md` (and `CONTEXT-MAP.md`) before the first question; make the purpose clear first and state it in the glossary's terms; ask questions that model the domain (concepts, meaning, relationships, invariants, lifecycles) and write each settled term to the glossary at once; ask only about the purpose, hard-to-reverse decisions and improvements of the same or lower cost; challenge vagueness only where it bears on those; settle menial branches as one-line defaults at the shared-understanding check; recommend the simplest option meeting the need, never justify an option with the five rigor words, and ask for the concrete case when the user says one; propose a pattern only when it names what it removes; capability ideas are deferred in one line; tactical DDD patterns only with a need. The description and line 6 lose "relentlessly about every aspect". The Binds wording is unchanged (SR1-F2).
+- **Criteria**: GRL-01, GRL-02, GRL-03, GRL-05, GRL-06, GRL-07.
 
 ### `skills/grill-with-docs/SKILL.md`
 - **Says**: its description no longer promises a "relentless" interview; it defers to `grilling` for what is asked.
-- **Criteria**: GRL-02 (consistency with the grilling rule it loads).
+- **Criteria**: GRL-02.
 
 ### `skills/spec-driven/SKILL.md`
-- **Says**: a new Critical Rule 13, the need test; the Auto-Sizing intro says the agent proposes the scope with one line of reasoning and the user confirms it, and every later change is asked; the Auto-Sizing table has no sweep wording.
+- **Says**: a new Critical Rule 13, the need test; the Auto-Sizing intro says the agent proposes the scope as the last question of the grill and the user confirms it, and every later change is asked; the Auto-Sizing table has no sweep wording.
 - **Criteria**: SPC-01, SPC-03, SPC-04.
 
 ### `skills/spec-driven/references/specify.md`
-- **Says**: the scope question in "Your first message"; "Close with the dimensions sweep" becomes "Private risk check"; the foreign-plan gaps line drops "the dimensions sweep"; the Small template note drops "No sweep"; the Medium-and-up template drops the sweep table, its Problem Statement placeholder asks for the purpose, and Goals, Success Criteria, Edge Cases and References are marked "only when it has content"; EARS text no longer maps patterns to sweep dimensions as a duty; the Tips match.
-- **Criteria**: SPC-02 to SPC-06.
+- **Says**: the grill section runs the interview by `grilling` and no longer restates its rules (lines 74-81, 100-103) or adds its own ("Never accept fuzzy answers", "every piece of user-visible behavior", the branch table, "Edge cases matter"); the order is Redundant Feature question, purpose, domain and other questions, scope; "Close with the dimensions sweep" becomes the private risk check, with "accept the risk" becoming a Decision; the grill raises only what-to-build improvements and leaves patterns, libraries and code structure to Design, saying why; the foreign-plan step asks only about gaps with a concrete case; the Scenario rule requires a failure-mode Scenario only for a risk the record says to handle, and an unaddressed risk becomes a grill question; the closure gate asks about an ambiguous criterion only when the ambiguity bears on the purpose; the templates drop the sweep table, their Problem Statement asks for the purpose and the core domain, the failure placeholder is marked for handled risks only, and Goals, Success Criteria, Edge Cases and References are written only with content.
+- **Criteria**: SPC-02, SPC-03, SPC-04, SPC-05, SPC-06, SPC-07, SPC-08, SPC-09.
 
 ### `skills/spec-driven/references/design.md`
-- **Says**: Load Context reads `coding-principles.md` Simplicity; step 2 names the core from the Problem Statement as one grill question; steps 4 and 5 become the three structures with Middle Out weighting, public side only, typed signatures; a coupling paragraph for the core's connectors; Postel's law at outside connectors; the template sections become Core, Modules, Components and Connectors, Allocation, Reuse Table, Risks (only when found), Tech Decisions; the Error Handling table, per-component Purpose/Location/Interfaces block and TypeScript data-model blocks go; Tips replace "Interfaces first" and the 3+ split with the reason-based split rule.
+- **Says**: Load Context reads `coding-principles.md` Simplicity; step 2 maps the spec's core domain to modules as one grill question; steps 4 and 5 become the three structures with Middle Out weighting, public side only, typed signatures; a coupling paragraph for the core's connectors; Postel's law at outside connectors; the template sections become Core, Modules, Components and Connectors, Allocation, Reuse Table, Risks (only when found), Tech Decisions; the Error Handling table, per-component Purpose/Location/Interfaces block and TypeScript data-model blocks go; Tips replace "Interfaces first" and the 3+ split with the reason-based split rule.
 - **Criteria**: DES-01 to DES-07.
 
 ### `skills/spec-driven/references/standards.md`
-- **Says**: Data Clumps and Primitive Obsession are judged only in the core; section 3's red flags add "asserts what a test double received, unless the outcome is an outbound message".
-- **Criteria**: DES-08, TST-03.
+- **Says**: Data Clumps and Primitive Obsession are judged only in the core named by the spec, and not at all when no spec names one; section 3 requires behaviour through real code and forbids config-only tests, mock-only tests and assertions on what a double received unless the outcome is an outbound message; "Touch it, claim it or drop it" removes a broken test that breaks these rules, with the `Removed test:` Claim, and re-proves its Scenario with a real test; the Scenario-quality failure-mode rule (line 86) reads the Grilling Records first.
+- **Criteria**: DES-08, TST-03, TST-04, REV-07.
 
 ### `skills/tdd/mocking.md`
-- **Says**: mock at system boundaries (kept); a function receives each dependency it really uses as a typed parameter; no test-only parameters (`sleep=`, `clock=`, `transport=`, `now=`); doubles go at the wire inside the real object (an `httpx.AsyncClient` on a `MockTransport`) or the boundary is patched; assert outcomes, never what a double received, except outbound messages. The SDK-style section is removed.
-- **Criteria**: TST-01 to TST-03.
+- **Says**: mock at system boundaries (kept); a function receives each dependency it really uses as a typed parameter; no test-only parameters (`sleep=`, `clock=`, `transport=`, `now=`); doubles go at the wire inside the real object (an `httpx.AsyncClient` on a `MockTransport`) or the boundary is patched; tests run real code and assert behaviour, never config-only or mock-only, and never what a double received except outbound messages. The SDK-style section is removed.
+- **Criteria**: TST-01, TST-02, TST-03.
+
+### `skills/spec-driven/references/implement.md`
+- **Says**: step 4 of the test rules points to `mocking.md`'s real-dependency rule; Check B's line 185 says to assert the resulting state and assert a call only when the outcome is a message sent outside the system; a broken test that breaks the behaviour rule is removed with a `Removed test:` Claim and its Scenario re-proven by a real test.
+- **Criteria**: TST-03, TST-04.
 
 ### `skills/spec-driven/references/finding-format.md`
-- **Says**: the dimension table template has nine rows with Simplicity; Rules add: an additive recommendation cites a need or a concrete failure case, and a Finding that can be resolved by removing offers the removal; eight-dimension reports stay valid.
-- **Criteria**: REV-01, REV-03.
+- **Says**: the dimension table template has nine rows with Simplicity; Rules add that an additive recommendation cites a need or a concrete failure case and that a Finding that can be resolved by removing offers the removal; the Major entry reads "a missing test for a failure mode the Spec handles"; eight-dimension reports stay valid.
+- **Criteria**: REV-01, REV-03, REV-07.
 
 ### `agents/spec-reviewer.md`
-- **Says**: "Assess the other eight dimensions"; a Simplicity block (unneeded types, parameters, modules, abstractions, guards, Scenarios, process steps; options chosen for rigor; periphery with core-level structure; incidental coupling and needless abstractions; type annotations never a Finding; recommendations remove, merge or simplify), with Speculative Generality moved into it; Production Risk drops the `N/A` re-check and requires a concrete case.
-- **Criteria**: REV-01, REV-02, REV-05, REV-06.
+- **Says**: "Assess the other eight dimensions"; a Simplicity block (unneeded types, parameters, modules, abstractions, guards, Scenarios, process steps; options chosen for rigor; periphery with core-level structure; incidental coupling and needless abstractions; type annotations never a Finding; recommendations remove, merge or simplify), with Speculative Generality moved into it; the Verification failure-mode check (line 46) reads the Grilling Records first; Production Risk drops the `N/A` re-check and requires a concrete case.
+- **Criteria**: REV-01, REV-02, REV-05, REV-06, REV-07.
 
 ### `agents/change-reviewer.md`
-- **Says**: a Simplicity block like the Spec Reviewer's, limited to code the Change adds or modifies, with larger refactorings of existing code reported as one deferred line.
-- **Criteria**: REV-01, REV-02, REV-04, REV-05.
+- **Says**: a Simplicity block like the Spec Reviewer's, limited to code the Change adds or modifies, with larger refactorings of existing code reported as one deferred line; the failure-mode check (line 55) reads the Grilling Records first.
+- **Criteria**: REV-01, REV-02, REV-04, REV-05, REV-07.
 
 ---
 
 ## Allocation
 
 - Source of truth is this repository. The installed copies under `~/.claude/skills/`, `~/.claude/agents/` and the opencode config are produced by `./install.sh`, which also runs `render-adapters.js` for the agents (legacy ADR 0003).
-- Execute edits the repository only and does not run `install.sh` (D-prevent-overengineering.31). Until the user runs it, sessions keep using the old installed skill.
+- Execute edits the repository only and does not run `install.sh` or `render-adapters.js` (D-prevent-overengineering.31). Until the user runs the installer, sessions keep using the old installed skill.
 - Tests: no Scenario is provable by a test; the Verifier checks every Scenario by inspection. The existing `unittest` suite runs as a regression gate.
 
 ---
@@ -109,7 +116,7 @@ Each component is one existing file. Only the public side is listed: what the fi
 
 | Concern | Location | Impact | Mitigation |
 | --- | --- | --- | --- |
-| The grilling change reaches every skill that loads `grilling` | `skills/grilling/SKILL.md` | `/grill-with-docs` and `improve-codebase-architecture` grills ask fewer questions | intended by D-prevent-overengineering.7; `grill-with-docs` description updated in the same Ticket |
+| The grilling change reaches every skill that loads `grilling` | `skills/grilling/SKILL.md` | `/grill-with-docs` and `improve-codebase-architecture` grills become domain-driven and ask fewer questions | intended by D-prevent-overengineering.7 and .32; `grill-with-docs` description updated in the same Ticket |
 | This plan is executed by the old installed skill | `~/.claude/skills/spec-driven` | the Verifier and reviewers follow the eight-dimension rules during this feature | `tasks.md` notes that this plan wins where the old skill disagrees |
 | Spec Reviews written before the change have eight dimensions | `.specs/features/*/spec-review-*.md` | a reader may think a row is missing | `finding-format.md` states old reports stay valid (D-prevent-overengineering.30) |
 
@@ -122,3 +129,5 @@ Each component is one existing file. Only the public side is listed: what the fi
 | Rules live inline, plus one Critical Rule | [D-prevent-overengineering.29](../../decisions/prevent-overengineering.md#d-prevent-overengineering29--rules-live-inline-plus-one-critical-rule) |
 | Nine review dimensions | [D-prevent-overengineering.30](../../decisions/prevent-overengineering.md#d-prevent-overengineering30--nine-review-dimensions) |
 | Execute does not run the installer | [D-prevent-overengineering.31](../../decisions/prevent-overengineering.md#d-prevent-overengineering31--execute-does-not-run-the-installer) |
+| Specify runs grilling as its core | [D-prevent-overengineering.32](../../decisions/prevent-overengineering.md#d-prevent-overengineering32--specify-runs-grilling-as-its-core) |
+| Planning is domain-driven | [D-prevent-overengineering.33](../../decisions/prevent-overengineering.md#d-prevent-overengineering33--planning-is-domain-driven) |

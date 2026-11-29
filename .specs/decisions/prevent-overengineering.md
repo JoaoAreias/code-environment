@@ -168,6 +168,8 @@ Each question was asked alone, with a recommendation, and answered before the ne
 
 - **SR1-F9** (the Assumption to run `render-adapters.js` contradicts D-prevent-overengineering.31). Options: (a) accept and delete the row; (b) reject. Recommended (a). **Answer**: (a).
 
+- **Audit item 4 of SR1-F3** (`specify.md:98` bans architecture, library and code-structure questions, while `grilling` will propose simplifying patterns and cheaper approaches). Options: (a) split by kind: Specify raises improvements that change what is built (drop a requirement, a cheaper data source, an existing capability), and patterns, libraries and code structure wait for Design, which runs the same `grilling` core; `specify.md` keeps line 98 as a spec-specific ordering rule and says why; (b) anywhere: Specify may raise a pattern or library as soon as it sees one, and line 98 goes; (c) Design only, for every improvement. Recommended (a): choosing how to build before the domain and behaviour are settled is guessing, and only Specify can drop a requirement. **Answer**: agreed, (a). → D-prevent-overengineering.36
+
 ## Decisions
 
 ### D-prevent-overengineering.1 · Simplicity by default, with a need test instead of a mode
@@ -393,8 +395,17 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Trade-off**: some coverage numbers drop when such tests go, until real behaviour tests replace the ones a Scenario needs.
 - **Binds**: project · **Decided by**: user
 
+### D-prevent-overengineering.36 · What-to-build improvements in Specify, how-to-build in Design
+- **Choice**: Specify raises only improvements that change what is built: dropping a requirement that does not serve the purpose, a cheaper source or approach to the same result, an existing capability that already does the job. Design patterns, libraries and code structure, which are how it is built, are raised in Design, which runs the same `grilling` core. `specify.md` keeps its rule that architecture, library and code-structure questions belong to Design, as a spec-specific ordering rule that states this reason.
+- **Reason**: choosing how to build before the domain and the behaviour are settled is guessing, while only Specify can remove a requirement; the core rule of proposing improvements stays the same in both phases (D-prevent-overengineering.32).
+- **Trade-off**: a pattern that would have simplified the spec itself is noticed only in Design.
+- **Binds**: project · **Decided by**: user
+
 ## Consequences
 
+- Every grill is domain-driven: it reads `CONTEXT.md` first, states the purpose in the glossary's terms, models the domain, and writes each settled term to the glossary at once. `specify.md` runs `grilling` as its core and adds only spec-specific steps; patterns, libraries and code structure wait for Design (spec-review-1).
+- `skills/spec-driven/references/implement.md`, `standards.md` and `tdd/mocking.md` state one test rule: behaviour through real code, no config-only or mock-only tests, and broken tests that break the rule are removed (spec-review-1).
+- Failure-mode checks in the reviewers and `standards.md` read the Grilling Records first: accepted risks are not raised, unaddressed ones are sent back to the user to grill (spec-review-1).
 - `skills/grilling/SKILL.md` stops asking "relentlessly about every aspect": every grill starts from the purpose, asks only about the purpose, hard-to-reverse decisions and same-or-lower-cost improvements, settles menial branches as one-line defaults, and recommends the simplest option meeting the need. This changes `/grill-with-docs` and every other skill that loads `grilling`.
 - `skills/spec-driven/references/specify.md` loses the implicit-requirement sweep as a form: no sweep table, no `N/A` rows, no one-question-per-dimension rule. The dimensions stay as a private risk check. The agent proposes the scope and the user confirms it; every later change is asked.
 - `skills/spec-driven/references/design.md` is reframed around modules, component-connector and allocation, with Middle Out weighting, typed public interfaces for the core, one typed line per peripheral part, only the public side recorded, coupling stated for the core, and Postel's law at outside connectors. The 3+-things split tip and "Interfaces first" go.
@@ -408,6 +419,6 @@ Each question was asked alone, with a recommendation, and answered before the ne
 ## Related
 
 - Spec: `.specs/features/prevent-overengineering/spec.md`
-- Reviews: `.specs/features/prevent-overengineering/spec-review-1.md` (SR1; changed D-prevent-overengineering.15, .18, .19, .22, .23, .24, .27 and added .32 to .35)
+- Reviews: `.specs/features/prevent-overengineering/spec-review-1.md` (SR1; changed D-prevent-overengineering.15, .18, .19, .22, .23, .24, .27 and added .32 to .36)
 - Glossary terms added or changed in `CONTEXT.md`: Need (changed by SR1-F7), Core, Periphery
 - Other records and legacy decision sources this one builds on or changes: `.specs/decisions/grill-in-spec-driven.md`: D-grill-in-spec-driven.29 (the sweep closes the grill) and the sweep clause of D-grill-in-spec-driven.14 were rewritten in place by spec-review-1 SR1-F1; its other Decisions stand, including the Binds test D-grill-in-spec-driven.10; `docs/adr/0001-only-execution-approval-authorizes-building.md` (unchanged); `docs/adr/0002-scenarios-not-tests-are-the-contract.md` (D-prevent-overengineering.18 builds on it)

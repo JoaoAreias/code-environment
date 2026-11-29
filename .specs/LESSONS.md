@@ -74,6 +74,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: .specs/features/integrate-skills/change-review-1.md CR1-F4 (install.sh)
 - last seen: 2026-11-16T20:11:16Z
 
+### L-011 - When a new Decision contradicts an active Decision in another Grilling Record, plan the rewrite of that Decision in its own record with a Changed line.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `.specs/decisions` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-1.md SR1-F1 (.specs/decisions)
+- last seen: 2026-11-29T20:45:48Z
+
+### L-012 - When changing a rule in a shared skill, read every file that restates or extends that rule and change them in the same plan.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `skills` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-1.md SR1-F3 (skills)
+- last seen: 2026-11-29T20:45:48Z
+
+### L-013 - When a plan removes or narrows a duty, find every reviewer check and rubric entry that still enforces it before writing Tasks.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `agents` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-1.md SR1-F4 (agents)
+- last seen: 2026-11-29T20:45:48Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
