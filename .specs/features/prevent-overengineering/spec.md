@@ -611,40 +611,40 @@ none
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| GRL-01 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
-| GRL-02 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
-| GRL-03 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
-| GRL-05 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
-| GRL-06 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
-| GRL-07 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
-| GRL-08 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
-| SPC-01 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
-| SPC-02 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
-| SPC-03 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
-| SPC-04 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
-| SPC-05 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
-| SPC-06 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
-| SPC-07 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
-| SPC-08 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
-| SPC-09 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
-| DES-01 | P1: Design puts architecture where the purpose is | Execute | Implementing |
-| DES-02 | P1: Design puts architecture where the purpose is | Execute | Implementing |
-| DES-03 | P1: Design puts architecture where the purpose is | Execute | Implementing |
-| DES-04 | P1: Design puts architecture where the purpose is | Execute | Implementing |
-| DES-05 | P1: Design puts architecture where the purpose is | Execute | Implementing |
-| DES-06 | P1: Design puts architecture where the purpose is | Execute | Implementing |
-| DES-07 | P1: Design puts architecture where the purpose is | Execute | Implementing |
-| DES-08 | P1: Design puts architecture where the purpose is | Execute | Implementing |
-| TST-01 | P1: Tests check behaviour through real code | Execute | Implementing |
-| TST-02 | P1: Tests check behaviour through real code | Execute | Implementing |
-| TST-03 | P1: Tests check behaviour through real code | Execute | Implementing |
-| TST-04 | P1: Tests check behaviour through real code | Execute | Implementing |
-| REV-01 | P1: Reviews can shrink a plan | Execute | Implementing |
-| REV-02 | P1: Reviews can shrink a plan | Execute | Implementing |
-| REV-03 | P1: Reviews can shrink a plan | Execute | Implementing |
-| REV-04 | P1: Reviews can shrink a plan | Execute | Implementing |
-| REV-05 | P1: Reviews can shrink a plan | Execute | Implementing |
-| REV-06 | P1: Reviews can shrink a plan | Execute | Implementing |
-| REV-07 | P1: Reviews can shrink a plan | Execute | Implementing |
+| GRL-01 | P1: The grill asks what matters, in the domain's language | Execute | Verified |
+| GRL-02 | P1: The grill asks what matters, in the domain's language | Execute | Verified |
+| GRL-03 | P1: The grill asks what matters, in the domain's language | Execute | Verified |
+| GRL-05 | P1: The grill asks what matters, in the domain's language | Execute | Verified |
+| GRL-06 | P1: The grill asks what matters, in the domain's language | Execute | Verified |
+| GRL-07 | P1: The grill asks what matters, in the domain's language | Execute | Verified |
+| GRL-08 | P1: The grill asks what matters, in the domain's language | Execute | Verified |
+| SPC-01 | P1: Specify runs the grill and adds only what is needed | Execute | Verified |
+| SPC-02 | P1: Specify runs the grill and adds only what is needed | Execute | Verified |
+| SPC-03 | P1: Specify runs the grill and adds only what is needed | Execute | Verified |
+| SPC-04 | P1: Specify runs the grill and adds only what is needed | Execute | Verified |
+| SPC-05 | P1: Specify runs the grill and adds only what is needed | Execute | Verified |
+| SPC-06 | P1: Specify runs the grill and adds only what is needed | Execute | Verified |
+| SPC-07 | P1: Specify runs the grill and adds only what is needed | Execute | Verified |
+| SPC-08 | P1: Specify runs the grill and adds only what is needed | Execute | Verified |
+| SPC-09 | P1: Specify runs the grill and adds only what is needed | Execute | Verified |
+| DES-01 | P1: Design puts architecture where the purpose is | Execute | Verified |
+| DES-02 | P1: Design puts architecture where the purpose is | Execute | Verified |
+| DES-03 | P1: Design puts architecture where the purpose is | Execute | Verified |
+| DES-04 | P1: Design puts architecture where the purpose is | Execute | Verified |
+| DES-05 | P1: Design puts architecture where the purpose is | Execute | Verified |
+| DES-06 | P1: Design puts architecture where the purpose is | Execute | Verified |
+| DES-07 | P1: Design puts architecture where the purpose is | Execute | Verified |
+| DES-08 | P1: Design puts architecture where the purpose is | Execute | Verified |
+| TST-01 | P1: Tests check behaviour through real code | Execute | Verified |
+| TST-02 | P1: Tests check behaviour through real code | Execute | Verified |
+| TST-03 | P1: Tests check behaviour through real code | Execute | Verified |
+| TST-04 | P1: Tests check behaviour through real code | Execute | Verified |
+| REV-01 | P1: Reviews can shrink a plan | Execute | Verified |
+| REV-02 | P1: Reviews can shrink a plan | Execute | Verified |
+| REV-03 | P1: Reviews can shrink a plan | Execute | Verified |
+| REV-04 | P1: Reviews can shrink a plan | Execute | Verified |
+| REV-05 | P1: Reviews can shrink a plan | Execute | Verified |
+| REV-06 | P1: Reviews can shrink a plan | Execute | Verified |
+| REV-07 | P1: Reviews can shrink a plan | Execute | Verified |
 
 **Coverage:** 35 total, 35 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
