@@ -1,59 +1,84 @@
 # When to Mock
 
-Mock at **system boundaries** only:
+Every test proves one piece of core functionality: the behaviour one Scenario names. The Scenario draws the line of what is under test.
 
-- External APIs (payment, email, etc.)
-- Databases (sometimes - prefer test DB)
-- Time/randomness
-- File system (sometimes)
+- Everything the Scenario's behaviour includes runs for real. When the Scenario describes a flow across several pieces of core functionality, all of them run for real.
+- Everything outside it is replaced by a simple fake: repositories and databases, gateways and clients, clocks, and other core functionality the Scenario is not about.
 
-Don't mock:
+Example: `GenerateInvoices` reads contracts through a `ContractRepository` and charges each invoice through `MakePayment`, which is also core functionality. A Scenario says that generating invoices creates one invoice per active contract. Its test runs the real `GenerateInvoices` with a fake `ContractRepository` and a fake `MakePayment`, so nobody is paid. Another Scenario says that generating invoices charges each one. Its behaviour includes the payment, so its test runs `GenerateInvoices` and `MakePayment` for real and fakes only the database and the payment gateway.
 
-- Your own classes/modules
-- Internal collaborators
-- Anything you control
+## Dependencies are typed parameters
 
-## Designing for Mockability
+A function receives each dependency it really uses as a typed parameter: a repository, an HTTP client, a payment gateway, another core service. It never builds that dependency inside itself. The parameter is what lets a test hand in a fake for a dependency outside the Scenario's line.
 
-At system boundaries, design interfaces that are easy to mock:
+```python
+# GOOD: the function receives the dependencies it uses
+def generate_invoices(contracts: ContractRepository, payments: MakePayment) -> list[Invoice]:
+    ...
 
-**1. Use dependency injection**
-
-Pass external dependencies in rather than creating them internally:
-
-```typescript
-// Easy to mock
-function processPayment(order, paymentClient) {
-  return paymentClient.charge(order.total);
-}
-
-// Hard to mock
-function processPayment(order) {
-  const client = new StripeClient(process.env.STRIPE_KEY);
-  return client.charge(order.total);
-}
+# BAD: the function builds its own repository, so a test cannot replace it
+def generate_invoices(payments: MakePayment) -> list[Invoice]:
+    contracts = SqlContractRepository(os.environ["DATABASE_URL"])
+    ...
 ```
 
-**2. Prefer SDK-style interfaces over generic fetchers**
+A function never takes a parameter that exists only for tests, such as `sleep=`, `clock=`, `transport=` or `now=`. Such a parameter is a test hook, not a dependency, and the test that uses it usually ends up checking the hook:
 
-Create specific functions for each external operation instead of one generic function with conditional logic:
+```python
+# BAD: test hooks; the test asserts sleeps == [1, 2], which only checks the fake
+async def download_rates(url: str, *, transport=None, sleep=asyncio.sleep) -> pd.DataFrame:
+    ...
 
-```typescript
-// GOOD: Each function is independently mockable
-const api = {
-  getUser: (id) => fetch(`/users/${id}`),
-  getOrders: (userId) => fetch(`/users/${userId}/orders`),
-  createOrder: (data) => fetch('/orders', { method: 'POST', body: data }),
-};
-
-// BAD: Mocking requires conditional logic inside the mock
-const api = {
-  fetch: (endpoint, options) => fetch(endpoint, options),
-};
+# GOOD: the function receives the client it uses
+async def download_rates(client: httpx.AsyncClient, url: str) -> pd.DataFrame:
+    ...
 ```
 
-The SDK approach means:
-- Each mock returns one specific shape
-- No conditional logic in test setup
-- Easier to see which endpoints a test exercises
-- Type safety per endpoint
+The test for the good version builds a real `httpx.AsyncClient` on an `httpx.MockTransport` that returns a recorded response, and asserts a value in the returned frame. When behaviour depends on the time or on a sleep that no real dependency carries, patch it with the test framework instead of adding a parameter.
+
+## Fakes are typed by a structural Protocol
+
+A faked dependency is typed by a small structural `Protocol` that lists only the methods the caller uses. The real class and the fake both satisfy it without inheriting from it, so the type checker accepts both. Design allows such a `Protocol` only toward an outside system or for a dependency a Scenario's test must fake (`../spec-driven/references/design.md`, step 5).
+
+```python
+class ContractRepository(Protocol):
+    def active_contracts(self) -> list[Contract]: ...
+
+class MakePayment(Protocol):
+    def charge(self, invoice: Invoice) -> Payment: ...
+
+
+class FakeContracts:
+    def __init__(self, contracts: list[Contract]) -> None:
+        self._contracts = contracts
+
+    def active_contracts(self) -> list[Contract]:
+        return self._contracts
+
+
+class NoPayment:
+    def charge(self, invoice: Invoice) -> Payment:
+        return Payment(invoice_id=invoice.id, status="paid")
+
+
+def test_one_invoice_per_active_contract():
+    """
+    Scenario: INV-01.S1
+      Given two active contracts, c1 and c2
+      When invoices are generated
+      Then there is one invoice for c1 and one for c2
+    """
+    contracts = FakeContracts([Contract(id="c1", amount_cents=1000), Contract(id="c2", amount_cents=2500)])
+
+    invoices = generate_invoices(contracts, NoPayment())
+
+    assert [invoice.contract_id for invoice in invoices] == ["c1", "c2"]
+```
+
+A fake is simple: it returns fixed data or keeps what it was sent. It has no logic of its own worth testing.
+
+## What a test asserts
+
+- The test asserts what the functionality produces: the value it returns, or the resulting state as the public interface shows it.
+- It asserts what a fake received only when that is the behaviour: a message sent outside the system, such as a charge sent to the payment gateway or an email sent. In the charging Scenario above, the test runs the real `MakePayment` and asserts the charges the fake gateway received, because sending them is the behaviour.
+- A test never asserts only a configuration value, and a test never exists only to call a mock. Coverage is wanted, but only from tests that run real functionality.

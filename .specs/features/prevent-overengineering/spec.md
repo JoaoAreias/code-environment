@@ -635,9 +635,9 @@ none
 | DES-06 | P1: Design puts architecture where the purpose is | Execute | Implementing |
 | DES-07 | P1: Design puts architecture where the purpose is | Execute | Implementing |
 | DES-08 | P1: Design puts architecture where the purpose is | Execute | Implementing |
-| TST-01 | P1: Tests check behaviour through real code | Tasks | In Tasks |
-| TST-02 | P1: Tests check behaviour through real code | Tasks | In Tasks |
-| TST-03 | P1: Tests check behaviour through real code | Tasks | In Tasks |
+| TST-01 | P1: Tests check behaviour through real code | Execute | Implementing |
+| TST-02 | P1: Tests check behaviour through real code | Execute | Implementing |
+| TST-03 | P1: Tests check behaviour through real code | Execute | Implementing |
 | TST-04 | P1: Tests check behaviour through real code | Execute | Implementing |
 | REV-01 | P1: Reviews can shrink a plan | Tasks | In Tasks |
 | REV-02 | P1: Reviews can shrink a plan | Tasks | In Tasks |
