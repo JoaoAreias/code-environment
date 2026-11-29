@@ -132,9 +132,9 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Each Then step of GRL-01.S1, GRL-02.S1, GRL-03.S1, GRL-05.S1, GRL-06.S1 and GRL-07.S1 is stated in the file
-- [ ] `rg -n "every aspect" skills/grilling/SKILL.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] Each Then step of GRL-01.S1, GRL-02.S1, GRL-03.S1, GRL-05.S1, GRL-06.S1 and GRL-07.S1 is stated in the file
+- [x] `rg -n "every aspect" skills/grilling/SKILL.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: GRL-01.S1, GRL-02.S1, GRL-03.S1, GRL-05.S1, GRL-06.S1, GRL-07.S1

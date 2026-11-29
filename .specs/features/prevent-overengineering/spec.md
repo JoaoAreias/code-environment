@@ -611,12 +611,12 @@ none
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| GRL-01 | P1: The grill asks what matters, in the domain's language | Tasks | In Tasks |
-| GRL-02 | P1: The grill asks what matters, in the domain's language | Tasks | In Tasks |
-| GRL-03 | P1: The grill asks what matters, in the domain's language | Tasks | In Tasks |
-| GRL-05 | P1: The grill asks what matters, in the domain's language | Tasks | In Tasks |
-| GRL-06 | P1: The grill asks what matters, in the domain's language | Tasks | In Tasks |
-| GRL-07 | P1: The grill asks what matters, in the domain's language | Tasks | In Tasks |
+| GRL-01 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
+| GRL-02 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
+| GRL-03 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
+| GRL-05 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
+| GRL-06 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
+| GRL-07 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
 | GRL-08 | P1: The grill asks what matters, in the domain's language | Tasks | In Tasks |
 | SPC-01 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
 | SPC-02 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
