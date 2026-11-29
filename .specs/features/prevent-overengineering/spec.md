@@ -618,10 +618,10 @@ none
 | GRL-06 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
 | GRL-07 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
 | GRL-08 | P1: The grill asks what matters, in the domain's language | Execute | Implementing |
-| SPC-01 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
+| SPC-01 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
 | SPC-02 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
-| SPC-03 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
-| SPC-04 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
+| SPC-03 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
+| SPC-04 | P1: Specify runs the grill and adds only what is needed | Execute | Implementing |
 | SPC-05 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
 | SPC-06 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
 | SPC-07 | P1: Specify runs the grill and adds only what is needed | Tasks | In Tasks |
@@ -638,7 +638,7 @@ none
 | TST-01 | P1: Tests check behaviour through real code | Tasks | In Tasks |
 | TST-02 | P1: Tests check behaviour through real code | Tasks | In Tasks |
 | TST-03 | P1: Tests check behaviour through real code | Tasks | In Tasks |
-| TST-04 | P1: Tests check behaviour through real code | Tasks | In Tasks |
+| TST-04 | P1: Tests check behaviour through real code | Execute | Implementing |
 | REV-01 | P1: Reviews can shrink a plan | Tasks | In Tasks |
 | REV-02 | P1: Reviews can shrink a plan | Tasks | In Tasks |
 | REV-03 | P1: Reviews can shrink a plan | Tasks | In Tasks |

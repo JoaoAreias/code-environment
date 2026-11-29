@@ -208,10 +208,10 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Each Then step of SPC-01.S1 is stated in Critical Rule 13
-- [ ] Execution contract rule 3 says a touched rule-breaking test is removed, never claimed
-- [ ] `rg -n -i sweep skills/spec-driven/SKILL.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] Each Then step of SPC-01.S1 is stated in Critical Rule 13
+- [x] Execution contract rule 3 says a touched rule-breaking test is removed, never claimed
+- [x] `rg -n -i sweep skills/spec-driven/SKILL.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: SPC-01.S1, SPC-03.S1, SPC-04.S1, TST-04.S1
