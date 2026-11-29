@@ -4,7 +4,7 @@
 - **Started from**: `/spec-driven` in Claude Code, main session, branch `feat/prevent-overengineering`
 - **Specs**: `prevent-overengineering`
 - **Binds**: project
-- **Areas**: `skills/spec-driven/`, `skills/grilling/`, `skills/tdd/`, `agents/`, `CONTEXT.md`
+- **Areas**: `skills/`, `agents/`, `CONTEXT.md`
 - **Status**: active
 
 ## Context
@@ -170,6 +170,19 @@ Each question was asked alone, with a recommendation, and answered before the ne
 
 - **Audit item 4 of SR1-F3** (`specify.md:98` bans architecture, library and code-structure questions, while `grilling` will propose simplifying patterns and cheaper approaches). Options: (a) split by kind: Specify raises improvements that change what is built (drop a requirement, a cheaper data source, an existing capability), and patterns, libraries and code structure wait for Design, which runs the same `grilling` core; `specify.md` keeps line 98 as a spec-specific ordering rule and says why; (b) anywhere: Specify may raise a pattern or library as soon as it sees one, and line 98 goes; (c) Design only, for every improvement. Recommended (a): choosing how to build before the domain and behaviour are settled is guessing, and only Specify can drop a requirement. **Answer**: agreed, (a). → D-prevent-overengineering.36
 
+### Spec Review SR2 grill (2026-11-29)
+- **SR2-F1** (`domain-modeling` keeps an unfiltered "invent scenarios that probe edge cases" rule; the spec's claim that it loads `grilling` is false; GRL-07 restates its glossary-writing duty). Options: (a) a new Task bounds `domain-modeling`'s scenario habit by `grilling`'s filter and states the split of ownership, GRL-07 points to `domain-modeling` for recording, the Out of Scope row is corrected; (b) leave `domain-modeling` unchanged and correct the row; (c) reject. Recommended (a). The user asked for elaboration; the agent showed the habit table (four habits unchanged, "Discuss concrete scenarios" bounded), the reworded GRL-07 paragraph, and the FX example (the Rate's closing-versus-average boundary is asked; holidays become a default). **Answer**: (a). → D-prevent-overengineering.37
+
+- **SR2-F2** (DES-04 allows a `Protocol` at the core's edge, but TST-02 names only three placements for a test double; `codebase-design/DEEPENING.md:29` counts the test adapter as a reason for a port). Options: (a) allow a simple fake of the core's own interface, and edit `DEEPENING.md:29` so a test alone never justifies a port; (b) allow the fake and leave `codebase-design` out of scope; (c) forbid fakes of the core's interface. Recommended (a). **Answer**: the user said the testing rules are not nailed down: what may be mocked depends on what is tested. Example: `GenerateInvoices` uses `ContractRepository` (reads contracts from a database); testing `GenerateInvoices`, it is natural to mock the repository.
+- **SR2-F2, which collaborators a test may replace**. Options: (a) Middle Out decides: a core test may fake periphery, other core code runs for real; (b) anything passed as a parameter may be faked; (c) only true outside systems may be faked. Recommended (a). **Answer**: not quite. If `MakePayment` is also core, a test must not actually pay anyone. Every test must be tied to one piece of core functionality, and everything outside that functionality is mocked.
+- **SR2-F2, the rule restated**. The agent restated: the functionality under test runs for real, everything outside it (database, gateway, clock, other core functionality) is faked, and the test checks the output or, when the behaviour is an outgoing message, what the fake received. It named the consequence that flows across core functionality would go untested, and proposed that the Scenario draws the line. Options: (a) the Scenario defines the functionality under test: what its behaviour includes runs for real, everything outside it is faked; this replaces the three placements of D-prevent-overengineering.17; (b) tests always cover exactly one function or class, flows are not tested together; (c) adjust. Recommended (a). **Answer**: (a). → D-prevent-overengineering.17, .18 rewritten
+
+- **SR2-F2, typing faked dependencies**. With static typing (D-prevent-overengineering.13), a fake must satisfy the parameter's type, but D-prevent-overengineering.20 allows an abstraction only toward an outside system. Options: (a) a small structural `Protocol` per dependency a test fakes, listing only the methods the caller uses; D-prevent-overengineering.20 widened to allow it; `DEEPENING.md:29` stays, since the test fake is a real second adapter; (b) concrete types with fakes that subclass the real class; (c) relaxed typing (`Any`, `cast`) on faked parameters. Recommended (a). **Answer**: (a). → D-prevent-overengineering.20 rewritten
+
+- **SR2-F3** (D-prevent-overengineering.26, the Consequences and the Out of Scope row call the closure gate and Execute unchanged, though SPC-07 and T9 change them). Options: (a) accept and correct the wording, with a `Changed` line on .26; (b) reject. Recommended (a). **Answer**: (a), and accept all wording fixes. The agent took SR2-F5 (two always-read rules still allow claiming a rule-breaking test) and SR2-F6 (the record's Areas omit the grill skills) as wording fixes under that answer. → D-prevent-overengineering.26 rewritten
+
+- **SR2-F4** ("core" means the glossary's per-feature part or DDD's core domain). Options: (a) the part of this feature that answers its purpose, named in the domain's terms, usually in the core domain when the feature touches it, so every feature has a core; (b) the business's core domain, so a feature in a supporting or generic area has no core. Recommended (a), with the CSV-export example. **Answer**: (a). → D-prevent-overengineering.15, .24, .33 rewritten
+
 ## Decisions
 
 ### D-prevent-overengineering.1 · Simplicity by default, with a need test instead of a mode
@@ -258,11 +271,12 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Binds**: project · **Decided by**: user
 
 ### D-prevent-overengineering.15 · Middle Out: the core gets the architecture, the periphery stays simple
-- **Choice**: the core is the core domain (D-prevent-overengineering.33): the grill names it in the glossary's terms for every spec, Small included, and Design maps it to modules, confirming the mapping with the user as one grill question. The core gets typed public interfaces, explicit connectors and a deliberate coupling direction. Peripheral parts (I/O, glue, CRUD, adapters) get one typed line per module or function, wired the simplest way. For core and periphery alike, `design.md` records only the public side of each element; private implementation details are not design.
+- **Choice**: the core is the part of the feature that answers its purpose, named in the domain's terms; every feature has one, and when the feature touches the business's core domain the core usually lies there. The grill names it for every spec, Small included, and Design maps it to modules, confirming the mapping with the user as one grill question. The core gets typed public interfaces, explicit connectors and a deliberate coupling direction. Peripheral parts (I/O, glue, CRUD, adapters) get one typed line per module or function, wired the simplest way. For core and periphery alike, `design.md` records only the public side of each element; private implementation details are not design.
 - **Reason**: the reference deck's Middle Out puts architectural effort where the purpose is and nowhere else; the other session spent core-level structure on peripheral parts and designed internals.
 - **Trade-off**: a peripheral part that later turns out to matter more gets its structure only when a later feature revisits it.
 - **Binds**: project · **Decided by**: user
-- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F6): the core is named by the grill as the core domain, not first by Design; Design maps it to modules.
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F6): the core is named by the grill, not first by Design; Design maps it to modules.
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-2 SR2-F4): the core is the part of the feature that answers its purpose, in the domain's terms, not necessarily the business's core domain.
 
 ### D-prevent-overengineering.16 · Follow Postel's law
 - **Choice**: designs and code follow Postel's law at connectors to the outside (external systems, files, user input). Outputs follow their contract exactly. Inputs tolerate what costs no extra code: unknown fields are ignored, documented optional fields may be absent, whitespace and field order do not matter. No handling is built for input variants nobody has seen; that needs a stated need (D-prevent-overengineering.2). Calls between the project's own modules stay strict and type-checked (D-prevent-overengineering.13).
@@ -272,17 +286,19 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Changed**: 2026-11-29 by prevent-overengineering (Specify Q13): the scope of "liberal in what you accept", left open at Q12, is now bounded to outside connectors and zero-cost tolerance.
 
 ### D-prevent-overengineering.17 · Inject real dependencies, never test hooks
-- **Choice**: a function receives as a typed parameter each dependency it really uses (an HTTP client, a DB session, a repository) instead of building it internally. It never receives a parameter that exists only for tests (`sleep=`, `clock=`, `transport=`, `now=`). Tests put the test double at the wire, inside the real object (for example `httpx.AsyncClient(transport=httpx.MockTransport(...))`), or patch the boundary with the test framework. The SDK-style wrapper section of `skills/tdd/mocking.md` is removed.
-- **Reason**: the user likes dependency injection but saw it done badly: the function built its own client and took hooks instead. Injecting the real dependency keeps the seam honest and adds no test-only surface.
+- **Choice**: a function receives as a typed parameter each dependency it really uses (a repository, an HTTP client, a payment gateway, another core service) instead of building it internally. It never receives a parameter that exists only for tests (`sleep=`, `clock=`, `transport=`, `now=`). Which of those dependencies a test replaces is decided by D-prevent-overengineering.18. The SDK-style wrapper section of `skills/tdd/mocking.md` is removed.
+- **Reason**: the user likes dependency injection but saw it done badly: the function built its own client and took hooks instead. Injecting the real dependency keeps the seam honest, lets a test hand in a fake for what lies outside the functionality under test, and adds no test-only surface.
 - **Trade-off**: some boundaries (time, sleep) can only be faked by patching, which ties the test to where the call is made.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-2 SR2-F2): the "three placements" for a test double (at the wire, inside the real object, a patch) were dropped; what a test replaces now follows D-prevent-overengineering.18.
 
-### D-prevent-overengineering.18 · Tests check behaviour through real code
-- **Choice**: a test checks behaviour, what the code does as seen from outside, by running the real code and asserting the outcome its Scenario names. Coverage is wanted, but only from such tests. A test never asserts a configuration value on its own, never exists only to call a mock, and never asserts what a test double received, unless that outcome is itself a message sent outside the system (the email sent, the request posted). A test double stands in only for something outside the system, and the test still runs the project's real code. `skills/tdd/mocking.md`, `skills/spec-driven/references/standards.md` and `skills/spec-driven/references/implement.md` state this one rule.
-- **Reason**: the user wants tests and coverage that protect real behaviour; config-only tests and tests of mocks raise coverage without protecting anything. `standards.md:76` already flags call assertions on internal collaborators, and this extends the rule.
-- **Trade-off**: behaviour visible only through calls to a double, such as a retry delay, is not tested unless a Scenario makes it an outcome.
+### D-prevent-overengineering.18 · Tests check core functionality through real code
+- **Choice**: every test proves one piece of core functionality, the behaviour one Scenario names, and the Scenario draws the line of what is under test. Everything that behaviour includes runs for real, including other core code when the Scenario describes a flow across it. Everything outside it is replaced by a simple fake: databases and repositories, gateways and clients, clocks, and other core functionality the Scenario is not about. For example, a test that `GenerateInvoices` creates one invoice per active contract runs the real `GenerateInvoices` with a fake `ContractRepository` and a fake `MakePayment`, so nobody is paid; a Scenario that generating invoices charges each one runs both for real and fakes only the database and the payment gateway. The test asserts what the functionality produces. It asserts what a fake received only when that is the behaviour, a message sent outside the system (a charge sent to the gateway, an email sent). Coverage is wanted, but only from such tests: a test never asserts a configuration value on its own and never exists only to call a mock. `skills/tdd/mocking.md`, `skills/spec-driven/references/standards.md` and `skills/spec-driven/references/implement.md` state this one rule.
+- **Reason**: what may be faked depends on what is tested (the user's `GenerateInvoices` and `MakePayment` examples); tying every test to one core behaviour keeps coverage meaningful, and letting the Scenario draw the line keeps flows across core functionality testable.
+- **Trade-off**: a peripheral piece such as a repository query is tested only when a Scenario's behaviour includes it; a flow is tested together only when a Scenario describes the flow.
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F8): broadened from "outcomes, not what a double received" to the full behaviour-through-real-code rule, and extended to `implement.md`.
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-2 SR2-F2): the Scenario now defines the functionality under test; everything outside it, other core functionality included, is faked.
 
 ### D-prevent-overengineering.19 · The user sets the scope
 - **Choice**: the agent proposes a scope (Small, Medium, Large, Complex) with one line of reasoning tied to the purpose and the domain model, as the last question before the shared-understanding check, and the user confirms or corrects it. The grill's order is: the Redundant Feature question when one exists, then the purpose, then the domain and other questions, then the scope. After the user confirms or corrects the scope, the agent never changes it on its own, up or down; every change is put to the user as a question.
@@ -292,10 +308,11 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F5): the scope is proposed at the end of the grill instead of at its start, after the Redundant Feature question, the purpose and the domain questions.
 
 ### D-prevent-overengineering.20 · Coupling is stated for the core, in words
-- **Choice**: Design states, for each connector that touches the core, the kinds of coupling it creates (operational, development, semantic, functional) and the direction of dependency: the periphery depends on the core, never the reverse. An abstraction (a `Protocol`, an interface) is added only where the core would otherwise depend on an outside system or on volatile periphery; nowhere else. The Simplicity dimension raises Findings for incidental coupling (parts that must change together for no good reason) and for abstractions that decouple parts that never change separately. No coupling metric is computed.
-- **Reason**: over-decoupling is overengineering and ignoring coupling lets the core depend on volatile periphery; stating coupling where it matters, as the user's reference recommends, handles both without a script to maintain.
-- **Trade-off**: coupling problems a reader of the design does not notice go unmeasured; there is no fitness function to catch drift.
+- **Choice**: Design states, for each connector that touches the core, the kinds of coupling it creates (operational, development, semantic, functional) and the direction of dependency: the periphery depends on the core, never the reverse. An abstraction is added in exactly two cases: where the core would otherwise depend on an outside system or on volatile periphery, and where a Scenario's test must fake a dependency (D-prevent-overengineering.18). In both cases it is a small structural `Protocol` that lists only the methods the caller uses, satisfied by the real class and the fake without inheritance. Nowhere else. The Simplicity dimension raises Findings for incidental coupling (parts that must change together for no good reason) and for abstractions that decouple parts that never change separately and that no test fakes. No coupling metric is computed.
+- **Reason**: over-decoupling is overengineering and ignoring coupling lets the core depend on volatile periphery; with static typing (D-prevent-overengineering.13), a fake can satisfy a typed parameter only through such a `Protocol`, so a test that must fake a dependency is a real need for one.
+- **Trade-off**: coupling problems a reader of the design does not notice go unmeasured, and each faked dependency costs a few lines of `Protocol`.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-2 SR2-F2): abstractions are also allowed, as structural `Protocol`s, for a dependency a Scenario's test must fake.
 
 ### D-prevent-overengineering.21 · This change is Medium scope
 - **Choice**: the `prevent-overengineering` feature is planned at Medium scope: a clear feature of prompt edits across `skills/spec-driven/`, `skills/grilling/`, `skills/tdd/` and `agents/`, with a `design.md`.
@@ -318,11 +335,12 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F2): the "named future feature" default was dropped; the existing Binds test stands.
 
 ### D-prevent-overengineering.24 · The purpose and the core live in the Problem Statement
-- **Choice**: the spec's Problem Statement states the purpose settled by the grill (D-prevent-overengineering.8) and names the core domain in the glossary's terms (D-prevent-overengineering.15). Design maps that core to modules.
-- **Reason**: the spec already has the section; no new section is needed, and every spec, Small included, then has a core that the checks can use.
-- **Trade-off**: none beyond a sharper Problem Statement, because the section exists already.
+- **Choice**: the spec's Problem Statement states the purpose settled by the grill (D-prevent-overengineering.8) and names the core, the part of the feature that answers the purpose, in the glossary's terms (D-prevent-overengineering.15). Design maps that core to modules.
+- **Reason**: the spec already has the section, and every spec, Small included, then has a core that Design and the checks can use.
+- **Trade-off**: every spec, Small ones included, must name a core, and the grill may spend a question settling it.
 - **Binds**: project · **Decided by**: agent
-- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F6): the Problem Statement also names the core domain.
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F6): the Problem Statement also names the core.
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-2 SR2-F4): the core is the part of the feature that answers its purpose, and the trade-off now states its cost.
 
 ### D-prevent-overengineering.25 · Optional spec sections only with content
 - **Choice**: the sections `validate_spec.py` requires stay in the spec template; Goals, Success Criteria, Edge Cases and References appear only when they have content.
@@ -330,11 +348,12 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Trade-off**: a reader cannot tell a deliberately omitted section from a forgotten one.
 - **Binds**: project · **Decided by**: agent
 
-### D-prevent-overengineering.26 · The closure gate stays as it is
-- **Choice**: the Requirement Closure Gate in `specify.md` is unchanged, still tiered by scope.
-- **Reason**: it only clarifies existing criteria and logs assumptions; it never adds requirements, so it was not a source of overengineering.
-- **Trade-off**: Large and Complex specs still pay for the full gate.
+### D-prevent-overengineering.26 · The closure gate stays, with a narrower ambiguity rule
+- **Choice**: the Requirement Closure Gate in `specify.md` stays tiered by scope. Its first check asks the user about an ambiguous criterion only when the ambiguity bears on the purpose; otherwise the agent picks the reading and logs it as an assumption.
+- **Reason**: the gate only clarifies existing criteria and logs assumptions, so it was not a source of overengineering, but asking about every ambiguity contradicted the grill's filter (D-prevent-overengineering.6).
+- **Trade-off**: Large and Complex specs still pay for the full gate, and an ambiguity judged minor is settled by the agent.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-2 SR2-F3): records the narrowed ambiguity rule that spec-review-1 SR1-F3 introduced (SPC-07).
 
 ### D-prevent-overengineering.27 · Type-adding smells are judged only in the core
 - **Choice**: the Smell Baseline's Data Clumps and Primitive Obsession, whose fixes add a type, are judged only in the core named by the spec (D-prevent-overengineering.15, .24). In the periphery they are not raised, and when no spec names a core (a `--no-spec` Change Review) they are not raised at all.
@@ -378,10 +397,11 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Binds**: project · **Decided by**: user
 
 ### D-prevent-overengineering.33 · Planning is domain-driven
-- **Choice**: strategic domain-driven design drives the grill and the plan. The grill reads `CONTEXT.md` (and `CONTEXT-MAP.md`) before the first question and states the purpose in the glossary's terms. Its questions model the domain: which concepts the feature involves, what each means, how they relate, which invariants hold and how they change over time. Each term is written to the glossary as soon as it is settled. The core (D-prevent-overengineering.15) is the core domain, and the periphery is the supporting and generic subdomains. Every criterion, Scenario, module name and test name uses the glossary's terms. Tactical patterns (Aggregates, Value Objects, Repositories, Domain Events, Factories) appear only when a stated need calls for them (D-prevent-overengineering.2), never by default.
+- **Choice**: strategic domain-driven design drives the grill and the plan. The grill reads `CONTEXT.md` (and `CONTEXT-MAP.md`) before the first question and states the purpose in the glossary's terms. Its questions model the domain: which concepts the feature involves, what each means, how they relate, which invariants hold and how they change over time. Each term is written to the glossary as soon as it is settled. The core (D-prevent-overengineering.15) is the part of the feature that answers its purpose, named in the glossary's terms; when the feature touches the business's core domain, the core usually lies there. Every criterion, Scenario, module name and test name uses the glossary's terms. Tactical patterns (Aggregates, Value Objects, Repositories, Domain Events, Factories) appear only when a stated need calls for them (D-prevent-overengineering.2), never by default.
 - **Reason**: the user finds that agents forget the domain-modeling rules and the glossary during grills; making the domain model the subject of the grill, rather than a side duty, ties the whole plan to it.
 - **Trade-off**: every grill spends its first turns on the domain model, even when the user mainly wants to talk about behaviour.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-2 SR2-F4): the core is the part of the feature that answers its purpose, not the business's core domain as such.
 
 ### D-prevent-overengineering.34 · Failure-mode checks consult the Grilling Records
 - **Choice**: the failure-mode rules in `specify.md`, `standards.md`, both reviewer agents and `finding-format.md` stay, and each first reads the feature's Grilling Records. A risk the grill decided to accept is not raised. A risk the grill decided to handle must have a Scenario that covers it, and a missing one is a Major Finding. A risk that applies to the feature and that no record addresses is flagged as a question for the user to grill (a Thought Partnership Finding naming the concrete case), never as a Scenario to add. The spec template's failure placeholder is used only for a risk the grill decided to handle.
@@ -401,6 +421,12 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Trade-off**: a pattern that would have simplified the spec itself is noticed only in Design.
 - **Binds**: project · **Decided by**: user
 
+### D-prevent-overengineering.37 · grilling decides what to ask, domain-modeling what is written
+- **Choice**: `skills/grilling/SKILL.md` decides what the grill asks, including the domain questions of D-prevent-overengineering.33. `skills/domain-modeling/SKILL.md` decides what is written and how: the glossary, the Grilling Record, and writing each term as soon as it is settled; `grilling` points to it and does not restate those duties. `domain-modeling`'s "Discuss concrete scenarios" habit is bounded by the same filter: a concrete scenario tests a concept's boundary only when that boundary bears on the purpose or a hard-to-reverse decision, and any other boundary is settled with the simplest rule as a one-line default.
+- **Reason**: `domain-modeling` is loaded beside `grilling`, not through it, so its own scenario rule escaped the filter, and the glossary duty was about to be duplicated (spec-review-2 SR2-F1).
+- **Trade-off**: a concept boundary that seems minor but later matters surfaces only as a one-line default the user must notice.
+- **Binds**: project · **Decided by**: user
+
 ## Consequences
 
 - Every grill is domain-driven: it reads `CONTEXT.md` first, states the purpose in the glossary's terms, models the domain, and writes each settled term to the glossary at once. `specify.md` runs `grilling` as its core and adds only spec-specific steps; patterns, libraries and code structure wait for Design (spec-review-1).
@@ -413,12 +439,12 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - Both reviewers judge a ninth dimension, Simplicity, which can remove, merge or simplify; every additive Finding must cite a need or a concrete case.
 - `skills/spec-driven/SKILL.md` gains a Critical Rule stating the need test, and its scope table loses the sweep column.
 - Off-limits from now on: recommending an option because it is more rigorous; adding a requirement, type, guard or Scenario without a named need; test-only parameters; core-level structure in the periphery; changing a confirmed scope without asking.
-- Unchanged: Tasks and Tickets, Execute, the Verifier, the lessons layer and the closure gate.
+- Unchanged: Tasks and Tickets, the Execute flow, the Verifier and the lessons layer. The closure gate keeps its structure but asks about an ambiguity only when it bears on the purpose, and Execute's test rules in `implement.md` follow D-prevent-overengineering.18 and .35.
 - Deferred: voiding Execution Approval when the plan is edited after approval; fitness functions and coupling metrics; a prototype mode.
 
 ## Related
 
 - Spec: `.specs/features/prevent-overengineering/spec.md`
-- Reviews: `.specs/features/prevent-overengineering/spec-review-1.md` (SR1; changed D-prevent-overengineering.15, .18, .19, .22, .23, .24, .27 and added .32 to .36)
+- Reviews: `.specs/features/prevent-overengineering/spec-review-1.md` (SR1; changed D-prevent-overengineering.15, .18, .19, .22, .23, .24, .27 and added .32 to .36), `.specs/features/prevent-overengineering/spec-review-2.md` (SR2; changed .15, .17, .18, .20, .24, .26, .33 and added .37)
 - Glossary terms added or changed in `CONTEXT.md`: Need (changed by SR1-F7), Core, Periphery
 - Other records and legacy decision sources this one builds on or changes: `.specs/decisions/grill-in-spec-driven.md`: D-grill-in-spec-driven.29 (the sweep closes the grill) and the sweep clause of D-grill-in-spec-driven.14 were rewritten in place by spec-review-1 SR1-F1; its other Decisions stand, including the Binds test D-grill-in-spec-driven.10; `docs/adr/0001-only-execution-approval-authorizes-building.md` (unchanged); `docs/adr/0002-scenarios-not-tests-are-the-contract.md` (D-prevent-overengineering.18 builds on it)
