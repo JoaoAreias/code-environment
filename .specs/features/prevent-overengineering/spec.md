@@ -640,11 +640,11 @@ none
 | TST-03 | P1: Tests check behaviour through real code | Execute | Implementing |
 | TST-04 | P1: Tests check behaviour through real code | Execute | Implementing |
 | REV-01 | P1: Reviews can shrink a plan | Execute | Implementing |
-| REV-02 | P1: Reviews can shrink a plan | Tasks | In Tasks |
+| REV-02 | P1: Reviews can shrink a plan | Execute | Implementing |
 | REV-03 | P1: Reviews can shrink a plan | Execute | Implementing |
 | REV-04 | P1: Reviews can shrink a plan | Tasks | In Tasks |
-| REV-05 | P1: Reviews can shrink a plan | Tasks | In Tasks |
-| REV-06 | P1: Reviews can shrink a plan | Tasks | In Tasks |
+| REV-05 | P1: Reviews can shrink a plan | Execute | Implementing |
+| REV-06 | P1: Reviews can shrink a plan | Execute | Implementing |
 | REV-07 | P1: Reviews can shrink a plan | Execute | Implementing |
 
 **Coverage:** 35 total, 35 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
