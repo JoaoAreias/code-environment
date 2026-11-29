@@ -64,7 +64,7 @@ def test_rejects_expired_card():
 
 ### What a test runs and asserts
 
-Every test proves one piece of core functionality, the behaviour one Scenario names, by running that functionality for real and asserting what it produces. The Scenario draws the line. Everything its behaviour includes runs for real. Everything outside it (repositories, gateways, clients, clocks, other core functionality the Scenario is not about) is replaced by a simple fake typed by a small structural `Protocol`. `<skill-dir>/../tdd/mocking.md` holds the full rule and the `GenerateInvoices` example.
+Every test proves one piece of core functionality, the behaviour one Scenario names, by running that functionality for real and asserting what it produces. The Scenario draws the line. Everything its behaviour includes runs for real. Everything outside it is replaced by a simple fake. Collaborators (repositories, gateways, HTTP clients, other core functionality the Scenario is not about) are passed in and faked through a small structural `Protocol`. Runtime facilities (the clock, sleeping, randomness, environment variables) are read directly in the code and mocked with the test framework; they are never parameters. `<skill-dir>/../tdd/mocking.md` holds the full rule and the `GenerateInvoices` example.
 
 - A test asserts what a fake received only when the behaviour is a message sent outside the system, such as a charge sent to the payment gateway or an email sent.
 - No test only asserts a configuration value, and no test exists only to call a mock.

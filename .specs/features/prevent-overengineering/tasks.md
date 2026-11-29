@@ -602,8 +602,8 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] The file states the split of FIX-04.S1
-- [ ] Gate check passes: build gate
+- [x] The file states the split of FIX-04.S1
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: FIX-04.S1
