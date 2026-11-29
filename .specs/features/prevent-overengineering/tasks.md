@@ -75,6 +75,12 @@ No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is
 **Blocked by**: K2, K3, K4
 **Tasks**: T12, T13, T14
 
+### K6: Fix Verifier round 1
+**Delivers**: every skill and agent file that states a test rule, the time rule or the meaning of "scope" agrees with the new rules, and the leftover old wording is gone.
+**Covers**: FIX-01, FIX-02, FIX-03, FIX-04, FIX-05, FIX-06, FIX-07, FIX-08 · FIX-01.S1, FIX-02.S1, FIX-03.S1, FIX-04.S1, FIX-05.S1, FIX-06.S1, FIX-07.S1, FIX-08.S1
+**Blocked by**: K1, K2, K4, K5
+**Tasks**: T15, T16, T17, T18, T19, T20, T21, T22, T23
+
 ---
 
 ## Execution Plan
@@ -109,6 +115,12 @@ T8 → T9 → T10 → T11
 
 ```
 T12 → T13 → T14
+```
+
+### Phase 6: K6 Fix Verifier round 1
+
+```
+T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 ```
 
 ---
@@ -472,16 +484,247 @@ T12 → T13 → T14
 
 ---
 
+### Phase 6: K6 Fix Verifier round 1
+
+#### T15: Align the tdd skill's anti-patterns with the test rule
+
+**What**: Rewrite the Implementation-coupled anti-pattern so it no longer bans mocking internal collaborators on its own: a test fakes what lies outside the Scenario's behaviour and never the behaviour itself, pointing to `mocking.md`.
+**Where**: `skills/tdd/SKILL.md`
+**Depends on**: None
+**Reuses**: the Anti-patterns list
+**Requirement**: FIX-01
+**Fixes**: Verifier round 1 gap (validation.md ranked gaps and batch reports): tdd/SKILL.md:55
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-01.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-01.S1
+**Gate**: build
+**Commit**: `fix(tdd): let the anti-patterns follow the Scenario's line`
+
+---
+#### T16: Align tests.md with the test rule
+
+**What**: Rewrite the good and bad examples and the red flags: a good test runs real core code with a fake for a dependency outside the Scenario; bad tests fake the behaviour they should prove or only check a mock call; asserting a charge sent to a payment service is allowed as an outbound message.
+**Where**: `skills/tdd/tests.md`
+**Depends on**: T15
+**Reuses**: the existing examples and red-flag list
+**Requirement**: FIX-02
+**Fixes**: Verifier round 1 gap (validation.md ranked gaps and batch reports): tdd/tests.md:5,32-42
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-02.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-02.S1
+**Gate**: build
+**Commit**: `fix(tdd): rewrite the test examples around the Scenario's line`
+
+---
+#### T17: Align the Change Reviewer's removed-test check and dimension list
+
+**What**: Let a deleted test have been unclaimed or have broken the test rule, each with a `Removed test:` Claim, and move the check against active Decisions under Practical Judgment.
+**Where**: `agents/change-reviewer.md`
+**Depends on**: T16
+**Reuses**: the Verification and Practical Judgment checks
+**Requirement**: FIX-03
+**Fixes**: Verifier round 1 gap (validation.md ranked gaps and batch reports): change-reviewer.md:56 and the Decisions bullet
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-03.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-03.S1
+**Gate**: build
+**Commit**: `fix(agents): accept rule-breaking test removals in the Change Reviewer`
+
+---
+#### T18: Make time a faked dependency in mocking.md
+
+**What**: Replace the advice to patch time with a `Clock` `Protocol` the code receives and the test fakes, and narrow the parameter ban to test hooks such as `sleep=asyncio.sleep` and `transport=None`, with a required `clock: Clock` named as a dependency.
+**Where**: `skills/tdd/mocking.md`
+**Depends on**: T17
+**Reuses**: the existing parameter-ban and Protocol sections
+**Requirement**: FIX-04
+**Fixes**: Verifier round 1 gap (validation.md ranked gaps and batch reports): mocking.md:25,37
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-04.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-04.S1
+**Gate**: build
+**Commit**: `fix(tdd): take time as a Clock dependency instead of patching it`
+
+---
+#### T19: State the time rule in standards.md
+
+**What**: Say in section 3 that time comes from a `Clock` `Protocol` the code receives and the test fakes.
+**Where**: `skills/spec-driven/references/standards.md`
+**Depends on**: T18
+**Reuses**: section 3, "What a test runs and asserts"
+**Requirement**: FIX-04
+**Fixes**: Verifier round 1 gap (validation.md ranked gaps and batch reports): standards.md:67
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The file states the time rule of FIX-04.S1
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-04.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): state the time rule in the test standards`
+
+---
+#### T20: State the time rule and the new removal label in implement.md
+
+**What**: Say in test rule 4 that time comes from a `Clock` `Protocol` the code receives and the test fakes, and relabel the example `Removed test:` line for a mock-call test as breaking the test rule.
+**Where**: `skills/spec-driven/references/implement.md`
+**Depends on**: T19
+**Reuses**: test rule 4 and the example commit body
+**Requirement**: FIX-04, FIX-08
+**Fixes**: Verifier round 1 gap (validation.md ranked gaps and batch reports): implement.md:88,295
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The file states the time rule of FIX-04.S1
+- [ ] Each Then step of FIX-08.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-04.S1, FIX-08.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): state the time rule and relabel the example removal`
+
+---
+#### T21: Give "scope" one meaning in specify.md and remove leftover wording
+
+**What**: Rename "Keep the scope fixed" to "Keep the feature's boundary fixed" and any other boundary use of "scope", make the record-writing passage point to `domain-modeling` instead of restating its rules, and replace the "[graceful handling]" placeholders with a concrete-outcome placeholder.
+**Where**: `skills/spec-driven/references/specify.md`
+**Depends on**: T20
+**Reuses**: the grill section and the spec templates
+**Requirement**: FIX-05
+**Fixes**: Verifier round 1 gap (validation.md ranked gaps and batch reports): specify.md:96,104,340,405
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-05.S1 holds for the file
+- [ ] `rg -n "graceful handling|Keep the scope fixed" skills/spec-driven/references/specify.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-05.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): give scope one meaning and point record writing to domain-modeling`
+
+---
+#### T22: Describe the new Design in the Auto-Sizing table
+
+**What**: Rewrite the Design cells of the Auto-Sizing table to name the core and the module, component-connector and allocation structures.
+**Where**: `skills/spec-driven/SKILL.md`
+**Depends on**: T21
+**Reuses**: the Auto-Sizing table
+**Requirement**: FIX-06
+**Fixes**: Verifier round 1 gap (validation.md ranked gaps and batch reports): SKILL.md:61-63
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-06.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-06.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): describe the new Design in the Auto-Sizing table`
+
+---
+#### T23: Make the example review report consistent
+
+**What**: Replace the example's citation of a design.md "Components" section with a section the template has, and make the dimension table, the Findings and the example final message give the same count.
+**Where**: `skills/spec-driven/references/finding-format.md`
+**Depends on**: T22
+**Reuses**: the example report
+**Requirement**: FIX-07
+**Fixes**: Verifier round 1 gap (validation.md ranked gaps and batch reports): finding-format.md:34 and the example counts
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-07.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-07.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): make the example review report add up`
+
+---
+
 ## Phase Execution Map
 
 ```
-Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5)
+Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6)
 
 Phase 1:  T1 → T2 → T3
 Phase 2:  T4 → T5
 Phase 3:  T6 → T7
 Phase 4:  T8 → T9 → T10 → T11
 Phase 5:  T12 → T13 → T14
+Phase 6:  T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 ```
 
-Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents.
+Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents. Phase 6, the fix Ticket for Verifier round 1, holds 9 tasks in one phase, so it runs as one batch.

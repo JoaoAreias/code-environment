@@ -96,6 +96,8 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-prevent-overengineering.35](../../decisions/prevent-overengineering.md#d-prevent-overengineering35--broken-tests-that-break-the-rules-are-removed) | Rule-breaking broken tests | removed, recorded as a Claim; Scenarios re-proven by real tests | no implementation-coupled coverage kept alive | user | project |
 | [D-prevent-overengineering.36](../../decisions/prevent-overengineering.md#d-prevent-overengineering36--what-to-build-improvements-in-specify-how-to-build-in-design) | Where improvements are raised | what-to-build in Specify; patterns, libraries, structure in Design | how to build waits for the domain | user | project |
 | [D-prevent-overengineering.37](../../decisions/prevent-overengineering.md#d-prevent-overengineering37--grilling-decides-what-to-ask-domain-modeling-what-is-written) | grilling and domain-modeling | `grilling` decides what to ask, `domain-modeling` what is written; its scenario habit follows the filter | its edge-case rule escaped the filter | user | project |
+| [D-prevent-overengineering.38](../../decisions/prevent-overengineering.md#d-prevent-overengineering38--time-is-a-faked-dependency) | Time in tests | a `Clock` `Protocol` the code receives, faked by the test; not patched | consistent with the other test rules | user | project |
+| [D-prevent-overengineering.39](../../decisions/prevent-overengineering.md#d-prevent-overengineering39--scope-means-the-size) | "Scope" | the size only; what a feature includes is its boundary | one meaning per word | agent | project |
 
 none
 
@@ -607,6 +609,117 @@ none
 
 ---
 
+### P1: Every file agrees with the new rules ⭐ MVP
+
+**User Story**: As a developer whose agent loads several skills at once, I want every file that states a rule to say the same thing, so that two sessions never build the same thing two ways.
+
+**Why P1**: the Verifier and the batch workers found files the plan did not list that still state the old rules (Verifier round 1; D-prevent-overengineering.18, .35, .38, .39).
+
+**Acceptance Criteria**:
+
+1. **FIX-01**: The `skills/tdd/SKILL.md` skill SHALL describe an Implementation-Coupled Test without forbidding fakes of what lies outside the Scenario's behaviour, and SHALL point to `mocking.md` for what a test fakes.
+
+   ```gherkin
+   Scenario: FIX-01.S1 tdd agrees on fakes
+     Given the final skills/tdd/SKILL.md
+     When a reader looks at the anti-patterns
+     Then it no longer calls mocking internal collaborators an anti-pattern on its own
+     And it says a test fakes what lies outside the Scenario's behaviour and points to mocking.md
+   ```
+
+   **Proof**: inspect
+
+2. **FIX-02**: The `skills/tdd/tests.md` reference SHALL follow the test rule of `mocking.md`: its red flags SHALL name faking the behaviour under test and asserting a call that is not an outbound message, and its examples SHALL include a good test that fakes a dependency outside the Scenario and a bad test that only checks a mock.
+
+   ```gherkin
+   Scenario: FIX-02.S1 tests.md agrees on fakes
+     Given the final skills/tdd/tests.md
+     When a reader looks at the good and bad tests and the red flags
+     Then "not mocks of internal parts", "Mocking internal collaborators" and the unqualified "Asserting on call counts/order" no longer appear
+     And a good example runs real core code with a fake for a dependency outside the Scenario
+     And the bad examples are a test that fakes the behaviour it should prove and a test that only checks a mock call
+     And no example treats a charge sent to a payment service as a forbidden assertion
+   ```
+
+   **Proof**: inspect
+
+3. **FIX-03**: The `agents/change-reviewer.md` agent SHALL accept a deleted test that was unclaimed or that broke the test rule, each with a `Removed test:` Claim, and SHALL place its check of the Change against active Decisions under Practical Judgment.
+
+   ```gherkin
+   Scenario: FIX-03.S1 change reviewer agrees on removed tests
+     Given the final agents/change-reviewer.md
+     When a reader looks at the Deleted tests check and the list of dimensions
+     Then a deleted test may have been unclaimed or have broken the test rule, and needs a "Removed test:" Claim either way
+     And the check against active Decisions sits under Practical Judgment, so the checks list nine dimensions
+   ```
+
+   **Proof**: inspect
+
+4. **FIX-04**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each say that time comes from a small `Clock` `Protocol` the code receives as a typed dependency and the test fakes, and `mocking.md` SHALL forbid only parameters whose sole purpose is to let a test swap something.
+
+   ```gherkin
+   Scenario: FIX-04.S1 time is a faked dependency
+     Given the final mocking.md, standards.md and implement.md
+     When a reader looks for how a test controls time
+     Then all three say time comes from a Clock Protocol the code receives and the test fakes
+     And mocking.md no longer tells the reader to patch time with the test framework
+     And mocking.md's ban names test hooks such as sleep=asyncio.sleep and transport=None, not a required typed dependency such as clock: Clock
+   ```
+
+   **Proof**: inspect
+
+5. **FIX-05**: The `specify.md` reference SHALL use "scope" only for the Small, Medium, Large or Complex size, SHALL call what a feature includes its boundary, SHALL point to `domain-modeling` for writing the Grilling Record instead of restating its rules, and SHALL contain no "[graceful handling]" placeholder.
+
+   ```gherkin
+   Scenario: FIX-05.S1 specify.md wording
+     Given the final skills/spec-driven/references/specify.md
+     When a reader looks for "scope", the record-writing passage and the template placeholders
+     Then "Keep the scope fixed" reads "Keep the feature's boundary fixed" and no other sentence uses "scope" for the boundary
+     And the record-writing passage points to domain-modeling instead of restating its rules
+     And "[graceful handling]" no longer appears
+   ```
+
+   **Proof**: inspect
+
+6. **FIX-06**: The Auto-Sizing table in `skills/spec-driven/SKILL.md` SHALL describe Design by the core and the three structures, not by components.
+
+   ```gherkin
+   Scenario: FIX-06.S1 Auto-Sizing names the new design
+     Given the final skills/spec-driven/SKILL.md
+     When a reader looks at the Design column of the Auto-Sizing table
+     Then it names the core and the module, component-connector and allocation structures
+     And it no longer says "components, reuse table" or "architecture + components"
+   ```
+
+   **Proof**: inspect
+
+7. **FIX-07**: The example report in `finding-format.md` SHALL cite only design sections the template has, and its dimension table, Findings and final message SHALL give the same number of Findings.
+
+   ```gherkin
+   Scenario: FIX-07.S1 the example report adds up
+     Given the final skills/spec-driven/references/finding-format.md
+     When a reader checks the example report
+     Then it cites no design.md "Components" section
+     And the dimension table, the Findings and the example final message give the same count
+   ```
+
+   **Proof**: inspect
+
+8. **FIX-08**: The example commit body in `implement.md` SHALL label a removed mock-call test as breaking the test rule, not as unclaimed.
+
+   ```gherkin
+   Scenario: FIX-08.S1 example removal uses the new label
+     Given the final skills/spec-driven/references/implement.md
+     When a reader looks at the example commit body lines
+     Then the "Removed test:" example for a test that asserted a call says it breaks the test rule
+   ```
+
+   **Proof**: inspect
+
+**Independent Test**: grep every skill and agent file for test-double rules and the word "scope", and find each one in agreement with `mocking.md` and D-prevent-overengineering.39.
+
+---
+
 ## Requirement Traceability
 
 | Requirement ID | Story | Phase | Status |
@@ -646,5 +759,13 @@ none
 | REV-05 | P1: Reviews can shrink a plan | Execute | Verified |
 | REV-06 | P1: Reviews can shrink a plan | Execute | Verified |
 | REV-07 | P1: Reviews can shrink a plan | Execute | Verified |
+| FIX-01 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-02 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-03 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-04 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-05 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-06 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-07 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-08 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 
-**Coverage:** 35 total, 35 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
+**Coverage:** 43 total, 43 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.

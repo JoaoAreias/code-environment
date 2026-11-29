@@ -183,6 +183,11 @@ Each question was asked alone, with a recommendation, and answered before the ne
 
 - **SR2-F4** ("core" means the glossary's per-feature part or DDD's core domain). Options: (a) the part of this feature that answers its purpose, named in the domain's terms, usually in the core domain when the feature touches it, so every feature has a core; (b) the business's core domain, so a feature in a supporting or generic area has no core. Recommended (a), with the CSV-export example. **Answer**: (a). → D-prevent-overengineering.15, .24, .33 rewritten
 
+### Verifier round 1 follow-up (2026-11-29)
+- The Verifier passed all 35 Scenarios but listed inconsistencies, and the batch workers had reported more. The user asked why they were not flagged and said they must be fixed. The agent explained that the plan applied the SR2 test rule only to the files it already listed and never searched every file that states a test rule, and that it held the workers' reports back until the end. It then searched every skill and agent file for test-double rules, read each hit, and listed the fixes: `tdd/SKILL.md` and `tdd/tests.md` still ban mocking internal collaborators and asserting calls; `change-reviewer.md` says a deleted test must have been unclaimed; clocks are faked through a `Protocol` in `standards.md` and `implement.md` but patched in `mocking.md`; "scope" has two meanings in `specify.md`; and leftover wording in `SKILL.md`, `finding-format.md`, `implement.md` and `specify.md`.
+- **How a test controls time**. Options: (a) time is an outside dependency: code receives a small `Clock` `Protocol` and the test passes a fake clock; (b) time is patched with the test framework, and clocks leave the list of faked dependencies. Recommended (a), the same rule as `ContractRepository` and `MakePayment`. The user asked what this meant and why it mattered; the agent showed the "contracts active today" example and the two contradicting lines. **Answer**: the user would not care to patch this kind of thing, but it has to be consistent with the rest of the rules. → D-prevent-overengineering.38 (option (a), the consistent one)
+- The agent decided the "scope" naming itself, as a menial detail settled for consistency, and told the user: "scope" keeps meaning the Small, Medium, Large or Complex size, and the feature's boundary is called its boundary. → D-prevent-overengineering.39
+
 ## Decisions
 
 ### D-prevent-overengineering.1 · Simplicity by default, with a need test instead of a mode
@@ -427,6 +432,18 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Trade-off**: a concept boundary that seems minor but later matters surfaces only as a one-line default the user must notice.
 - **Binds**: project · **Decided by**: user
 
+### D-prevent-overengineering.38 · Time is a faked dependency
+- **Choice**: code that needs the current time, or needs to wait, receives a small `Clock` `Protocol` as a typed dependency, and the test passes a fake clock, the same way it fakes `ContractRepository`. Time is not patched with the test framework. A required typed dependency such as `clock: Clock` is not a test hook; the ban in `mocking.md` covers only parameters whose sole purpose is to let a test swap something, such as `sleep=asyncio.sleep` or `transport=None`.
+- **Reason**: the user wants it consistent with the rest of the test rules (D-prevent-overengineering.17, .18, .20), and `standards.md` and `implement.md` already list clocks among the faked dependencies while `mocking.md` said to patch time.
+- **Trade-off**: date-dependent code carries one more parameter, even where patching would have been shorter.
+- **Binds**: project · **Decided by**: user
+
+### D-prevent-overengineering.39 · "Scope" means the size
+- **Choice**: in the skills, "scope" means only the Small, Medium, Large or Complex size of a feature. What a feature includes and excludes is its boundary; `specify.md`'s "Keep the scope fixed" becomes "Keep the feature's boundary fixed".
+- **Reason**: `specify.md` used "scope" for both, and the size meaning is the one `SKILL.md`, the spec header and every template already use.
+- **Trade-off**: "Out of Scope", the spec section, keeps its established name although it lists what is outside the boundary.
+- **Binds**: project · **Decided by**: agent
+
 ## Consequences
 
 - Every grill is domain-driven: it reads `CONTEXT.md` first, states the purpose in the glossary's terms, models the domain, and writes each settled term to the glossary at once. `specify.md` runs `grilling` as its core and adds only spec-specific steps; patterns, libraries and code structure wait for Design (spec-review-1).
@@ -446,6 +463,6 @@ Each question was asked alone, with a recommendation, and answered before the ne
 ## Related
 
 - Spec: `.specs/features/prevent-overengineering/spec.md`
-- Reviews: `.specs/features/prevent-overengineering/spec-review-1.md` (SR1; changed D-prevent-overengineering.15, .18, .19, .22, .23, .24, .27 and added .32 to .36), `.specs/features/prevent-overengineering/spec-review-2.md` (SR2; changed .15, .17, .18, .20, .24, .26, .33 and added .37)
+- Reviews: `.specs/features/prevent-overengineering/spec-review-1.md` (SR1; changed D-prevent-overengineering.15, .18, .19, .22, .23, .24, .27 and added .32 to .36), `.specs/features/prevent-overengineering/spec-review-2.md` (SR2; changed .15, .17, .18, .20, .24, .26, .33 and added .37), `.specs/features/prevent-overengineering/validation.md` (Verifier round 1 gaps; added .38 and .39)
 - Glossary terms added or changed in `CONTEXT.md`: Need (changed by SR1-F7), Core, Periphery
 - Other records and legacy decision sources this one builds on or changes: `.specs/decisions/grill-in-spec-driven.md`: D-grill-in-spec-driven.29 (the sweep closes the grill) and the sweep clause of D-grill-in-spec-driven.14 were rewritten in place by spec-review-1 SR1-F1; its other Decisions stand, including the Binds test D-grill-in-spec-driven.10; `docs/adr/0001-only-execution-approval-authorizes-building.md` (unchanged); `docs/adr/0002-scenarios-not-tests-are-the-contract.md` (D-prevent-overengineering.18 builds on it)

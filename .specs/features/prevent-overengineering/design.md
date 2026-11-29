@@ -142,3 +142,20 @@ Each component is one existing file. Only the public side is listed: what the fi
 | Specify runs grilling as its core | [D-prevent-overengineering.32](../../decisions/prevent-overengineering.md#d-prevent-overengineering32--specify-runs-grilling-as-its-core) |
 | Planning is domain-driven | [D-prevent-overengineering.33](../../decisions/prevent-overengineering.md#d-prevent-overengineering33--planning-is-domain-driven) |
 | grilling decides what to ask, domain-modeling what is written | [D-prevent-overengineering.37](../../decisions/prevent-overengineering.md#d-prevent-overengineering37--grilling-decides-what-to-ask-domain-modeling-what-is-written) |
+
+---
+
+## Verifier round 1 fixes (Ticket K6)
+
+The Verifier passed every Scenario but listed files the plan never named that still state the old rules. Each fix is one existing file; no component is new.
+
+| File | Says when done | Criteria |
+| --- | --- | --- |
+| `skills/tdd/SKILL.md` | the Implementation-coupled anti-pattern no longer bans fakes on its own; a test fakes what lies outside the Scenario's behaviour, pointing to `mocking.md` | FIX-01 |
+| `skills/tdd/tests.md` | good and bad examples and red flags follow the Scenario's line; a charge sent to a payment service may be asserted | FIX-02 |
+| `agents/change-reviewer.md` | a deleted test may be unclaimed or rule-breaking, with a `Removed test:` Claim; the Decisions check sits under Practical Judgment | FIX-03 |
+| `skills/tdd/mocking.md`, `standards.md`, `implement.md` | time comes from a `Clock` `Protocol` the code receives and the test fakes (D-prevent-overengineering.38); the parameter ban covers test hooks only | FIX-04 |
+| `skills/spec-driven/references/specify.md` | "scope" means the size, the feature's boundary is its boundary (D-prevent-overengineering.39); record writing points to `domain-modeling`; no "[graceful handling]" | FIX-05 |
+| `skills/spec-driven/SKILL.md` | the Auto-Sizing Design cells name the core and the three structures | FIX-06 |
+| `skills/spec-driven/references/finding-format.md` | the example report cites real template sections and its counts agree | FIX-07 |
+| `skills/spec-driven/references/implement.md` | the example `Removed test:` line labels a mock-call test as breaking the test rule | FIX-08 |
