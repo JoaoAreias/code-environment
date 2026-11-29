@@ -1,6 +1,6 @@
 ---
 name: grill-with-docs
-description: A relentless interview to sharpen a plan, decision or design that is not a feature. It writes a Grilling Record under .specs/decisions/ and keeps the glossary (CONTEXT.md) current as we go. To plan or build a feature, use spec-driven instead.
+description: An interview, run by the grilling rules, to sharpen a plan, decision or design that is not a feature. It writes a Grilling Record under .specs/decisions/ and keeps the glossary (CONTEXT.md) current as we go. To plan or build a feature, use spec-driven instead.
 disable-model-invocation: true
 ---
 
@@ -16,7 +16,7 @@ If the user wants a feature planned or built, this is the wrong entry point. spe
 
 Call the Skill tool twice, for "grilling" and "domain-modeling". If the harness cannot load a skill by name, read `../grilling/SKILL.md`, `../domain-modeling/SKILL.md` and `../domain-modeling/GRILLING-RECORD-FORMAT.md` from this skill's directory.
 
-- `grilling` gives the rules of the interview: one question per turn, concrete options, one recommendation, and the "you decide" and "decide the rest" escapes.
+- `grilling` gives the rules of the interview: what is asked and in what order, one question per turn, concrete options, one recommendation, and the "you decide" and "decide the rest" escapes.
 - `domain-modeling` gives what is written down and how: the glossary format, the Grilling Record format and the `summary.md` format. Follow it exactly. Before the first question it also has you find the Decisions that already bind the subject, through the read rule in `../spec-driven/references/decisions.md`.
 
 ## What the session writes

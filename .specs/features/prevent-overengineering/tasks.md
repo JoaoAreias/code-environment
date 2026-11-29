@@ -157,8 +157,8 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] The description no longer says "relentless"
-- [ ] Gate check passes: build gate
+- [x] The description no longer says "relentless"
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: GRL-02.S1
