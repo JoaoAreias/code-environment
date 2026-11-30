@@ -22,7 +22,7 @@ Recommendation shape: *"Define a port at the seam, implement an HTTP adapter for
 
 ### 4. True external (Mock)
 
-Third-party services (Stripe, Twilio, etc.) you don't control. The deepened module receives the third-party client as a typed dependency. When the client's library ships its own test double (such as `httpx.MockTransport`), tests pass in the real client configured with that double, and no port or fake class is written. Otherwise the client is faked through a port, a small structural `Protocol`, and tests provide a fake adapter ([mocking.md](../tdd/mocking.md)).
+Third-party services (Stripe, Twilio, etc.) you don't control. A deepened module in the core never takes the third-party client: it reaches the service through a port, a small structural `Protocol` that its tests fake, and the peripheral adapter that implements the port takes the real client ([design.md](../spec-driven/references/design.md) step 5). Only periphery code receives the third-party client as a typed dependency. When the client's library ships its own test double (such as `httpx.MockTransport`), the periphery's tests pass in the real client configured with that double, and no port or fake class is written for it. Otherwise the client is faked through a port, and tests provide a fake adapter ([mocking.md](../tdd/mocking.md)).
 
 ## Seam discipline
 
