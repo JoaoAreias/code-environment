@@ -166,8 +166,10 @@ Older decision logs are legacy decision sources. A `docs/adr/` folder, a
 `## Decisions` section in `.specs/STATE.md` and a feature's `context.md` are
 still read wherever they exist. They are never written again and are not
 migrated. This repo's own [docs/adr/](docs/adr/) is one of them; the reasons
-for the current flow are in
-[`.specs/decisions/grill-in-spec-driven.md`](.specs/decisions/grill-in-spec-driven.md).
+for the current flow are in two Grilling Records:
+[`.specs/decisions/grill-in-spec-driven.md`](.specs/decisions/grill-in-spec-driven.md)
+and
+[`.specs/decisions/prevent-overengineering.md`](.specs/decisions/prevent-overengineering.md).
 
 ### Plans from older rules and other flows
 
