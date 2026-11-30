@@ -37,9 +37,9 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 | ---------- | ----------- | ------- |
 | Quick | regression of the scripts | `python3 -m unittest discover -s tests -v` |
 | Full | not used: this feature has no integration or e2e layer | `python3 -m unittest discover -s tests -v` |
-| Build | every task (all but T86 are prose) | `bash -n install.sh && node --check render-adapters.js && python3 -m py_compile skills/spec-driven/scripts/*.py && python3 -m unittest discover -s tests -v && python3 skills/spec-driven/scripts/validate_spec.py prevent-overengineering --root . && python3 skills/spec-driven/scripts/validate_tasks.py prevent-overengineering --root .` |
+| Build | every task (all but T86 and T90 are prose) | `bash -n install.sh && node --check render-adapters.js && python3 -m py_compile skills/spec-driven/scripts/*.py && python3 -m unittest discover -s tests -v && python3 skills/spec-driven/scripts/validate_spec.py prevent-overengineering --root . && python3 skills/spec-driven/scripts/validate_tasks.py prevent-overengineering --root .` |
 
-No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is `inspect` and is proven by the Verifier.
+Only T86 passes Scenario IDs to `validate_scenarios.py --only`: FIX-31.S1 is the one `test` Scenario. Every other Scenario is `inspect` and is proven by the Verifier.
 
 ---
 
@@ -135,6 +135,12 @@ No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is
 **Blocked by**: K14
 **Tasks**: T85, T86, T87, T88
 
+### K16: Fix Verifier round 7
+**Delivers**: step 5 and the Task template of `tasks.md`, and the `validate_tasks.py` docstring, check a Task's tests against its Scenarios, not the coverage matrix or the code layer.
+**Covers**: FIX-33, FIX-34 · FIX-33.S1, FIX-34.S1
+**Blocked by**: K15
+**Tasks**: T89, T90
+
 ---
 
 ## Execution Plan
@@ -229,6 +235,12 @@ T81 → T82 → T83 → T84
 
 ```
 T85 → T86 → T87 → T88
+```
+
+### Phase 16: K16 Fix Verifier round 7
+
+```
+T89 → T90
 ```
 
 ---
@@ -2441,6 +2453,7 @@ T85 → T86 → T87 → T88
 
 - [x] A test in `tests/test_validate_tasks.py` proves FIX-31.S1, seen failing before the script changes
 - [x] The script's warning for `Tests: none` names the Scenarios, not the code layer
+- [x] `validate_scenarios.py prevent-overengineering --only FIX-31.S1 --since HEAD` passes
 - [x] Gate check passes: build gate
 
 **Tests**: unit
@@ -2502,10 +2515,64 @@ T85 → T86 → T87 → T88
 
 ---
 
+### Phase 16: K16 Fix Verifier round 7
+
+#### T89: Check a Task's tests against its Scenarios in step 5 of tasks.md
+
+**What**: Make every Then step of FIX-33.S1 true for this file.
+**Where**: `skills/spec-driven/references/tasks.md`
+**Depends on**: T88
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-33
+**Fixes**: Verifier round 7 gap 1: tasks.md:168,174; the agent's search: tasks.md:303
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-33.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-33.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): check a Task's tests against its Scenarios`
+
+---
+
+#### T90: Describe the Tests: none warning by Scenarios in the validate_tasks.py docstring
+
+**What**: Make every Then step of FIX-34.S1 true for this file.
+**Where**: `skills/spec-driven/scripts/validate_tasks.py`
+**Depends on**: T89
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-34
+**Fixes**: Verifier round 7 gap 1: validate_tasks.py:24
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-34.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-34.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): match the validate_tasks docstring to its warning`
+
+---
+
 ## Phase Execution Map
 
 ```
-Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7) → Phase 8 (K8) → Phase 9 (K9) → Phase 10 (K10) → Phase 11 (K11) → Phase 12 (K12) → Phase 13 (K13) → Phase 14 (K14) → Phase 15 (K15)
+Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7) → Phase 8 (K8) → Phase 9 (K9) → Phase 10 (K10) → Phase 11 (K11) → Phase 12 (K12) → Phase 13 (K13) → Phase 14 (K14) → Phase 15 (K15) → Phase 16 (K16)
 
 Phase 1:  T1 → T2 → T3
 Phase 2:  T4 → T5
@@ -2522,6 +2589,7 @@ Phase 12:  T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 �
 Phase 13:  T75 → T76 → T77 → T78 → T79 → T80
 Phase 14:  T81 → T82 → T83 → T84
 Phase 15:  T85 → T86 → T87 → T88
+Phase 16:  T89 → T90
 ```
 
 Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents. Phase 6, the fix Ticket for Verifier round 1, holds 10 tasks in one phase, so it runs as one batch.

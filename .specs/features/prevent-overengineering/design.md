@@ -8,7 +8,7 @@
 
 ## Architecture Overview
 
-The change is prose edits to existing skill and agent files, with no script. Each rule has one home and the other files point to it. The approach was plainly right (inline edits, D-prevent-overengineering.29), so no approach question was asked.
+The change is prose edits to existing skill and agent files, plus one warning message and its docstring in `validate_tasks.py` (K15, K16). Each rule has one home and the other files point to it. The approach was plainly right (inline edits, D-prevent-overengineering.29), so no approach question was asked.
 
 The core is `skills/grilling/SKILL.md`: the one interview that Specify, Design, `/grill-with-docs` and the architecture review all run (D-prevent-overengineering.32). It is domain-driven (D-prevent-overengineering.33). `specify.md` adds only spec-specific steps on top of it. `domain-modeling` is loaded beside it and owns what is written (the glossary and the Grilling Record); `grilling` owns what is asked (D-prevent-overengineering.37).
 
@@ -118,7 +118,7 @@ Each component is one existing file. Only the public side is listed: what the fi
 
 - Source of truth is this repository. The installed copies under `~/.claude/skills/`, `~/.claude/agents/` and the opencode config are produced by `./install.sh`, which also runs `render-adapters.js` for the agents (legacy ADR 0003).
 - Execute edits the repository only and does not run `install.sh` or `render-adapters.js` (D-prevent-overengineering.31). Until the user runs the installer, sessions keep using the old installed skill.
-- Tests: no Scenario is provable by a test; the Verifier checks every Scenario by inspection. The existing `unittest` suite runs as a regression gate.
+- Tests: every Scenario but FIX-31.S1 is checked by the Verifier by inspection. FIX-31.S1, the `validate_tasks.py` warning, is proven by a Scenario test in `tests/test_validate_tasks.py`. The rest of the `unittest` suite runs as a regression gate.
 
 ---
 
@@ -184,9 +184,9 @@ Ownership after the fixes, so no rule has two homes:
 - `design.md` owns the design vocabulary. `codebase-design` adds depth, leverage, locality, seam and adapter on top of it.
 - `tasks.md` owns the Test Coverage Matrix, which lists mechanics only; the Scenarios set the tests.
 
-## Verifier round 3 to 6 fixes (Tickets K12 to K15)
+## Verifier round 3 to 7 fixes (Tickets K12 to K16)
 
-The round 3 to 6 Verifiers passed every Scenario and listed consistency gaps. Each fix is one existing file; no component is new. K15 is the first fix in this feature to change a script: the `validate_tasks.py` warning for `Tests: none` now points to the Task's Scenarios, proven by a Scenario test in `tests/test_validate_tasks.py`. K13 follows the answer recorded in D-prevent-overengineering.38: a core module reaches an outside system through a `Protocol` its tests fake, and the library's test double applies to the periphery code that holds the client. K14 follows the answer recorded in D-prevent-overengineering.18: a test proves the behaviour one Scenario names, which may be periphery code when a Scenario names it.
+The round 3 to 7 Verifiers passed every Scenario and listed consistency gaps. Each fix is one existing file; no component is new. K15 is the first fix in this feature to change a script: the `validate_tasks.py` warning for `Tests: none` now points to the Task's Scenarios, proven by a Scenario test in `tests/test_validate_tasks.py`. K13 follows the answer recorded in D-prevent-overengineering.38: a core module reaches an outside system through a `Protocol` its tests fake, and the library's test double applies to the periphery code that holds the client. K14 follows the answer recorded in D-prevent-overengineering.18: a test proves the behaviour one Scenario names, which may be periphery code when a Scenario names it.
 
 | Ticket | Files | Criteria |
 | --- | --- | --- |
@@ -194,3 +194,4 @@ The round 3 to 6 Verifiers passed every Scenario and listed consistency gaps. Ea
 | K13 Fix Verifier round 4 | `tdd/mocking.md`, `standards.md`, `implement.md`, `DEEPENING.md`, `spec-driven/references/tasks.md`, `CONTEXT.md` | FIX-25 to FIX-27 |
 | K14 Fix Verifier round 5 | `tdd/mocking.md`, `standards.md`, `implement.md`, `memory.md` | TST-03 (rewritten), FIX-28, FIX-29 |
 | K15 Fix Verifier round 6 | `spec-driven/references/tasks.md`, `scripts/validate_tasks.py` with `tests/test_validate_tasks.py`, `sub-agents.md`, `spec-driven/SKILL.md` | FIX-30, FIX-31, FIX-32 |
+| K16 Fix Verifier round 7 | `spec-driven/references/tasks.md`, `scripts/validate_tasks.py` (docstring) | FIX-33, FIX-34 |

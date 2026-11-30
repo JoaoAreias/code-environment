@@ -47,7 +47,7 @@ Otherwise: Smell Baseline only.
 | Voiding Execution Approval when the plan is edited after approval | deferred: a separate change to `review.md` |
 | Fitness functions and coupling metrics (fan-out, instability) | deferred: D-prevent-overengineering.20 states coupling in words |
 | A prototype or complexity mode | deferred: rejected for now by D-prevent-overengineering.1 |
-| Tickets and the Execute flow | unchanged by this feature; `tasks.md` loses its coverage depth targets and its mandatory tools question (AUD-03, AUD-16), `validate.md` its layer coverage rows (AUD-03), `lessons.md` changes one line (AUD-25), and `sub-agents.md`, `SKILL.md`, `implement.md`, `tasks.md` and `memory.md` drop horizontal-layer wording (AUD-24, FIX-19, FIX-26, FIX-29) |
+| Tickets and the Execute flow | unchanged by this feature; `tasks.md` loses its coverage depth targets and its mandatory tools question (AUD-03, AUD-16), `validate.md` its layer coverage rows (AUD-03), `lessons.md` changes one line (AUD-25), and `sub-agents.md`, `SKILL.md`, `implement.md`, `tasks.md` and `memory.md` drop horizontal-layer wording (AUD-24, FIX-19, FIX-26, FIX-29); `tasks.md` and `validate_tasks.py` decide a Task's tests by its Scenarios (FIX-30, FIX-31, FIX-33, FIX-34), and the model tier uses the glossary's Core (FIX-32) |
 | Rewriting review reports written with eight dimensions | old reports stay valid (D-prevent-overengineering.30) |
 | Changes to the mutation-testing tiers in `validate.md` and to the message at `validate_scenarios.py:132` | left as they are (D-prevent-overengineering.48) |
 
@@ -1012,6 +1012,32 @@ none
 
     **Proof**: inspect
 
+33. **FIX-33**: The `tasks.md` reference SHALL describe the test co-location check, in step 5 and in its Task template, by the Scenarios a Task names, not by the coverage matrix or the code layer.
+
+    ```gherkin
+    Scenario: FIX-33.S1 step 5 checks a Task's tests against its Scenarios
+      Given the final skills/spec-driven/references/tasks.md
+      When a reader looks at step 5's checks and at the Tests field of the Task template
+      Then Check 3 says a task's Tests field follows the Scenarios it names
+      And step 5's description of validate_tasks.py says a Tests: none task is confirmed to name no Scenario
+      And step 5 no longer calls the co-location judgment "layer-to-test"
+      And the Task template's Tests field says it follows the Scenarios the task names
+    ```
+
+    **Proof**: inspect
+
+34. **FIX-34**: The docstring of `validate_tasks.py` SHALL describe the `Tests: none` warning as a check that the task names no Scenario.
+
+    ```gherkin
+    Scenario: FIX-34.S1 the docstring matches the warning
+      Given the final skills/spec-driven/scripts/validate_tasks.py
+      When a reader looks at the warnings its docstring lists
+      Then it says a task with Tests: none is confirmed to name no Scenario
+      And it no longer says "confirm the coverage matrix agrees"
+    ```
+
+    **Proof**: inspect
+
 **Independent Test**: grep every skill and agent file and `CONTEXT.md` for test-double rules and the bare noun "the scope", and find each one in agreement with `mocking.md` and D-prevent-overengineering.39.
 
 ---
@@ -1442,6 +1468,8 @@ none
 | FIX-30 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-31 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-32 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-33 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-34 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-03 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
@@ -1469,4 +1497,4 @@ none
 | AUD-25 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-26 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 
-**Coverage:** 93 total, 93 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
+**Coverage:** 95 total, 95 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
