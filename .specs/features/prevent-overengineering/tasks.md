@@ -117,6 +117,12 @@ No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is
 **Blocked by**: K11
 **Tasks**: T61, T62, T63, T64, T65, T66, T67, T68, T69, T70, T71, T72, T73, T74
 
+### K13: Fix Verifier round 4
+**Delivers**: every file that restates the test-double rule says a core module reaches an outside system through a `Protocol` and the library's test double stays in the periphery; a Task without tests is described without a layer; collaborators are named without "service".
+**Covers**: FIX-25, FIX-26, FIX-27 · FIX-25.S1, FIX-26.S1, FIX-27.S1
+**Blocked by**: K12
+**Tasks**: T75, T76, T77, T78, T79, T80
+
 ---
 
 ## Execution Plan
@@ -193,6 +199,12 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57 → T58 → T59 → 
 
 ```
 T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → T71 → T72 → T73 → T74
+```
+
+### Phase 13: K13 Fix Verifier round 4
+
+```
+T75 → T76 → T77 → T78 → T79 → T80
 ```
 
 ---
@@ -2095,10 +2107,168 @@ T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → 
 
 ---
 
+### Phase 13: K13 Fix Verifier round 4
+
+#### T75: Reach outside systems from the core through a Protocol in mocking.md
+
+**What**: Make every Then step of FIX-25.S1 and FIX-27.S1 true for this file.
+**Where**: `skills/tdd/mocking.md`
+**Depends on**: T74
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-25, FIX-27
+**Fixes**: Verifier round 4 gaps 2, 3: mocking.md:7,14
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-25.S1 and FIX-27.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-25.S1, FIX-27.S1
+**Gate**: build
+**Commit**: `fix(tdd): reach outside systems from the core through a Protocol`
+
+---
+
+#### T76: Keep the library test double in the periphery in standards.md
+
+**What**: Make every Then step of FIX-25.S1 true for this file.
+**Where**: `skills/spec-driven/references/standards.md`
+**Depends on**: T75
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-25
+**Fixes**: Verifier round 4 gap 2: standards.md:67 restates the rule
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-25.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-25.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): keep library test doubles in the periphery`
+
+---
+
+#### T77: Follow the core Protocol and Task-without-tests rules in implement.md
+
+**What**: Make every Then step of FIX-25.S1 and FIX-26.S1 true for this file.
+**Where**: `skills/spec-driven/references/implement.md`
+**Depends on**: T76
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-25, FIX-26
+**Fixes**: Verifier round 4 gaps 1, 2: implement.md:88,100,134
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-25.S1 and FIX-26.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-25.S1, FIX-26.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): follow the core Protocol rule in implement`
+
+---
+
+#### T78: Give a core module a port to an outside system in DEEPENING.md
+
+**What**: Make every Then step of FIX-25.S1 true for this file.
+**Where**: `skills/codebase-design/DEEPENING.md`
+**Depends on**: T77
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-25
+**Fixes**: Verifier round 4 gap 2: DEEPENING.md:25
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-25.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-25.S1
+**Gate**: build
+**Commit**: `fix(codebase-design): give a core module a port to outside systems`
+
+---
+
+#### T79: Describe a Task without tests without a layer in tasks.md
+
+**What**: Make every Then step of FIX-26.S1 true for this file.
+**Where**: `skills/spec-driven/references/tasks.md`
+**Depends on**: T78
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-26
+**Fixes**: Verifier round 4 gap 1: tasks.md:115
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-26.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-26.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): describe a test-free Task without a layer`
+
+---
+
+#### T80: Name a collaborator without the word service in CONTEXT.md
+
+**What**: Make every Then step of FIX-27.S1 true for this file.
+**Where**: `CONTEXT.md`
+**Depends on**: T79
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-27
+**Fixes**: Verifier round 4 gap 3: CONTEXT.md:140
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-27.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-27.S1
+**Gate**: build
+**Commit**: `docs(context): name a collaborator without the word service`
+
+---
+
 ## Phase Execution Map
 
 ```
-Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7) → Phase 8 (K8) → Phase 9 (K9) → Phase 10 (K10) → Phase 11 (K11) → Phase 12 (K12)
+Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7) → Phase 8 (K8) → Phase 9 (K9) → Phase 10 (K10) → Phase 11 (K11) → Phase 12 (K12) → Phase 13 (K13)
 
 Phase 1:  T1 → T2 → T3
 Phase 2:  T4 → T5
@@ -2112,6 +2282,7 @@ Phase 9:  T37 → T38 → T39 → T40 → T41 → T42 → T43
 Phase 10:  T44 → T45 → T46 → T47 → T48 → T49
 Phase 11:  T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57 → T58 → T59 → T60
 Phase 12:  T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → T71 → T72 → T73 → T74
+Phase 13:  T75 → T76 → T77 → T78 → T79 → T80
 ```
 
 Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents. Phase 6, the fix Ticket for Verifier round 1, holds 10 tasks in one phase, so it runs as one batch.

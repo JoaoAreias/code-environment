@@ -47,7 +47,7 @@ Otherwise: Smell Baseline only.
 | Voiding Execution Approval when the plan is edited after approval | deferred: a separate change to `review.md` |
 | Fitness functions and coupling metrics (fan-out, instability) | deferred: D-prevent-overengineering.20 states coupling in words |
 | A prototype or complexity mode | deferred: rejected for now by D-prevent-overengineering.1 |
-| Tickets and the Execute flow | unchanged by this feature; `tasks.md` loses its coverage depth targets and its mandatory tools question (AUD-03, AUD-16), `validate.md` its layer coverage rows (AUD-03), and `lessons.md` and `sub-agents.md` change one line each (AUD-24, AUD-25) |
+| Tickets and the Execute flow | unchanged by this feature; `tasks.md` loses its coverage depth targets and its mandatory tools question (AUD-03, AUD-16), `validate.md` its layer coverage rows (AUD-03), `lessons.md` changes one line (AUD-24), and `sub-agents.md`, `SKILL.md` and `implement.md` drop horizontal-layer wording (AUD-25, FIX-19, FIX-26) |
 | Rewriting review reports written with eight dimensions | old reports stay valid (D-prevent-overengineering.30) |
 | Changes to the mutation-testing tiers in `validate.md` and to the message at `validate_scenarios.py:132` | left as they are (D-prevent-overengineering.48) |
 
@@ -96,7 +96,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-prevent-overengineering.35](../../decisions/prevent-overengineering.md#d-prevent-overengineering35--broken-tests-that-break-the-rules-are-removed) | Rule-breaking broken tests | removed, recorded as a Claim; Scenarios re-proven by real tests | no implementation-coupled coverage kept alive | user | project |
 | [D-prevent-overengineering.36](../../decisions/prevent-overengineering.md#d-prevent-overengineering36--what-to-build-improvements-in-specify-how-to-build-in-design) | Where improvements are raised | what-to-build in Specify; patterns, libraries, structure in Design | how to build waits for the domain | user | project |
 | [D-prevent-overengineering.37](../../decisions/prevent-overengineering.md#d-prevent-overengineering37--grilling-decides-what-to-ask-domain-modeling-what-is-written) | grilling and domain-modeling | `grilling` decides what to ask, `domain-modeling` what is written; its scenario habit follows the filter | its edge-case rule escaped the filter | user | project |
-| [D-prevent-overengineering.38](../../decisions/prevent-overengineering.md#d-prevent-overengineering38--collaborators-are-passed-in-runtime-facilities-are-mocked) | What a test fakes, and how | collaborators passed in (project-owned through a `Protocol`, third-party with the library's own test double); runtime facilities mocked with the test framework | one question decides the mechanism | user | project |
+| [D-prevent-overengineering.38](../../decisions/prevent-overengineering.md#d-prevent-overengineering38--collaborators-are-passed-in-runtime-facilities-are-mocked) | What a test fakes, and how | collaborators passed in (project-owned through a `Protocol`, third-party with the library's own test double in the periphery; the core reaches an outside system through a `Protocol`); runtime facilities mocked with the test framework | one question decides the mechanism | user | project |
 | [D-prevent-overengineering.39](../../decisions/prevent-overengineering.md#d-prevent-overengineering39--the-scope-means-the-size) | "The scope" | the bare noun means the size; established phrases keep their meaning | one meaning per word without churn | user | project |
 | [D-prevent-overengineering.40](../../decisions/prevent-overengineering.md#d-prevent-overengineering40--the-scenarios-set-the-tests) | How many tests | one per `test` Scenario, none without; no depth targets by code layer | layer targets demanded tests no Scenario asks for | user | project |
 | [D-prevent-overengineering.41](../../decisions/prevent-overengineering.md#d-prevent-overengineering41--one-design-vocabulary) | Design vocabulary | the terms of `design.md` everywhere; `codebase-design` adds depth, leverage, locality, seam, adapter | two vocabularies, one forbidding the other | user | project |
@@ -915,6 +915,42 @@ none
 
     **Proof**: inspect
 
+25. **FIX-25**: The `mocking.md` guide, `standards.md` section 3, `implement.md` and `DEEPENING.md` SHALL say that a core module reaches an outside system through a structural `Protocol` that its tests fake, and that a third-party client passed in real with its library's test double is held only by periphery code.
+
+    ```gherkin
+    Scenario: FIX-25.S1 the core reaches outside systems through a Protocol
+      Given the final skills/tdd/mocking.md, skills/spec-driven/references/standards.md, skills/spec-driven/references/implement.md and skills/codebase-design/DEEPENING.md
+      When a reader looks at how a third-party client is passed in and faked
+      Then each file says a core module never takes a third-party client and reaches the outside system through a Protocol its tests fake
+      And each file says the library's own test double applies to the peripheral code that holds the client
+    ```
+
+    **Proof**: inspect
+
+26. **FIX-26**: The `implement.md` and `tasks.md` references SHALL describe a Task without tests as one whose `Tests` field is `none` or whose Scenarios are all `inspect`, without an entity example.
+
+    ```gherkin
+    Scenario: FIX-26.S1 a Task without tests names no layer
+      Given the final skills/spec-driven/references/implement.md and skills/spec-driven/references/tasks.md
+      When a reader looks at what a Task without tests is and which gate it runs
+      Then both describe it as a Task whose Tests field is none or whose Scenarios are all inspect
+      And neither file describes such a Task as "entity-only" or "config/entity-only"
+    ```
+
+    **Proof**: inspect
+
+27. **FIX-27**: The `mocking.md` guide and `CONTEXT.md` SHALL name a collaborator from the core without the word "service".
+
+    ```gherkin
+    Scenario: FIX-27.S1 collaborators are named without "service"
+      Given the final skills/tdd/mocking.md and CONTEXT.md
+      When a reader looks at the examples of a collaborator
+      Then they name other core functionality where they said "another core service"
+      And neither file uses the words "core service"
+    ```
+
+    **Proof**: inspect
+
 **Independent Test**: grep every skill and agent file and `CONTEXT.md` for test-double rules and the bare noun "the scope", and find each one in agreement with `mocking.md` and D-prevent-overengineering.39.
 
 ---
@@ -1337,6 +1373,9 @@ none
 | FIX-22 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-23 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-24 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-25 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-26 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-27 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-03 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |

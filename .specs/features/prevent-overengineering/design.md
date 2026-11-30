@@ -50,7 +50,7 @@ Who reads what after the change:
 | Private risk check | `rg -n -i sweep` | `specify.md:16-30,115-121` | Extend in place | the dimension table stays as the checklist; the form goes |
 | Simplicity dimension | `rg -n "Speculative Generality\|seven dimensions"` | `agents/spec-reviewer.md:48`, `finding-format.md` dimension table | Extend | the Speculative Generality clause moves into it |
 | Middle Out design | `rg -n -i "interfaces first\|3\+ things"` | `design.md:121-257` template and Tips | Extend in place | the template is reframed, not replaced by a new file |
-| Behaviour tests through real code | `rg -n -i "dependency injection\|SDK\|Both may be needed"`; read `codebase-design/DEEPENING.md` | `tdd/mocking.md:16-60`, `standards.md:76,86`, `implement.md:88,185`, `standards.md` "Touch it, claim it or drop it", `SKILL.md:31`, `coding-principles.md:44`; `DEEPENING.md:29` (production plus test adapters, consistent, unchanged) | Extend in place | the boundary rule and the removal Claim exist; the injection rule and the "both may be needed" line are corrected |
+| Behaviour tests through real code | `rg -n -i "dependency injection\|SDK\|Both may be needed"`; read `codebase-design/DEEPENING.md` | `tdd/mocking.md:16-60`, `standards.md:76,86`, `implement.md:88,185`, `standards.md` "Touch it, claim it or drop it", `SKILL.md:31`, `coding-principles.md:44`; `DEEPENING.md:29` (production plus test adapters; K12 adds the exception for a `Protocol` toward an outside system) | Extend in place | the boundary rule and the removal Claim exist; the injection rule and the "both may be needed" line are corrected |
 
 No component is New.
 
@@ -183,3 +183,12 @@ Ownership after the fixes, so no rule has two homes:
 - `tdd/mocking.md` owns what a test fakes and how. `standards.md` section 3 owns what a test may assert and when a test is removed. `implement.md` and `coding-principles.md` point to them.
 - `design.md` owns the design vocabulary. `codebase-design` adds depth, leverage, locality, seam and adapter on top of it.
 - `tasks.md` owns the Test Coverage Matrix, which lists mechanics only; the Scenarios set the tests.
+
+## Verifier round 3 and 4 fixes (Tickets K12 and K13)
+
+The round 3 and round 4 Verifiers passed every Scenario and listed consistency gaps. Each fix is one existing file; no component is new. K13 follows the answer recorded in D-prevent-overengineering.38: a core module reaches an outside system through a `Protocol` its tests fake, and the library's test double applies to the periphery code that holds the client.
+
+| Ticket | Files | Criteria |
+| --- | --- | --- |
+| K12 Fix Verifier round 3 | `DEEPENING.md`, `codebase-design/SKILL.md`, `improve-codebase-architecture/SKILL.md`, `agents/spec-reviewer.md`, `agents/change-reviewer.md`, `finding-format.md`, `sub-agents.md`, `spec-driven/SKILL.md`, `tdd/mocking.md`, `grilling/SKILL.md`, `tdd/SKILL.md`, `CONTEXT.md`, `README.md`, `implement.md` | FIX-13 to FIX-24 |
+| K13 Fix Verifier round 4 | `tdd/mocking.md`, `standards.md`, `implement.md`, `DEEPENING.md`, `spec-driven/references/tasks.md`, `CONTEXT.md` | FIX-25 to FIX-27 |
