@@ -137,7 +137,7 @@ An older implementation kept alive beside its replacement only because some test
 _Avoid_: dead code, old version, compat layer
 
 **Collaborator**:
-An object the project or a third party provides, with behaviour of its own, such as a repository, a gateway, an HTTP client or another core service. It is passed in as a typed dependency; `skills/tdd/mocking.md` says when and how a test fakes it.
+An object the project or a third party provides, with behaviour of its own, such as a repository, a gateway, an HTTP client or other core functionality. It is passed in as a typed dependency; `skills/tdd/mocking.md` says when and how a test fakes it.
 _Avoid_: dependency (alone), helper
 
 **Runtime facility**:
