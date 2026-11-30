@@ -1884,8 +1884,8 @@ T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → 
 
 **Done when**:
 
-- [ ] Each Then step of FIX-18.S1 that concerns this file holds
-- [ ] Gate check passes: build gate
+- [x] Each Then step of FIX-18.S1 that concerns this file holds
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: FIX-18.S1

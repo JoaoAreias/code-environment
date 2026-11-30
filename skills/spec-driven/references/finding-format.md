@@ -40,7 +40,7 @@ Both reviewers write one new file per run, using this layout. A Finding must sta
 
 ### SR2-F1 · Webhook acknowledged before the event is persisted
 - **Dimension**: Production Risk · **Severity**: Blocker · **Confidence**: high
-- **Where**: `src/webhooks/stripe.py:42-58`; Spec `PAY-03`, Scenario `PAY-03.S1`
+- **Where**: `src/webhooks/stripe.py:42-58`; the grill decided to handle this risk (Spec `PAY-03`), Scenario `PAY-03.S1`
 - **Problem**: The handler returns 200 before it writes the event to the outbox.
 - **Evidence**:
   - `stripe.py:47` `return Response(200)` runs before `outbox.save(event)` at `:55`
