@@ -111,6 +111,12 @@ No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is
 **Blocked by**: K10
 **Tasks**: T50, T51, T52, T53, T54, T55, T56, T57, T58, T59, T60
 
+### K12: Fix Verifier round 3
+**Delivers**: the remaining files the whole-repository check flagged agree with the Decisions: the port and removal rules in `codebase-design`, the risk and deviation rules in both reviewers, layer-free batch descriptions, both `Protocol` cases in `mocking.md`, the grill's purpose-first rule, the seam wording, the glossary's relationships and rules, and the README.
+**Covers**: FIX-13, FIX-14, FIX-15, FIX-16, FIX-17, FIX-18, FIX-19, FIX-20, FIX-21, FIX-22, FIX-23, FIX-24 · FIX-13.S1, FIX-14.S1, FIX-15.S1, FIX-16.S1, FIX-17.S1, FIX-18.S1, FIX-19.S1, FIX-20.S1, FIX-21.S1, FIX-22.S1, FIX-23.S1, FIX-24.S1
+**Blocked by**: K11
+**Tasks**: T61, T62, T63, T64, T65, T66, T67, T68, T69, T70, T71, T72, T73
+
 ---
 
 ## Execution Plan
@@ -181,6 +187,12 @@ T44 → T45 → T46 → T47 → T48 → T49
 
 ```
 T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57 → T58 → T59 → T60
+```
+
+### Phase 12: K12 Fix Verifier round 3
+
+```
+T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → T71 → T72 → T73
 ```
 
 ---
@@ -1729,10 +1741,338 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57 → T58 → T59 → 
 
 ---
 
+### Phase 12: K12 Fix Verifier round 3
+
+#### T61: Follow the port and removal rules in DEEPENING.md
+
+**What**: Make every Then step of FIX-13.S1 true for this file.
+**Where**: `skills/codebase-design/DEEPENING.md`
+**Depends on**: None
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-13
+**Fixes**: Verifier round 3 items 1, 5: DEEPENING.md:29,34
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-13.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-13.S1
+**Gate**: build
+**Commit**: `fix(codebase-design): follow the port and removal rules in DEEPENING`
+
+---
+#### T62: Keep the port exception and drop the method-count test rule
+
+**What**: Make every Then step of FIX-14.S1 true for this file.
+**Where**: `skills/codebase-design/SKILL.md`
+**Depends on**: T61
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-14
+**Fixes**: Verifier round 3 items 1, 8: codebase-design/SKILL.md:65,95
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-14.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-14.S1
+**Gate**: build
+**Commit**: `fix(codebase-design): keep the port exception and the Scenario count`
+
+---
+#### T63: Quote the one-adapter principle with its exception
+
+**What**: Make every Then step of FIX-15.S1 true for this file.
+**Where**: `skills/improve-codebase-architecture/SKILL.md`
+**Depends on**: T62
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-15
+**Fixes**: Verifier round 3 item 1: improve-codebase-architecture/SKILL.md:13
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-15.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-15.S1
+**Gate**: build
+**Commit**: `docs(architecture-review): quote the one-adapter exception`
+
+---
+#### T64: Send unaddressed risks to the grill in the Spec Reviewer
+
+**What**: Make every Then step of FIX-16.S1 true for this file.
+**Where**: `agents/spec-reviewer.md`
+**Depends on**: T63
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-16
+**Fixes**: Verifier round 3 item 2: spec-reviewer.md:63-67
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-16.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-16.S1
+**Gate**: build
+**Commit**: `fix(agents): send unaddressed risks to the grill in the Spec Reviewer`
+
+---
+#### T65: Follow the risk and deviation rules in the Change Reviewer
+
+**What**: Make every Then step of FIX-17.S1 true for this file.
+**Where**: `agents/change-reviewer.md`
+**Depends on**: T64
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-17
+**Fixes**: Verifier round 3 items 2, 3: change-reviewer.md:46,54,76
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-17.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-17.S1
+**Gate**: build
+**Commit**: `fix(agents): follow the risk and deviation rules in the Change Reviewer`
+
+---
+#### T66: Show the example Finding as a handled risk
+
+**What**: Make every Then step of FIX-18.S1 true for this file.
+**Where**: `skills/spec-driven/references/finding-format.md`
+**Depends on**: T65
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-18
+**Fixes**: Verifier round 3 item 2: finding-format.md:43
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-18.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-18.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): show the example Finding as a handled risk`
+
+---
+#### T67: Describe mechanical batches without layers in sub-agents.md
+
+**What**: Make every Then step of FIX-19.S1 true for this file.
+**Where**: `skills/spec-driven/references/sub-agents.md`
+**Depends on**: T66
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-19
+**Fixes**: Verifier round 3 item 4: sub-agents.md:138
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-19.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-19.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): describe mechanical batches without layers`
+
+---
+#### T68: Describe mechanical batches without layers in SKILL.md
+
+**What**: Make every Then step of FIX-19.S1 true for this file.
+**Where**: `skills/spec-driven/SKILL.md`
+**Depends on**: T67
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-19
+**Fixes**: Verifier round 3 item 4: SKILL.md:159
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-19.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-19.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): drop layer examples from the model tier note`
+
+---
+#### T69: Name both Protocol cases in mocking.md
+
+**What**: Make every Then step of FIX-20.S1 true for this file.
+**Where**: `skills/tdd/mocking.md`
+**Depends on**: T68
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-20
+**Fixes**: Verifier round 3 item 6: mocking.md:43
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-20.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-20.S1
+**Gate**: build
+**Commit**: `fix(tdd): name both Protocol cases in mocking`
+
+---
+#### T70: Let a caller put one question before the purpose
+
+**What**: Make every Then step of FIX-21.S1 true for this file.
+**Where**: `skills/grilling/SKILL.md`
+**Depends on**: T69
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-21
+**Fixes**: Verifier round 3, rules in two places: grilling/SKILL.md:18
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-21.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-21.S1
+**Gate**: build
+**Commit**: `docs(grilling): let a caller ask one question before the purpose`
+
+---
+#### T71: Define a seam without the word boundary in tdd
+
+**What**: Make every Then step of FIX-22.S1 true for this file.
+**Where**: `skills/tdd/SKILL.md`
+**Depends on**: T70
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-22
+**Fixes**: Verifier round 3, rules in two places: tdd/SKILL.md:45
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-22.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-22.S1
+**Gate**: build
+**Commit**: `docs(tdd): define a seam without the word boundary`
+
+---
+#### T72: Add Relationships and Rules to the glossary
+
+**What**: Make every Then step of FIX-23.S1 true for this file.
+**Where**: `CONTEXT.md`
+**Depends on**: T71
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-23
+**Fixes**: Verifier round 3 item 10: CONTEXT.md:16,88
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-23.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-23.S1
+**Gate**: build
+**Commit**: `docs(context): add Relationships and Rules sections`
+
+---
+#### T73: Name both Grilling Records in the README
+
+**What**: Make every Then step of FIX-24.S1 true for this file.
+**Where**: `README.md`
+**Depends on**: T72
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-24
+**Fixes**: Verifier round 3 gap: README.md:168-170
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-24.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-24.S1
+**Gate**: build
+**Commit**: `docs(readme): name both records behind the flow`
+
+---
+
 ## Phase Execution Map
 
 ```
-Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7) → Phase 8 (K8) → Phase 9 (K9) → Phase 10 (K10) → Phase 11 (K11)
+Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7) → Phase 8 (K8) → Phase 9 (K9) → Phase 10 (K10) → Phase 11 (K11) → Phase 12 (K12)
 
 Phase 1:  T1 → T2 → T3
 Phase 2:  T4 → T5
@@ -1745,6 +2085,7 @@ Phase 8:  T28 → T29 → T30 → T31 → T32 → T33 → T34 → T35 → T36
 Phase 9:  T37 → T38 → T39 → T40 → T41 → T42 → T43
 Phase 10:  T44 → T45 → T46 → T47 → T48 → T49
 Phase 11:  T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57 → T58 → T59 → T60
+Phase 12:  T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → T71 → T72 → T73
 ```
 
 Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents. Phase 6, the fix Ticket for Verifier round 1, holds 10 tasks in one phase, so it runs as one batch.

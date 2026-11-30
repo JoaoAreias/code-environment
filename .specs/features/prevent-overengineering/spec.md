@@ -47,7 +47,7 @@ Otherwise: Smell Baseline only.
 | Voiding Execution Approval when the plan is edited after approval | deferred: a separate change to `review.md` |
 | Fitness functions and coupling metrics (fan-out, instability) | deferred: D-prevent-overengineering.20 states coupling in words |
 | A prototype or complexity mode | deferred: rejected for now by D-prevent-overengineering.1 |
-| Tickets, the Execute flow, the Verifier's procedure, the lessons layer | unchanged by this feature; `tasks.md` loses its coverage depth targets and its mandatory tools question (AUD-03, AUD-16) |
+| Tickets and the Execute flow | unchanged by this feature; `tasks.md` loses its coverage depth targets and its mandatory tools question (AUD-03, AUD-16), `validate.md` its layer coverage rows (AUD-03), and `lessons.md` and `sub-agents.md` change one line each (AUD-24, AUD-25) |
 | Rewriting review reports written with eight dimensions | old reports stay valid (D-prevent-overengineering.30) |
 | Changes to the mutation-testing tiers in `validate.md` and to the message at `validate_scenarios.py:132` | left as they are (D-prevent-overengineering.48) |
 
@@ -474,7 +474,7 @@ none
 
    **Proof**: inspect
 
-2. **TST-02**: The `mocking.md` guide SHALL let the Scenario draw the line of what is under test: everything the Scenario's behaviour includes runs for real, everything outside it is faked, with collaborators (repositories, gateways, clients, other core functionality) replaced by a simple fake typed by a structural `Protocol`, and the guide SHALL contain no SDK-style wrapper section.
+2. **TST-02**: The `mocking.md` guide SHALL let the Scenario draw the line of what is under test: everything the Scenario's behaviour includes runs for real, everything outside it is faked, with collaborators the project owns (repositories, gateways, other core functionality) replaced by a simple fake typed by a structural `Protocol` and third-party clients configured with their library's own test double where one exists, and the guide SHALL contain no SDK-style wrapper section.
 
    ```gherkin
    Scenario: TST-02.S1 the Scenario draws the line
@@ -664,7 +664,7 @@ none
 
    **Proof**: inspect
 
-4. **FIX-04**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each say that collaborators (repositories, gateways, HTTP clients, other core services) are passed in and faked through a structural `Protocol`, and that runtime facilities (the clock, sleeping, randomness, environment variables) are read directly and mocked with the test framework, never passed as parameters.
+4. **FIX-04**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each say that collaborators (repositories, gateways, HTTP clients, other core services) are passed in, those the project owns faked through a structural `Protocol` and third-party clients configured with their library's own test double, and that runtime facilities (the clock, sleeping, randomness, environment variables) are read directly and mocked with the test framework, never passed as parameters.
 
    ```gherkin
    Scenario: FIX-04.S1 collaborators passed in, runtime facilities mocked
@@ -770,6 +770,147 @@ none
       When a reader looks at "Test only at agreed seams"
       Then it says design.md names the core and its public interfaces
       And it no longer says design.md "names the components and their interfaces"
+    ```
+
+    **Proof**: inspect
+
+13. **FIX-13**: The `DEEPENING.md` reference SHALL allow a `Protocol` in the cases `design.md` step 5 allows, even with one adapter, and SHALL treat old tests on shallow modules by the removal rule of `standards.md` section 3.
+
+    ```gherkin
+    Scenario: FIX-13.S1 DEEPENING follows the port and removal rules
+      Given the final skills/codebase-design/DEEPENING.md
+      When a reader looks at seam discipline and the testing strategy
+      Then it says a Protocol toward an outside system or volatile periphery is justified even before a second adapter exists, pointing to design.md step 5
+      And it no longer says a single-adapter seam is just indirection without that exception
+      And it says old tests that prove no Scenario are claimed or removed with a Removed test: Claim, as standards.md section 3 says
+      And it says a test that proves a Scenario is rewritten at the interface, not deleted
+    ```
+
+    **Proof**: inspect
+
+14. **FIX-14**: The `codebase-design` skill SHALL keep the single-adapter exception of `design.md` step 5 and SHALL not tie the number of tests to the number of methods.
+
+    ```gherkin
+    Scenario: FIX-14.S1 codebase-design follows the port and test-count rules
+      Given the final skills/codebase-design/SKILL.md
+      When a reader looks at the principles and at small surface area
+      Then the one-adapter principle names the exception design.md step 5 allows
+      And small surface area no longer says fewer methods means fewer tests
+      And it says the Scenarios set how many tests exist
+    ```
+
+    **Proof**: inspect
+
+15. **FIX-15**: The `improve-codebase-architecture` skill SHALL quote the one-adapter principle with the exception `design.md` step 5 allows.
+
+    ```gherkin
+    Scenario: FIX-15.S1 the architecture review keeps the exception
+      Given the final skills/improve-codebase-architecture/SKILL.md
+      When a reader looks at the principles it takes from codebase-design
+      Then the one-adapter principle is quoted with the exception design.md step 5 allows
+    ```
+
+    **Proof**: inspect
+
+16. **FIX-16**: The Spec Reviewer SHALL raise an applicable risk that no Grilling Record addresses as a Thought Partnership question to grill, never as a Production Risk Finding.
+
+    ```gherkin
+    Scenario: FIX-16.S1 unaddressed risks go to the grill
+      Given the final agents/spec-reviewer.md
+      When a reader looks at the Production Risk checks
+      Then they say an applicable risk no record addresses is raised under Thought Partnership as a question to grill, not as a Production Risk Finding
+    ```
+
+    **Proof**: inspect
+
+17. **FIX-17**: The Change Reviewer SHALL send an unaddressed risk to a grill question, and SHALL ask for a human's confirmation only for a deviation that bears on the purpose or is hard to reverse.
+
+    ```gherkin
+    Scenario: FIX-17.S1 the Change Reviewer follows the risk and deviation rules
+      Given the final agents/change-reviewer.md
+      When a reader looks at the Functional Correctness, Thought Partnership and Production Risk checks
+      Then the Functional Correctness and Production Risk checks say an applicable risk no record addresses is raised under Thought Partnership as a question to grill
+      And the Thought Partnership check asks for a human's confirmation only of a SPEC_DEVIATION or note that bears on the purpose or is hard to reverse
+      And it says a minor doubt settled with the simplest reading and noted is not a Finding
+    ```
+
+    **Proof**: inspect
+
+18. **FIX-18**: The example report in `finding-format.md` SHALL show its Production Risk Finding as a risk the grill decided to handle.
+
+    ```gherkin
+    Scenario: FIX-18.S1 the example follows the risk rule
+      Given the final skills/spec-driven/references/finding-format.md
+      When a reader looks at the example Finding SR2-F1
+      Then its Where line says the grill decided to handle the risk, citing PAY-03
+    ```
+
+    **Proof**: inspect
+
+19. **FIX-19**: The `sub-agents.md` reference and `skills/spec-driven/SKILL.md` SHALL describe a mechanical batch without naming horizontal layers.
+
+    ```gherkin
+    Scenario: FIX-19.S1 mechanical work is not a layer
+      Given the final skills/spec-driven/references/sub-agents.md and skills/spec-driven/SKILL.md
+      When a reader looks at the model tier for a mechanical batch
+      Then neither file names "Entities" or "DTOs" or "entities" as the work of a phase
+    ```
+
+    **Proof**: inspect
+
+20. **FIX-20**: The `mocking.md` guide SHALL name both cases in which `design.md` allows a `Protocol`.
+
+    ```gherkin
+    Scenario: FIX-20.S1 mocking names both Protocol cases
+      Given the final skills/tdd/mocking.md
+      When a reader looks at when Design allows a Protocol
+      Then it names an outside system or volatile periphery, and a dependency a Scenario's test must fake
+    ```
+
+    **Proof**: inspect
+
+21. **FIX-21**: The `grilling` skill SHALL let a skill that runs the grill put one question of its own before the purpose.
+
+    ```gherkin
+    Scenario: FIX-21.S1 a caller's first question
+      Given the final skills/grilling/SKILL.md
+      When a reader looks at the purpose-first rule
+      Then it says a skill that runs the grill may put one question of its own first, as Specify does with the Redundant Feature question
+    ```
+
+    **Proof**: inspect
+
+22. **FIX-22**: The `tdd` skill SHALL define a seam as where a module's public interface lives, without the word "boundary".
+
+    ```gherkin
+    Scenario: FIX-22.S1 tdd's seam wording
+      Given the final skills/tdd/SKILL.md
+      When a reader looks at the definition of a seam
+      Then it says a seam is where a module's public interface lives
+      And the definition no longer uses the word "boundary"
+    ```
+
+    **Proof**: inspect
+
+23. **FIX-23**: The `CONTEXT.md` glossary SHALL hold its settled relationships and rules in a Relationships section and a Rules section.
+
+    ```gherkin
+    Scenario: FIX-23.S1 CONTEXT.md holds relationships and rules
+      Given the final CONTEXT.md
+      When a reader looks after the terms
+      Then there is a Relationships section with one line each for Ticket and Task, Core and Periphery, and test and Scenario
+      And there is a Rules section with the settled always-true rules
+    ```
+
+    **Proof**: inspect
+
+24. **FIX-24**: The `README.md` SHALL name both Grilling Records that hold the reasons for the current flow.
+
+    ```gherkin
+    Scenario: FIX-24.S1 the README names both records
+      Given the final README.md
+      When a reader looks for where the reasons for the flow are
+      Then it names .specs/decisions/grill-in-spec-driven.md and .specs/decisions/prevent-overengineering.md
     ```
 
     **Proof**: inspect
@@ -1184,6 +1325,18 @@ none
 | FIX-10 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-11 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-12 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-13 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-14 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-15 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-16 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-17 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-18 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-19 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-20 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-21 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-22 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-23 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-24 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-03 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
@@ -1211,4 +1364,4 @@ none
 | AUD-25 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-26 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 
-**Coverage:** 73 total, 73 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
+**Coverage:** 85 total, 85 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.

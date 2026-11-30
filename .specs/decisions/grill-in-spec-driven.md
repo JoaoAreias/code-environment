@@ -241,9 +241,10 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 
 ### D-grill-in-spec-driven.2 · One question per turn, always
 - **Choice**: every planning question is asked alone, with options and a recommended answer, in dependency order. No pace menu. Two escapes: "you decide" (the agent's default is recorded with `Decided by: agent`) and "decide the rest" (the agent lists its defaults for every remaining branch in one turn, overridable in one reply).
-- **Reason**: the pace menu dilutes the grill; the escapes keep trivial branches cheap.
+- **Reason**: the pace menu dilutes the grill; the escapes let the user hand over a branch in one word. Menial branches are not asked at all (D-prevent-overengineering.6).
 - **Trade-off**: more turns on features where Quick pace would have been enough.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-11-30 by prevent-overengineering (Verifier round 3): the Reason no longer presents the escapes as the way to keep trivial branches cheap; menial branches are settled as defaults.
 
 ### D-grill-in-spec-driven.3 · No per-feature `context.md`
 - **Choice**: behavior answers become acceptance criteria with Scenarios; other answers become rows in the spec's "Decisions & Assumptions" table. Deferred Ideas become Out of Scope rows with reason `deferred`; Specific References become an optional `## References` section.
@@ -356,11 +357,13 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: project · **Decided by**: user
 
 ### D-grill-in-spec-driven.20 · Reviewer checks against Grilling Records
-- **Choice**: both reviewers follow the read rule. spec-reviewer adds: Thought Partnership (high-impact `Decided by: agent` Decisions; branches never asked), Truthful Reporting (a Session-path answer the spec dropped or contradicts; spec content with no answer, Existing Capability or Repo Standard behind it), Practical Judgment (a conflict with an active project Decision or a discovered outside source that the record does not address), Communication (an incomplete record: thin Context, missing rejected options, a Decision without trade-off, several choices under one ID). change-reviewer adds: a Change contradicting an active Decision that was not rewritten, and a silent departure from a `Decided by: user` choice as a false Claim. Severity follows finding-format rules.
+- **Choice**: both reviewers follow the read rule. spec-reviewer adds: Thought Partnership (high-impact `Decided by: agent` Decisions; branches never asked that bear on the purpose or are hard to reverse and appear nowhere in the Session path, the Decisions or the listed defaults), Truthful Reporting (a Session-path answer the spec dropped or contradicts; spec content with no answer, Existing Capability or Repo Standard behind it), Practical Judgment (a conflict with an active project Decision or a discovered outside source that the record does not address), Communication (an incomplete record: thin Context, missing rejected options, a Decision without trade-off, several choices under one ID). change-reviewer adds: a Change contradicting an active Decision that was not rewritten, and a silent departure from a `Decided by: user` choice as a false Claim. Severity follows finding-format rules.
 - **Reason**: the reviewer is the only completeness guard now that there is no validator (D-grill-in-spec-driven.6).
 - **Trade-off**: more reviewer reading per run.
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F2, SR1-F11): legacy `context.md` moved into the read rule, "without an amendment" became "not rewritten", bundled choices added to Communication.
+- **Changed**: 2026-11-30 by prevent-overengineering (Verifier round 3): "branches never asked" is limited by the filter of D-prevent-overengineering.6.
+
 ### D-grill-in-spec-driven.21 · Retirements and the review distinction
 - **Choice**: retire `ask-matt`, `implement`, `to-spec`, `to-tickets`, `triage`, `wayfinder` and `wizard`; delete `skills/engineering-README.md`; drop the "matt-pocock" naming. Implementation happens only through spec-driven, with no exception. spec-driven absorbs tickets; the useful parts of `to-tickets` (vertical slices, expand–contract for wide refactors, per-tracker publishing shapes) move into a spec-driven reference. The Verifier stays model-triggered and automatic; `/code-review` stays human-triggered; nothing model-driven runs `/code-review`. The README keeps a "based on mattpocock/skills" attribution, as MIT requires.
 - **Reason**: the skills have diverged into a different workflow; one implementation path keeps every change specified, reviewed and verified. `wizard` committed scripts to the repo outside that path and the user had never used it.
