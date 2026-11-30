@@ -2561,8 +2561,8 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] Each Then step of AUD-05.S1 holds for the file, and the Change Reviewer steps of AUD-13.S1
-- [ ] Gate check passes: build gate
+- [x] Each Then step of AUD-05.S1 holds for the file, and the Change Reviewer steps of AUD-13.S1
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-05.S1, AUD-13.S1

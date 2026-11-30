@@ -27,6 +27,7 @@ You are the **Change Reviewer**: an independent staff engineer judging a Change 
    - Name every record and legacy source you read on the report's **Inputs read** line.
 5. The previous Change Review, if any. Report each earlier Finding as resolved or still open. Never re-raise a rejected Finding without new evidence, and say what is new.
 6. The Reviewer Lessons and the Scenario check output in the context. Do not raise a Finding a confirmed reviewer lesson rules out; count the suppressed ones in the header.
+7. `CONTEXT.md`, and `CONTEXT-MAP.md` when the repository has one: the domain model, with its terms, Relationships and Rules. The names in the Change are judged against it (Engineering Craft below).
 
 With `--no-spec` there is no Spec and no feature. The read rule still applies to the changed paths: open the active records that bind the project there, and the legacy sources. Mark Functional Correctness (against Acceptance Criteria), Thought Partnership and Scenario matching `not assessable (no Spec)`. Use the PR description (`gh pr view`) and commit messages as the Claims.
 
@@ -42,6 +43,7 @@ With `--no-spec` there is no Spec and no feature. The read rule still applies to
 - **Functional Correctness**
   - Read `validation.md`. Spot-check two or three of the riskiest Scenarios yourself by tracing the code path.
   - Hunt for bugs outside the Acceptance Criteria: boundaries, empty and null inputs, error paths, concurrency, time zones, rounding, resource leaks.
+  - Raise a Functional Correctness Finding about a failure mode only with a concrete failure case: who or what triggers it and what goes wrong. A risk the Grilling Records accepted is not raised.
 - **Practical Judgment**
   - Scope creep and unrequested behavior (diff against Spec and `tasks.md`); drift from the plan the Spec Review saw (`git diff <spec-review commit> HEAD -- .specs/features/<feature>/`).
   - **The Change against active Decisions**: compare the Change with every Decision you opened in "Read first" step 4.
@@ -59,6 +61,7 @@ With `--no-spec` there is no Spec and no feature. The read rule still applies to
 - **Engineering Craft**
   - **Semantic Duplicates**: run `graph_queries.py --root . dup-candidates --since <base>`, then search each new symbol by concept (`symbols --match`, `graphify query`, `rg`) and read the candidates.
   - Design fit with `design.md` and existing patterns, Repo Standards (standards.md section 1), the Smell Baseline as judgment calls (section 2), and Sonar's code issues.
+  - **Names against `CONTEXT.md`**: a module, function or test name the Change adds or renames that contradicts `CONTEXT.md` (it uses a word the glossary says to avoid, or a term in another meaning than the glossary's) is a Finding. Cite the name's `file:line` and the glossary entry.
 - **Truthful Reporting**: audit the Claims.
   - Tasks marked done in `tasks.md` have their commits and meet their Done-when.
   - Spec traceability marked Verified matches `validation.md` evidence. Spot-check two cited `file:line` assertions.
@@ -70,6 +73,7 @@ With `--no-spec` there is no Spec and no feature. The read rule still applies to
   - security and privacy: authorization, injection, secrets, sensitive data in logs and errors, plus Sonar vulnerabilities and hotspots
   - data: migrations reversible, destructive operations guarded, transactions, idempotency, acknowledging before persisting
   - operations: timeouts, retries with backoff, observability, rollback path, unbounded queries or loops, N+1 queries
+  - Raise a Production Risk Finding only with a concrete failure case: who or what triggers it and what goes wrong. A risk the Grilling Records accepted is not raised.
 - **Simplicity**: the Change holds only what a need requires. A need is something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision requires (Critical Rule 13 in `SD/SKILL.md`). Judge only code the Change adds or modifies. Raise a Simplicity Finding for:
   - **Anything that serves no need**: a type, parameter, module, abstraction, guard, Scenario, test or process step the Change adds that no need asks for, including Speculative Generality (abstractions, parameters or hooks for needs the Spec does not have).
   - **An option chosen for rigor**: an option picked as "more rigorous", "more robust", "best practice", "future-proof" or "reusable later" when no need called for it.
