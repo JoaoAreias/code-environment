@@ -2483,9 +2483,9 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] The DESIGN-IT-TWICE.md Then step of AUD-07.S1 holds for the file
-- [ ] `rg -n -i "flexib" skills/codebase-design/DESIGN-IT-TWICE.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] The DESIGN-IT-TWICE.md Then step of AUD-07.S1 holds for the file
+- [x] `rg -n -i "flexib" skills/codebase-design/DESIGN-IT-TWICE.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-07.S1
