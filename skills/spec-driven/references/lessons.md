@@ -93,7 +93,7 @@ Two penalties quarantine it. Use sparingly and only on real repeats.
 
 A lessons file nobody reads is dead by definition. Loading is **mandatory**, not optional.
 
-At the start of **Specify** (and again at **Design** for Large/Complex), load the confirmed lessons relevant to this feature:
+At the start of **Specify** and again at the start of every **Design**, load the confirmed lessons relevant to this feature:
 
 ```bash
 # All confirmed lessons:
