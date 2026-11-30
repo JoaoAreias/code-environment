@@ -1183,7 +1183,7 @@ none
 | FIX-11 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-12 | P1: Every file agrees with the new rules | Execute | Verified |
 | AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
-| AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-03 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-04 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-05 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
@@ -1196,7 +1196,7 @@ none
 | AUD-12 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-13 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-14 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
-| AUD-15 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-15 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-16 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-17 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-18 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
@@ -1206,7 +1206,7 @@ none
 | AUD-22 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-23 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-24 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
-| AUD-25 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-25 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-26 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 
 **Coverage:** 73 total, 73 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
