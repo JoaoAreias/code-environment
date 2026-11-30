@@ -165,13 +165,13 @@ This keeps phase boundaries meaningful while letting the packing hit its target 
 
 Before showing tasks to the user, run ALL four pre-approval checks. These are NOT optional - they are gates. If any check fails, restructure the Tickets and tasks and re-run until all pass.
 
-**Deterministic backing (run it, do not eyeball it).** `python3 <skill-dir>/scripts/validate_tasks.py <tasks-path-or-feature>` enforces the structural half of these checks so they cannot drift: it flags a `Where` that names multiple files (granularity smell, Check 1), a diagram edge with no matching `Depends on` within a phase and vice-versa (Check 2), a task missing its `Tests` or `Gate` field, a `Tests: none` to confirm against the matrix (Check 3), any dependency pointing to a later phase, and the Ticket rules (Check 4). A non-zero exit means restructure before presenting. The script checks structure; you still build the two tables below (the layer-to-test co-location judgment is yours). If no code-execution tool is available, run the checks by reading `tasks.md`.
+**Deterministic backing (run it, do not eyeball it).** `python3 <skill-dir>/scripts/validate_tasks.py <tasks-path-or-feature>` enforces the structural half of these checks so they cannot drift: it flags a `Where` that names multiple files (granularity smell, Check 1), a diagram edge with no matching `Depends on` within a phase and vice-versa (Check 2), a task missing its `Tests` or `Gate` field, a `Tests: none` task to confirm names no Scenario (Check 3), any dependency pointing to a later phase, and the Ticket rules (Check 4). A non-zero exit means restructure before presenting. The script checks structure; you still build the two tables below (judging whether each task's `Tests` field follows its Scenarios is yours). If no code-execution tool is available, run the checks by reading `tasks.md`.
 
 **Check 1: Task Granularity** - verify each task is atomic (see Granularity Check section).
 
 **Check 2: Diagram-Definition Cross-Check** - verify the execution diagram matches every task's `Depends on` field (see Diagram-Definition Cross-Check section). Build the cross-check table and include it in the output.
 
-**Check 3: Test Co-location Validation** - verify every task's `Tests` field matches the **Test Coverage Matrix** generated above (see Test Co-location Validation section). Build the validation table and include it in the output.
+**Check 3: Test Co-location Validation** - verify every task's `Tests` field follows the Scenarios it names, using the **Test Coverage Matrix** above only for the test type of a `test` Scenario (see Test Co-location Validation section). Build the validation table and include it in the output.
 
 **Check 4: Tickets** - `validate_tasks.py` reads the `## Tickets` section and fails when any of these is true:
 
@@ -300,7 +300,7 @@ T4
 - [ ] `validate_scenarios.py [feature] --only [FEAT]-01.S1` passes
 - [ ] Test count: [N] tests pass (no silent deletions)
 
-**Tests**: [unit/e2e/integration - from coverage matrix]
+**Tests**: [unit/e2e/integration/inspect/none - follows the Scenarios the task names; the coverage matrix gives a `test` Scenario's test type]
 **Scenarios**: [FEAT]-01.S1
 **Gate**: [quick/full - from gate check commands]
 
