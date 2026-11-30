@@ -71,7 +71,7 @@ Everything this step finds is given. Do not ask the user to decide again what an
 
 ### 2. Grill until shared understanding
 
-Run the interview by the `grilling` rules, at every scope, Small included. They are not restated here. Two spec-specific points apply to them:
+Run the interview by the `grilling` rules. They are not restated here. The grill is the same for every feature, because the scope is set only at its end. Two spec-specific points apply to the `grilling` rules:
 
 - When a recommendation states what the answer binds, use the Binds test in [decisions.md](decisions.md) section 5.
 - The facts you look up instead of asking include the Decisions from step 1.2, and you find them through the Knowledge Verification Chain.
@@ -100,7 +100,7 @@ Run the interview by the `grilling` rules, at every scope, Small included. They 
 
 **Keep the feature's boundary fixed.** The grill clarifies the feature the user asked for; it does not add capabilities. When the user or you raise an idea that belongs to another feature, say so, note it as a deferred idea, and return to the current branch. Deferred ideas become rows of the spec's Out of Scope table with reason `deferred`. Products or behaviors the user points at ("I want it like X") go into the spec's optional `## References` section.
 
-**The private risk check.** At every scope, read the feature against the implicit-requirement dimensions above, silently. Ask about a dimension only when you can name a concrete case in this feature: who or what triggers it, and what goes wrong. Otherwise move on; a dimension you skip leaves no trace, no row and no `N/A`. A named case becomes one grill question with two options:
+**The private risk check.** Read every feature against the implicit-requirement dimensions above, silently, during the domain questions and before the scope is set. Ask about a dimension only when you can name a concrete case in this feature: who or what triggers it, and what goes wrong. Otherwise move on; a dimension you skip leaves no trace, no row and no `N/A`. A named case becomes one grill question with two options:
 
 - **"handle it"**, with the simplest handling. It becomes an acceptance criterion, with a Scenario that covers the failure mode.
 - **"accept the risk"**. It becomes a Decision in the Grilling Record, and no criterion.
@@ -139,7 +139,7 @@ Then write `.specs/features/[feature]/spec.md` from the template below:
 - **Deferred ideas** are Out of Scope rows with reason `deferred`; references are the optional `## References` section.
 - **Do not write `context.md`.** The feature folder gets `spec.md` and nothing else from this phase.
 
-**User stories and priorities.** Group the criteria into user stories: **P1 = MVP** (must ship), **P2** (should have), **P3** (nice to have). Each story MUST be **independently testable** - you can implement and demo just that story.
+**User stories and priorities.** Group the criteria into user stories: **P1 = MVP** (must ship), **P2** (should have), **P3** (nice to have). Write a P2 or P3 story only when the grill settled one; otherwise the spec has P1 stories only. Each story MUST be **independently testable** - you can implement and demo just that story.
 
 ### 3. Write Acceptance Criteria (EARS notation)
 
@@ -202,7 +202,7 @@ Fix inline. This gate is bounded to THIS feature's actual behavior - never to "a
 
 ## Template: `.specs/features/[feature]/spec.md` (Small scope)
 
-Small changes still get a spec on disk so both reviewers can read it, and still get a short grill and a Grilling Record. No closure gate, no traceability table.
+Small changes still get a spec on disk so both reviewers can read it, and still get the same grill and a Grilling Record. No closure gate, no traceability table.
 
 ````markdown
 # [Feature Name] Specification
@@ -346,6 +346,8 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
 ### P2: [Story Title]
 
+[Only when the grill settled a P2 (should have) story. Leave the story out otherwise.]
+
 **User Story**: As a [role], I want [capability] so that [benefit].
 
 **Why P2**: [Why this isn't MVP but important]
@@ -368,6 +370,8 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 ---
 
 ### P3: [Story Title]
+
+[Only when the grill settled a P3 (nice to have) story. Leave the story out otherwise.]
 
 **User Story**: As a [role], I want [capability] so that [benefit].
 
@@ -453,7 +457,7 @@ How we know the feature is successful:
 - **EARS is code** - If you can't write a criterion as a test, rewrite it; pick the pattern (WHEN / WHILE / WHERE / IF / ubiquitous) that fits
 - **Requirement IDs are mandatory** - Every story maps to trackable IDs
 - **Out of Scope prevents creep** - If it's not here, it doesn't get built; deferred ideas land here, not in a side file
-- **One question per turn** - with options and one recommendation; "you decide" and "decide the rest" keep trivial branches cheap
+- **One question per turn** - with options and one recommendation; what is asked, what is settled as a default and the two escapes follow `grilling`
 - **The record is written as you go** - by `domain-modeling`'s rules, and finished before `spec.md` exists
 - **Closure gate before confirm** - Three checks: unambiguity + precision, open-questions/assumptions closure, agent-made choices marked; scope-tiered; bounded to the feature's behavior; never invents requirements
 - **Scenarios are the test contract** - every AC has an ID and at least one concrete Given/When/Then Scenario, each with its proof type
