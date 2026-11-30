@@ -1180,7 +1180,7 @@ none
 | FIX-10 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-11 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-12 | P1: Every file agrees with the new rules | Execute | Verified |
-| AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-03 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-04 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
@@ -1199,7 +1199,7 @@ none
 | AUD-17 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-18 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-19 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
-| AUD-20 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-20 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-21 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-22 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-23 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |

@@ -896,9 +896,9 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] Each Then step of AUD-01.S1 and AUD-20.S1 holds for the file
-- [ ] `rg -n "Small|neighbouring cases" skills/diagnosing-bugs/SKILL.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] Each Then step of AUD-01.S1 and AUD-20.S1 holds for the file
+- [x] `rg -n "Small|neighbouring cases" skills/diagnosing-bugs/SKILL.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-01.S1, AUD-20.S1

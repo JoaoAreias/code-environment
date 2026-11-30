@@ -113,9 +113,9 @@ Tool preference:
 
 **Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
 
-## Phase 5: Hand off to a Small Specify
+## Phase 5: Hand off to Specify
 
-The diagnosis ends here. When a probe from Phase 4 confirms one hypothesis from Phase 3, you have a root cause. **Do not apply the fix, and do not write the regression test.** A bug fix is a Change like any other, and every Change is built through spec-driven: a Small spec, `tasks.md`, a human-run `/spec-review`, Execution Approval, and only then Execute. This holds for a one-line fix, and it holds when the user says "just fix it": answer that the fix goes through spec-driven and that a Small Specify is the short way there.
+The diagnosis ends here. When a probe from Phase 4 confirms one hypothesis from Phase 3, you have a root cause. **Do not apply the fix, and do not write the regression test.** A bug fix is a Change like any other, and every Change is built through spec-driven: a spec, `tasks.md`, a human-run `/spec-review`, Execution Approval, and only then Execute. This holds for a one-line fix, and it holds when the user says "just fix it": answer that the fix goes through spec-driven, starting with its Specify phase.
 
 Do the four steps below in order.
 
@@ -145,9 +145,9 @@ Before you hand off, bring the working tree back to where the diagnosis found it
 
 Keep the Phase 1 loop: the one command, and the script or test file behind it if there is one. It is the repro, it is not production code, and it must still go red. Leave it uncommitted.
 
-### 4. Start the Small Specify
+### 4. Start Specify
 
-Load `spec-driven` by name with your harness's skill tool (the Skill tool in Claude Code, the `skill` tool in opencode), or read `../spec-driven/SKILL.md` from this skill's directory when the harness cannot load a skill by name. Start its Specify phase at **Small** scope and give it these three things as input:
+Load `spec-driven` by name with your harness's skill tool (the Skill tool in Claude Code, the `skill` tool in opencode), or read `../spec-driven/SKILL.md` from this skill's directory when the harness cannot load a skill by name. Start its Specify phase and give it these three things as input:
 
 1. **The repro.** The one command from Phase 1, the minimised scenario from Phase 2, the user's exact symptom, and the redacted red output.
 2. **The root cause**, as stated in step 1.
@@ -164,6 +164,6 @@ Scenario: an order placed late in the evening keeps its local date
 
 Specify gives the Scenario its ID. The root cause goes into the spec's Problem Statement and into the Context of the Grilling Record, so the next debugger learns which hypothesis was correct. The seam tells Specify and `tdd` where the Scenario is observed.
 
-Specify treats what the diagnosis established as given and does not ask it again. It still does its own reading and asks about what the diagnosis did not decide, such as how the fix should behave in neighbouring cases. If the fix turns out to be larger than a Small change, spec-driven's own sizing rules raise the scope; you still start from Small.
+Specify treats what the diagnosis established as given and does not ask it again. It still does its own reading, and it asks about what the diagnosis left open by the `grilling` rules. Name no scope in the hand-off: Specify proposes the scope as the last question of its grill, and the user confirms or corrects it.
 
 From here on, spec-driven's rules apply and this skill has nothing more to do. The fix is written in Execute, after Execution Approval, and the Phase 1 loop going green is how Execute knows the original symptom is gone.
