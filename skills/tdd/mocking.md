@@ -40,7 +40,7 @@ The test for the good version builds a real `httpx.AsyncClient` on an `httpx.Moc
 
 ## Fakes are typed by a structural Protocol
 
-A faked dependency is typed by a small structural `Protocol` that lists only the methods the caller uses. Such fakes are for collaborators the project owns, such as `ContractRepository` and `MakePayment`, and for third-party clients whose library ships no test double. The real class and the fake both satisfy it without inheriting from it, so the type checker accepts both. Design allows such a `Protocol` only toward an outside system or for a dependency a Scenario's test must fake (`../spec-driven/references/design.md`, step 5).
+A faked dependency is typed by a small structural `Protocol` that lists only the methods the caller uses. Such fakes are for collaborators the project owns, such as `ContractRepository` and `MakePayment`, and for third-party clients whose library ships no test double. The real class and the fake both satisfy it without inheriting from it, so the type checker accepts both. Design allows such a `Protocol` in exactly two cases: toward an outside system or volatile periphery, and for a dependency a Scenario's test must fake (`../spec-driven/references/design.md`, step 5).
 
 ```python
 class ContractRepository(Protocol):
