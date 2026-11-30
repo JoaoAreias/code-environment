@@ -2379,9 +2379,9 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] Each Then step of AUD-17.S1 holds for the file
-- [ ] `rg -n "If uncertain, ask|Present all" skills/spec-driven/references/coding-principles.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] Each Then step of AUD-17.S1 holds for the file
+- [x] `rg -n "If uncertain, ask|Present all" skills/spec-driven/references/coding-principles.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-17.S1
