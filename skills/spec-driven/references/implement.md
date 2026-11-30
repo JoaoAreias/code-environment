@@ -85,7 +85,7 @@ If the task includes tests (per the Tests field and **Test Coverage Matrix** in 
 1. Write one test per `test` Scenario listed in the task's `Scenarios` field. Each test proves exactly one Scenario. A Scenario marked `**Proof**: inspect` in `spec.md` gets no test: the Verifier checks it once, after the last task ([validate.md](validate.md) section 2).
 2. Put the Scenario's ID and its Given/When/Then text, **copied verbatim from `spec.md`**, in the test's docstring or a comment directly above it ([standards.md](standards.md) section 3).
 3. The test asserts the outcome the Scenario names, through the public interface - **never** what the code currently does. Where the spec does not define a precise outcome, note it as a **spec-precision gap** rather than writing a vague assertion and passing silently.
-4. The Scenario draws the line of what the test runs, as `<skill-dir>/../tdd/mocking.md` and [standards.md](standards.md) section 3 say. The test proves one piece of core functionality, the behaviour the Scenario names, by running it for real and asserting what it produces. When that behaviour includes a database query, the real repository runs against a local stand-in database (such as in-memory SQLite). Everything outside that behaviour is a simple fake. Collaborators (repositories, gateways, HTTP clients, other core functionality the Scenario is not about) are passed in. A collaborator the project owns, or a third-party client whose library ships no test double, is faked through a small structural `Protocol`. A third-party client whose library ships a test double (such as `httpx.MockTransport`) is passed in real with that double, and no `Protocol` or fake class is written for it. Runtime facilities (the clock, sleeping, randomness, environment variables) are read directly in the code and mocked with the test framework, never passed as parameters. Never write a test that only asserts a configuration value or only calls a mock. Assert what a fake received only when the behaviour is a message sent outside the system. A test this task writes that fakes code the Scenario's behaviour includes is Implementation-Coupled; rewrite it. A pre-existing test the task touches that breaks this rule is removed instead, under "Rule-breaking tests are removed" below.
+4. The Scenario draws the line of what the test runs, as `<skill-dir>/../tdd/mocking.md` and [standards.md](standards.md) section 3 say. The test proves one piece of core functionality, the behaviour the Scenario names, by running it for real and asserting what it produces. When that behaviour includes a database query, the real repository runs against a local stand-in database (such as in-memory SQLite). Everything outside that behaviour is a simple fake. Collaborators (repositories, gateways, HTTP clients, other core functionality the Scenario is not about) are passed in. A collaborator the project owns, or a third-party client whose library ships no test double, is faked through a small structural `Protocol`. A third-party client whose library ships a test double (such as `httpx.MockTransport`) is passed in real with that double, and no `Protocol` or fake class is written for it. Only periphery code holds a third-party client: a core module never takes one, but reaches the outside system through a `Protocol` its tests fake, and the peripheral adapter that implements that `Protocol` takes the real client. Runtime facilities (the clock, sleeping, randomness, environment variables) are read directly in the code and mocked with the test framework, never passed as parameters. Never write a test that only asserts a configuration value or only calls a mock. Assert what a fake received only when the behaviour is a message sent outside the system. A test this task writes that fakes code the Scenario's behaviour includes is Implementation-Coupled; rewrite it. A pre-existing test the task touches that breaks this rule is removed instead, under "Rule-breaking tests are removed" below.
 
 **HARD CONSTRAINTS (test integrity - never violate):**
 
@@ -97,7 +97,7 @@ If the task includes tests (per the Tests field and **Test Coverage Matrix** in 
 
 If a test that proves a Scenario looks wrong, the Scenario is the question: STOP and ask the user before changing either. Never silently change a Scenario-proving test.
 
-If the task does NOT include tests (e.g., entity-only, config-only, or a Task whose Scenarios are all `inspect`), there is nothing to run red: skip to Step 4b.
+If the task does NOT include tests (its `Tests` field is `none`, or all its Scenarios are `inspect`), there is nothing to run red: skip to Step 4b.
 
 ### 4b. Implement
 
@@ -131,7 +131,7 @@ Run the gate check command from the task definition. This is MANDATORY - not "if
 | Unit tests only                  | Quick      | Unit test command        |
 | E2E or integration tests         | Full       | Unit + E2E commands      |
 | Last task in a phase             | Build      | Build + lint + all tests |
-| No tests (only `inspect` Scenarios: prompts, config) | Build | Build + lint only |
+| No tests (`Tests: none`, or only `inspect` Scenarios) | Build | Build + lint only |
 
 The gate check is deterministic. The test runner decides if the code is correct,
 not the agent's self-assessment.

@@ -2177,8 +2177,8 @@ T75 → T76 → T77 → T78 → T79 → T80
 
 **Done when**:
 
-- [ ] Each Then step of FIX-25.S1 and FIX-26.S1 that concerns this file holds
-- [ ] Gate check passes: build gate
+- [x] Each Then step of FIX-25.S1 and FIX-26.S1 that concerns this file holds
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: FIX-25.S1, FIX-26.S1
