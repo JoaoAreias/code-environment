@@ -885,7 +885,7 @@ none
      Given the final skills/codebase-design/SKILL.md, skills/improve-codebase-architecture/SKILL.md, skills/improve-codebase-architecture/HTML-REPORT.md and skills/tdd/SKILL.md
      When a reader looks for the words used to describe design
      Then codebase-design says the vocabulary of design.md (modules, components and connectors, allocation, core, periphery) is the base
-     And it says a seam is where a module's public interface lives, where callers and tests meet it, a Protocol sits at a seam only when a test must fake what is behind it, and an adapter is what satisfies the interface at a seam
+     And it says a seam is where a module's public interface lives, where callers and tests meet it, a Protocol sits at a seam only in the cases design.md step 5 allows (toward an outside system or volatile periphery, or where a test must fake what is behind it), and an adapter is what satisfies the interface at a seam
      And none of the four files forbids the word "component"
      And tdd says codebase-design adds its terms on top of the vocabulary of design.md
    ```
@@ -1048,13 +1048,14 @@ none
 
     **Proof**: inspect
 
-21. **AUD-21**: The `improve-codebase-architecture` skill SHALL have each candidate state what it removes.
+21. **AUD-21**: The `improve-codebase-architecture` skill and its HTML report SHALL have each candidate state what it removes.
 
     ```gherkin
     Scenario: AUD-21.S1 candidates state what they remove
-      Given the final skills/improve-codebase-architecture/SKILL.md
+      Given the final skills/improve-codebase-architecture/SKILL.md and skills/improve-codebase-architecture/HTML-REPORT.md
       When a reader looks at the fields of a candidate card
       Then the card has a field for what the deepening removes: modules, lines, concepts or cases
+      And the card field list in HTML-REPORT.md has the same field
     ```
 
     **Proof**: inspect

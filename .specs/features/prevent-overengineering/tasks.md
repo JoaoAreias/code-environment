@@ -107,9 +107,9 @@ No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is
 
 ### K11: Reviewers, older contradictions and the README
 **Delivers**: both reviewers need a concrete case and guard the domain rules; `prototype` and `sub-agents.md` stop contradicting themselves; the README describes the current flow.
-**Covers**: AUD-01, AUD-05, AUD-06, AUD-13, AUD-23, AUD-24, AUD-25, AUD-26 · AUD-01.S1, AUD-05.S1, AUD-06.S1, AUD-13.S1, AUD-23.S1, AUD-24.S1, AUD-25.S1, AUD-26.S1
+**Covers**: AUD-01, AUD-05, AUD-06, AUD-08, AUD-13, AUD-21, AUD-23, AUD-24, AUD-25, AUD-26 · AUD-01.S1, AUD-05.S1, AUD-06.S1, AUD-08.S1, AUD-13.S1, AUD-21.S1, AUD-23.S1, AUD-24.S1, AUD-25.S1, AUD-26.S1
 **Blocked by**: K10
-**Tasks**: T50, T51, T52, T53, T54, T55, T56, T57
+**Tasks**: T50, T51, T52, T53, T54, T55, T56, T57, T58, T59
 
 ---
 
@@ -180,7 +180,7 @@ T44 → T45 → T46 → T47 → T48 → T49
 ### Phase 11: K11 Reviewers, older contradictions and the README
 
 ```
-T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
+T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57 → T58 → T59
 ```
 
 ---
@@ -2748,6 +2748,57 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 ---
 
+#### T58: Name both Protocol cases in the seam definition
+
+**What**: Make the Seam definition say a `Protocol` sits at a seam only in the cases `design.md` step 5 allows: toward an outside system or volatile periphery, or where a test must fake what is behind it.
+**Where**: `skills/codebase-design/SKILL.md`
+**Depends on**: T57
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-08
+**Fixes**: K10 worker report: codebase-design/SKILL.md:22
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The codebase-design Then step of AUD-08.S1 about the seam holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-08.S1
+**Gate**: build
+**Commit**: `fix(codebase-design): name both Protocol cases in the seam definition`
+
+---
+#### T59: Add the Removes field to the report's candidate card
+
+**What**: Add a **Removes** field to the candidate card field list, matching the field `improve-codebase-architecture/SKILL.md` defines.
+**Where**: `skills/improve-codebase-architecture/HTML-REPORT.md`
+**Depends on**: T58
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-21
+**Fixes**: K10 worker report: HTML-REPORT.md:44-53
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of AUD-21.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-21.S1
+**Gate**: build
+**Commit**: `docs(architecture-review): show what a candidate removes in the report`
+
+---
+
 ## Phase Execution Map
 
 ```
@@ -2763,9 +2814,9 @@ Phase 7:  T25 → T26 → T27
 Phase 8:  T28 → T29 → T30 → T31 → T32 → T33 → T34 → T35 → T36
 Phase 9:  T37 → T38 → T39 → T40 → T41 → T42 → T43
 Phase 10:  T44 → T45 → T46 → T47 → T48 → T49
-Phase 11:  T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
+Phase 11:  T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57 → T58 → T59
 ```
 
 Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents. Phase 6, the fix Ticket for Verifier round 1, holds 10 tasks in one phase, so it runs as one batch.
 
-Phases 8 to 11 are the fix Tickets of the full audit of 2026-11-30: 30 tasks in four batches, one batch per Ticket (9, 7, 6 and 8 tasks).
+Phases 8 to 11 are the fix Tickets of the full audit of 2026-11-30: 30 tasks in four batches, one batch per Ticket (9, 7, 6 and 10 tasks).
