@@ -2737,9 +2737,9 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] The README Then step of AUD-01.S1 and each Then step of AUD-26.S1 hold for the file
-- [ ] `rg -n "Small Specify" README.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] The README Then step of AUD-01.S1 and each Then step of AUD-26.S1 hold for the file
+- [x] `rg -n "Small Specify" README.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-01.S1, AUD-26.S1

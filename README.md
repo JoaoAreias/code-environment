@@ -48,7 +48,7 @@ agents/<name>.md         harness-neutral agent sources (rendered by install.sh)
 hooks/                   caveman's hook scripts (flat — see below)
 render-adapters.js       per-harness rendering of agents and commands
 tests/                   unittest suite for the scripts and install.sh
-CONTEXT.md               glossary for the spec-driven workflow
+CONTEXT.md               domain model of the spec-driven workflow: terms, relationships, rules
 .specs/decisions/        Grilling Records: the Decisions behind it, with summary.md as index
 .specs/features/         this repo's own specs, designs, tasks and review reports
 docs/adr/                legacy decisions (0001-0003): still read, never written again
@@ -72,24 +72,40 @@ Specify (grill) → Design (Medium+) → Tasks + Tickets → /spec-review → Di
   → ["publish tickets"] → Execution Approval → Execute (tdd) → Verifier → /code-review
 ```
 
-1. **Specify is a grill.** The agent asks one question per turn, each with
-   concrete options and a recommendation ("you decide" and "decide the rest"
-   are the two shortcuts), and writes every question and answer into a
-   Grilling Record as it goes. At shared understanding it writes `spec.md`:
+1. **Specify is a grill**, run by the rules of
+   [`grilling`](skills/grilling/SKILL.md). Before the first question the
+   agent reads `CONTEXT.md`, the domain model, and the Decisions and Repo
+   Standards that bind the work, and searches the codebase with graphify for
+   an existing equivalent. The grill settles the purpose first, then asks
+   only what matters: what bears on the purpose, hard-to-reverse decisions,
+   and ideas that serve the purpose at the same or lower cost. Its questions
+   model the domain; menial branches become one-line defaults the user can
+   override. It asks one question per turn, each with concrete options and
+   the simplest option recommended ("you decide" and "decide the rest" are
+   the two shortcuts). Every answer goes into a Grilling Record as it goes,
+   and every settled term, relationship or rule into `CONTEXT.md`. The last
+   question is the scope (Small, Medium, Large or Complex): the agent
+   proposes it and the user confirms it. At shared understanding it writes
+   `spec.md`: the purpose and the core in the Problem Statement, and
    acceptance criteria with Gherkin Scenarios. Scenarios, not tests, are the
-   contract. Before asking anything it searches the codebase with graphify
-   for an existing equivalent and reads the Decisions and Repo Standards
-   that bind the work.
-2. **Design** is required at Medium scope and above. Its Decisions go into
-   the feature's Grilling Record, and `design.md` links to them.
+   contract.
+2. **Design** is required at Medium scope and above. It maps the core, the
+   part of the feature that answers its purpose, to modules with the user,
+   and describes the feature through three structures: modules, components
+   and connectors, and allocation. The weight is Middle Out: the core gets
+   typed public interfaces, explicit connectors and a stated coupling
+   direction, and each peripheral part gets one typed line. Its Decisions go
+   into the feature's Grilling Record, and `design.md` links to them.
 3. **Tasks and Tickets, at every scope.** `tasks.md` is always written. The
    Spec is sliced into Tickets of about one day each, demoable on their own,
    and each Ticket is cut into atomic Tasks, one commit per Task. A Small
    change gets one Ticket.
 4. **The human runs `/spec-review`.** The `spec-reviewer` agent judges the
    finished plan before anything is built: Redundant Features, risky
-   approaches, weak proposed tests, and whether the spec matches its
-   Grilling Record.
+   approaches, weak proposed tests, whether the spec matches its Grilling
+   Record and keeps to `CONTEXT.md`, and, in its Simplicity dimension,
+   anything no need requires, which it recommends removing. A Finding that
+   adds something cites a need or a concrete failure case.
 5. **Dispositions.** The human accepts or rejects each Finding. An accepted
    Finding changes the plan, and a Decision it changes is rewritten in place
    in its record with a `Changed` line.
@@ -103,7 +119,10 @@ Specify (grill) → Design (Medium+) → Tasks + Tickets → /spec-review → Di
    authorizes nothing.
 8. **Execute runs the `tdd` loop per Task.** For each Scenario proven by a
    test: write the test, see it fail, then write the code that makes it
-   pass. Each Task passes its gate and gets one atomic Conventional Commit.
+   pass. Every test proves the behaviour one Scenario names through real
+   code and fakes only what lies outside that behaviour
+   ([`mocking.md`](skills/tdd/mocking.md)). Each Task passes its gate and
+   gets one atomic Conventional Commit.
 9. **The Verifier runs automatically after the last Task.** It is a fresh
    agent, not the author. It checks every Scenario against the built Change
    and runs a discrimination sensor on the tests. A Scenario marked
@@ -113,13 +132,17 @@ Specify (grill) → Design (Medium+) → Tasks + Tickets → /spec-review → Di
    one fix Ticket per round.
 10. **The human runs `/code-review`.** The `change-reviewer` agent judges
     the built Change like a staff engineer, with graphify and SonarQube
-    evidence, and checks it against the active Decisions. The agent only
-    says the review is available. It never starts it.
+    evidence, checks it against the active Decisions, and, in its Simplicity
+    dimension, flags code the Change adds that no need requires. The agent
+    only says the review is available. It never starts it.
 
-Only a human starts a review. Terms are defined in [CONTEXT.md](CONTEXT.md).
+Every addition to a plan or a Change names the need it serves: something
+the user stated, or something an existing criterion, Repo Standard or
+active Decision requires. Only a human starts a review. Terms are defined
+in [CONTEXT.md](CONTEXT.md).
 
 No other skill builds code. `diagnosing-bugs` ends at a confirmed root cause
-and hands the repro, the root cause and the seam to a Small Specify.
+and hands the repro, the root cause and the seam to Specify.
 `prototype` keeps the prototype on a throwaway branch and hands its verdict
 to Specify. `/grill-with-docs` and `/improve-codebase-architecture` end with
 a Grilling Record.
@@ -180,14 +203,14 @@ They call the real graphify, not a stub.
 |---|---|
 | `spec-driven` | The flow above: Specify, Design, Tasks, Execute and the Verifier, with their validator scripts |
 | `spec-review`, `code-review` | Human-only commands that start the Spec Review and the Change Review |
-| `grilling` | The interview rules: one question per turn, options, a recommendation, two shortcuts |
-| `domain-modeling` | The formats for the glossary (`CONTEXT.md`), the Grilling Record and `summary.md` |
+| `grilling` | What every grill asks: the purpose first, in the terms of `CONTEXT.md`; questions that model the domain; only what bears on the purpose, hard-to-reverse decisions and improvements at the same or lower cost, with menial branches as one-line defaults; one question per turn with the simplest option recommended; two shortcuts |
+| `domain-modeling` | What every grill writes: the domain model in `CONTEXT.md` (terms, relationships, rules) as each is settled, and the Grilling Record with its `summary.md` row; owns their formats |
 | `tdd` | The test-first loop Execute runs for each Task |
 | `setup-spec-driven` | Per-repo setup: which issue tracker Tickets are published to, and where the domain docs live |
 | `grill-with-docs` | A grill for something that is not a feature; writes a Grilling Record and the glossary |
 | `improve-codebase-architecture` | Finds deepening opportunities, reports them as HTML, grills the one you pick into a Grilling Record |
-| `codebase-design` | Shared vocabulary for deep modules, interfaces and seams |
-| `diagnosing-bugs` | Diagnosis loop for hard bugs; hands the confirmed root cause to a Small Specify |
+| `codebase-design` | Deep-module design: adds depth, leverage, locality, seam and adapter on top of the design vocabulary of `design.md` (modules, components and connectors, core and periphery) |
+| `diagnosing-bugs` | Diagnosis loop for hard bugs; hands the confirmed root cause to Specify |
 | `prototype` | Throwaway prototype that answers a design question; hands its verdict to Specify |
 | `research` | Researches a question against primary sources and saves the findings as Markdown |
 | `resolving-merge-conflicts` | Resolves an in-progress merge or rebase conflict |

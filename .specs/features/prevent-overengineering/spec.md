@@ -1208,6 +1208,6 @@ none
 | AUD-23 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-24 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-25 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
-| AUD-26 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-26 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 
 **Coverage:** 73 total, 73 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
