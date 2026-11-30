@@ -1439,7 +1439,7 @@ none
 | FIX-27 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-28 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-29 | P1: Every file agrees with the new rules | Execute | Verified |
-| FIX-30 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-30 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-31 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | FIX-32 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |

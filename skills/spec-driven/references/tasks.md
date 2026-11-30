@@ -116,15 +116,14 @@ Start from the Repo Standards already listed in the spec's `## Standards` sectio
 
 ---
 
-**Co-located tests:** Every task that creates or modifies a code layer with a required test type MUST include writing/updating those tests in the same task. Tests are NOT separate tasks. The task writes one test for each `test` Scenario it names, and no test without one.
+**Co-located tests:** Every task that names a `test` Scenario MUST write that Scenario's test in the same task. Tests are NOT separate tasks. The task writes one test for each `test` Scenario it names, and no test without one. The code layer a task touches never adds a test on its own: periphery code that no Scenario names gets no test.
 
-| Task creates...                           | Done When must include...                                                                                          |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Code layer with "unit" requirement        | One unit test per `test` Scenario the task names + quick gate passes                                               |
-| Code layer with "e2e" requirement         | One E2E test per `test` Scenario the task names + full gate passes                                                 |
-| Code layer with "integration" requirement | One integration test per `test` Scenario the task names + full gate passes                                         |
-| Code layer with "inspect" requirement     | The `inspect` Scenarios the task's change delivers are named in its `Scenarios` field + gate check at the appropriate level. No test is written; the Verifier proves them after the last task |
-| Code layer with "none" requirement        | Gate check at appropriate level                                                                                    |
+| Task names...                                    | Done When must include...                                                                                  |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| a `test` Scenario whose layer's test type is unit | One unit test per such Scenario + quick gate passes                                                         |
+| a `test` Scenario whose layer's test type is e2e or integration | One E2E or integration test per such Scenario + full gate passes                              |
+| only `inspect` Scenarios                          | The `inspect` Scenarios the task's change delivers are named in its `Scenarios` field + gate check at the appropriate level. No test is written; the Verifier proves them after the last task |
+| no Scenario                                       | Gate check at appropriate level                                                                             |
 
 ### 2. Slice the Spec into Tickets, then cut each Ticket into Tasks
 
@@ -455,30 +454,34 @@ For each task, check:
 
 ## Test Co-location Validation
 
-Before approving tasks, verify EVERY task's `Tests` field is consistent with the **Test Coverage Matrix** generated above. This is a hard gate - tasks that fail this check MUST be fixed.
+Before approving tasks, verify EVERY task's `Tests` field against the Scenarios it names. This is a hard gate - tasks that fail this check MUST be fixed.
 
-For each task, check: does the task create or modify a code layer that has a required test type in the coverage matrix? If yes, the task's `Tests` field MUST match.
+A task's `Tests` field follows the Scenarios it names, never the code layer it touches:
 
-| Task | Code Layer Created/Modified | Matrix Requires | Task Says | Status |
-| ---- | --------------------------- | --------------- | --------- | ------ |
-| T[N]: [name] | [layer from coverage matrix] | [test type] | [task's Tests field] | ✅ OK or ❌ VIOLATION |
+- It names a `test` Scenario: the test type the **Test Coverage Matrix** gives the layer where that Scenario's behaviour lives.
+- Every Scenario it names is `inspect`: `inspect`.
+- It names no Scenario: `none`.
+
+| Task | Scenarios Named | Matrix Test Type for Them | Task Says | Status |
+| ---- | --------------- | ------------------------- | --------- | ------ |
+| T[N]: [name] | [Scenario IDs, or none] | [test type, inspect, or none] | [task's Tests field] | ✅ OK or ❌ VIOLATION |
 
 **Rules:**
 
-- "Tested in another task" is NOT a valid justification for `Tests: none`. That is test deferral - the exact anti-pattern this validation prevents.
-- `Tests: none` is only valid when the coverage matrix says "none" for that code layer.
-- `Tests: inspect` is only valid when the coverage matrix gives that layer proof type `inspect`. The task still names its Scenarios; the Verifier proves them.
-- If a task creates MULTIPLE code layers (e.g., service + controller), use the HIGHEST test type required by any of them.
-- Any ❌ VIOLATION → restructure the task to include its required tests before proceeding.
+- "Tested in another task" is NOT a valid justification for `Tests: none` on a task that names a `test` Scenario. That is test deferral - the exact anti-pattern this validation prevents.
+- `Tests: none` is valid only when the task names no Scenario.
+- `Tests: inspect` is valid only when every Scenario the task names is `inspect`. The task still names its Scenarios; the Verifier proves them.
+- If a task's Scenarios need several test types (e.g., unit and e2e), use the HIGHEST of them.
+- Any ❌ VIOLATION → restructure the task so it writes the tests its Scenarios need before proceeding.
 
 **Resolving compilation dependencies:**
 
-When a task creates code that can't be tested until a later task completes (e.g., a controller that needs module wiring before its e2e tests can run), do NOT defer the tests to a separate task. Instead, restructure:
+When a task names a Scenario whose test can't run until a later task completes (e.g., a controller that needs module wiring before its e2e test can run), do NOT defer the test to a separate task. Instead, restructure:
 
 1. **Merge forward:** Move the untestable task's tests into the earliest task where they become runnable (e.g., the wiring task includes wiring + e2e tests for the controller it enables).
 2. **Merge backward:** Absorb the blocking dependency into the current task so it becomes self-testable (e.g., controller task includes its own module registration).
 
-Pick whichever option keeps tasks atomic and cohesive. The goal: no task produces unverified code. If code can't be tested in the task that creates it, the task boundaries are wrong.
+Pick whichever option keeps tasks atomic and cohesive. The goal: every Scenario is proven in the task that delivers it. If a Scenario can't be proven in that task, the task boundaries are wrong.
 
 ---
 
