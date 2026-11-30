@@ -136,6 +136,14 @@ _Avoid_: legacy test, old test
 An older implementation kept alive beside its replacement only because some test still exercises it.
 _Avoid_: dead code, old version, compat layer
 
+**Collaborator**:
+An object the project or a third party provides, with behaviour of its own, such as a repository, a gateway, an HTTP client or another core service. It is passed in as a typed dependency; `skills/tdd/mocking.md` says when and how a test fakes it.
+_Avoid_: dependency (alone), helper
+
+**Runtime facility**:
+Part of the language itself, such as the clock, sleeping, randomness or environment variables. Code reads it directly, never as a parameter, and a test mocks it with the test framework.
+_Avoid_: test hook, injected clock
+
 ## Learning
 
 **Lesson**:
