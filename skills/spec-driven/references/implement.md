@@ -131,7 +131,7 @@ Run the gate check command from the task definition. This is MANDATORY - not "if
 | Unit tests only                  | Quick      | Unit test command        |
 | E2E or integration tests         | Full       | Unit + E2E commands      |
 | Last task in a phase             | Build      | Build + lint + all tests |
-| No tests (config, entities, etc) | Build      | Build + lint only        |
+| No tests (only `inspect` Scenarios: prompts, config) | Build | Build + lint only |
 
 The gate check is deterministic. The test runner decides if the code is correct,
 not the agent's self-assessment.
