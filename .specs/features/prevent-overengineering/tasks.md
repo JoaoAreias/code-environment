@@ -1232,8 +1232,8 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] The standards.md Then step of AUD-09.S1 and each Then step of AUD-19.S1 hold for the file
-- [ ] Gate check passes: build gate
+- [x] The standards.md Then step of AUD-09.S1 and each Then step of AUD-19.S1 hold for the file
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-09.S1, AUD-19.S1
