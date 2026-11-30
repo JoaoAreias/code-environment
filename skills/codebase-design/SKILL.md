@@ -19,7 +19,7 @@ The design vocabulary of spec-driven's `design.md` (`../spec-driven/references/d
 
 **Depth**: leverage at the interface. The amount of behaviour a caller (or test) can exercise per unit of interface they have to learn. A module is **deep** when a large amount of behaviour sits behind a small interface, **shallow** when the interface is nearly as complex as the implementation.
 
-**Seam** _(Michael Feathers)_: where a module's public interface lives, where callers and tests meet it; a place where you can alter behaviour without editing in that place. Where to put the seam is its own design decision, distinct from what goes behind it. A `Protocol` sits at a seam only when a test must fake what is behind it (`design.md`, step 5). _Avoid_: boundary (overloaded with DDD's bounded context).
+**Seam** _(Michael Feathers)_: where a module's public interface lives, where callers and tests meet it; a place where you can alter behaviour without editing in that place. Where to put the seam is its own design decision, distinct from what goes behind it. A `Protocol` sits at a seam only in the two cases `design.md` step 5 allows: where the core would otherwise depend on an outside system or volatile periphery, and where a test must fake what is behind it. _Avoid_: boundary (overloaded with DDD's bounded context).
 
 **Adapter**: whatever satisfies the interface at a seam: the real class or a test's fake. Describes *role* (what slot it fills), not substance (what's inside).
 
