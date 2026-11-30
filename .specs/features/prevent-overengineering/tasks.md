@@ -2687,8 +2687,8 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] Each Then step of AUD-24.S1 holds for the file
-- [ ] Gate check passes: build gate
+- [x] Each Then step of AUD-24.S1 holds for the file
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-24.S1
