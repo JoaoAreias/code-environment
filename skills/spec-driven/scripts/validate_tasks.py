@@ -242,7 +242,7 @@ def check(tasks_path):
         if t["tests"] is None:
             errors.append(f"{tid}: missing `Tests` field")
         elif t["tests"].lower().startswith("none"):
-            warnings.append(f"{tid}: Tests: none - confirm the Test Coverage Matrix says 'none' for this layer")
+            warnings.append(f"{tid}: Tests: none - confirm the task names no Scenario")
         if t["gate"] is None:
             errors.append(f"{tid}: missing `Gate` field")
         files = FILE_HINT_RE.findall(t["where"])

@@ -2439,9 +2439,9 @@ T85 → T86 → T87 → T88
 
 **Done when**:
 
-- [ ] A test in `tests/test_validate_tasks.py` proves FIX-31.S1, seen failing before the script changes
-- [ ] The script's warning for `Tests: none` names the Scenarios, not the code layer
-- [ ] Gate check passes: build gate
+- [x] A test in `tests/test_validate_tasks.py` proves FIX-31.S1, seen failing before the script changes
+- [x] The script's warning for `Tests: none` names the Scenarios, not the code layer
+- [x] Gate check passes: build gate
 
 **Tests**: unit
 **Scenarios**: FIX-31.S1
