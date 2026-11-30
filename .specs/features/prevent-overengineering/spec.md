@@ -1366,7 +1366,7 @@ none
 | DES-08 | P1: Design puts architecture where the purpose is | Execute | Verified |
 | TST-01 | P1: Tests check behaviour through real code | Execute | Verified |
 | TST-02 | P1: Tests check behaviour through real code | Execute | Verified |
-| TST-03 | P1: Tests check behaviour through real code | Tasks | In Tasks |
+| TST-03 | P1: Tests check behaviour through real code | Execute | Implementing |
 | TST-04 | P1: Tests check behaviour through real code | Execute | Verified |
 | REV-01 | P1: Reviews can shrink a plan | Execute | Verified |
 | REV-02 | P1: Reviews can shrink a plan | Execute | Verified |
