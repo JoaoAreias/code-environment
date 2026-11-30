@@ -89,7 +89,7 @@ No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is
 
 ### K8: Scope, grill and domain model agree
 **Delivers**: no file presets a scope or sizes the grill by it; every grill reads the whole domain model; `CONTEXT.md` holds terms, relationships and rules; records state the purpose.
-**Covers**: AUD-01, AUD-02, AUD-10, AUD-11, AUD-14, AUD-18, AUD-20, AUD-22, AUD-25 · AUD-01.S1, AUD-02.S1, AUD-10.S1, AUD-11.S1, AUD-14.S1, AUD-18.S1, AUD-20.S1, AUD-22.S1, AUD-25.S1
+**Covers**: AUD-01, AUD-02, AUD-10, AUD-11, AUD-14, AUD-15, AUD-18, AUD-20, AUD-22, AUD-25 · AUD-01.S1, AUD-02.S1, AUD-10.S1, AUD-11.S1, AUD-14.S1, AUD-15.S1, AUD-18.S1, AUD-20.S1, AUD-22.S1, AUD-25.S1
 **Blocked by**: K7
 **Tasks**: T28, T29, T30, T31, T32, T33, T34, T35, T36
 
@@ -908,12 +908,12 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 ---
 #### T29: Stop presetting scope and sizing the grill in SKILL.md
 
-**What**: Remove "(Small scope for a small fix)" from Critical Rule 8, make the Specify column of the Auto-Sizing table describe the spec each scope gets instead of a shorter or longer grill, and add `coding-principles.md` at Design to the Context Loading list.
+**What**: Remove "(Small scope for a small fix)" from Critical Rule 8, make the Specify column of the Auto-Sizing table describe the spec each scope gets instead of a shorter or longer grill, remove "; approach question" from the Large row's Design cell so no row ties the approach question to a scope, and add `coding-principles.md` at Design to the Context Loading list.
 **Where**: `skills/spec-driven/SKILL.md`
 **Depends on**: T28
 **Reuses**: the existing file; change only what the Task names
-**Requirement**: AUD-01, AUD-02, AUD-25
-**Fixes**: audit items 1, 2, 16: SKILL.md:36,61-64
+**Requirement**: AUD-01, AUD-02, AUD-15, AUD-25
+**Fixes**: audit items 1, 2, 16 and the K8 worker blocker: SKILL.md:36,61-64
 
 **Tools**:
 
@@ -923,12 +923,13 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 **Done when**:
 
 - [ ] Each Then step of AUD-01.S1 and AUD-02.S1 holds for the file
+- [ ] No row of the Auto-Sizing table mentions the approach question (the SKILL.md step of AUD-15.S1)
 - [ ] The Context Loading list names coding-principles.md at Design
 - [ ] `rg -n "Short grill|Small scope for a small fix" skills/spec-driven/SKILL.md` finds nothing
 - [ ] Gate check passes: build gate
 
 **Tests**: inspect
-**Scenarios**: AUD-01.S1, AUD-02.S1, AUD-25.S1
+**Scenarios**: AUD-01.S1, AUD-02.S1, AUD-15.S1, AUD-25.S1
 **Gate**: build
 **Commit**: `fix(spec-driven): stop presetting scope and sizing the grill`
 
@@ -1062,12 +1063,12 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 ---
 #### T35: State the purpose in a Grilling Record's Context
 
-**What**: Add to the Context of the record template, and to the completeness rules, one line stating the purpose the grill settled.
+**What**: Add to the Context of the record template, and to the completeness rules, one line stating the purpose the grill settled, and make the Related line list the terms, relationships and rules added or changed in `CONTEXT.md`.
 **Where**: `skills/domain-modeling/GRILLING-RECORD-FORMAT.md`
 **Depends on**: T34
 **Reuses**: the existing file; change only what the Task names
 **Requirement**: AUD-22
-**Fixes**: audit B: GRILLING-RECORD-FORMAT.md Context
+**Fixes**: audit B and the K8 worker report: GRILLING-RECORD-FORMAT.md Context and :88
 
 **Tools**:
 
@@ -1140,12 +1141,12 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 ---
 #### T38: Drop layer coverage targets from implement.md
 
-**What**: Make Check A require a test for every `test` Scenario of the Task and nothing by code layer, state the two cases of AUD-09 in test rule 4 or point to `mocking.md`, and add the outbound-message exception to the shallow-pattern and anti-pattern lines about call counts.
+**What**: Make Check A require a test for every `test` Scenario of the Task and nothing by code layer (including its "(per-layer depth)" title, the "Repo depth is a floor" sentence of the Bound and the "per-layer depth met" checkbox of the template), state the two cases of AUD-09 in test rule 4 or point to `mocking.md`, and add the outbound-message exception to the shallow-pattern and anti-pattern lines about call counts.
 **Where**: `skills/spec-driven/references/implement.md`
 **Depends on**: T37
 **Reuses**: the existing file; change only what the Task names
 **Requirement**: AUD-03, AUD-09, AUD-25
-**Fixes**: audit items 3, 9, 13: implement.md:88,169-172,179,209
+**Fixes**: audit items 3, 9, 13 and the K8 worker report: implement.md:88,159,169-172,179,202,209,440
 
 **Tools**:
 
@@ -1155,7 +1156,7 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 **Done when**:
 
 - [ ] The implement.md Then steps of AUD-03.S1, AUD-09.S1 and AUD-25.S1 hold for the file
-- [ ] `rg -n "error/failure path|Coverage Expectation" skills/spec-driven/references/implement.md` finds nothing
+- [ ] `rg -n "error/failure path|Coverage Expectation|per-layer depth|Repo depth is a floor" skills/spec-driven/references/implement.md` finds nothing
 - [ ] Gate check passes: build gate
 
 **Tests**: inspect
@@ -1296,12 +1297,12 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 #### T44: Raise design concerns only with a concrete case
 
-**What**: Replace the must-flag-and-mitigate rule with: a concern is raised only when it names a concrete case in this feature, as one grill question with "handle it" and "accept the risk"; make Risks & Concerns list only handled concerns; point to `grilling` for design questions instead of restating its rules; say modules and public functions are named in the terms of `CONTEXT.md`; ask the approach question only when real alternatives exist, at every scope, and reword "no alternative scopes".
+**What**: Replace the must-flag-and-mitigate rule with: a concern is raised only when it names a concrete case in this feature, as one grill question with "handle it" and "accept the risk"; make Risks & Concerns list only handled concerns; point to `grilling` for design questions instead of restating its rules; say modules and public functions are named in the terms of `CONTEXT.md`; ask the approach question only when real alternatives exist, at every scope (including the scope list at the top, which says it "is always asked" at Large and Complex), and reword "no alternative scopes".
 **Where**: `skills/spec-driven/references/design.md`
 **Depends on**: None
 **Reuses**: the existing file; change only what the Task names
 **Requirement**: AUD-04, AUD-10, AUD-12, AUD-15
-**Fixes**: audit items 4, 10, 11, 13 and B: design.md:53-61,65,71-74
+**Fixes**: audit items 4, 10, 11, 13, B and the K8 worker report: design.md:9-10,53-61,65,71-74
 
 **Tools**:
 
@@ -1311,7 +1312,7 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 **Done when**:
 
 - [ ] Each Then step of AUD-04.S1, AUD-12.S1 and AUD-15.S1 holds for the file, and the design.md step of AUD-10.S1
-- [ ] `rg -n "MUST include a mitigation|always ask it|alternative scopes" skills/spec-driven/references/design.md` finds nothing
+- [ ] `rg -n "MUST include a mitigation|always ask it|always asked|alternative scopes" skills/spec-driven/references/design.md` finds nothing
 - [ ] Gate check passes: build gate
 
 **Tests**: inspect

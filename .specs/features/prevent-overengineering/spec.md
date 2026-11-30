@@ -820,7 +820,7 @@ none
      When a reader looks for how many tests a layer needs
      Then each says every `test` Scenario gets a test and no test exists without a Scenario
      And the Test Coverage Matrix keeps the test type, the location and the run command for each layer and has no depth target
-     And "All branches", "error/failure path", "Key query paths", "may exceed the current repo" and "Coverage Expectation" no longer appear in the three files
+     And "All branches", "error/failure path", "Key query paths", "may exceed the current repo", "Coverage Expectation", "per-layer depth" and "Repo depth is a floor" no longer appear in the three files
    ```
 
    **Proof**: inspect
@@ -974,14 +974,15 @@ none
 
     **Proof**: inspect
 
-15. **AUD-15**: The `design.md` reference SHALL ask the approach question only when real alternatives exist, at every scope.
+15. **AUD-15**: The `design.md` reference and the Auto-Sizing table of `skills/spec-driven/SKILL.md` SHALL ask the approach question only when real alternatives exist, at every scope.
 
     ```gherkin
     Scenario: AUD-15.S1 the approach question needs real alternatives
-      Given the final skills/spec-driven/references/design.md
+      Given the final skills/spec-driven/references/design.md and skills/spec-driven/SKILL.md
       When a reader looks at the approach question
-      Then it is asked only when real alternatives exist, at every scope
-      And "always ask it" and "no alternative scopes" no longer appear
+      Then design.md says it is asked only when real alternatives exist, at every scope
+      And "always ask it", "is always asked" and "no alternative scopes" no longer appear in design.md
+      And no row of SKILL.md's Auto-Sizing table ties the approach question to a scope
     ```
 
     **Proof**: inspect
@@ -1058,13 +1059,14 @@ none
 
     **Proof**: inspect
 
-22. **AUD-22**: The `GRILLING-RECORD-FORMAT.md` reference SHALL have the Context state the purpose in one line.
+22. **AUD-22**: The `GRILLING-RECORD-FORMAT.md` reference SHALL have the Context state the purpose in one line, and the Related section list the terms, relationships and rules added or changed in `CONTEXT.md`.
 
     ```gherkin
     Scenario: AUD-22.S1 the record states the purpose
       Given the final skills/domain-modeling/GRILLING-RECORD-FORMAT.md
       When a reader looks at the Context section of the template and the completeness rules
       Then the Context states the purpose the grill settled, in one line
+      And the Related section lists the terms, relationships and rules added or changed in CONTEXT.md
     ```
 
     **Proof**: inspect
