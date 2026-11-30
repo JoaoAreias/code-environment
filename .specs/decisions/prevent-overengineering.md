@@ -245,6 +245,8 @@ Each question was asked alone, with a recommendation, and answered before the ne
 
 - **K10 worker report (2026-11-30)**. The worker noted that D-prevent-overengineering.41's sentence, carried into `codebase-design/SKILL.md:22`, allowed a `Protocol` at a seam only for a test fake, while D-prevent-overengineering.20 also allows one toward an outside system or volatile periphery; and that `improve-codebase-architecture/HTML-REPORT.md` lacks the "Removes" field T48 added to the candidate card. The agent asked whether to fix them; the user said to use common sense for trivial things instead of asking. The agent fixed D-prevent-overengineering.41's wording and the AUD-08 and AUD-21 checks, and added T58 and T59 to K11.
 
+- **K11 worker report (2026-11-30)**. The worker finished T50 to T59 with no contradiction in the skills, and reported three loose ends, which the agent settled without asking: `tasks.md` held a second, stale copy of the Execution Plan and Task Breakdown, caused by the agent's own T43 tick script (the copy was identical and was removed); `design.md` still said "T28 to T57" and its K11 row lacked the files of T58 and T59; and the Spec Reviewer's legacy-plan paragraph did not exempt legacy plans from the new Problem Statement and settled-entry checks, which older rules did not ask for (T60 added).
+
 ## Decisions
 
 ### D-prevent-overengineering.1 · Simplicity by default, with a need test instead of a mode

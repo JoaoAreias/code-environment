@@ -958,6 +958,7 @@ none
       And the Spec Reviewer raises a Finding when a criterion, a Scenario or a module name contradicts CONTEXT.md
       And the Spec Reviewer raises a Finding when a term, relationship or rule the Session path settled is missing from CONTEXT.md
       And the Change Reviewer raises a Finding when a module, function or test name contradicts CONTEXT.md
+     And the Spec Reviewer's legacy-plan paragraph exempts a legacy plan from the Problem Statement check and the settled-entry check, which older rules did not ask for
     ```
 
     **Proof**: inspect

@@ -168,14 +168,14 @@ The Verifier passed every Scenario but listed files the plan never named that st
 
 ## Full audit fixes (Tickets K8 to K11)
 
-The audit of 2026-11-30 read every skill, agent and doc file against D-prevent-overengineering.1 to .39 and settled .40 to .48. Each fix is one existing file; no component is new. The spec's criteria AUD-01 to AUD-26 say what each file must say when done, and `tasks.md` T28 to T57 name the file and the lines.
+The audit of 2026-11-30 read every skill, agent and doc file against D-prevent-overengineering.1 to .39 and settled .40 to .48. Each fix is one existing file; no component is new. The spec's criteria AUD-01 to AUD-26 say what each file must say when done, and `tasks.md` T28 to T60 name the file and the lines.
 
 | Ticket | Files | Criteria |
 | --- | --- | --- |
 | K8 Scope, grill and domain model agree | `diagnosing-bugs/SKILL.md`, `spec-driven/SKILL.md`, `specify.md`, `grilling/SKILL.md`, `grill-with-docs/SKILL.md`, `domain-modeling/SKILL.md`, `CONTEXT-FORMAT.md`, `GRILLING-RECORD-FORMAT.md`, `CONTEXT.md` | AUD-01, 02, 10, 11, 14, 18, 20, 22, 25 |
 | K9 Tests follow the Scenarios everywhere | `tasks.md`, `implement.md`, `validate.md`, `tdd/mocking.md`, `standards.md`, `tdd/SKILL.md`, `coding-principles.md` | AUD-01, 03, 08, 09, 16, 17, 19, 25 |
 | K10 Design and architecture skills speak one language | `design.md`, `codebase-design/SKILL.md`, `DEEPENING.md`, `DESIGN-IT-TWICE.md`, `improve-codebase-architecture/SKILL.md`, `HTML-REPORT.md` | AUD-04, 07, 08, 10, 12, 15, 21 |
-| K11 Reviewers, older contradictions and the README | `agents/change-reviewer.md`, `agents/spec-reviewer.md`, `prototype/LOGIC.md`, `prototype/UI.md`, `prototype/SKILL.md`, `sub-agents.md`, `lessons.md`, `README.md` | AUD-01, 05, 06, 13, 23, 24, 25, 26 |
+| K11 Reviewers, older contradictions and the README | `agents/change-reviewer.md`, `agents/spec-reviewer.md`, `prototype/LOGIC.md`, `prototype/UI.md`, `prototype/SKILL.md`, `sub-agents.md`, `lessons.md`, `README.md`, `codebase-design/SKILL.md` (T58), `improve-codebase-architecture/HTML-REPORT.md` (T59) | AUD-01, 05, 06, 08, 13, 21, 23, 24, 25, 26 |
 
 Ownership after the fixes, so no rule has two homes:
 
