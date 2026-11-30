@@ -1129,9 +1129,9 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] Each Then step of AUD-03.S1 and AUD-16.S1 holds for the file, and the tasks.md step of AUD-25.S1
-- [ ] `rg -n "All branches|error/failure path|Key query paths|may exceed the current repo|Coverage Expectation|which tools should I use|UserService interface|error cases from design" skills/spec-driven/references/tasks.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] Each Then step of AUD-03.S1 and AUD-16.S1 holds for the file, and the tasks.md step of AUD-25.S1
+- [x] `rg -n "All branches|error/failure path|Key query paths|may exceed the current repo|Coverage Expectation|which tools should I use|UserService interface|error cases from design" skills/spec-driven/references/tasks.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-03.S1, AUD-16.S1, AUD-25.S1
