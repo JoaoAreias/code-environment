@@ -977,6 +977,41 @@ none
 
     **Proof**: inspect
 
+30. **FIX-30**: The `tasks.md` reference SHALL decide a Task's `Tests` field by the Scenarios the Task names, not by the code layer it touches.
+
+    ```gherkin
+    Scenario: FIX-30.S1 a Task's Scenarios decide its tests
+      Given the final skills/spec-driven/references/tasks.md
+      When a reader looks at the Test Co-location Validation and the co-located tests rule
+      Then it says a Task's Tests field follows the Scenarios it names: the matrix's test type for a test Scenario, inspect when all its Scenarios are inspect, and none when it names no Scenario
+      And it no longer says Tests: none is valid only when the coverage matrix says "none" for that code layer
+      And it no longer requires a test because a Task creates or modifies a code layer
+    ```
+
+    **Proof**: inspect
+
+31. **FIX-31**: WHEN a Task's `Tests` field is `none`, `validate_tasks.py` SHALL warn that the Task must name no Scenario, instead of pointing to the code layer.
+
+    ```gherkin
+    Scenario: FIX-31.S1 a Task without tests names no Scenario
+      Given a native tasks.md whose Task T2 has Tests: none
+      When validate_tasks.py runs on it
+      Then it exits 0
+      And its output warns that T2 must name no Scenario
+    ```
+
+32. **FIX-32**: The `sub-agents.md` reference and `skills/spec-driven/SKILL.md` SHALL describe the high-reasoning batch as Core or high-ambiguity work, without the word "core-domain".
+
+    ```gherkin
+    Scenario: FIX-32.S1 the model tier uses the glossary's Core
+      Given the final skills/spec-driven/references/sub-agents.md and skills/spec-driven/SKILL.md
+      When a reader looks at the model tier for a batch worker
+      Then the high-reasoning batch is described as Core or high-ambiguity work
+      And neither file says "core-domain"
+    ```
+
+    **Proof**: inspect
+
 **Independent Test**: grep every skill and agent file and `CONTEXT.md` for test-double rules and the bare noun "the scope", and find each one in agreement with `mocking.md` and D-prevent-overengineering.39.
 
 ---
@@ -1404,6 +1439,9 @@ none
 | FIX-27 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-28 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-29 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-30 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-31 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-32 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-03 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
@@ -1431,4 +1469,4 @@ none
 | AUD-25 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-26 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 
-**Coverage:** 90 total, 90 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
+**Coverage:** 93 total, 93 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.

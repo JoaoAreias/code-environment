@@ -22,12 +22,12 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 
 ## Test Coverage Matrix
 
-> Generated from codebase, project guidelines, and spec - confirm before Execute. Guidelines found: none (no `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING*`, coverage config). Existing tests: `tests/test_*.py` (`unittest`) cover the scripts and the installer, which this feature does not change.
+> Generated from codebase, project guidelines, and spec - confirm before Execute. Guidelines found: none (no `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING*`, coverage config). Existing tests: `tests/test_*.py` (`unittest`) cover the scripts and the installer. This feature changes one script message, in K15.
 
 | Code Layer | Required Test Type | Proof type | Coverage Expectation | Location Pattern | Run Command |
 | ---------- | ------------------ | ---------- | -------------------- | ---------------- | ----------- |
 | Skill and agent prose (`skills/**/SKILL.md`, `skills/**/references/*.md`, `skills/tdd/*.md`, `agents/*.md`) | inspect | inspect | Every `inspect` Scenario checked once by the Verifier against the final files | one row per Scenario in `validation.md`'s Scenario-Anchored table (`file:line` and reason in the evidence cell) | build gate only |
-| Deterministic scripts and installer (unchanged) | none | none | - (regression only) | `tests/test_*.py` | `python3 -m unittest discover -s tests -v` |
+| Deterministic scripts and installer (`skills/spec-driven/scripts/*.py`, `install.sh`) | unit (Scenario tests through the command line) | test | One test per `test` Scenario; the rest is regression | `tests/test_*.py` | `python3 -m unittest discover -s tests -v` |
 
 ## Gate Check Commands
 
@@ -35,9 +35,9 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 
 | Gate Level | When to Use | Command |
 | ---------- | ----------- | ------- |
-| Quick | regression of the unchanged scripts | `python3 -m unittest discover -s tests -v` |
+| Quick | regression of the scripts | `python3 -m unittest discover -s tests -v` |
 | Full | not used: this feature has no integration or e2e layer | `python3 -m unittest discover -s tests -v` |
-| Build | every task (all tasks are prose) | `bash -n install.sh && node --check render-adapters.js && python3 -m py_compile skills/spec-driven/scripts/*.py && python3 -m unittest discover -s tests -v && python3 skills/spec-driven/scripts/validate_spec.py prevent-overengineering --root . && python3 skills/spec-driven/scripts/validate_tasks.py prevent-overengineering --root .` |
+| Build | every task (all but T86 are prose) | `bash -n install.sh && node --check render-adapters.js && python3 -m py_compile skills/spec-driven/scripts/*.py && python3 -m unittest discover -s tests -v && python3 skills/spec-driven/scripts/validate_spec.py prevent-overengineering --root . && python3 skills/spec-driven/scripts/validate_tasks.py prevent-overengineering --root .` |
 
 No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is `inspect` and is proven by the Verifier.
 
@@ -129,6 +129,12 @@ No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is
 **Blocked by**: K13
 **Tasks**: T81, T82, T83, T84
 
+### K15: Fix Verifier round 6
+**Delivers**: a Task's Scenarios, not the code layer it touches, decide its tests, in `tasks.md` and in the `validate_tasks.py` warning; the model tier note uses the glossary's Core.
+**Covers**: FIX-30, FIX-31, FIX-32 · FIX-30.S1, FIX-31.S1, FIX-32.S1
+**Blocked by**: K14
+**Tasks**: T85, T86, T87, T88
+
 ---
 
 ## Execution Plan
@@ -217,6 +223,12 @@ T75 → T76 → T77 → T78 → T79 → T80
 
 ```
 T81 → T82 → T83 → T84
+```
+
+### Phase 15: K15 Fix Verifier round 6
+
+```
+T85 → T86 → T87 → T88
 ```
 
 ---
@@ -2383,10 +2395,117 @@ T81 → T82 → T83 → T84
 
 ---
 
+### Phase 15: K15 Fix Verifier round 6
+
+#### T85: Let a Task's Scenarios decide its tests in tasks.md
+
+**What**: Make every Then step of FIX-30.S1 true for this file.
+**Where**: `skills/spec-driven/references/tasks.md`
+**Depends on**: T84
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-30
+**Fixes**: Verifier round 6 gap 1: tasks.md:119,460,469,481
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-30.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-30.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): let a Task's Scenarios decide its tests`
+
+---
+
+#### T86: Point the Tests: none warning at the Task's Scenarios
+
+**What**: Make every Then step of FIX-31.S1 true for this file.
+**Where**: `skills/spec-driven/scripts/validate_tasks.py`
+**Depends on**: T85
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-31
+**Fixes**: Verifier round 6 gap 1: validate_tasks.py:245
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] A test in `tests/test_validate_tasks.py` proves FIX-31.S1, seen failing before the script changes
+- [ ] The script's warning for `Tests: none` names the Scenarios, not the code layer
+- [ ] Gate check passes: build gate
+
+**Tests**: unit
+**Scenarios**: FIX-31.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): point the Tests: none warning at Scenarios`
+
+---
+
+#### T87: Use the glossary's Core in the model tier of sub-agents.md
+
+**What**: Make every Then step of FIX-32.S1 true for this file.
+**Where**: `skills/spec-driven/references/sub-agents.md`
+**Depends on**: T86
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-32
+**Fixes**: Verifier round 6 gap 2: sub-agents.md:137
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-32.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-32.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): use the glossary's Core in the model tier`
+
+---
+
+#### T88: Use the glossary's Core in the model tier note of SKILL.md
+
+**What**: Make every Then step of FIX-32.S1 true for this file.
+**Where**: `skills/spec-driven/SKILL.md`
+**Depends on**: T87
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-32
+**Fixes**: Verifier round 6 gap 2: SKILL.md:159
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-32.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-32.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): use Core in the SKILL.md model tier note`
+
+---
+
 ## Phase Execution Map
 
 ```
-Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7) → Phase 8 (K8) → Phase 9 (K9) → Phase 10 (K10) → Phase 11 (K11) → Phase 12 (K12) → Phase 13 (K13) → Phase 14 (K14)
+Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7) → Phase 8 (K8) → Phase 9 (K9) → Phase 10 (K10) → Phase 11 (K11) → Phase 12 (K12) → Phase 13 (K13) → Phase 14 (K14) → Phase 15 (K15)
 
 Phase 1:  T1 → T2 → T3
 Phase 2:  T4 → T5
@@ -2402,6 +2521,7 @@ Phase 11:  T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57 → T58 �
 Phase 12:  T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → T71 → T72 → T73 → T74
 Phase 13:  T75 → T76 → T77 → T78 → T79 → T80
 Phase 14:  T81 → T82 → T83 → T84
+Phase 15:  T85 → T86 → T87 → T88
 ```
 
 Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents. Phase 6, the fix Ticket for Verifier round 1, holds 10 tasks in one phase, so it runs as one batch.

@@ -85,7 +85,7 @@ Each component is one existing file. Only the public side is listed: what the fi
 - **Criteria**: DES-01 to DES-07.
 
 ### `skills/spec-driven/references/standards.md`
-- **Says**: Data Clumps and Primitive Obsession are judged only in the core named by the spec, and not at all when no spec names one; section 3 requires every test to prove one core behaviour by running it for real, with the Scenario drawing the line and everything outside it faked, and forbids config-only tests, mock-only tests and assertions on what a fake received unless the behaviour is an outbound message; "Touch it, claim it or drop it" removes a broken test that breaks these rules, with the `Removed test:` Claim, and re-proves its Scenario with a real test; the Scenario-quality failure-mode rule (line 86) reads the Grilling Records first.
+- **Says**: Data Clumps and Primitive Obsession are judged only in the core named by the spec, and not at all when no spec names one; section 3 requires every test to prove the behaviour one Scenario names by running it for real, with the Scenario drawing the line and everything outside it faked, and forbids config-only tests, mock-only tests and assertions on what a fake received unless the behaviour is an outbound message; "Touch it, claim it or drop it" removes a broken test that breaks these rules, with the `Removed test:` Claim, and re-proves its Scenario with a real test; the Scenario-quality failure-mode rule (line 86) reads the Grilling Records first.
 - **Criteria**: DES-08, TST-03, TST-04, REV-07.
 
 ### `skills/tdd/mocking.md`
@@ -184,12 +184,13 @@ Ownership after the fixes, so no rule has two homes:
 - `design.md` owns the design vocabulary. `codebase-design` adds depth, leverage, locality, seam and adapter on top of it.
 - `tasks.md` owns the Test Coverage Matrix, which lists mechanics only; the Scenarios set the tests.
 
-## Verifier round 3 to 5 fixes (Tickets K12 to K14)
+## Verifier round 3 to 6 fixes (Tickets K12 to K15)
 
-The round 3, 4 and 5 Verifiers passed every Scenario and listed consistency gaps. Each fix is one existing file; no component is new. K13 follows the answer recorded in D-prevent-overengineering.38: a core module reaches an outside system through a `Protocol` its tests fake, and the library's test double applies to the periphery code that holds the client. K14 follows the answer recorded in D-prevent-overengineering.18: a test proves the behaviour one Scenario names, which may be periphery code when a Scenario names it.
+The round 3 to 6 Verifiers passed every Scenario and listed consistency gaps. Each fix is one existing file; no component is new. K15 is the first fix in this feature to change a script: the `validate_tasks.py` warning for `Tests: none` now points to the Task's Scenarios, proven by a Scenario test in `tests/test_validate_tasks.py`. K13 follows the answer recorded in D-prevent-overengineering.38: a core module reaches an outside system through a `Protocol` its tests fake, and the library's test double applies to the periphery code that holds the client. K14 follows the answer recorded in D-prevent-overengineering.18: a test proves the behaviour one Scenario names, which may be periphery code when a Scenario names it.
 
 | Ticket | Files | Criteria |
 | --- | --- | --- |
 | K12 Fix Verifier round 3 | `DEEPENING.md`, `codebase-design/SKILL.md`, `improve-codebase-architecture/SKILL.md`, `agents/spec-reviewer.md`, `agents/change-reviewer.md`, `finding-format.md`, `sub-agents.md`, `spec-driven/SKILL.md`, `tdd/mocking.md`, `grilling/SKILL.md`, `tdd/SKILL.md`, `CONTEXT.md`, `README.md`, `implement.md` | FIX-13 to FIX-24 |
 | K13 Fix Verifier round 4 | `tdd/mocking.md`, `standards.md`, `implement.md`, `DEEPENING.md`, `spec-driven/references/tasks.md`, `CONTEXT.md` | FIX-25 to FIX-27 |
 | K14 Fix Verifier round 5 | `tdd/mocking.md`, `standards.md`, `implement.md`, `memory.md` | TST-03 (rewritten), FIX-28, FIX-29 |
+| K15 Fix Verifier round 6 | `spec-driven/references/tasks.md`, `scripts/validate_tasks.py` with `tests/test_validate_tasks.py`, `sub-agents.md`, `spec-driven/SKILL.md` | FIX-30, FIX-31, FIX-32 |
