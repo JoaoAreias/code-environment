@@ -1155,9 +1155,9 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] The implement.md Then steps of AUD-03.S1, AUD-09.S1 and AUD-25.S1 hold for the file
-- [ ] `rg -n "error/failure path|Coverage Expectation|per-layer depth|Repo depth is a floor" skills/spec-driven/references/implement.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] The implement.md Then steps of AUD-03.S1, AUD-09.S1 and AUD-25.S1 hold for the file
+- [x] `rg -n "error/failure path|Coverage Expectation|per-layer depth|Repo depth is a floor" skills/spec-driven/references/implement.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-03.S1, AUD-09.S1, AUD-25.S1

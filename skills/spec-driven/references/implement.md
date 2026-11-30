@@ -85,7 +85,7 @@ If the task includes tests (per the Tests field and **Test Coverage Matrix** in 
 1. Write one test per `test` Scenario listed in the task's `Scenarios` field. Each test proves exactly one Scenario. A Scenario marked `**Proof**: inspect` in `spec.md` gets no test: the Verifier checks it once, after the last task ([validate.md](validate.md) section 2).
 2. Put the Scenario's ID and its Given/When/Then text, **copied verbatim from `spec.md`**, in the test's docstring or a comment directly above it ([standards.md](standards.md) section 3).
 3. The test asserts the outcome the Scenario names, through the public interface - **never** what the code currently does. Where the spec does not define a precise outcome, note it as a **spec-precision gap** rather than writing a vague assertion and passing silently.
-4. The Scenario draws the line of what the test runs, as `<skill-dir>/../tdd/mocking.md` and [standards.md](standards.md) section 3 say. The test proves one piece of core functionality, the behaviour the Scenario names, by running it for real and asserting what it produces. Everything outside that behaviour is a simple fake. Collaborators (repositories, gateways, HTTP clients, other core functionality the Scenario is not about) are passed in and faked through a small structural `Protocol`. Runtime facilities (the clock, sleeping, randomness, environment variables) are read directly in the code and mocked with the test framework, never passed as parameters. Never write a test that only asserts a configuration value or only calls a mock. Assert what a fake received only when the behaviour is a message sent outside the system. A test this task writes that fakes code the Scenario's behaviour includes is Implementation-Coupled; rewrite it. A pre-existing test the task touches that breaks this rule is removed instead, under "Rule-breaking tests are removed" below.
+4. The Scenario draws the line of what the test runs, as `<skill-dir>/../tdd/mocking.md` and [standards.md](standards.md) section 3 say. The test proves one piece of core functionality, the behaviour the Scenario names, by running it for real and asserting what it produces. When that behaviour includes a database query, the real repository runs against a local stand-in database (such as in-memory SQLite). Everything outside that behaviour is a simple fake. Collaborators (repositories, gateways, HTTP clients, other core functionality the Scenario is not about) are passed in. A collaborator the project owns, or a third-party client whose library ships no test double, is faked through a small structural `Protocol`. A third-party client whose library ships a test double (such as `httpx.MockTransport`) is passed in real with that double, and no `Protocol` or fake class is written for it. Runtime facilities (the clock, sleeping, randomness, environment variables) are read directly in the code and mocked with the test framework, never passed as parameters. Never write a test that only asserts a configuration value or only calls a mock. Assert what a fake received only when the behaviour is a message sent outside the system. A test this task writes that fakes code the Scenario's behaviour includes is Implementation-Coupled; rewrite it. A pre-existing test the task touches that breaks this rule is removed instead, under "Rule-breaking tests are removed" below.
 
 **HARD CONSTRAINTS (test integrity - never violate):**
 
@@ -156,7 +156,7 @@ After the gate check passes:
 
    A task cannot be committed or marked done until all four checks below pass. Tests must be both **necessary** (every test traces to a requirement) and **sufficient** (every requirement is covered). The scope boundary is the feature spec - do not test beyond it.
 
-   **Check A - Sufficient coverage (per-layer depth).** Build and output this table:
+   **Check A - Sufficient coverage (one test per `test` Scenario).** Build and output this table:
 
    | Done-when criterion / spec AC / listed edge case | `file:line` + assertion expression | Spec-defined outcome | Covered? |
    | ------------------------------------------------- | ---------------------------------- | -------------------- | -------- |
@@ -166,17 +166,14 @@ After the gate check passes:
 
    **Spec-anchored outcome check:** For each covered criterion, derive the expected outcome from `spec.md` (or the task's "Done when" field) and confirm the test's asserted value matches it - not just that an assertion exists. Where the spec defines a precise outcome (e.g., a specific status code, a specific field value, a specific error message), the test assertion MUST target that exact outcome. Where the spec does not define a precise outcome, mark the cell as **⚠️ Spec-precision gap** and add a note; do NOT silently pass a vague assertion as if it were covered.
 
-   Every "Done when" criterion, every spec.md acceptance criterion, and every listed edge case that applies to this task must map to at least one concrete test assertion. Enforce the layer's Coverage Expectation from the Test Coverage Matrix:
-
-   - Domain / service layer: assertions map 1:1 to spec ACs; every listed edge case has a dedicated test.
-   - Route / controller / e2e layer: every route the task adds or modifies must have a happy-path test, a test for each listed edge case, and a test for each documented error/failure path.
+   Every `test` Scenario the task names has its test, and every "Done when" criterion, spec.md acceptance criterion and listed edge case that applies to this task maps to a concrete assertion in one of those tests. Nothing is required by code layer: the Scenarios set the tests, and no test exists without a Scenario (Check C).
 
    No criterion left unverified.
 
    **Check B - Non-shallow litmus.** Reject each of the following shallow patterns:
    - Assertion-free tests or `expect(true)` / `expect(1).toBe(1)` style tautologies
    - "No error thrown" as the only assertion - unless not-throwing IS the specified behavior
-   - Asserting only on mock call counts when the actual output/state is what the criterion demands
+   - Asserting only on mock call counts when the actual output/state is what the criterion demands; a call is the outcome only when the behaviour is a message sent outside the system
    - Happy-path only when the task's "Done when" or spec.md lists edge cases
 
    **Payload/conjunction rule.** For each named field in an emitted event, returned object, or persisted record, apply a separate check:
@@ -199,14 +196,14 @@ After the gate check passes:
 
    **Check D - Standards conformance.** Check this task's production code and tests against the Repo Standards in the spec's `## Standards` section and the Smell Baseline ([standards.md](standards.md) sections 1-2), plus any testing guidelines found in step 0 of tasks.md step 1.5 (naming, file locations, coverage thresholds). Fix violations; note the standards files followed.
 
-   **Bound:** Tests prove the work; they do not expand it. Thoroughness is scoped to the feature + spec. Repo depth is a floor (never less thorough than existing tests for the same layer); the spec is the ceiling. Do not invent requirements or tests that have no spec anchor.
+   **Bound:** Tests prove the work; they do not expand it. Thoroughness is scoped to the feature + spec: the Scenarios set the tests, and existing tests for the same layer set no floor. Do not invent requirements or tests that have no spec anchor.
 
    **Anti-patterns - known verification cheats (treat any of these as an automatic Check failure):**
 
    | Anti-pattern | Why it fails |
    | ------------ | ------------ |
    | Committing before the gate check passes | Skips the deterministic verifier - the gate is not optional |
-   | Asserting call count / spy invocation instead of the resulting state | Proves the method ran, not that it did the right thing |
+   | Asserting call count / spy invocation instead of the resulting state, when the behaviour is not a message sent outside the system | Proves the method ran, not that it did the right thing |
    | Marking a criterion covered without a `file:line` citation | Violates evidence-or-zero; suspicion of coverage is not coverage |
    | Weakening an assertion (making it less specific) to force a pass | Moves the goalposts instead of fixing the code |
    | Deleting or skipping a test to make the suite pass | Destroys coverage permanently; a failing test is a signal, not noise |
@@ -437,7 +434,7 @@ A second failed round adds a second fix Ticket (`Fix Verifier round 2`); it does
 | ---------------------------------- | --------------- | ----- |
 | `path/to/test.ts:42` - `expect(result.field).toBe(expected)` | [FEAT]-01.S1 | ✅ Keep |
 
-- [ ] Check A: every criterion covered with `file:line` evidence; spec-defined outcomes matched or gap flagged; per-layer depth met
+- [ ] Check A: every criterion covered with `file:line` evidence; spec-defined outcomes matched or gap flagged; one test per `test` Scenario
 - [ ] Check B: no shallow assertions; payload/conjunction rule applied to every payload-bearing criterion
 - [ ] Check C: every test proves exactly one Scenario - no speculative or Unclaimed Tests
 - [ ] Check D: standards conformance - [Repo Standard files followed + Smell Baseline, or "none found - Smell Baseline only"]
