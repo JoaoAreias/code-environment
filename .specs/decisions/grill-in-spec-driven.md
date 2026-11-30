@@ -392,11 +392,13 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F4, SR1-F10): review precondition, write-back per issue, skip-if-published, stop-and-resume on failure, and no `ready-for-agent` label.
 ### D-grill-in-spec-driven.26 · `tdd` is Execute's loop; no side doors
-- **Choice**: Execute calls `tdd` by name and runs red, green, refactor per Scenario. `tdd`'s seam confirmation is satisfied by the Scenarios and Design; it asks only for interfaces neither names. `tdd` no longer advertises building features on its own; bug fixes go through spec-driven at Small scope. `diagnosing-bugs` keeps Phases 1–4 and hands its repro, root cause and seam to a Small Specify instead of applying the fix. `prototype` keeps the prototype on a throwaway branch as evidence and hands its verdict to Specify instead of folding it into the real code. `improve-codebase-architecture` treats active Decisions as it treated ADRs and records rejection reasons as Decisions in its Grilling Record.
+- **Choice**: Execute calls `tdd` by name and runs red, green, refactor per Scenario. `tdd`'s seam confirmation is satisfied by the Scenarios and Design; it asks only for interfaces neither names. `tdd` no longer advertises building features on its own; bug fixes go through spec-driven like any other Change, at the scope the user confirms at the end of the grill (D-prevent-overengineering.19). `diagnosing-bugs` keeps Phases 1–4 and hands its repro, root cause and seam to Specify instead of applying the fix. `prototype` keeps the prototype on a throwaway branch as evidence and hands its verdict to Specify instead of folding it into the real code. `improve-codebase-architecture` treats active Decisions as it treated ADRs and records rejection reasons as Decisions in its Grilling Record.
 - **Reason**: closes every route to implementation outside spec-driven; a test that fails first proves it can catch the bug.
-- **Trade-off**: a one-line bug fix now needs a Small spec, a Spec Review and an Execution Approval.
+- **Trade-off**: a one-line bug fix now needs a spec, a Spec Review and an Execution Approval.
 - **Binds**: project · **Decided by**: user (diagnosing-bugs and improve-codebase-architecture handling: agent, not objected to)
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F10): `prototype` hands its verdict to Specify.
+- **Changed**: 2026-11-30 by prevent-overengineering (full audit): no skill presets the scope to Small; the scope is proposed at the end of the grill and confirmed by the user.
+
 ### D-grill-in-spec-driven.27 · Dogfood this change
 - **Choice**: this record, `summary.md`, `.specs/features/integrate-skills/spec.md`, `design.md` and `tasks.md` are written by hand to the new rules; the human runs `/spec-review`, records Dispositions and gives Execution Approval before anything is built.
 - **Reason**: tests the new templates on a real case before any skill depends on them.
@@ -404,10 +406,11 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: feature · **Decided by**: user
 
 ### D-grill-in-spec-driven.28 · Design at Medium scope and above
-- **Choice**: Design is required for Medium, Large and Complex. Medium's `design.md` holds components, the reuse table and links to its Decisions; the approach question is asked only when real alternatives exist. Small skips Design when there is no architectural choice.
+- **Choice**: Design is required for Medium, Large and Complex. `design.md` holds the core, the three structures (modules, components and connectors, allocation), the reuse table and links to its Decisions (D-prevent-overengineering.14, .15); the approach question is asked only when real alternatives exist, at every scope (D-prevent-overengineering.43). Small skips Design when there is no architectural choice.
 - **Reason**: the user corrected the default at the shared-understanding check.
 - **Trade-off**: more planning for Medium features.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-11-30 by prevent-overengineering (full audit): `design.md` holds the core and the three structures, and the approach question needs real alternatives at every scope.
 
 ### D-grill-in-spec-driven.29 · The sweep closes the grill (no longer applies)
 - **Choice**: this Decision no longer applies. The implicit-requirement dimensions are a private risk check (D-prevent-overengineering.5): the agent asks about a dimension only when it can name a concrete case, "handle it" becomes a criterion and "accept the risk" becomes a Decision, and the spec carries no sweep table and no `N/A` rows.

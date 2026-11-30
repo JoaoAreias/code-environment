@@ -47,9 +47,9 @@ Otherwise: Smell Baseline only.
 | Voiding Execution Approval when the plan is edited after approval | deferred: a separate change to `review.md` |
 | Fitness functions and coupling metrics (fan-out, instability) | deferred: D-prevent-overengineering.20 states coupling in words |
 | A prototype or complexity mode | deferred: rejected for now by D-prevent-overengineering.1 |
-| Tasks, Tickets, the Execute flow, the Verifier, lessons | unchanged by this feature; the closure gate's ambiguity rule (SPC-07) and Execute's test rules (TST-03, TST-04) do change |
+| Tickets, the Execute flow, the Verifier's procedure, the lessons layer | unchanged by this feature; `tasks.md` loses its coverage depth targets and its mandatory tools question (AUD-03, AUD-16) |
 | Rewriting review reports written with eight dimensions | old reports stay valid (D-prevent-overengineering.30) |
-| Changes to `grill-with-docs` beyond its description, `improve-codebase-architecture`, `codebase-design` | not needed: the first two load `grilling`, which carries the shared core; `codebase-design/DEEPENING.md`'s production-plus-test adapters already agree with TST-02 |
+| Changes to the mutation-testing tiers in `validate.md` and to the message at `validate_scenarios.py:132` | left as they are (D-prevent-overengineering.48) |
 
 ---
 
@@ -76,16 +76,16 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-prevent-overengineering.15](../../decisions/prevent-overengineering.md#d-prevent-overengineering15--middle-out-the-core-gets-the-architecture-the-periphery-stays-simple) | Architecture weight | Middle Out: the core is the part answering the purpose, named by the grill; Design maps it; periphery one typed line; public side only | effort where the purpose is | user | project |
 | [D-prevent-overengineering.16](../../decisions/prevent-overengineering.md#d-prevent-overengineering16--follow-postels-law) | Postel's law | at outside connectors, zero-cost tolerance only; strict outputs and internal calls | benefit without imagined variants | user | project |
 | [D-prevent-overengineering.17](../../decisions/prevent-overengineering.md#d-prevent-overengineering17--inject-real-dependencies-never-test-hooks) | Dependency injection | inject real dependencies; no test-only parameters; SDK section removed | honest seams | user | project |
-| [D-prevent-overengineering.18](../../decisions/prevent-overengineering.md#d-prevent-overengineering18--tests-check-core-functionality-through-real-code) | Test rule | each test proves one core behaviour; the Scenario draws the line; everything outside is faked; no config-only or mock-only tests | what may be faked depends on what is tested | user | project |
+| [D-prevent-overengineering.18](../../decisions/prevent-overengineering.md#d-prevent-overengineering18--tests-check-core-functionality-through-real-code) | Test rule | each test proves one core behaviour; the Scenario draws the line; everything outside is faked; a query inside the behaviour runs on a local stand-in database | what may be faked depends on what is tested | user | project |
 | [D-prevent-overengineering.19](../../decisions/prevent-overengineering.md#d-prevent-overengineering19--the-user-sets-the-scope) | Scope | order: Redundant Feature, purpose, domain, then scope as the last question; every later change is asked | scope sized from the modeled domain | user | project |
 | [D-prevent-overengineering.20](../../decisions/prevent-overengineering.md#d-prevent-overengineering20--coupling-is-stated-for-the-core-in-words) | Coupling | stated in words for the core's connectors; structural `Protocol` only toward outside systems or for faked dependencies; no metric | over- and under-decoupling; typed fakes | user | project |
 | [D-prevent-overengineering.21](../../decisions/prevent-overengineering.md#d-prevent-overengineering21--this-change-is-medium-scope) | This feature's scope | Medium | prose edits, clear behaviour, no script | user | feature |
 | [D-prevent-overengineering.22](../../decisions/prevent-overengineering.md#d-prevent-overengineering22--recommend-the-simplest-option) | Recommendations | simplest option meeting the need; rigor words never the agent's justification; the user's rigor words are asked about | where the other session went wrong | user | project |
 | [D-prevent-overengineering.23](../../decisions/prevent-overengineering.md#d-prevent-overengineering23--binds-defaults-to-feature-no-longer-applies) | Binds default | no longer applies; the existing Binds test stands | a named-feature test would hide project rules | user | project |
 | [D-prevent-overengineering.24](../../decisions/prevent-overengineering.md#d-prevent-overengineering24--the-purpose-and-the-core-live-in-the-problem-statement) | Problem Statement | states the purpose and names the core | section exists already | agent | project |
-| [D-prevent-overengineering.25](../../decisions/prevent-overengineering.md#d-prevent-overengineering25--optional-spec-sections-only-with-content) | Optional spec sections | Goals, Success Criteria, Edge Cases, References only with content | empty sections invite filling | agent | project |
+| [D-prevent-overengineering.25](../../decisions/prevent-overengineering.md#d-prevent-overengineering25--optional-spec-sections-only-with-content) | Optional spec sections | Goals, Success Criteria, Edge Cases, References and the P2 and P3 story slots only with content | empty sections invite filling | agent | project |
 | [D-prevent-overengineering.26](../../decisions/prevent-overengineering.md#d-prevent-overengineering26--the-closure-gate-stays-with-a-narrower-ambiguity-rule) | Closure gate | stays tiered; asks about an ambiguity only when it bears on the purpose | it clarifies, never adds | agent | project |
-| [D-prevent-overengineering.27](../../decisions/prevent-overengineering.md#d-prevent-overengineering27--type-adding-smells-are-judged-only-in-the-core) | Type-adding smells | Data Clumps and Primitive Obsession only in the named core; not raised without one | their fixes add types to the periphery | agent | project |
+| [D-prevent-overengineering.27](../../decisions/prevent-overengineering.md#d-prevent-overengineering27--type-adding-smells-are-judged-only-in-the-core) | Type-adding smells | Data Clumps and Primitive Obsession only in the named core; Repeated Switches prefers a lookup table | their fixes add types to the periphery | agent | project |
 | [D-prevent-overengineering.28](../../decisions/prevent-overengineering.md#d-prevent-overengineering28--coding-principles-are-loaded-at-design) | Coding principles at Design | Simplicity section read before the first design choice | rules were read too late | agent | project |
 | [D-prevent-overengineering.29](../../decisions/prevent-overengineering.md#d-prevent-overengineering29--rules-live-inline-plus-one-critical-rule) | Where the rules live | inline edits plus one Critical Rule in `SKILL.md` | a separate budget file is extra process | agent | project |
 | [D-prevent-overengineering.30](../../decisions/prevent-overengineering.md#d-prevent-overengineering30--nine-review-dimensions) | Review dimension table | nine rows in `finding-format.md` and both reviewer agents; old reports stay valid | no script holds the list | agent | project |
@@ -96,8 +96,17 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-prevent-overengineering.35](../../decisions/prevent-overengineering.md#d-prevent-overengineering35--broken-tests-that-break-the-rules-are-removed) | Rule-breaking broken tests | removed, recorded as a Claim; Scenarios re-proven by real tests | no implementation-coupled coverage kept alive | user | project |
 | [D-prevent-overengineering.36](../../decisions/prevent-overengineering.md#d-prevent-overengineering36--what-to-build-improvements-in-specify-how-to-build-in-design) | Where improvements are raised | what-to-build in Specify; patterns, libraries, structure in Design | how to build waits for the domain | user | project |
 | [D-prevent-overengineering.37](../../decisions/prevent-overengineering.md#d-prevent-overengineering37--grilling-decides-what-to-ask-domain-modeling-what-is-written) | grilling and domain-modeling | `grilling` decides what to ask, `domain-modeling` what is written; its scenario habit follows the filter | its edge-case rule escaped the filter | user | project |
-| [D-prevent-overengineering.38](../../decisions/prevent-overengineering.md#d-prevent-overengineering38--collaborators-are-passed-in-runtime-facilities-are-mocked) | What a test fakes, and how | collaborators passed in and faked through a `Protocol`; runtime facilities read directly and mocked with the test framework | one question decides the mechanism | user | project |
+| [D-prevent-overengineering.38](../../decisions/prevent-overengineering.md#d-prevent-overengineering38--collaborators-are-passed-in-runtime-facilities-are-mocked) | What a test fakes, and how | collaborators passed in (project-owned through a `Protocol`, third-party with the library's own test double); runtime facilities mocked with the test framework | one question decides the mechanism | user | project |
 | [D-prevent-overengineering.39](../../decisions/prevent-overengineering.md#d-prevent-overengineering39--the-scope-means-the-size) | "The scope" | the bare noun means the size; established phrases keep their meaning | one meaning per word without churn | user | project |
+| [D-prevent-overengineering.40](../../decisions/prevent-overengineering.md#d-prevent-overengineering40--the-scenarios-set-the-tests) | How many tests | one per `test` Scenario, none without; no depth targets by code layer | layer targets demanded tests no Scenario asks for | user | project |
+| [D-prevent-overengineering.41](../../decisions/prevent-overengineering.md#d-prevent-overengineering41--one-design-vocabulary) | Design vocabulary | the terms of `design.md` everywhere; `codebase-design` adds depth, leverage, locality, seam, adapter | two vocabularies, one forbidding the other | user | project |
+| [D-prevent-overengineering.42](../../decisions/prevent-overengineering.md#d-prevent-overengineering42--contextmd-holds-the-domain-model) | Domain model | `CONTEXT.md` holds terms, Relationships and Rules | only terms had a home | user | project |
+| [D-prevent-overengineering.43](../../decisions/prevent-overengineering.md#d-prevent-overengineering43--the-approach-question-needs-real-alternatives) | Approach question | asked only when real alternatives exist, at every scope | forced alternatives | agent | project |
+| [D-prevent-overengineering.44](../../decisions/prevent-overengineering.md#d-prevent-overengineering44--the-agent-picks-each-tasks-tools) | Tools for each Task | picked by the agent, named only when needed | a menial mandatory question | agent | project |
+| [D-prevent-overengineering.45](../../decisions/prevent-overengineering.md#d-prevent-overengineering45--during-execute-ask-only-what-matters) | Questions during Execute | only when a doubt bears on the purpose or is hard to reverse | the grill's filter, applied to building | agent | project |
+| [D-prevent-overengineering.46](../../decisions/prevent-overengineering.md#d-prevent-overengineering46--the-reviewers-guard-the-domain-rules) | Domain rules in reviews | both reviewers check the purpose, the core, the terms and `CONTEXT.md` | agents forgot the domain-modeling rules | agent | project |
+| [D-prevent-overengineering.47](../../decisions/prevent-overengineering.md#d-prevent-overengineering47--a-records-context-states-the-purpose) | Purpose in the record | the Context states it in one line | non-feature grills have no spec | agent | project |
+| [D-prevent-overengineering.48](../../decisions/prevent-overengineering.md#d-prevent-overengineering48--older-contradictions-are-cleaned-up-in-this-feature) | Older contradictions | `prototype` and `sub-agents.md` cleaned up here; sensor tiers and one script message left | stop the skills contradicting each other | agent | feature |
 
 none
 
@@ -769,6 +778,357 @@ none
 
 ---
 
+### P1: Every skill agrees with the Decisions (full audit) ⭐ MVP
+
+**User Story**: As a developer whose agent loads many skills, I want every skill, agent and doc file checked against every Decision, so that no file left out of a plan keeps pulling the other way.
+
+**Why P1**: the audit of 2026-11-30 read every file and found files no Task had touched that contradict the Decisions (D-prevent-overengineering.40 to .48 and the Decisions they follow).
+
+**Acceptance Criteria**:
+
+1. **AUD-01**: The skills and the README SHALL never preset a scope: a hand-off to Specify names no scope, and Specify proposes it as the last question of the grill.
+
+   ```gherkin
+   Scenario: AUD-01.S1 no preset scope
+     Given the final skills/diagnosing-bugs/SKILL.md, skills/spec-driven/SKILL.md, skills/tdd/SKILL.md and README.md
+     When a reader looks for how a bug fix or a small change enters Specify
+     Then none of them says "Small Specify", "at Small scope" or "Small scope for a small fix"
+     And diagnosing-bugs says Specify proposes the scope at the end of the grill and the user confirms it
+     And diagnosing-bugs no longer says that sizing rules raise the scope
+   ```
+
+   **Proof**: inspect
+
+2. **AUD-02**: The Auto-Sizing table and `specify.md` SHALL describe what the scope changes in the spec, never the length of the grill, because the scope is set after the grill.
+
+   ```gherkin
+   Scenario: AUD-02.S1 the grill is not sized by scope
+     Given the final skills/spec-driven/SKILL.md and skills/spec-driven/references/specify.md
+     When a reader looks at the Specify column of the Auto-Sizing table and at specify.md's grill section and Small template note
+     Then the Specify column describes the spec each scope gets, not a shorter or longer grill
+     And "Short grill" and "a short grill" no longer appear
+     And specify.md does not tie the grill or the private risk check to a scope
+   ```
+
+   **Proof**: inspect
+
+3. **AUD-03**: The `tasks.md`, `implement.md` and `validate.md` references SHALL set the tests by the Scenarios: one test per `test` Scenario, no test without one, and no depth target by code layer.
+
+   ```gherkin
+   Scenario: AUD-03.S1 the Scenarios set the tests
+     Given the final tasks.md, implement.md and validate.md under skills/spec-driven/references
+     When a reader looks for how many tests a layer needs
+     Then each says every `test` Scenario gets a test and no test exists without a Scenario
+     And the Test Coverage Matrix keeps the test type, the location and the run command for each layer and has no depth target
+     And "All branches", "error/failure path", "Key query paths", "may exceed the current repo" and "Coverage Expectation" no longer appear in the three files
+   ```
+
+   **Proof**: inspect
+
+4. **AUD-04**: The `design.md` reference SHALL raise a concern found in existing code only when it has a concrete case in this feature, as one grill question with "handle it" and "accept the risk", and SHALL require no mitigation for any other concern.
+
+   ```gherkin
+   Scenario: AUD-04.S1 design concerns need a concrete case
+     Given the final skills/spec-driven/references/design.md
+     When a reader looks at concern flagging and the Risks & Concerns template
+     Then a concern is raised only when it names who or what triggers it in this feature and what goes wrong
+     And it is put to the user as one grill question with "handle it" and "accept the risk"
+     And "MUST include a mitigation" no longer appears
+     And the Risks & Concerns section lists only the concerns the user chose to handle
+   ```
+
+   **Proof**: inspect
+
+5. **AUD-05**: The Change Reviewer SHALL raise a Functional Correctness or Production Risk Finding about a failure mode only with a concrete failure case, and SHALL not raise a risk the Grilling Records accepted.
+
+   ```gherkin
+   Scenario: AUD-05.S1 the Change Reviewer needs a concrete case
+     Given the final agents/change-reviewer.md
+     When a reader looks at the Functional Correctness and Production Risk checks
+     Then both say a Finding names a concrete failure case: who or what triggers it and what goes wrong
+     And both say a risk the Grilling Records accepted is not raised
+   ```
+
+   **Proof**: inspect
+
+6. **AUD-06**: The Spec Reviewer SHALL raise an un-asked branch only when it bears on the purpose or is hard to reverse and appears nowhere in the Session path, the Decisions or the listed defaults.
+
+   ```gherkin
+   Scenario: AUD-06.S1 un-asked branches that matter
+     Given the final agents/spec-reviewer.md
+     When a reader looks at the Thought Partnership checks
+     Then a branch is raised only when it bears on the purpose or is hard to reverse and appears nowhere in the Session path, the Decisions or the listed defaults
+     And a menial branch settled as a listed default is not a Finding
+     And "gray areas nobody raised" no longer appears
+   ```
+
+   **Proof**: inspect
+
+7. **AUD-07**: The `codebase-design` skill SHALL follow the simplicity and test rules: no brief that maximises flexibility, tests through the interface only, and a database stand-in only when the Scenario's behaviour includes the query.
+
+   ```gherkin
+   Scenario: AUD-07.S1 codebase-design follows the rules
+     Given the final SKILL.md, DEEPENING.md and DESIGN-IT-TWICE.md under skills/codebase-design
+     When a reader looks at the sub-agent briefs, the seam rules and the dependency categories
+     Then DESIGN-IT-TWICE.md has no brief to maximise flexibility
+     And SKILL.md and DEEPENING.md no longer say internal seams are used by the module's own tests
+     And DEEPENING.md says a local stand-in database is used when the Scenario's behaviour includes the query, and the repository is faked otherwise, pointing to mocking.md
+     And DEEPENING.md says a third-party client uses its library's own test double when one exists
+   ```
+
+   **Proof**: inspect
+
+8. **AUD-08**: The skills SHALL use one design vocabulary: the terms of `design.md` are the base, and `codebase-design` adds depth, leverage, locality, seam and adapter with the mapping stated once.
+
+   ```gherkin
+   Scenario: AUD-08.S1 one design vocabulary
+     Given the final skills/codebase-design/SKILL.md, skills/improve-codebase-architecture/SKILL.md, skills/improve-codebase-architecture/HTML-REPORT.md and skills/tdd/SKILL.md
+     When a reader looks for the words used to describe design
+     Then codebase-design says the vocabulary of design.md (modules, components and connectors, allocation, core, periphery) is the base
+     And it says a seam is a connector where a Protocol sits, and an adapter is what satisfies that Protocol
+     And none of the four files forbids the word "component"
+     And tdd says codebase-design adds its terms on top of the vocabulary of design.md
+   ```
+
+   **Proof**: inspect
+
+9. **AUD-09**: The `mocking.md`, `standards.md` and `implement.md` references SHALL agree on two cases: a third-party client uses its library's own test double when one exists, and a database query inside the Scenario's behaviour runs for real against a local stand-in database.
+
+   ```gherkin
+   Scenario: AUD-09.S1 library test doubles and real queries
+     Given the final skills/tdd/mocking.md, skills/spec-driven/references/standards.md and skills/spec-driven/references/implement.md
+     When a reader looks for how a third-party client and a database are replaced in a test
+     Then mocking.md says a third-party client whose library ships a test double is passed in real with that double, and no Protocol or fake class is written for it
+     And mocking.md says Protocol fakes are for collaborators the project owns and for libraries without a test double
+     And mocking.md's rule and its httpx example agree
+     And mocking.md says that when the behaviour includes a database query, the real repository runs against a local stand-in database, and that the repository is faked otherwise
+     And standards.md section 3 and implement.md's test rule 4 say the same or point to mocking.md without contradicting it
+   ```
+
+   **Proof**: inspect
+
+10. **AUD-10**: The `design.md`, `grill-with-docs` and `improve-codebase-architecture` files SHALL point to `grilling` and `domain-modeling` for their rules instead of restating them.
+
+    ```gherkin
+    Scenario: AUD-10.S1 rules are pointed to, not restated
+      Given the final skills/spec-driven/references/design.md, skills/grill-with-docs/SKILL.md and skills/improve-codebase-architecture/SKILL.md
+      When a reader looks for the interview rules and the record-writing steps
+      Then design.md says design questions follow grilling, without restating its rules
+      And grill-with-docs points to domain-modeling for the record and glossary steps and keeps only what is specific to it, such as `Specs: none`
+      And improve-codebase-architecture points to grilling and domain-modeling for its grilling loop
+      And "walk the decision tree" no longer appears
+    ```
+
+    **Proof**: inspect
+
+11. **AUD-11**: The `domain-modeling` skill and `CONTEXT-FORMAT.md` SHALL make `CONTEXT.md` hold the domain model: the terms, then a Relationships section, then a Rules section.
+
+    ```gherkin
+    Scenario: AUD-11.S1 CONTEXT.md holds the domain model
+      Given the final skills/domain-modeling/SKILL.md, skills/domain-modeling/CONTEXT-FORMAT.md and skills/grilling/SKILL.md
+      When a reader looks for what CONTEXT.md holds and when it is written
+      Then CONTEXT-FORMAT.md shows a Relationships section and a Rules section after the terms, one line per entry
+      And it says an entry is written only when the grill settles it and holds no implementation details
+      And domain-modeling no longer says CONTEXT.md is "a glossary and nothing else"
+      And domain-modeling says a relationship or a rule is written the moment it is settled
+      And grilling says the whole CONTEXT.md is read before the first question
+    ```
+
+    **Proof**: inspect
+
+12. **AUD-12**: The `design.md` reference SHALL name modules and public functions in the terms of `CONTEXT.md`.
+
+    ```gherkin
+    Scenario: AUD-12.S1 design names use the domain's terms
+      Given the final skills/spec-driven/references/design.md
+      When a reader looks at how modules and functions are named
+      Then the file says modules and public functions are named in the terms of CONTEXT.md
+    ```
+
+    **Proof**: inspect
+
+13. **AUD-13**: The reviewers SHALL guard the domain rules: the Spec Reviewer checks the purpose, the core, the terms and that what the grill settled reached `CONTEXT.md`, and the Change Reviewer checks the names in code and tests.
+
+    ```gherkin
+    Scenario: AUD-13.S1 reviewers guard the domain rules
+      Given the final agents/spec-reviewer.md and agents/change-reviewer.md
+      When a reader looks at what each reviewer reads first and checks
+      Then both list CONTEXT.md under "Read first"
+      And the Spec Reviewer raises a Finding when the Problem Statement lacks the purpose or the core
+      And the Spec Reviewer raises a Finding when a criterion, a Scenario or a module name contradicts CONTEXT.md
+      And the Spec Reviewer raises a Finding when a term, relationship or rule the Session path settled is missing from CONTEXT.md
+      And the Change Reviewer raises a Finding when a module, function or test name contradicts CONTEXT.md
+    ```
+
+    **Proof**: inspect
+
+14. **AUD-14**: The `CONTEXT.md` glossary SHALL define Collaborator and Runtime facility.
+
+    ```gherkin
+    Scenario: AUD-14.S1 the two test terms are defined
+      Given the final CONTEXT.md
+      When a reader looks under the test terms
+      Then Collaborator is defined as an object the project or a third party provides with behaviour of its own, which is passed in
+      And Runtime facility is defined as part of the language itself (the clock, sleeping, randomness, environment variables), read directly and mocked with the test framework
+    ```
+
+    **Proof**: inspect
+
+15. **AUD-15**: The `design.md` reference SHALL ask the approach question only when real alternatives exist, at every scope.
+
+    ```gherkin
+    Scenario: AUD-15.S1 the approach question needs real alternatives
+      Given the final skills/spec-driven/references/design.md
+      When a reader looks at the approach question
+      Then it is asked only when real alternatives exist, at every scope
+      And "always ask it" and "no alternative scopes" no longer appear
+    ```
+
+    **Proof**: inspect
+
+16. **AUD-16**: The `tasks.md` reference SHALL have no mandatory question about tools: the agent picks them and names them only on a Task that needs one.
+
+    ```gherkin
+    Scenario: AUD-16.S1 no mandatory tools question
+      Given the final skills/spec-driven/references/tasks.md
+      When a reader looks for how a Task's tools are chosen
+      Then there is no "ASK About MCPs and Skills" step and no "which tools should I use"
+      And the file says the agent picks the tools, names them only on a Task that needs one, and the user overrides them when reviewing tasks.md
+    ```
+
+    **Proof**: inspect
+
+17. **AUD-17**: The `coding-principles.md` reference SHALL tell the agent to ask during Execute only when a doubt bears on the purpose or is hard to reverse, and SHALL say it is read at Design and before every implementation.
+
+    ```gherkin
+    Scenario: AUD-17.S1 ask during Execute only what matters
+      Given the final skills/spec-driven/references/coding-principles.md
+      When a reader looks at the header and at "Before Coding"
+      Then it says to ask only when a doubt bears on the purpose or is hard to reverse
+      And it says any other doubt is settled with the simplest reading, noted in the commit body or as a SPEC_DEVIATION
+      And "If uncertain, ask" and "Present all" no longer appear
+      And the header says the file is read at Design and before every implementation
+    ```
+
+    **Proof**: inspect
+
+18. **AUD-18**: The `specify.md` reference SHALL write a "should have" or "nice to have" story only when the grill settled one.
+
+    ```gherkin
+    Scenario: AUD-18.S1 P2 and P3 stories only when settled
+      Given the final skills/spec-driven/references/specify.md
+      When a reader looks at the user-story rule and the P2 and P3 stories of the template
+      Then the rule and both template stories say a P2 or P3 story is written only when the grill settled one
+    ```
+
+    **Proof**: inspect
+
+19. **AUD-19**: The `standards.md` reference SHALL fix Repeated Switches first with one shared lookup table and offer polymorphism only in the core.
+
+    ```gherkin
+    Scenario: AUD-19.S1 Repeated Switches prefers a table
+      Given the final skills/spec-driven/references/standards.md
+      When a reader looks at the Repeated Switches smell
+      Then its fix names one shared lookup table first
+      And it offers polymorphism only in the core named by the spec
+    ```
+
+    **Proof**: inspect
+
+20. **AUD-20**: The `diagnosing-bugs` skill SHALL not tell Specify to ask how the fix behaves in neighbouring cases.
+
+    ```gherkin
+    Scenario: AUD-20.S1 no neighbouring cases
+      Given the final skills/diagnosing-bugs/SKILL.md
+      When a reader looks at the hand-off to Specify
+      Then "neighbouring cases" no longer appears
+      And the file says Specify asks by the grilling rules
+    ```
+
+    **Proof**: inspect
+
+21. **AUD-21**: The `improve-codebase-architecture` skill SHALL have each candidate state what it removes.
+
+    ```gherkin
+    Scenario: AUD-21.S1 candidates state what they remove
+      Given the final skills/improve-codebase-architecture/SKILL.md
+      When a reader looks at the fields of a candidate card
+      Then the card has a field for what the deepening removes: modules, lines, concepts or cases
+    ```
+
+    **Proof**: inspect
+
+22. **AUD-22**: The `GRILLING-RECORD-FORMAT.md` reference SHALL have the Context state the purpose in one line.
+
+    ```gherkin
+    Scenario: AUD-22.S1 the record states the purpose
+      Given the final skills/domain-modeling/GRILLING-RECORD-FORMAT.md
+      When a reader looks at the Context section of the template and the completeness rules
+      Then the Context states the purpose the grill settled, in one line
+    ```
+
+    **Proof**: inspect
+
+23. **AUD-23**: The `prototype` skill SHALL say in one place that prototype code never becomes production code.
+
+    ```gherkin
+    Scenario: AUD-23.S1 prototype code is never folded in
+      Given the final SKILL.md, LOGIC.md and UI.md under skills/prototype
+      When a reader looks for what happens to prototype code after the question is settled
+      Then LOGIC.md and UI.md no longer say to lift, fold or promote prototype code into the real code
+      And both point to the hand-off to Specify in SKILL.md
+      And SKILL.md no longer carries a paragraph overriding LOGIC.md and UI.md
+    ```
+
+    **Proof**: inspect
+
+24. **AUD-24**: The `sub-agents.md` reference SHALL describe a phase as one Ticket.
+
+    ```gherkin
+    Scenario: AUD-24.S1 a phase is one Ticket
+      Given the final skills/spec-driven/references/sub-agents.md
+      When a reader looks at the definition of a phase
+      Then it says a phase is one Ticket
+      And "Foundation" no longer appears as a phase
+    ```
+
+    **Proof**: inspect
+
+25. **AUD-25**: The remaining wording of the spec-driven references and of `grilling` SHALL agree with the Decisions.
+
+    ```gherkin
+    Scenario: AUD-25.S1 leftover wording agrees
+      Given the final implement.md, tasks.md, specify.md and lessons.md under skills/spec-driven/references, skills/spec-driven/SKILL.md and skills/grilling/SKILL.md
+      When a reader checks the lines the audit listed
+      Then implement.md's shallow-pattern and anti-pattern lines about call counts carry the outbound-message exception
+      And tasks.md's example Tasks do not create an interface as a Task of its own and do not mention error cases from the design
+      And grilling and specify.md no longer say the escapes keep trivial branches cheap
+      And lessons.md says confirmed lessons are loaded at every Design
+      And SKILL.md's Context Loading lists coding-principles.md at Design
+    ```
+
+    **Proof**: inspect
+
+26. **AUD-26**: The `README.md` SHALL describe the current flow.
+
+    ```gherkin
+    Scenario: AUD-26.S1 the README matches the flow
+      Given the final README.md
+      When a reader reads the workflow steps and the skills table
+      Then the Specify step says the grill reads CONTEXT.md and settles the purpose first, asks only what matters, and that the user confirms the scope at the end
+      And the Design step names the core and the three structures
+      And the review steps name the Simplicity dimension
+      And the Execute step states the test rule in one sentence
+      And the README says CONTEXT.md holds the domain model
+      And the rows for grilling, domain-modeling and codebase-design in the skills table match what those skills now do
+    ```
+
+    **Proof**: inspect
+
+**Independent Test**: give a fresh agent the Decision list and every file under `skills/` and `agents/`, and have it find no contradiction.
+
+---
+
 ## Requirement Traceability
 
 | Requirement ID | Story | Phase | Status |
@@ -820,5 +1180,31 @@ none
 | FIX-10 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-11 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-12 | P1: Every file agrees with the new rules | Execute | Verified |
+| AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-03 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-04 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-05 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-06 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-07 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-08 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-09 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-10 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-11 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-12 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-13 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-14 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-15 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-16 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-17 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-18 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-19 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-20 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-21 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-22 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-23 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-24 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-25 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-26 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 
-**Coverage:** 47 total, 47 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
+**Coverage:** 73 total, 73 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.

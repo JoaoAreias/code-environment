@@ -87,6 +87,30 @@ No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is
 **Blocked by**: K6
 **Tasks**: T25, T26, T27
 
+### K8: Scope, grill and domain model agree
+**Delivers**: no file presets a scope or sizes the grill by it; every grill reads the whole domain model; `CONTEXT.md` holds terms, relationships and rules; records state the purpose.
+**Covers**: AUD-01, AUD-02, AUD-10, AUD-11, AUD-14, AUD-18, AUD-20, AUD-22, AUD-25 · AUD-01.S1, AUD-02.S1, AUD-10.S1, AUD-11.S1, AUD-14.S1, AUD-18.S1, AUD-20.S1, AUD-22.S1, AUD-25.S1
+**Blocked by**: K7
+**Tasks**: T28, T29, T30, T31, T32, T33, T34, T35, T36
+
+### K9: Tests follow the Scenarios everywhere
+**Delivers**: the Scenarios set how many tests exist; the fake rules cover library test doubles and real queries; building asks only what matters.
+**Covers**: AUD-01, AUD-03, AUD-08, AUD-09, AUD-16, AUD-17, AUD-19, AUD-25 · AUD-01.S1, AUD-03.S1, AUD-08.S1, AUD-09.S1, AUD-16.S1, AUD-17.S1, AUD-19.S1, AUD-25.S1
+**Blocked by**: K8
+**Tasks**: T37, T38, T39, T40, T41, T42, T43
+
+### K10: Design and architecture skills speak one language
+**Delivers**: Design raises concerns only with a concrete case and names things in the domain's terms; `codebase-design` and the architecture review use the design vocabulary and follow the simplicity and test rules.
+**Covers**: AUD-04, AUD-07, AUD-08, AUD-10, AUD-12, AUD-15, AUD-21 · AUD-04.S1, AUD-07.S1, AUD-08.S1, AUD-10.S1, AUD-12.S1, AUD-15.S1, AUD-21.S1
+**Blocked by**: K9
+**Tasks**: T44, T45, T46, T47, T48, T49
+
+### K11: Reviewers, older contradictions and the README
+**Delivers**: both reviewers need a concrete case and guard the domain rules; `prototype` and `sub-agents.md` stop contradicting themselves; the README describes the current flow.
+**Covers**: AUD-01, AUD-05, AUD-06, AUD-13, AUD-23, AUD-24, AUD-25, AUD-26 · AUD-01.S1, AUD-05.S1, AUD-06.S1, AUD-13.S1, AUD-23.S1, AUD-24.S1, AUD-25.S1, AUD-26.S1
+**Blocked by**: K10
+**Tasks**: T50, T51, T52, T53, T54, T55, T56, T57
+
 ---
 
 ## Execution Plan
@@ -133,6 +157,30 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24
 
 ```
 T25 → T26 → T27
+```
+
+### Phase 8: K8 Scope, grill and domain model agree
+
+```
+T28 → T29 → T30 → T31 → T32 → T33 → T34 → T35 → T36
+```
+
+### Phase 9: K9 Tests follow the Scenarios everywhere
+
+```
+T37 → T38 → T39 → T40 → T41 → T42 → T43
+```
+
+### Phase 10: K10 Design and architecture skills speak one language
+
+```
+T44 → T45 → T46 → T47 → T48 → T49
+```
+
+### Phase 11: K11 Reviewers, older contradictions and the README
+
+```
+T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 ```
 
 ---
@@ -830,10 +878,783 @@ T25 → T26 → T27
 
 ---
 
+### Phase 8: K8 Scope, grill and domain model agree
+
+#### T28: Hand off bug fixes to Specify without a preset scope
+
+**What**: Remove every "Small" preset from the hand-off (the Phase 5 title, the Small spec, "Start its Specify phase at Small scope", the sizing-rules sentence) and say Specify proposes the scope at the end of the grill; remove the "neighbouring cases" sentence and say Specify asks by the grilling rules.
+**Where**: `skills/diagnosing-bugs/SKILL.md`
+**Depends on**: None
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-01, AUD-20
+**Fixes**: audit item 1 and B: diagnosing-bugs/SKILL.md:116,118,148-150,167
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of AUD-01.S1 and AUD-20.S1 holds for the file
+- [ ] `rg -n "Small|neighbouring cases" skills/diagnosing-bugs/SKILL.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-01.S1, AUD-20.S1
+**Gate**: build
+**Commit**: `fix(diagnosing-bugs): hand off to Specify without a preset scope`
+
+---
+#### T29: Stop presetting scope and sizing the grill in SKILL.md
+
+**What**: Remove "(Small scope for a small fix)" from Critical Rule 8, make the Specify column of the Auto-Sizing table describe the spec each scope gets instead of a shorter or longer grill, and add `coding-principles.md` at Design to the Context Loading list.
+**Where**: `skills/spec-driven/SKILL.md`
+**Depends on**: T28
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-01, AUD-02, AUD-25
+**Fixes**: audit items 1, 2, 16: SKILL.md:36,61-64
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of AUD-01.S1 and AUD-02.S1 holds for the file
+- [ ] The Context Loading list names coding-principles.md at Design
+- [ ] `rg -n "Short grill|Small scope for a small fix" skills/spec-driven/SKILL.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-01.S1, AUD-02.S1, AUD-25.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): stop presetting scope and sizing the grill`
+
+---
+#### T30: Untie the grill from scope in specify.md
+
+**What**: Reword "at every scope, Small included" and "At every scope" so the grill and the private risk check do not depend on a scope, drop "a short grill" from the Small template note, mark the P2 and P3 stories (rule and template) as written only when the grill settled one, and reword the Tip that says the escapes keep trivial branches cheap.
+**Where**: `skills/spec-driven/references/specify.md`
+**Depends on**: T29
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-02, AUD-18, AUD-25
+**Fixes**: audit items 2, 13 and B: specify.md:74,103,142,205,347-387,456
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of AUD-02.S1 and AUD-18.S1 holds for the file
+- [ ] `rg -n "short grill|keep trivial branches cheap" skills/spec-driven/references/specify.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-02.S1, AUD-18.S1, AUD-25.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): untie the grill from scope in specify.md`
+
+---
+#### T31: Read the whole domain model before the grill
+
+**What**: Say the whole `CONTEXT.md` (terms, Relationships and Rules) is read before the first question, that relationships and rules the grill settles are recorded as `domain-modeling` says, and reword the sentence that says the escapes keep a trivial branch cheap.
+**Where**: `skills/grilling/SKILL.md`
+**Depends on**: T30
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-11, AUD-25
+**Fixes**: audit items 11, 13: grilling/SKILL.md:16,22,60
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The grilling Then step of AUD-11.S1 and of AUD-25.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-11.S1, AUD-25.S1
+**Gate**: build
+**Commit**: `feat(grilling): read the whole domain model before the grill`
+
+---
+#### T32: Point grill-with-docs to domain-modeling for what is written
+
+**What**: Replace the restated record and glossary steps of "What the session writes" with a pointer to `domain-modeling`, keeping only what is specific to this skill (`Specs: none` in the header and the index row).
+**Where**: `skills/grill-with-docs/SKILL.md`
+**Depends on**: T31
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-10
+**Fixes**: audit item 10: grill-with-docs/SKILL.md:22-34
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The grill-with-docs Then step of AUD-10.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-10.S1
+**Gate**: build
+**Commit**: `docs(grill-with-docs): point record steps to domain-modeling`
+
+---
+#### T33: Keep relationships and rules in CONTEXT.md
+
+**What**: Replace "It is a glossary and nothing else" with what `CONTEXT.md` now holds (terms, Relationships, Rules, no implementation details), and add that a relationship or a rule is written the moment the grill settles it.
+**Where**: `skills/domain-modeling/SKILL.md`
+**Depends on**: T32
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-11
+**Fixes**: audit item 11: domain-modeling/SKILL.md:65-69
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The domain-modeling Then steps of AUD-11.S1 hold for the file
+- [ ] `rg -n "glossary and nothing else" skills/domain-modeling/SKILL.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-11.S1
+**Gate**: build
+**Commit**: `feat(domain-modeling): keep relationships and rules in CONTEXT.md`
+
+---
+#### T34: Add Relationships and Rules to the CONTEXT.md format
+
+**What**: Add a Relationships section and a Rules section after the terms in the structure example, with the rules for them: one line per entry, written only when the grill settles it, no implementation details; Rules holds always-true rules and lifecycles.
+**Where**: `skills/domain-modeling/CONTEXT-FORMAT.md`
+**Depends on**: T33
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-11
+**Fixes**: audit item 11: CONTEXT-FORMAT.md
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The CONTEXT-FORMAT Then steps of AUD-11.S1 hold for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-11.S1
+**Gate**: build
+**Commit**: `feat(domain-modeling): add Relationships and Rules to the format`
+
+---
+#### T35: State the purpose in a Grilling Record's Context
+
+**What**: Add to the Context of the record template, and to the completeness rules, one line stating the purpose the grill settled.
+**Where**: `skills/domain-modeling/GRILLING-RECORD-FORMAT.md`
+**Depends on**: T34
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-22
+**Fixes**: audit B: GRILLING-RECORD-FORMAT.md Context
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of AUD-22.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-22.S1
+**Gate**: build
+**Commit**: `docs(domain-modeling): state the purpose in a record's Context`
+
+---
+#### T36: Define Collaborator and Runtime facility in the glossary
+
+**What**: Add the two terms under Tests, as D-prevent-overengineering.38 defines them.
+**Where**: `CONTEXT.md`
+**Depends on**: T35
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-14
+**Fixes**: audit item 11: CONTEXT.md
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of AUD-14.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-14.S1
+**Gate**: build
+**Commit**: `docs(context): define Collaborator and Runtime facility`
+
+---
+### Phase 9: K9 Tests follow the Scenarios everywhere
+
+#### T37: Let the Scenarios set the tests in tasks.md
+
+**What**: Remove the depth targets by code layer (the "strong default", the Coverage Expectation column and table, "may exceed the current repo's depth") so the matrix keeps the test type, location and run command; say every `test` Scenario gets a test and no test exists without one; remove the mandatory "ASK About MCPs and Skills" step and say the agent picks tools and names them only on a Task that needs one; replace the interface-first example Tasks and the "Handles error cases from design" line.
+**Where**: `skills/spec-driven/references/tasks.md`
+**Depends on**: None
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-03, AUD-16, AUD-25
+**Fixes**: audit items 3, 13 and B: tasks.md:67,76,97-116,157,210-217,306-347
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of AUD-03.S1 and AUD-16.S1 holds for the file, and the tasks.md step of AUD-25.S1
+- [ ] `rg -n "All branches|error/failure path|Key query paths|may exceed the current repo|Coverage Expectation|which tools should I use|UserService interface|error cases from design" skills/spec-driven/references/tasks.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-03.S1, AUD-16.S1, AUD-25.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): let the Scenarios set the tests in tasks.md`
+
+---
+#### T38: Drop layer coverage targets from implement.md
+
+**What**: Make Check A require a test for every `test` Scenario of the Task and nothing by code layer, state the two cases of AUD-09 in test rule 4 or point to `mocking.md`, and add the outbound-message exception to the shallow-pattern and anti-pattern lines about call counts.
+**Where**: `skills/spec-driven/references/implement.md`
+**Depends on**: T37
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-03, AUD-09, AUD-25
+**Fixes**: audit items 3, 9, 13: implement.md:88,169-172,179,209
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The implement.md Then steps of AUD-03.S1, AUD-09.S1 and AUD-25.S1 hold for the file
+- [ ] `rg -n "error/failure path|Coverage Expectation" skills/spec-driven/references/implement.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-03.S1, AUD-09.S1, AUD-25.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): drop layer coverage targets from implement.md`
+
+---
+#### T39: Drop layer coverage targets from validate.md
+
+**What**: Replace the two "Per-layer Coverage Expectation" rows with a check that every `test` Scenario has its test and no test exists without one.
+**Where**: `skills/spec-driven/references/validate.md`
+**Depends on**: T38
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-03
+**Fixes**: audit item 3: validate.md:136,305
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The validate.md Then steps of AUD-03.S1 hold for the file
+- [ ] `rg -n "Coverage Expectation|edge \+ error" skills/spec-driven/references/validate.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-03.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): drop layer coverage targets from validate.md`
+
+---
+#### T40: State the two fake cases in mocking.md
+
+**What**: Say a third-party client whose library ships a test double is passed in real with that double and gets no `Protocol` or fake class, that `Protocol` fakes are for collaborators the project owns and for libraries without one, and that a database query inside the Scenario's behaviour runs through the real repository against a local stand-in database; make the rule and the `httpx` example agree.
+**Where**: `skills/tdd/mocking.md`
+**Depends on**: T39
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-09
+**Fixes**: audit items 7, 9: mocking.md:7,39
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The mocking.md Then steps of AUD-09.S1 hold for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-09.S1
+**Gate**: build
+**Commit**: `fix(tdd): use library test doubles and real queries where due`
+
+---
+#### T41: Align the test standards and Repeated Switches
+
+**What**: In section 3, state the two cases of AUD-09 or point to `mocking.md` without contradicting it; in the Smell Baseline, fix Repeated Switches first with one shared lookup table and offer polymorphism only in the core.
+**Where**: `skills/spec-driven/references/standards.md`
+**Depends on**: T40
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-09, AUD-19
+**Fixes**: audit items 9 and B: standards.md:37,67
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The standards.md Then step of AUD-09.S1 and each Then step of AUD-19.S1 hold for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-09.S1, AUD-19.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): align the test standards and Repeated Switches`
+
+---
+#### T42: Drop the preset scope and share the design vocabulary in tdd
+
+**What**: Remove "(a bug fix is a Small Specify)" and say `codebase-design` adds its terms (depth, leverage, locality, seam, adapter) on top of the vocabulary of `design.md`.
+**Where**: `skills/tdd/SKILL.md`
+**Depends on**: T41
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-01, AUD-08
+**Fixes**: audit items 1, 8: tdd/SKILL.md:10,51
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The tdd Then steps of AUD-01.S1 and AUD-08.S1 hold for the file
+- [ ] `rg -n "Small Specify" skills/tdd/SKILL.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-01.S1, AUD-08.S1
+**Gate**: build
+**Commit**: `fix(tdd): drop the preset scope and share one design vocabulary`
+
+---
+#### T43: Ask during Execute only what matters
+
+**What**: Rewrite "Before Coding" so the agent asks only when a doubt bears on the purpose or is hard to reverse and otherwise takes the simplest reading and notes it; say in the header that the file is read at Design and before every implementation.
+**Where**: `skills/spec-driven/references/coding-principles.md`
+**Depends on**: T42
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-17
+**Fixes**: audit B: coding-principles.md:3,9-12
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of AUD-17.S1 holds for the file
+- [ ] `rg -n "If uncertain, ask|Present all" skills/spec-driven/references/coding-principles.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-17.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): ask during Execute only what matters`
+
+---
+### Phase 10: K10 Design and architecture skills speak one language
+
+#### T44: Raise design concerns only with a concrete case
+
+**What**: Replace the must-flag-and-mitigate rule with: a concern is raised only when it names a concrete case in this feature, as one grill question with "handle it" and "accept the risk"; make Risks & Concerns list only handled concerns; point to `grilling` for design questions instead of restating its rules; say modules and public functions are named in the terms of `CONTEXT.md`; ask the approach question only when real alternatives exist, at every scope, and reword "no alternative scopes".
+**Where**: `skills/spec-driven/references/design.md`
+**Depends on**: None
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-04, AUD-10, AUD-12, AUD-15
+**Fixes**: audit items 4, 10, 11, 13 and B: design.md:53-61,65,71-74
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of AUD-04.S1, AUD-12.S1 and AUD-15.S1 holds for the file, and the design.md step of AUD-10.S1
+- [ ] `rg -n "MUST include a mitigation|always ask it|alternative scopes" skills/spec-driven/references/design.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-04.S1, AUD-10.S1, AUD-12.S1, AUD-15.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): raise design concerns only with a concrete case`
+
+---
+#### T45: Build codebase-design on the design vocabulary
+
+**What**: Say the vocabulary of `design.md` is the base and this skill adds depth, leverage, locality, seam and adapter; state the mapping (a seam is a connector where a `Protocol` sits; an adapter is what satisfies that `Protocol`); remove the ban on "component"; and remove "used by its own tests" from internal seams, since tests go through the interface.
+**Where**: `skills/codebase-design/SKILL.md`
+**Depends on**: T44
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-07, AUD-08
+**Fixes**: audit items 7, 8: codebase-design/SKILL.md:12-28,62
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The codebase-design/SKILL.md Then steps of AUD-07.S1 and AUD-08.S1 hold for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-07.S1, AUD-08.S1
+**Gate**: build
+**Commit**: `fix(codebase-design): build on the design vocabulary`
+
+---
+#### T46: Follow the Scenario's line in DEEPENING.md
+
+**What**: In the dependency categories, say a local stand-in database is used when the Scenario's behaviour includes the query and the repository is faked otherwise (pointing to `mocking.md`), that a third-party client uses its library's own test double when one exists, and remove "used by its own tests" from internal seams.
+**Where**: `skills/codebase-design/DEEPENING.md`
+**Depends on**: T45
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-07
+**Fixes**: audit item 7: DEEPENING.md:13-30
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The DEEPENING.md Then steps of AUD-07.S1 hold for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-07.S1
+**Gate**: build
+**Commit**: `fix(codebase-design): follow the Scenario's line in DEEPENING`
+
+---
+#### T47: Drop the flexibility brief from DESIGN-IT-TWICE.md
+
+**What**: Replace the "Maximise flexibility" sub-agent brief with a brief that keeps the design small (for example the fewest concepts a caller must learn), so no brief asks for flexibility.
+**Where**: `skills/codebase-design/DESIGN-IT-TWICE.md`
+**Depends on**: T46
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-07
+**Fixes**: audit item 7: DESIGN-IT-TWICE.md:26
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The DESIGN-IT-TWICE.md Then step of AUD-07.S1 holds for the file
+- [ ] `rg -n -i "flexib" skills/codebase-design/DESIGN-IT-TWICE.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-07.S1
+**Gate**: build
+**Commit**: `fix(codebase-design): drop the flexibility brief`
+
+---
+#### T48: Share one vocabulary in the architecture review
+
+**What**: Remove the ban on "component" and "boundary" and refer to the vocabulary of `design.md` plus `codebase-design`'s extra terms; point to `grilling` and `domain-modeling` for the grilling loop instead of restating their steps and drop "walk the decision tree"; add to the candidate card a field for what the deepening removes.
+**Where**: `skills/improve-codebase-architecture/SKILL.md`
+**Depends on**: T47
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-08, AUD-10, AUD-21
+**Fixes**: audit items 8, 10 and B: improve-codebase-architecture/SKILL.md:13,45-52,66,72
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The improve-codebase-architecture Then steps of AUD-08.S1 and AUD-10.S1 hold for the file, and each Then step of AUD-21.S1
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-08.S1, AUD-10.S1, AUD-21.S1
+**Gate**: build
+**Commit**: `fix(architecture-review): share one vocabulary and state removals`
+
+---
+#### T49: Allow the design vocabulary in the architecture report
+
+**What**: Remove the "Never substitute" ban on "component" and refer to the vocabulary of `design.md` plus `codebase-design`'s extra terms.
+**Where**: `skills/improve-codebase-architecture/HTML-REPORT.md`
+**Depends on**: T48
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-08
+**Fixes**: audit item 8: HTML-REPORT.md:110-112
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The HTML-REPORT.md Then step of AUD-08.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-08.S1
+**Gate**: build
+**Commit**: `docs(architecture-review): allow the design vocabulary in reports`
+
+---
+### Phase 11: K11 Reviewers, older contradictions and the README
+
+#### T50: Require a concrete case and guard names in the Change Reviewer
+
+**What**: Say a Functional Correctness or Production Risk Finding about a failure mode names a concrete failure case and that a risk the Grilling Records accepted is not raised; add `CONTEXT.md` to "Read first" and a check that module, function and test names do not contradict it.
+**Where**: `agents/change-reviewer.md`
+**Depends on**: None
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-05, AUD-13
+**Fixes**: audit items 5, 11: change-reviewer.md:44,69-72
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of AUD-05.S1 holds for the file, and the Change Reviewer steps of AUD-13.S1
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-05.S1, AUD-13.S1
+**Gate**: build
+**Commit**: `fix(agents): require a concrete case in the Change Reviewer`
+
+---
+#### T51: Narrow un-asked branches and guard the domain rules in the Spec Reviewer
+
+**What**: Raise an un-asked branch only when it bears on the purpose or is hard to reverse and appears nowhere in the Session path, the Decisions or the listed defaults, and remove "gray areas nobody raised"; add `CONTEXT.md` to "Read first" and the three domain checks of AUD-13.
+**Where**: `agents/spec-reviewer.md`
+**Depends on**: T50
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-06, AUD-13
+**Fixes**: audit items 6, 11: spec-reviewer.md:41-42
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of AUD-06.S1 holds for the file, and the Spec Reviewer steps of AUD-13.S1
+- [ ] `rg -n "gray areas" agents/spec-reviewer.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-06.S1, AUD-13.S1
+**Gate**: build
+**Commit**: `fix(agents): narrow un-asked branches in the Spec Reviewer`
+
+---
+#### T52: Keep prototype logic out of the real code
+
+**What**: Remove the sentences that say the logic module lifts into the real codebase, and point to the hand-off to Specify in `SKILL.md`.
+**Where**: `skills/prototype/LOGIC.md`
+**Depends on**: T51
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-23
+**Fixes**: audit C: prototype/LOGIC.md:24,33,58
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The LOGIC.md Then steps of AUD-23.S1 hold for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-23.S1
+**Gate**: build
+**Commit**: `fix(prototype): keep prototype logic out of the real code`
+
+---
+#### T53: Keep prototype variants out of the real code
+
+**What**: Remove the instructions to fold the winner into the existing page or promote it to a real route, and point to the hand-off to Specify in `SKILL.md`.
+**Where**: `skills/prototype/UI.md`
+**Depends on**: T52
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-23
+**Fixes**: audit C: prototype/UI.md:100-105,112
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The UI.md Then steps of AUD-23.S1 hold for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-23.S1
+**Gate**: build
+**Commit**: `fix(prototype): keep prototype variants out of the real code`
+
+---
+#### T54: Drop the override note from the prototype skill
+
+**What**: Remove the paragraph that overrides `LOGIC.md` and `UI.md`, now that they agree with rule 6.
+**Where**: `skills/prototype/SKILL.md`
+**Depends on**: T53
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-23
+**Fixes**: audit C: prototype/SKILL.md:34
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The SKILL.md Then step of AUD-23.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-23.S1
+**Gate**: build
+**Commit**: `docs(prototype): drop the override note`
+
+---
+#### T55: Describe a phase as one Ticket in sub-agents.md
+
+**What**: Replace "(Foundation → Core → Integration)" with: a phase is one Ticket.
+**Where**: `skills/spec-driven/references/sub-agents.md`
+**Depends on**: T54
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-24
+**Fixes**: audit C: sub-agents.md:9
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of AUD-24.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-24.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): describe a phase as one Ticket`
+
+---
+#### T56: Load lessons at every Design in lessons.md
+
+**What**: Say confirmed lessons are loaded at the start of Specify and of every Design, as `design.md` does.
+**Where**: `skills/spec-driven/references/lessons.md`
+**Depends on**: T55
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-25
+**Fixes**: audit item 13: lessons.md:96
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The lessons.md Then step of AUD-25.S1 holds for the file
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-25.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): load lessons at every Design`
+
+---
+#### T57: Describe the current flow in the README
+
+**What**: Rewrite the workflow steps and the skills table rows so they describe the flow as it is now, and remove "Small Specify".
+**Where**: `README.md`
+**Depends on**: T56
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: AUD-01, AUD-26
+**Fixes**: audit items 1, 12: README.md:75-125,183-190
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] The README Then step of AUD-01.S1 and each Then step of AUD-26.S1 hold for the file
+- [ ] `rg -n "Small Specify" README.md` finds nothing
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: AUD-01.S1, AUD-26.S1
+**Gate**: build
+**Commit**: `docs(readme): describe the current flow`
+
+---
+
 ## Phase Execution Map
 
 ```
-Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7)
+Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7) → Phase 8 (K8) → Phase 9 (K9) → Phase 10 (K10) → Phase 11 (K11)
 
 Phase 1:  T1 → T2 → T3
 Phase 2:  T4 → T5
@@ -842,6 +1663,12 @@ Phase 4:  T8 → T9 → T10 → T11
 Phase 5:  T12 → T13 → T14
 Phase 6:  T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24
 Phase 7:  T25 → T26 → T27
+Phase 8:  T28 → T29 → T30 → T31 → T32 → T33 → T34 → T35 → T36
+Phase 9:  T37 → T38 → T39 → T40 → T41 → T42 → T43
+Phase 10:  T44 → T45 → T46 → T47 → T48 → T49
+Phase 11:  T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 ```
 
 Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents. Phase 6, the fix Ticket for Verifier round 1, holds 10 tasks in one phase, so it runs as one batch.
+
+Phases 8 to 11 are the fix Tickets of the full audit of 2026-11-30: 30 tasks in four batches, one batch per Ticket (9, 7, 6 and 8 tasks).
