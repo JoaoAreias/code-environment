@@ -12,7 +12,7 @@ Pure computation, in-memory state, no I/O. Always deepenable: merge the modules 
 
 ### 2. Local-substitutable
 
-Dependencies that have local test stand-ins (PGLite for Postgres, in-memory filesystem). Deepenable if the stand-in exists. The deepened module is tested with the stand-in running in the test suite. The seam is internal; no port at the module's external interface.
+Dependencies that have local test stand-ins (PGLite for Postgres, in-memory SQLite, in-memory filesystem). Deepenable if the stand-in exists. The Scenario draws the line of what a test runs, as [mocking.md](../tdd/mocking.md) says. When the Scenario's behaviour includes the query, the test runs the real repository against a local stand-in database in the test suite. Otherwise the repository lies outside the line and is faked.
 
 ### 3. Remote but owned (Ports & Adapters)
 
@@ -22,12 +22,12 @@ Recommendation shape: *"Define a port at the seam, implement an HTTP adapter for
 
 ### 4. True external (Mock)
 
-Third-party services (Stripe, Twilio, etc.) you don't control. The deepened module takes the external dependency as an injected port; tests provide a mock adapter.
+Third-party services (Stripe, Twilio, etc.) you don't control. The deepened module receives the third-party client as a typed dependency. When the client's library ships its own test double (such as `httpx.MockTransport`), tests pass in the real client configured with that double, and no port or fake class is written. Otherwise the client is faked through a port, a small structural `Protocol`, and tests provide a fake adapter ([mocking.md](../tdd/mocking.md)).
 
 ## Seam discipline
 
 - **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a port unless at least two adapters are justified (typically production + test). A single-adapter seam is just indirection.
-- **Internal seams vs external seams.** A deep module can have internal seams (private to its implementation, used by its own tests) as well as the external seam at its interface. Don't expose internal seams through the interface just because tests use them.
+- **Internal seams vs external seams.** A deep module can have internal seams (private to its implementation) as well as the external seam at its interface. Tests go through the external seam, so an internal seam is never exposed through the interface for a test.
 
 ## Testing strategy: replace, don't layer
 
