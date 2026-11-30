@@ -1323,7 +1323,7 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 ---
 #### T45: Build codebase-design on the design vocabulary
 
-**What**: Say the vocabulary of `design.md` is the base and this skill adds depth, leverage, locality, seam and adapter; state the mapping (a seam is a connector where a `Protocol` sits; an adapter is what satisfies that `Protocol`); remove the ban on "component"; and remove "used by its own tests" from internal seams, since tests go through the interface.
+**What**: Say the vocabulary of `design.md` is the base and this skill adds depth, leverage, locality, seam and adapter; state the mapping (a seam is where a module's public interface lives, where callers and tests meet it; a `Protocol` sits at a seam only when a test must fake what is behind it; an adapter is what satisfies the interface at a seam); remove the ban on "component"; and remove "used by its own tests" from internal seams, since tests go through the interface.
 **Where**: `skills/codebase-design/SKILL.md`
 **Depends on**: T44
 **Reuses**: the existing file; change only what the Task names

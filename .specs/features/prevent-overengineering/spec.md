@@ -670,7 +670,7 @@ none
    Scenario: FIX-04.S1 collaborators passed in, runtime facilities mocked
      Given the final mocking.md, standards.md and implement.md
      When a reader looks for what a test fakes and how
-     Then all three say collaborators are passed in and faked through a structural Protocol
+     Then all three say collaborators are passed in, a collaborator the project owns is faked through a structural Protocol, and a third-party client whose library ships a test double uses that double
      And all three say the clock, sleeping, randomness and environment variables are read directly and mocked with the test framework
      And none of them lists clocks among the dependencies faked through a Protocol
      And mocking.md still bans sleep=, clock=, transport= and now= parameters
@@ -820,7 +820,7 @@ none
      When a reader looks for how many tests a layer needs
      Then each says every `test` Scenario gets a test and no test exists without a Scenario
      And the Test Coverage Matrix keeps the test type, the location and the run command for each layer and has no depth target
-     And "All branches", "error/failure path", "Key query paths", "may exceed the current repo", "Coverage Expectation", "per-layer depth" and "Repo depth is a floor" no longer appear in the three files
+     And "All branches" as a test-coverage target, "error/failure path", "Key query paths", "may exceed the current repo", "Coverage Expectation", "per-layer depth" and "Repo depth is a floor" no longer appear in the three files (the mutation-sensor tier that D-prevent-overengineering.48 keeps in validate.md is not a coverage target)
    ```
 
    **Proof**: inspect
@@ -885,7 +885,7 @@ none
      Given the final skills/codebase-design/SKILL.md, skills/improve-codebase-architecture/SKILL.md, skills/improve-codebase-architecture/HTML-REPORT.md and skills/tdd/SKILL.md
      When a reader looks for the words used to describe design
      Then codebase-design says the vocabulary of design.md (modules, components and connectors, allocation, core, periphery) is the base
-     And it says a seam is a connector where a Protocol sits, and an adapter is what satisfies that Protocol
+     And it says a seam is where a module's public interface lives, where callers and tests meet it, a Protocol sits at a seam only when a test must fake what is behind it, and an adapter is what satisfies the interface at a seam
      And none of the four files forbids the word "component"
      And tdd says codebase-design adds its terms on top of the vocabulary of design.md
    ```
