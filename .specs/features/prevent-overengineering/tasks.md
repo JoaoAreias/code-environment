@@ -1257,9 +1257,9 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] The tdd Then steps of AUD-01.S1 and AUD-08.S1 hold for the file
-- [ ] `rg -n "Small Specify" skills/tdd/SKILL.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] The tdd Then steps of AUD-01.S1 and AUD-08.S1 hold for the file
+- [x] `rg -n "Small Specify" skills/tdd/SKILL.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-01.S1, AUD-08.S1

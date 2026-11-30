@@ -7,7 +7,7 @@ description: The test-first loop that spec-driven Execute runs for each Task, on
 
 This skill is the test-first loop that spec-driven's Execute phase runs for each Task. Execute loads it by name, and for every Scenario of the Task whose proof type is `test` it runs one red → green cycle: write that Scenario's test, see it fail, then write the code that makes it pass.
 
-It is not a way to build on its own. A feature, and a bug fix too, starts in spec-driven: Specify writes the Scenarios, the human runs `/spec-review` and gives Execution Approval, and only then does Execute run this loop. If you were asked to "build X test-first" and there is no approved Task for it, do not start a loop here. Say that the work goes through spec-driven (a bug fix is a Small Specify) and start there.
+It is not a way to build on its own. A feature, and a bug fix too, starts in spec-driven: Specify writes the Scenarios, the human runs `/spec-review` and gives Execution Approval, and only then does Execute run this loop. If you were asked to "build X test-first" and there is no approved Task for it, do not start a loop here. Say that the work goes through spec-driven, a bug fix included, and start its Specify phase there.
 
 The rest of this file is the reference that makes the loop produce tests worth keeping: what to read first, what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
@@ -48,7 +48,7 @@ A **seam** is the public boundary you test at: the interface where you observe b
 
 Ask the user only about an interface that neither the Scenarios nor the Design names. Then ask one question about that interface ("the Scenario does not say where this is observed; I would test it through `X`. Is that the right interface?") and wait for the answer. No test is written at a seam that is neither named in the plan nor confirmed this way.
 
-When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
+When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design". The design vocabulary is the one `design.md` uses (modules, components and connectors, core and periphery); `codebase-design` adds its terms on top of it: depth, leverage, locality, seam and adapter. It is a reference to consult, not a session to run.
 
 ## Anti-patterns
 

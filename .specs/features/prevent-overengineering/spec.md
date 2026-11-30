@@ -1189,7 +1189,7 @@ none
 | AUD-05 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-06 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-07 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
-| AUD-08 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-08 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-09 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-10 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-11 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
