@@ -21,17 +21,12 @@ Call the Skill tool twice, for "grilling" and "domain-modeling". If the harness 
 
 ## What the session writes
 
-**The Grilling Record.** Every session that puts at least one decision to the user writes one record, in full, while the session runs:
+Write the Grilling Record and keep `CONTEXT.md` current exactly as `domain-modeling` says, from the first answer to the record's row in `.specs/decisions/summary.md`. It also says how a `draft` record is resumed and how a changed Decision is rewritten. Only two points are specific to this skill:
 
-1. **At the first answer**, create `.specs/decisions/<slug>.md` with `Status: draft` and `Specs: none` in its header. The slug is 2 to 4 words and must not already exist in the folder. If a `draft` record for this subject already exists, continue it instead of starting a new one.
-2. **After every answer**, append the question, every option offered, the recommendation and the answer to the Session path, with the Decision the answer settles, before asking the next question.
-3. **When the user confirms shared understanding**, finish the record: complete every Decision (choice, reason, trade-off, Binds, Decided by), write Consequences and Related, and set `Status: active`. Then add the record's row to `.specs/decisions/summary.md`, at its place in Date order. **The Specs cell of that row reads `none`**, because no spec links this record. When this creates `summary.md`, add its legacy lines as the format describes.
+- The record's header reads `Specs: none`, because no spec links it.
+- Its row in `summary.md`, added when the record is finished, reads `none` in the Specs cell.
 
-So when the session ends, a new Grilling Record exists under `.specs/decisions/`, it is `active`, and its `summary.md` row reads Specs `none`. A session the user leaves before shared understanding keeps its `draft` record, which has no row yet, and the next session on the same subject resumes it.
-
-**The glossary.** When a term is resolved, update `CONTEXT.md` right then, in the `domain-modeling` format. Create the file when the first term is resolved if it does not exist. In a repository with a `CONTEXT-MAP.md`, the term goes into the `CONTEXT.md` of the context it belongs to.
-
-Nothing else is written. A decision that changes an earlier Decision is rewritten in the record that holds it, with a `Changed` line, as `domain-modeling` describes.
+Nothing else is written.
 
 ## When the grill turns into a feature
 
