@@ -26,12 +26,12 @@ Third-party services (Stripe, Twilio, etc.) you don't control. The deepened modu
 
 ## Seam discipline
 
-- **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a port unless at least two adapters are justified (typically production + test). A single-adapter seam is just indirection.
+- **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a port unless at least two adapters are justified (typically production + test), with one exception: a `Protocol` toward an outside system or volatile periphery is justified even before a second adapter exists, because the core must not depend on that system ([design.md](../spec-driven/references/design.md) step 5). Anywhere else, a single-adapter seam is just indirection.
 - **Internal seams vs external seams.** A deep module can have internal seams (private to its implementation) as well as the external seam at its interface. Tests go through the external seam, so an internal seam is never exposed through the interface for a test.
 
 ## Testing strategy: replace, don't layer
 
-- Old unit tests on shallow modules become waste once tests at the deepened module's interface exist; delete them.
+- Old unit tests on shallow modules that prove no Scenario are claimed by a back-filled Scenario or removed, and each removal is recorded in the commit body as a `Removed test:` Claim, as [standards.md](../spec-driven/references/standards.md) section 3 says. A test that proves a Scenario is rewritten at the deepened module's interface, not deleted.
 - Write new tests at the deepened module's interface. The **interface is the test surface**.
 - Tests assert on observable outcomes through the interface, not internal state.
 - Tests should survive internal refactors, since they describe behaviour, not implementation. If a test has to change when the implementation changes, it's testing past the interface.
