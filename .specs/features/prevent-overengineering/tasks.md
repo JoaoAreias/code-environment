@@ -1026,9 +1026,9 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] The domain-modeling Then steps of AUD-11.S1 hold for the file
-- [ ] `rg -n "glossary and nothing else" skills/domain-modeling/SKILL.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] The domain-modeling Then steps of AUD-11.S1 hold for the file
+- [x] `rg -n "glossary and nothing else" skills/domain-modeling/SKILL.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-11.S1
