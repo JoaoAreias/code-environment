@@ -64,7 +64,7 @@ Nothing is built yet, so **Functional Correctness** is `not assessable (nothing 
   - security and privacy: authorization gaps, sensitive data in logs or errors, secrets
   - data: acknowledging before persisting, irreversible migrations, destructive operations, missing idempotency
   - operations: no rollback path, no observability, unbounded work
-  - Raise a Production Risk Finding only with a concrete failure case: who or what triggers it and what goes wrong. A risk the Grilling Records accepted is not raised.
+  - Raise a Production Risk Finding only with a concrete failure case: who or what triggers it and what goes wrong. A risk the Grilling Records accepted is not raised. An applicable risk that no Grilling Record addresses is not a Production Risk Finding: raise it under Thought Partnership as a question for the user to grill, naming the concrete case.
 - **Simplicity**: the plan holds only what a need requires. A need is something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision requires (Critical Rule 13 in `SD/SKILL.md`). Raise a Simplicity Finding for:
   - **Anything that serves no need**: a type, parameter, module, abstraction, guard, Scenario or process step that no need asks for. This includes **Speculative Generality**: abstractions, parameters or hooks for needs the Spec does not have.
   - **An option chosen for rigor**: an option picked as "more rigorous", "more robust", "best practice", "future-proof" or "reusable later" when no need called for it.
