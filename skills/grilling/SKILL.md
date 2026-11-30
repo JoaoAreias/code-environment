@@ -15,7 +15,7 @@ Do not act on it until I confirm we have reached a shared understanding.
 
 When the session keeps a glossary, read the whole `CONTEXT.md` (its terms, Relationships and Rules), and `CONTEXT-MAP.md` when the repository has one, before the first question. Every question then uses the glossary's terms.
 
-Then make the purpose clear: why the thing is being built, or why the decision is being made. When the request and what you found do not make it clear, your first questions clarify it. Ask no other question until the purpose is clear. State the purpose in the glossary's terms, and judge every later question against it.
+Then make the purpose clear: why the thing is being built, or why the decision is being made. When the request and what you found do not make it clear, your first questions clarify it. Ask no other question until the purpose is clear, with one exception: a skill that runs this grill may put one question of its own first, as spec-driven's Specify does when its search finds a Redundant Feature (the capability already exists, so what is needed beyond it comes before why). State the purpose in the glossary's terms, and judge every later question against it.
 
 ## Model the domain
 
