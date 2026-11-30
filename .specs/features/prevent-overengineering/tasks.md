@@ -1052,8 +1052,8 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] The CONTEXT-FORMAT Then steps of AUD-11.S1 hold for the file
-- [ ] Gate check passes: build gate
+- [x] The CONTEXT-FORMAT Then steps of AUD-11.S1 hold for the file
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-11.S1
