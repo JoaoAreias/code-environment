@@ -1719,8 +1719,8 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57 → T58 → T59 → 
 
 **Done when**:
 
-- [ ] The legacy-plan Then step of AUD-13.S1 holds for the file
-- [ ] Gate check passes: build gate
+- [x] The legacy-plan Then step of AUD-13.S1 holds for the file
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-13.S1

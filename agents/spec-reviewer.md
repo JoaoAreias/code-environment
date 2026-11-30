@@ -78,7 +78,7 @@ Nothing is built yet, so **Functional Correctness** is `not assessable (nothing 
 The context tells you which kind of plan you are reviewing (`SD/references/decisions.md` section 4).
 
 - **Native plan** (`spec.md` has a `**Grilling Record**:` line): every check above applies.
-- **Legacy plan** (a spec-driven `spec.md` without that line): it was written under older rules and has no Grilling Record. Do not raise a Finding for the missing record, the old section names or missing Tickets; the structural checks already report those as warnings. The record checks are not applicable. Read its `context.md` and the other legacy sources as its decisions, and judge the plan against them.
+- **Legacy plan** (a spec-driven `spec.md` without that line): it was written under older rules and has no Grilling Record. Do not raise a Finding for the missing record, the old section names or missing Tickets; the structural checks already report those as warnings. The record checks are not applicable. Do not raise a Finding for a Problem Statement without the purpose or the core, which older rules did not ask for; the settled-entry check does not apply either, because a legacy plan has no Session path. Read its `context.md` and the other legacy sources as its decisions, and judge the plan against them.
 
 ### A foreign plan
 
