@@ -134,7 +134,7 @@ Judge the tier by the work in front of the role, not by the role's title:
 | Role / work | Characteristic | Suggested tier |
 | ----------- | -------------- | -------------- |
 | Design phase | High ambiguity, hard-to-reverse structural decisions | High-reasoning |
-| Batch worker - core-domain or high-ambiguity phase | Non-obvious logic, tricky edge cases, novel integration | High-reasoning |
+| Batch worker - Core or high-ambiguity phase | Non-obvious logic, tricky edge cases, novel integration | High-reasoning |
 | Batch worker - mechanical phase | Periphery only: config, wiring, straightforward CRUD against a settled pattern | Faster / cheaper |
 | Verifier | Adversarial reasoning: designs mutations, re-derives coverage, judges outcome precision | Mid-to-high |
 | Specify / Tasks authoring | Structured but judgment-heavy | Mid-to-high |

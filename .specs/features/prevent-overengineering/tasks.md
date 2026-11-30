@@ -2466,8 +2466,8 @@ T85 → T86 → T87 → T88
 
 **Done when**:
 
-- [ ] Each Then step of FIX-32.S1 that concerns this file holds
-- [ ] Gate check passes: build gate
+- [x] Each Then step of FIX-32.S1 that concerns this file holds
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: FIX-32.S1
