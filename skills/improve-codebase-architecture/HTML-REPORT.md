@@ -49,6 +49,7 @@ Each candidate is one `<article>`:
 - **Before / After diagram**: the centrepiece. Two columns, side by side. See patterns below.
 - **Problem**: one sentence. What hurts.
 - **Solution**: one sentence. What changes.
+- **Removes**: one line. What the deepening removes, stated concretely: modules, lines, concepts or cases to handle (e.g. "3 shallow modules and about 60 lines fewer").
 - **Wins**: bullets, ≤6 words each. e.g. "Tests hit one interface", "Pricing logic stops leaking", "Delete 4 shallow wrappers".
 - **Decision callout** (if applicable): one line in an amber-tinted box, shown when the candidate contradicts an active Decision. It names the Decision by ID (e.g. `D-billing-rules.3`) and says in a few words why it is worth reopening.
 
