@@ -4,10 +4,7 @@
 
 **Design is required at Medium scope and above.** A Medium, Large or Complex feature always gets a `design.md`; `/spec-review` stops when it is missing. A Small feature skips Design when the change holds no architectural choice; if a Small change does force one (a new pattern, a new component, a choice between two structures), run Design for it.
 
-How deep it goes depends on the scope:
-
-- **Medium**: `design.md` holds the core, the three structures, the reuse table and the links to its Decisions. Risks & Concerns is written only when a concern was found. The approach question (step 2) is asked only when real alternatives exist.
-- **Large / Complex**: the same sections, and the approach question is always asked.
+At every scope that runs Design, `design.md` holds the core, the three structures, the reuse table and the links to its Decisions. Risks & Concerns is written only when the user chose to handle a concern (step 1.6). The approach question (step 2) is asked only when real alternatives exist, whatever the scope.
 
 Design makes choices, and every choice is a **Decision**. Design does not keep a decision log of its own: it writes each Decision into the feature's **Grilling Record**, under a `## Design` section, and `design.md` links to it. Design never writes an ADR file, never writes to `docs/adr/`, and never adds an `AD-NNN` entry to `.specs/STATE.md`. Those are legacy decision sources: they are read, and never written to again.
 
@@ -50,7 +47,7 @@ Codebase → Project docs → Context7 MCP → Web search → Flag as uncertain
 
 Good triggers for research: new libraries, unfamiliar APIs, performance-sensitive features, security-sensitive features, patterns you haven't used in this codebase before.
 
-**Concern flagging (MUST do while reading code):** While walking the codebase via the Knowledge Verification Chain, flag any concerns you encounter in the areas this feature touches. Capture each finding in the `## Risks & Concerns` section of `design.md`:
+**Concerns found while reading code.** While walking the codebase via the Knowledge Verification Chain, read the areas this feature touches against these kinds of concern:
 
 - **Fragile code** - tight coupling, large functions, implicit state
 - **Tech debt** - hacks, workarounds, deprecated APIs
@@ -58,20 +55,23 @@ Good triggers for research: new libraries, unfamiliar APIs, performance-sensitiv
 - **Performance bottlenecks** - N+1 queries, unbounded loops, missing indexes
 - **Test coverage gaps** - untested paths the feature depends on
 
-Every flagged concern MUST include a mitigation - how the design (or a follow-up task) addresses it.
+Raise a concern only when you can name a concrete case in this feature: who or what triggers it, and what goes wrong. Otherwise move on; a concern without a concrete case leaves no trace. A named case becomes one grill question with two options:
+
+- **"handle it"**, with the simplest handling. The concern goes into `## Risks & Concerns` with that handling.
+- **"accept the risk"**. It becomes a Decision in the Grilling Record (step 6), and no row in `design.md`.
 
 ### 2. Define Architecture
 
-**Design questions are grill questions.** Whenever a design choice is the user's to make, ask it by the `grilling` rules: one question per turn, concrete options, exactly one recommended option with its reasoning, and what the answer would bind (`project` or `feature`, by the Binds test in [decisions.md](decisions.md) section 5). "You decide" and "decide the rest" work as they do in Specify. Facts you can look up (what the code does, what a library offers) you look up through the Knowledge Verification Chain; you do not ask them.
+**Design questions are grill questions.** Whenever a design choice is the user's to make, ask it by the `grilling` rules. They are not restated here. Two design-specific points apply to them:
+
+- When a recommendation states what the answer binds, use the Binds test in [decisions.md](decisions.md) section 5.
+- The facts you look up instead of asking (what the code does, what a library offers) you find through the Knowledge Verification Chain (step 1.6).
 
 **Map the core to modules first.** The spec's Problem Statement names the core: the part of the feature that answers its purpose, in the glossary's terms. Map it to modules (the units of code that will hold it) and put the mapping to the user as one grill question, because it decides where the architecture goes and is hard to reverse. Everything outside the core is periphery.
 
 **How to build is asked here.** Ideas for improvement about how to build (a design pattern, a library, a code structure) are raised in Design, by the `grilling` rules for ideas for improvement.
 
-**The approach choice is one question.** Present 2-3 viable approaches as the options of a single question, with their trade-offs, and lead with your recommendation to avoid analysis paralysis. All approaches must deliver the same scoped thing (no alternative scopes). Wait for the answer before detailing components.
-
-- **Large / Complex:** always ask it.
-- **Medium:** ask it only when real alternatives exist. When one approach is plainly right, take it and record it as a Decision with `Decided by: agent`.
+**The approach question needs real alternatives.** At every scope, ask it only when real alternatives exist. Then the approaches are the options of one grill question, each with its trade-offs. Every option delivers the same feature, within the boundary the spec sets; no option changes what is built. Wait for the answer before detailing components. When one approach is plainly right, take it and record it as a Decision with `Decided by: agent`.
 
 Then describe the three structures (step 4). Use mermaid diagrams when helpful.
 
@@ -81,7 +81,7 @@ Then describe the three structures (step 4). Use mermaid diagrams when helpful.
 
 The design also conforms to the Repo Standards listed in the spec's `## Standards` section.
 
-Flag any concerns found here per step 1.6 into `## Risks & Concerns`.
+Raise a concern found here only as step 1.6 says.
 
 ### 4. Describe the three structures, Middle Out
 
@@ -90,6 +90,8 @@ Describe the feature through three structures. Weigh them Middle Out: the core g
 - **Modules**: the units of code (packages, files, functions) and the functional responsibility of each. Core modules get typed public interfaces. Each peripheral module or function gets one typed line, for example `load_rates(client: httpx.Client, start: date, end: date) -> pd.DataFrame` downloads the daily rates.
 - **Components and connectors**: the parts that behave at run time and how they communicate. The connectors touching the core are explicit, each with its coupling (step 5). Peripheral parts are wired the simplest way.
 - **Allocation**: where the software meets what is not software: environments, build, tests, deployment. It is often one line.
+
+Name modules and public functions in the terms of `CONTEXT.md`, the same terms the spec uses.
 
 Record only the public side of each element: its typed signatures, what it returns or emits, and what it depends on. Private implementation details (helper functions, internal state, the algorithm inside a function) are not design; they are left to Execute.
 
@@ -119,7 +121,7 @@ Every choice Design makes goes into the feature's Grilling Record, the same file
   - **Binds**: feature · **Decided by**: user
   ```
 
-- **Agent-only choices are Decisions too.** A choice you made without asking (the Medium approach with no real alternative, a choice the user handed over with "you decide") is recorded the same way, with `Decided by: agent`, so the Spec Reviewer can see it.
+- **Agent-only choices are Decisions too.** A choice you made without asking (an approach taken because no real alternative existed, a choice the user handed over with "you decide") is recorded the same way, with `Decided by: agent`, so the Spec Reviewer can see it.
 - **Questions go into the Session path.** Each design question you asked is appended to the record's Session path under a subsection `### Design (<date>)`: the question, every option offered, the recommendation and the answer, written before the next question is shown. The earlier Session path is never rewritten.
 - **A Decision that binds the project** (a convention, pattern or constraint a future feature has to follow or knowingly change) is recorded in exactly the same place, with `Binds: project`. It does not go anywhere else: no new file under `docs/adr/`, no `AD-NNN` entry in `.specs/STATE.md`. This holds even in a repository that already has `docs/adr/` or a `## Decisions` section in `STATE.md`; those stay as they are. When the record's first project-binding Decision is added, set the record's `Binds` header to `project`.
 - **Keep the record and its index current.** Add to the record's Consequences and Related what Design changed, cite in its Context every outside source Design used (by path, with its commit or date), extend `Areas` in the header when the design governs new paths, and update the record's row in `.specs/decisions/summary.md` whenever its Summary, Binds or Areas changed.
@@ -196,11 +198,11 @@ graph LR
 
 ## Risks & Concerns
 
-[Only when a concern was found; leave the section out otherwise.]
+[Only the concerns the user chose to handle (step 1.6); leave the section out when there are none. An accepted risk is a Decision in the Grilling Record, not a row here.]
 
-| Concern | Location (file:line) | Impact | Mitigation |
-| ------- | -------------------- | ------ | ---------- |
-| [Fragile code / tech debt / security / perf / test gap] | `src/path/file.py:42` | [What breaks or degrades] | [How the design or a follow-up task addresses it] |
+| Concern | Location (file:line) | Concrete case | Handling |
+| ------- | -------------------- | ------------- | -------- |
+| [Fragile code / tech debt / security / perf / test gap] | `src/path/file.py:42` | [Who or what triggers it in this feature, and what goes wrong] | [The simplest handling the user chose: in the design or in a Task] |
 
 ## Tech Decisions
 
@@ -225,6 +227,6 @@ Links only. The full text of each Decision (choice, reason, trade-off, Binds, De
 - **Reuse is king** - Every component should reference existing patterns
 - **Keep it visual** - Diagrams save 1000 words
 - **Split for a reason** - split a part only when it is reused elsewhere, a Scenario must test it alone, or its parts change for unrelated reasons
-- **Flag concerns inline** - Risks found during research go in Risks & Concerns with a mitigation
+- **Raise a concern only with a concrete case** - it becomes one grill question; Risks & Concerns lists only the concerns the user chose to handle
 - **Search before you design** - every "New" row in the reuse table cites the search that found no equivalent
 - **Agreement is provisional** - the user agreeing to the design means "continue to Tasks", never "build"; building waits for `/spec-review` and Execution Approval ([review.md](review.md))
