@@ -43,7 +43,7 @@ With `--no-spec` there is no Spec and no feature. The read rule still applies to
 - **Functional Correctness**
   - Read `validation.md`. Spot-check two or three of the riskiest Scenarios yourself by tracing the code path.
   - Hunt for bugs outside the Acceptance Criteria: boundaries, empty and null inputs, error paths, concurrency, time zones, rounding, resource leaks.
-  - Raise a Functional Correctness Finding about a failure mode only with a concrete failure case: who or what triggers it and what goes wrong. A risk the Grilling Records accepted is not raised.
+  - Raise a Functional Correctness Finding about a failure mode only with a concrete failure case: who or what triggers it and what goes wrong. A risk the Grilling Records accepted is not raised. An applicable risk that no Grilling Record addresses is not a Functional Correctness Finding: raise it under Thought Partnership as a question for the user to grill, naming the concrete case.
 - **Practical Judgment**
   - Scope creep and unrequested behavior (diff against Spec and `tasks.md`); drift from the plan the Spec Review saw (`git diff <spec-review commit> HEAD -- .specs/features/<feature>/`).
   - **The Change against active Decisions**: compare the Change with every Decision you opened in "Read first" step 4.
@@ -51,7 +51,7 @@ With `--no-spec` there is no Spec and no feature. The read rule still applies to
     - A Decision that *was* rewritten to the choice the Change implements is not a Finding. Read the Decision as it stands now, not as an older Spec quotes it.
     - A contradicted active legacy decision is raised the same way, cited by its file name or entry number.
     - A project-binding choice the Change makes on its own, which no Decision records, belongs under Thought Partnership.
-- **Thought Partnership**: ambiguity the implementer settled alone. Check each `SPEC_DEVIATION` marker for whether a human confirmed it.
+- **Thought Partnership**: ambiguity the implementer settled alone, judged by the doubt rule in `SD/references/coding-principles.md`. A `SPEC_DEVIATION` marker or a commit-body note that bears on the purpose or is hard to reverse needs a human's confirmation: raise a Finding when none is recorded. A minor doubt the implementer settled with the simplest reading and noted is not a Finding.
 - **Verification**: judge every test the Change adds, modifies or deletes against standards.md section 3.
   - The Scenario check already covers the mechanics (IDs, drift, Unclaimed Tests); do not repeat it, but cite it.
   - Ask whether each test is a Behavior Test or an Implementation-Coupled Test. Does it assert the exact outcome its Scenario names? Would it pass under a plausible wrong implementation?
@@ -73,7 +73,7 @@ With `--no-spec` there is no Spec and no feature. The read rule still applies to
   - security and privacy: authorization, injection, secrets, sensitive data in logs and errors, plus Sonar vulnerabilities and hotspots
   - data: migrations reversible, destructive operations guarded, transactions, idempotency, acknowledging before persisting
   - operations: timeouts, retries with backoff, observability, rollback path, unbounded queries or loops, N+1 queries
-  - Raise a Production Risk Finding only with a concrete failure case: who or what triggers it and what goes wrong. A risk the Grilling Records accepted is not raised.
+  - Raise a Production Risk Finding only with a concrete failure case: who or what triggers it and what goes wrong. A risk the Grilling Records accepted is not raised. An applicable risk that no Grilling Record addresses is not a Production Risk Finding: raise it under Thought Partnership as a question for the user to grill, naming the concrete case.
 - **Simplicity**: the Change holds only what a need requires. A need is something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision requires (Critical Rule 13 in `SD/SKILL.md`). Judge only code the Change adds or modifies. Raise a Simplicity Finding for:
   - **Anything that serves no need**: a type, parameter, module, abstraction, guard, Scenario, test or process step the Change adds that no need asks for, including Speculative Generality (abstractions, parameters or hooks for needs the Spec does not have).
   - **An option chosen for rigor**: an option picked as "more rigorous", "more robust", "best practice", "future-proof" or "reusable later" when no need called for it.
