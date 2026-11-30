@@ -1327,7 +1327,7 @@ none
 | FIX-12 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-13 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-14 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-15 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-15 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-16 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | FIX-17 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | FIX-18 | P1: Every file agrees with the new rules | Tasks | In Tasks |
