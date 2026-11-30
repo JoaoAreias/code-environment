@@ -1366,7 +1366,7 @@ none
 | DES-08 | P1: Design puts architecture where the purpose is | Execute | Verified |
 | TST-01 | P1: Tests check behaviour through real code | Execute | Verified |
 | TST-02 | P1: Tests check behaviour through real code | Execute | Verified |
-| TST-03 | P1: Tests check behaviour through real code | Execute | Implementing |
+| TST-03 | P1: Tests check behaviour through real code | Execute | Verified |
 | TST-04 | P1: Tests check behaviour through real code | Execute | Verified |
 | REV-01 | P1: Reviews can shrink a plan | Execute | Verified |
 | REV-02 | P1: Reviews can shrink a plan | Execute | Verified |
@@ -1402,8 +1402,8 @@ none
 | FIX-25 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-26 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-27 | P1: Every file agrees with the new rules | Execute | Verified |
-| FIX-28 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-29 | P1: Every file agrees with the new rules | Execute | Implementing |
+| FIX-28 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-29 | P1: Every file agrees with the new rules | Execute | Verified |
 | AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-03 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
