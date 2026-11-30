@@ -13,13 +13,13 @@ Do not act on it until I confirm we have reached a shared understanding.
 
 ## Start from the glossary and the purpose
 
-When the session keeps a glossary, read `CONTEXT.md` (and `CONTEXT-MAP.md`, when the repository has one) before the first question. Every question then uses the glossary's terms.
+When the session keeps a glossary, read the whole `CONTEXT.md` (its terms, Relationships and Rules), and `CONTEXT-MAP.md` when the repository has one, before the first question. Every question then uses the glossary's terms.
 
 Then make the purpose clear: why the thing is being built, or why the decision is being made. When the request and what you found do not make it clear, your first questions clarify it. Ask no other question until the purpose is clear. State the purpose in the glossary's terms, and judge every later question against it.
 
 ## Model the domain
 
-The questions model the domain the subject talks about: which concepts it involves, what each one means, how they relate, which invariants hold, and how they change over time (their lifecycles). This skill decides what is asked. Record each term and each Decision as `domain-modeling` says; it decides what is written and how.
+The questions model the domain the subject talks about: which concepts it involves, what each one means, how they relate, which invariants hold, and how they change over time (their lifecycles). This skill decides what is asked. Record each term, relationship and rule the grill settles, and each Decision, as `domain-modeling` says; it decides what is written and how.
 
 Tactical patterns (Aggregates, Value Objects, Repositories, Domain Events, Factories) appear only when a stated need calls for them, never by default. Asking what a *Rate* is, and when it is fixed, is modeling the domain; a `Rate` Value Object class is not, unless a need asks for one.
 
@@ -57,7 +57,7 @@ Ask in dependency order: a question whose answer prunes other questions comes fi
 
 ## Two escapes
 
-The escapes keep a trivial branch from costing more than one word. They are mine to use; never use one on my behalf.
+The escapes let me hand one question, or every question left, to you without discussing it. They are mine to use; never use one on my behalf.
 
 - **"you decide"**: when I answer a question with "you decide" (or words that plainly mean it), your recommended option becomes the answer. It is a decision you made, not one I made, so wherever the session is written down it is marked `Decided by: agent`. Say in one line which option you took, then ask the next question.
 - **"decide the rest"**: when I answer with "decide the rest", stop asking. In your next turn, list every branch you have not asked yet, each with the one default you would choose and a short reason. End that turn with its one question, which of them I want to change, and wait. I override any of them in a single reply; the ones I leave alone stand as your decisions (`Decided by: agent`), and the ones I change are mine (`Decided by: user`). Do nothing else until I reply: "decide the rest" hands you the remaining choices, it does not confirm shared understanding.
