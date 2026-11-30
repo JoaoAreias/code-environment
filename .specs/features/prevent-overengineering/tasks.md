@@ -2373,8 +2373,8 @@ T81 → T82 → T83 → T84
 
 **Done when**:
 
-- [ ] Each Then step of FIX-29.S1 that concerns this file holds
-- [ ] Gate check passes: build gate
+- [x] Each Then step of FIX-29.S1 that concerns this file holds
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: FIX-29.S1
