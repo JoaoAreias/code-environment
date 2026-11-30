@@ -112,10 +112,10 @@ No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is
 **Tasks**: T50, T51, T52, T53, T54, T55, T56, T57, T58, T59, T60
 
 ### K12: Fix Verifier round 3
-**Delivers**: the remaining files the whole-repository check flagged agree with the Decisions: the port and removal rules in `codebase-design`, the risk and deviation rules in both reviewers, layer-free batch descriptions, both `Protocol` cases in `mocking.md`, the grill's purpose-first rule, the seam wording, the glossary's relationships and rules, and the README.
+**Delivers**: the remaining files the whole-repository check flagged agree with the Decisions: the port and removal rules in `codebase-design`, the risk and deviation rules in both reviewers, layer-free batch descriptions and gate table, both `Protocol` cases in `mocking.md`, the grill's purpose-first rule, the seam wording, the glossary's relationships and rules, and the README.
 **Covers**: FIX-13, FIX-14, FIX-15, FIX-16, FIX-17, FIX-18, FIX-19, FIX-20, FIX-21, FIX-22, FIX-23, FIX-24 · FIX-13.S1, FIX-14.S1, FIX-15.S1, FIX-16.S1, FIX-17.S1, FIX-18.S1, FIX-19.S1, FIX-20.S1, FIX-21.S1, FIX-22.S1, FIX-23.S1, FIX-24.S1
 **Blocked by**: K11
-**Tasks**: T61, T62, T63, T64, T65, T66, T67, T68, T69, T70, T71, T72, T73
+**Tasks**: T61, T62, T63, T64, T65, T66, T67, T68, T69, T70, T71, T72, T73, T74
 
 ---
 
@@ -192,7 +192,7 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57 → T58 → T59 → 
 ### Phase 12: K12 Fix Verifier round 3
 
 ```
-T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → T71 → T72 → T73
+T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → T71 → T72 → T73 → T74
 ```
 
 ---
@@ -2069,6 +2069,32 @@ T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → 
 
 ---
 
+#### T74: Describe a Task without tests without layers in implement.md
+
+**What**: Make every Then step of FIX-19.S1 true for this file.
+**Where**: `skills/spec-driven/references/implement.md`
+**Depends on**: T73
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-19
+**Fixes**: found while executing T68: implement.md:134 names entities as a Task without tests
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-19.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-19.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): describe a test-free Task without layers`
+
+---
+
 ## Phase Execution Map
 
 ```
@@ -2085,7 +2111,7 @@ Phase 8:  T28 → T29 → T30 → T31 → T32 → T33 → T34 → T35 → T36
 Phase 9:  T37 → T38 → T39 → T40 → T41 → T42 → T43
 Phase 10:  T44 → T45 → T46 → T47 → T48 → T49
 Phase 11:  T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57 → T58 → T59 → T60
-Phase 12:  T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → T71 → T72 → T73
+Phase 12:  T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → T71 → T72 → T73 → T74
 ```
 
 Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents. Phase 6, the fix Ticket for Verifier round 1, holds 10 tasks in one phase, so it runs as one batch.

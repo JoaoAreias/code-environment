@@ -847,13 +847,13 @@ none
 
     **Proof**: inspect
 
-19. **FIX-19**: The `sub-agents.md` reference and `skills/spec-driven/SKILL.md` SHALL describe a mechanical batch without naming horizontal layers.
+19. **FIX-19**: The `sub-agents.md` reference, `skills/spec-driven/SKILL.md` and the gate table of `implement.md` SHALL describe a mechanical batch, or a Task without tests, without naming horizontal layers.
 
     ```gherkin
     Scenario: FIX-19.S1 mechanical work is not a layer
-      Given the final skills/spec-driven/references/sub-agents.md and skills/spec-driven/SKILL.md
-      When a reader looks at the model tier for a mechanical batch
-      Then neither file names "Entities" or "DTOs" or "entities" as the work of a phase
+      Given the final skills/spec-driven/references/sub-agents.md, skills/spec-driven/SKILL.md and skills/spec-driven/references/implement.md
+      When a reader looks at the model tier for a mechanical batch and at the gate level of a Task without tests
+      Then none of the files names "Entities" or "DTOs" or "entities" as the work of a phase or a Task
     ```
 
     **Proof**: inspect
