@@ -1335,7 +1335,7 @@ none
 | FIX-20 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-21 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-22 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-23 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-23 | P1: Every file agrees with the new rules | Execute | Implementing |
 | FIX-24 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |

@@ -163,3 +163,15 @@ _Avoid_: spec validator, planner
 **Change Reviewer**:
 The independent judge that runs after the Verifier and assesses a Change the way a staff engineer would: judgment, production risk, design fit, and whether the Claims about it hold.
 _Avoid_: reviewer (alone), code-review skill, critic, auditor
+
+## Relationships
+
+- A **Spec** has many **Tickets**; a **Ticket** has many **Tasks**, and each **Task** belongs to exactly one **Ticket** and is finished by exactly one commit.
+- A feature has exactly one **Core**; every other part of it is **Periphery**, and the **Periphery** depends on the **Core**, never the reverse.
+- Each `test` **Scenario** is proven by exactly one **Behavior Test**, and each **Behavior Test** proves exactly one **Scenario**: the Scenarios set how many tests exist.
+
+## Rules
+
+- Nothing is added to a **Spec** or a **Change** without a **Need**.
+- A test fakes only what lies outside its **Scenario**'s behaviour, never the behaviour itself.
+- Work goes Specify, Design (Medium scope and above), Tasks, **Spec Review**, **Execution Approval**, Execute, **Verifier**, **Change Review**, in that order; nothing is built before **Execution Approval**.
