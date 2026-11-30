@@ -9,6 +9,8 @@
 
 ## Context
 
+**Purpose**: every plan contains only what its purpose needs, settled through a domain-driven grill, so the line that is not needed stays unwritten, while static typing, deliberate architecture for the core and honest tests stay.
+
 The user finds that spec-driven encourages overengineering: "the best line is the one not written." In another session, a research script the user had asked to be a fast prototype grew into a Large-scope plan with walk-forward validation, Romano-Wolf correction, a PTAX fallback, Source objects and injected test seams. That session's agent wrote a self-assessment and a draft "Complexity Budget" section. The user pasted both into this session as a reference starting point for the grill, not as the source of truth, and said they disagree with some of its ideas.
 
 What the skill showed at the start:
@@ -579,5 +581,5 @@ Each question was asked alone, with a recommendation, and answered before the ne
 
 - Spec: `.specs/features/prevent-overengineering/spec.md`
 - Reviews: `.specs/features/prevent-overengineering/spec-review-1.md` (SR1; changed D-prevent-overengineering.15, .18, .19, .22, .23, .24, .27 and added .32 to .36), `.specs/features/prevent-overengineering/spec-review-2.md` (SR2; changed .15, .17, .18, .20, .24, .26, .33 and added .37), `.specs/features/prevent-overengineering/validation.md` (Verifier round 1 gaps; added .38 and .39), `.specs/features/prevent-overengineering/spec-review-3.md` (SR3; changed .38 and .39); the full audit of 2026-11-30 changed .18, .25, .27, .35 and .38 and added .40 to .48
-- Glossary terms added or changed in `CONTEXT.md`: Need (changed by SR1-F7), Core, Periphery
+- Terms, relationships and rules added or changed in `CONTEXT.md`: terms Need (changed by SR1-F7), Core, Periphery, Collaborator and Runtime facility (full audit), Grandfathered Test (changed by SR3-F3); no relationships or rules
 - Other records and legacy decision sources this one builds on or changes: `.specs/decisions/grill-in-spec-driven.md`: D-grill-in-spec-driven.29 (the sweep closes the grill) and the sweep clause of D-grill-in-spec-driven.14 were rewritten in place by spec-review-1 SR1-F1, and D-grill-in-spec-driven.26 and .28 by the full audit; its other Decisions stand, including the Binds test D-grill-in-spec-driven.10; `docs/adr/0001-only-execution-approval-authorizes-building.md` (unchanged); `docs/adr/0002-scenarios-not-tests-are-the-contract.md` (D-prevent-overengineering.18 builds on it; D-prevent-overengineering.35 narrows its claim-or-drop rule for touched tests that break the test rule)
