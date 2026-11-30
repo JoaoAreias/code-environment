@@ -1181,9 +1181,9 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] The validate.md Then steps of AUD-03.S1 hold for the file
-- [ ] `rg -n "Coverage Expectation|edge \+ error" skills/spec-driven/references/validate.md` finds nothing
-- [ ] Gate check passes: build gate
+- [x] The validate.md Then steps of AUD-03.S1 hold for the file
+- [x] `rg -n "Coverage Expectation|edge \+ error" skills/spec-driven/references/validate.md` finds nothing
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-03.S1
