@@ -1,15 +1,15 @@
 # Coding Principles
 
-Behavioral bias, not checklist. Read before every implementation.
+Behavioral bias, not checklist. Read at Design (the Simplicity section) and before every implementation.
 
 ---
 
 ## Before Coding
 
-- State assumptions explicitly. If uncertain, ask.
-- Multiple interpretations exist? Present all-don't pick silently.
+- State assumptions explicitly.
+- A doubt that bears on the purpose or is hard to reverse? Stop, name it, and ask the user.
+- Any other doubt, including a choice between readings? Take the simplest reading and note it in the commit body, or as a `SPEC_DEVIATION` when it departs from the spec.
 - Simpler approach exists? Say so. Push back when warranted.
-- Something unclear? Stop. Name what's confusing. Ask.
 - User's approach seems wrong? Disagree honestly. Don't be sycophantic.
 
 ---
