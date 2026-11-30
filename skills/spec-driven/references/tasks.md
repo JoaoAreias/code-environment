@@ -112,7 +112,7 @@ Start from the Repo Standards already listed in the spec's `## Standards` sectio
 | ---------- | ----------- | ------- |
 | Quick | After tasks with unit tests only | [unit test command] |
 | Full | After tasks with e2e/integration tests | [unit + e2e commands] |
-| Build | After phase completion or config/entity-only tasks | [build + lint + all tests] |
+| Build | After phase completion, or for a Task without tests (`Tests: none`, or only `inspect` Scenarios) | [build + lint + all tests] |
 
 ---
 
