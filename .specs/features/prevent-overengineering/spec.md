@@ -1325,18 +1325,18 @@ none
 | FIX-10 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-11 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-12 | P1: Every file agrees with the new rules | Execute | Verified |
-| FIX-13 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-14 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-15 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-16 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-17 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-18 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-19 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-20 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-21 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-22 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-23 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-24 | P1: Every file agrees with the new rules | Execute | Implementing |
+| FIX-13 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-14 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-15 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-16 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-17 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-18 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-19 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-20 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-21 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-22 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-23 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-24 | P1: Every file agrees with the new rules | Execute | Verified |
 | AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-03 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
