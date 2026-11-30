@@ -1202,7 +1202,7 @@ none
 | AUD-18 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-19 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-20 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
-| AUD-21 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
+| AUD-21 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-22 | P1: Every skill agrees with the Decisions (full audit) | Execute | Implementing |
 | AUD-23 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |
 | AUD-24 | P1: Every skill agrees with the Decisions (full audit) | Tasks | In Tasks |

@@ -2509,8 +2509,8 @@ T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57
 
 **Done when**:
 
-- [ ] The improve-codebase-architecture Then steps of AUD-08.S1 and AUD-10.S1 hold for the file, and each Then step of AUD-21.S1
-- [ ] Gate check passes: build gate
+- [x] The improve-codebase-architecture Then steps of AUD-08.S1 and AUD-10.S1 hold for the file, and each Then step of AUD-21.S1
+- [x] Gate check passes: build gate
 
 **Tests**: inspect
 **Scenarios**: AUD-08.S1, AUD-10.S1, AUD-21.S1

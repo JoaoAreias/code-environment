@@ -10,7 +10,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 
 This command is _informed_ by the project's domain model and built on a shared design vocabulary:
 
-- Call the Skill tool with "codebase-design" for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
+- Call the Skill tool with "codebase-design" for the architecture vocabulary and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). The vocabulary of spec-driven's `design.md` (modules, components and connectors, allocation, core and periphery) is the base, and `codebase-design` adds **depth**, **leverage**, **locality**, **seam** and **adapter** on top of it. Use these terms exactly in every suggestion, and don't drift into "service" or "API."
 - The domain language in `CONTEXT.md` gives names to good seams. The project's active Decisions record choices this command should not re-litigate. They live in Grilling Records under `.specs/decisions/`; find the ones that bind the area you look at with the read rule in spec-driven's `references/decisions.md` (`../spec-driven/references/decisions.md` from this skill's directory). That file is the one source of the rule, and it also covers the legacy decision sources of older repositories.
 
 This command proposes and grills. It does not refactor. A deepening the user decides to do is built through spec-driven (step 4).
@@ -47,6 +47,7 @@ For each candidate, render a card with:
 - **Files**: which files/modules are involved
 - **Problem**: why the current architecture is causing friction
 - **Solution**: plain English description of what would change
+- **Removes**: what the deepening removes, stated concretely: modules, lines, concepts or cases to handle (for example "3 shallow modules and about 60 lines fewer")
 - **Benefits**: explained in terms of locality and leverage, and how tests would improve
 - **Before / After diagram**: side-by-side, custom-drawn, illustrating the shallowness and the deepening
 - **Recommendation strength**: one of `Strong`, `Worth exploring`, `Speculative`, rendered as a badge
@@ -63,15 +64,14 @@ Do NOT propose interfaces yet. After the file is written, ask the user: "Which o
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, call the Skill tool with "grilling" to walk the decision tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+Once the user picks a candidate, call the Skill tool with "grilling" and grill the candidate by its rules: `grilling` decides what is asked.
 
-Side effects happen inline as decisions crystallize; call the Skill tool with "domain-modeling" to keep the domain model and the session's record current as you go:
+The grilling loop is a grilling session. Call the Skill tool with "domain-modeling" as well: it decides what is written and how, and keeps `CONTEXT.md` and the session's Grilling Record current as the session goes. Its steps are not restated here. What is specific to this command:
 
-- **Naming a deepened module after a concept not in `CONTEXT.md`?** Add the term to `CONTEXT.md`. Create the file lazily if it doesn't exist.
-- **Sharpening a fuzzy term during the conversation?** Update `CONTEXT.md` right there.
-- **Every answer goes into the session's Grilling Record.** The grilling loop is a grilling session, so it writes one Grilling Record in the `domain-modeling` format: create `.specs/decisions/<slug>.md` with `Status: draft` and `Specs: none` at the first answer, append each question with its options, the recommendation and the answer before asking the next one, and at shared understanding complete the Decisions, set `Status: active` and add the row to `.specs/decisions/summary.md` with Specs `none`. Do not ask the user whether to record: the record is always written.
+- **A deepened module is named in the terms of `CONTEXT.md`.** A concept its name needs that the glossary lacks is a term to settle and write down, as `domain-modeling` says.
+- **The record names no feature.** Its header and its row in `.specs/decisions/summary.md` say `Specs: none`.
 - **User rejects the candidate?** Record the rejection as a Decision in that Grilling Record, without asking first. The Choice says which deepening is not done and names the modules; the Reason is the user's reason in their own terms; the Trade-off is the friction that stays. When the reason will still hold the next time someone reviews this area (a constraint, a dependency, a deliberate design choice), the Decision's Binds is `project` and the record's Areas name the candidate's paths, so the read rule shows it to the next architecture review and the candidate is not suggested again. When the reason is only about timing ("not worth it right now"), the Decision says so and its Binds is `feature`, meaning it matters only to this session, so a later review may raise the candidate again.
-- **A decision of this session changes an earlier Decision?** Rewrite that Decision in the record that holds it and add a `Changed` line, as `domain-modeling` describes. Never leave the old choice standing next to a new one.
+- **A decision of this session changes an earlier Decision?** Change it in the record that holds it, as `domain-modeling` says.
 - **Want to explore alternative interfaces for the deepened module?** Call the Skill tool with "codebase-design" and use its design-it-twice parallel sub-agent pattern.
 
 ### 4. Hand the deepening to spec-driven
