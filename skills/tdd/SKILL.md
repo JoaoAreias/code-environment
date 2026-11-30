@@ -42,7 +42,7 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking g
 
 ## Seams: where tests go
 
-A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
+A **seam** is where a module's public interface lives: the place where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
 **Test only at agreed seams.** The seams are agreed during planning, not in this loop. The Task's Scenarios say what is observed and through which interface, and `design.md` names the core and its public interfaces. The human approved both, so that approval is the seam confirmation: do not ask the user to confirm those seams again.
 
