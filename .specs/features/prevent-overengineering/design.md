@@ -89,7 +89,7 @@ Each component is one existing file. Only the public side is listed: what the fi
 - **Criteria**: DES-08, TST-03, TST-04, REV-07.
 
 ### `skills/tdd/mocking.md`
-- **Says**: a function receives each dependency it really uses as a typed parameter (a repository, a client, a gateway, another core service); no test-only parameters (`sleep=`, `clock=`, `transport=`, `now=`); the Scenario draws the line of what is under test: what its behaviour includes runs for real, and everything outside it, other core functionality included, is replaced by a simple fake typed by a small structural `Protocol`, with the `GenerateInvoices` example (fake `ContractRepository`, fake `MakePayment`, nobody paid) and its flow variant; tests assert what the functionality produces, never config-only or mock-only, and assert what a fake received only when the behaviour is an outbound message. "When to Mock" is rewritten to this rule, and the SDK-style section is removed.
+- **Says**: a function receives each dependency it really uses as a typed parameter (a repository, a client, a gateway, other core functionality); no test-only parameters (`sleep=`, `clock=`, `transport=`, `now=`); the Scenario draws the line of what is under test: what its behaviour includes runs for real, and everything outside it, other core functionality included, is replaced by a simple fake typed by a small structural `Protocol`, with the `GenerateInvoices` example (fake `ContractRepository`, fake `MakePayment`, nobody paid) and its flow variant; tests assert what the functionality produces, never config-only or mock-only, and assert what a fake received only when the behaviour is an outbound message. "When to Mock" is rewritten to this rule, and the SDK-style section is removed.
 - **Criteria**: TST-01, TST-02, TST-03.
 
 ### `skills/spec-driven/references/implement.md`
@@ -184,11 +184,12 @@ Ownership after the fixes, so no rule has two homes:
 - `design.md` owns the design vocabulary. `codebase-design` adds depth, leverage, locality, seam and adapter on top of it.
 - `tasks.md` owns the Test Coverage Matrix, which lists mechanics only; the Scenarios set the tests.
 
-## Verifier round 3 and 4 fixes (Tickets K12 and K13)
+## Verifier round 3 to 5 fixes (Tickets K12 to K14)
 
-The round 3 and round 4 Verifiers passed every Scenario and listed consistency gaps. Each fix is one existing file; no component is new. K13 follows the answer recorded in D-prevent-overengineering.38: a core module reaches an outside system through a `Protocol` its tests fake, and the library's test double applies to the periphery code that holds the client.
+The round 3, 4 and 5 Verifiers passed every Scenario and listed consistency gaps. Each fix is one existing file; no component is new. K13 follows the answer recorded in D-prevent-overengineering.38: a core module reaches an outside system through a `Protocol` its tests fake, and the library's test double applies to the periphery code that holds the client. K14 follows the answer recorded in D-prevent-overengineering.18: a test proves the behaviour one Scenario names, which may be periphery code when a Scenario names it.
 
 | Ticket | Files | Criteria |
 | --- | --- | --- |
 | K12 Fix Verifier round 3 | `DEEPENING.md`, `codebase-design/SKILL.md`, `improve-codebase-architecture/SKILL.md`, `agents/spec-reviewer.md`, `agents/change-reviewer.md`, `finding-format.md`, `sub-agents.md`, `spec-driven/SKILL.md`, `tdd/mocking.md`, `grilling/SKILL.md`, `tdd/SKILL.md`, `CONTEXT.md`, `README.md`, `implement.md` | FIX-13 to FIX-24 |
 | K13 Fix Verifier round 4 | `tdd/mocking.md`, `standards.md`, `implement.md`, `DEEPENING.md`, `spec-driven/references/tasks.md`, `CONTEXT.md` | FIX-25 to FIX-27 |
+| K14 Fix Verifier round 5 | `tdd/mocking.md`, `standards.md`, `implement.md`, `memory.md` | TST-03 (rewritten), FIX-28, FIX-29 |

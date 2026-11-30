@@ -47,7 +47,7 @@ Otherwise: Smell Baseline only.
 | Voiding Execution Approval when the plan is edited after approval | deferred: a separate change to `review.md` |
 | Fitness functions and coupling metrics (fan-out, instability) | deferred: D-prevent-overengineering.20 states coupling in words |
 | A prototype or complexity mode | deferred: rejected for now by D-prevent-overengineering.1 |
-| Tickets and the Execute flow | unchanged by this feature; `tasks.md` loses its coverage depth targets and its mandatory tools question (AUD-03, AUD-16), `validate.md` its layer coverage rows (AUD-03), `lessons.md` changes one line (AUD-24), and `sub-agents.md`, `SKILL.md` and `implement.md` drop horizontal-layer wording (AUD-25, FIX-19, FIX-26) |
+| Tickets and the Execute flow | unchanged by this feature; `tasks.md` loses its coverage depth targets and its mandatory tools question (AUD-03, AUD-16), `validate.md` its layer coverage rows (AUD-03), `lessons.md` changes one line (AUD-25), and `sub-agents.md`, `SKILL.md`, `implement.md`, `tasks.md` and `memory.md` drop horizontal-layer wording (AUD-24, FIX-19, FIX-26, FIX-29) |
 | Rewriting review reports written with eight dimensions | old reports stay valid (D-prevent-overengineering.30) |
 | Changes to the mutation-testing tiers in `validate.md` and to the message at `validate_scenarios.py:132` | left as they are (D-prevent-overengineering.48) |
 
@@ -76,7 +76,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-prevent-overengineering.15](../../decisions/prevent-overengineering.md#d-prevent-overengineering15--middle-out-the-core-gets-the-architecture-the-periphery-stays-simple) | Architecture weight | Middle Out: the core is the part answering the purpose, named by the grill; Design maps it; periphery one typed line; public side only | effort where the purpose is | user | project |
 | [D-prevent-overengineering.16](../../decisions/prevent-overengineering.md#d-prevent-overengineering16--follow-postels-law) | Postel's law | at outside connectors, zero-cost tolerance only; strict outputs and internal calls | benefit without imagined variants | user | project |
 | [D-prevent-overengineering.17](../../decisions/prevent-overengineering.md#d-prevent-overengineering17--inject-real-dependencies-never-test-hooks) | Dependency injection | inject real dependencies; no test-only parameters; SDK section removed | honest seams | user | project |
-| [D-prevent-overengineering.18](../../decisions/prevent-overengineering.md#d-prevent-overengineering18--tests-check-core-functionality-through-real-code) | Test rule | each test proves one core behaviour; the Scenario draws the line; everything outside is faked; a query inside the behaviour runs on a local stand-in database | what may be faked depends on what is tested | user | project |
+| [D-prevent-overengineering.18](../../decisions/prevent-overengineering.md#d-prevent-overengineering18--tests-check-a-scenarios-behaviour-through-real-code) | Test rule | each test proves the behaviour one Scenario names, Core or periphery; the Scenario draws the line; everything outside is faked; a query inside the behaviour runs on a local stand-in database | what may be faked depends on what is tested | user | project |
 | [D-prevent-overengineering.19](../../decisions/prevent-overengineering.md#d-prevent-overengineering19--the-user-sets-the-scope) | Scope | order: Redundant Feature, purpose, domain, then scope as the last question; every later change is asked | scope sized from the modeled domain | user | project |
 | [D-prevent-overengineering.20](../../decisions/prevent-overengineering.md#d-prevent-overengineering20--coupling-is-stated-for-the-core-in-words) | Coupling | stated in words for the core's connectors; structural `Protocol` only toward outside systems or for faked dependencies; no metric | over- and under-decoupling; typed fakes | user | project |
 | [D-prevent-overengineering.21](../../decisions/prevent-overengineering.md#d-prevent-overengineering21--this-change-is-medium-scope) | This feature's scope | Medium | prose edits, clear behaviour, no script | user | feature |
@@ -462,7 +462,7 @@ none
 
 **Acceptance Criteria**:
 
-1. **TST-01**: The `skills/tdd/mocking.md` guide SHALL tell a function to receive each dependency it really uses as a typed parameter (a repository, a client, a gateway, another core service) and SHALL forbid parameters that exist only for tests (`sleep=`, `clock=`, `transport=`, `now=`).
+1. **TST-01**: The `skills/tdd/mocking.md` guide SHALL tell a function to receive each dependency it really uses as a typed parameter (a repository, a client, a gateway, other core functionality) and SHALL forbid parameters that exist only for tests (`sleep=`, `clock=`, `transport=`, `now=`).
 
    ```gherkin
    Scenario: TST-01.S1 real dependencies only
@@ -489,13 +489,15 @@ none
 
    **Proof**: inspect
 
-3. **TST-03**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each require every test to prove one piece of core functionality, the behaviour one Scenario names, by running that functionality for real and asserting what it produces, and SHALL forbid tests that only assert a configuration value, tests that only call a mock, and assertions on what a fake received unless the behaviour is a message sent outside the system.
+3. **TST-03**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each require every test to prove the behaviour one Scenario names, in the Core or in periphery code, by running it for real and asserting what it produces; `mocking.md` SHALL say that periphery code no Scenario names gets no test of its own; and the three SHALL forbid tests that only assert a configuration value, tests that only call a mock, and assertions on what a fake received unless the behaviour is a message sent outside the system.
 
    ```gherkin
    Scenario: TST-03.S1 behaviour through real code
      Given the final mocking.md, standards.md and implement.md
      When a reader looks for what a test may assert
-     Then all three say a test proves one piece of core functionality by running it for real and asserting what it produces
+     Then all three say a test proves the behaviour one Scenario names, in the Core or in periphery code, by running it for real and asserting what it produces
+     And none of them says every test proves a piece of core functionality
+     And mocking.md says periphery code that no Scenario names gets no test of its own
      And all three forbid config-only tests and tests that only call a mock
      And all three forbid asserting what a fake received unless the behaviour is an outbound message
      And implement.md no longer says call and state assertions "may both be needed"
@@ -664,7 +666,7 @@ none
 
    **Proof**: inspect
 
-4. **FIX-04**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each say that collaborators (repositories, gateways, HTTP clients, other core services) are passed in, those the project owns faked through a structural `Protocol` and third-party clients configured with their library's own test double, and that runtime facilities (the clock, sleeping, randomness, environment variables) are read directly and mocked with the test framework, never passed as parameters.
+4. **FIX-04**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each say that collaborators (repositories, gateways, HTTP clients, other core functionality) are passed in, those the project owns faked through a structural `Protocol` and third-party clients configured with their library's own test double, and that runtime facilities (the clock, sleeping, randomness, environment variables) are read directly and mocked with the test framework, never passed as parameters.
 
    ```gherkin
    Scenario: FIX-04.S1 collaborators passed in, runtime facilities mocked
@@ -947,6 +949,30 @@ none
       When a reader looks at the examples of a collaborator
       Then they name other core functionality where they said "another core service"
       And neither file uses the words "core service"
+    ```
+
+    **Proof**: inspect
+
+28. **FIX-28**: The gate table of `implement.md` SHALL give the Build gate of a Task without tests the same commands as `tasks.md`: build, lint and all tests.
+
+    ```gherkin
+    Scenario: FIX-28.S1 one Build gate
+      Given the final skills/spec-driven/references/implement.md and skills/spec-driven/references/tasks.md
+      When a reader looks at what the Build gate runs for a Task without tests
+      Then both files say it runs the build, lint and all tests
+      And implement.md no longer says "Build + lint only"
+    ```
+
+    **Proof**: inspect
+
+29. **FIX-29**: The `memory.md` reference SHALL show a Handoff example whose Task is a slice of behaviour, not a horizontal layer.
+
+    ```gherkin
+    Scenario: FIX-29.S1 the Handoff example is a slice
+      Given the final skills/spec-driven/references/memory.md
+      When a reader looks at the Phase / Task example of the Handoff
+      Then it names the Task by the behaviour it delivers
+      And it no longer says "implement repository layer"
     ```
 
     **Proof**: inspect
@@ -1340,7 +1366,7 @@ none
 | DES-08 | P1: Design puts architecture where the purpose is | Execute | Verified |
 | TST-01 | P1: Tests check behaviour through real code | Execute | Verified |
 | TST-02 | P1: Tests check behaviour through real code | Execute | Verified |
-| TST-03 | P1: Tests check behaviour through real code | Execute | Verified |
+| TST-03 | P1: Tests check behaviour through real code | Tasks | In Tasks |
 | TST-04 | P1: Tests check behaviour through real code | Execute | Verified |
 | REV-01 | P1: Reviews can shrink a plan | Execute | Verified |
 | REV-02 | P1: Reviews can shrink a plan | Execute | Verified |
@@ -1376,6 +1402,8 @@ none
 | FIX-25 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-26 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-27 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-28 | P1: Every file agrees with the new rules | Tasks | In Tasks |
+| FIX-29 | P1: Every file agrees with the new rules | Tasks | In Tasks |
 | AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-03 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
@@ -1403,4 +1431,4 @@ none
 | AUD-25 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-26 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 
-**Coverage:** 85 total, 85 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.
+**Coverage:** 90 total, 90 mapped to tasks, 0 unmapped. GRL-04 was removed by spec-review-1 SR1-F2; its ID is not reused.

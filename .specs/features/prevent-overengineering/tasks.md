@@ -123,6 +123,12 @@ No task passes Scenario IDs to `validate_scenarios.py --only`: every Scenario is
 **Blocked by**: K12
 **Tasks**: T75, T76, T77, T78, T79, T80
 
+### K14: Fix Verifier round 5
+**Delivers**: the test rule says a test proves the behaviour one Scenario names, Core or periphery, in every file that states it; one Build gate for a Task without tests; a Handoff example that is a slice, not a layer.
+**Covers**: TST-03, FIX-28, FIX-29 · TST-03.S1, FIX-28.S1, FIX-29.S1
+**Blocked by**: K13
+**Tasks**: T81, T82, T83, T84
+
 ---
 
 ## Execution Plan
@@ -205,6 +211,12 @@ T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → 
 
 ```
 T75 → T76 → T77 → T78 → T79 → T80
+```
+
+### Phase 14: K14 Fix Verifier round 5
+
+```
+T81 → T82 → T83 → T84
 ```
 
 ---
@@ -2265,10 +2277,116 @@ T75 → T76 → T77 → T78 → T79 → T80
 
 ---
 
+### Phase 14: K14 Fix Verifier round 5
+
+#### T81: Let a test prove periphery behaviour a Scenario names in mocking.md
+
+**What**: Make every Then step of TST-03.S1 true for this file.
+**Where**: `skills/tdd/mocking.md`
+**Depends on**: T80
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: TST-03
+**Fixes**: Verifier round 5 gap 1: mocking.md:3,5
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of TST-03.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: TST-03.S1
+**Gate**: build
+**Commit**: `fix(tdd): let a test prove periphery behaviour a Scenario names`
+
+---
+
+#### T82: Tie each test to its Scenario in standards.md
+
+**What**: Make every Then step of TST-03.S1 true for this file.
+**Where**: `skills/spec-driven/references/standards.md`
+**Depends on**: T81
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: TST-03
+**Fixes**: Verifier round 5 gap 1: standards.md:67
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of TST-03.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: TST-03.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): tie each test to its Scenario in standards`
+
+---
+
+#### T83: Tie each test to its Scenario and keep one Build gate in implement.md
+
+**What**: Make every Then step of TST-03.S1 and FIX-28.S1 true for this file.
+**Where**: `skills/spec-driven/references/implement.md`
+**Depends on**: T82
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: TST-03, FIX-28
+**Fixes**: Verifier round 5 gaps 1, 2: implement.md:88,134
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of TST-03.S1 and FIX-28.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: TST-03.S1, FIX-28.S1
+**Gate**: build
+**Commit**: `fix(spec-driven): tie each test to its Scenario in implement`
+
+---
+
+#### T84: Show a slice in the Handoff example of memory.md
+
+**What**: Make every Then step of FIX-29.S1 true for this file.
+**Where**: `skills/spec-driven/references/memory.md`
+**Depends on**: T83
+**Reuses**: the existing file; change only what the Task names
+**Requirement**: FIX-29
+**Fixes**: Verifier round 5 gap 3: memory.md:25
+
+**Tools**:
+
+- MCP: NONE
+- Skill: NONE
+
+**Done when**:
+
+- [ ] Each Then step of FIX-29.S1 that concerns this file holds
+- [ ] Gate check passes: build gate
+
+**Tests**: inspect
+**Scenarios**: FIX-29.S1
+**Gate**: build
+**Commit**: `docs(spec-driven): show a slice in the Handoff example`
+
+---
+
 ## Phase Execution Map
 
 ```
-Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7) → Phase 8 (K8) → Phase 9 (K9) → Phase 10 (K10) → Phase 11 (K11) → Phase 12 (K12) → Phase 13 (K13)
+Phase 1 (K1) → Phase 2 (K2) → Phase 3 (K3) → Phase 4 (K4) → Phase 5 (K5) → Phase 6 (K6) → Phase 7 (K7) → Phase 8 (K8) → Phase 9 (K9) → Phase 10 (K10) → Phase 11 (K11) → Phase 12 (K12) → Phase 13 (K13) → Phase 14 (K14)
 
 Phase 1:  T1 → T2 → T3
 Phase 2:  T4 → T5
@@ -2283,6 +2401,7 @@ Phase 10:  T44 → T45 → T46 → T47 → T48 → T49
 Phase 11:  T50 → T51 → T52 → T53 → T54 → T55 → T56 → T57 → T58 → T59 → T60
 Phase 12:  T61 → T62 → T63 → T64 → T65 → T66 → T67 → T68 → T69 → T70 → T71 → T72 → T73 → T74
 Phase 13:  T75 → T76 → T77 → T78 → T79 → T80
+Phase 14:  T81 → T82 → T83 → T84
 ```
 
 Execution is strictly sequential. 14 tasks pack into two batches (phases 1-3 with 7 tasks, then phases 4-5 with 7 tasks), so Execute offers batch sub-agents. Phase 6, the fix Ticket for Verifier round 1, holds 10 tasks in one phase, so it runs as one batch.
