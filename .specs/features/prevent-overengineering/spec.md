@@ -1468,8 +1468,8 @@ none
 | FIX-30 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-31 | P1: Every file agrees with the new rules | Execute | Verified |
 | FIX-32 | P1: Every file agrees with the new rules | Execute | Verified |
-| FIX-33 | P1: Every file agrees with the new rules | Execute | Implementing |
-| FIX-34 | P1: Every file agrees with the new rules | Execute | Implementing |
+| FIX-33 | P1: Every file agrees with the new rules | Execute | Verified |
+| FIX-34 | P1: Every file agrees with the new rules | Execute | Verified |
 | AUD-01 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-02 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
 | AUD-03 | P1: Every skill agrees with the Decisions (full audit) | Execute | Verified |
