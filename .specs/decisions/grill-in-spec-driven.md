@@ -241,9 +241,10 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 
 ### D-grill-in-spec-driven.2 · One question per turn, always
 - **Choice**: every planning question is asked alone, with options and a recommended answer, in dependency order. No pace menu. Two escapes: "you decide" (the agent's default is recorded with `Decided by: agent`) and "decide the rest" (the agent lists its defaults for every remaining branch in one turn, overridable in one reply).
-- **Reason**: the pace menu dilutes the grill; the escapes keep trivial branches cheap.
+- **Reason**: the pace menu dilutes the grill; the escapes let the user hand over a branch in one word. Menial branches are not asked at all (D-prevent-overengineering.6).
 - **Trade-off**: more turns on features where Quick pace would have been enough.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-11-30 by prevent-overengineering (Verifier round 3): the Reason no longer presents the escapes as the way to keep trivial branches cheap; menial branches are settled as defaults.
 
 ### D-grill-in-spec-driven.3 · No per-feature `context.md`
 - **Choice**: behavior answers become acceptance criteria with Scenarios; other answers become rows in the spec's "Decisions & Assumptions" table. Deferred Ideas become Out of Scope rows with reason `deferred`; Specific References become an optional `## References` section.
@@ -314,10 +315,11 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: project · **Decided by**: user
 
 ### D-grill-in-spec-driven.14 · Vendored `grilling` is the one source of grill rules
-- **Choice**: `skills/grilling/` is vendored into this repo and gains the escapes (D-grill-in-spec-driven.2) and the Binds-in-recommendation rule (D-grill-in-spec-driven.10). domain-modeling owns the `CONTEXT.md` format, the Grilling Record format and the `summary.md` format; `ADR-FORMAT.md` is replaced. `specify.md` calls the Skill tool for `grilling` and `domain-modeling` and adds only spec-specific steps: capability search, Standards, the dimensions sweep as closing branches, criteria and Scenarios, and the gate. Where a harness cannot load skills by name, Specify reads `../grilling/SKILL.md` and `../domain-modeling/SKILL.md` next to its own directory.
+- **Choice**: `skills/grilling/` is vendored into this repo and gains the escapes (D-grill-in-spec-driven.2) and the Binds-in-recommendation rule (D-grill-in-spec-driven.10). domain-modeling owns the `CONTEXT.md` format, the Grilling Record format and the `summary.md` format; `ADR-FORMAT.md` is replaced. `specify.md` calls the Skill tool for `grilling` and `domain-modeling` and adds only spec-specific steps: capability search, Standards, the private risk check (D-prevent-overengineering.5), criteria and Scenarios, and the gate. Where a harness cannot load skills by name, Specify reads `../grilling/SKILL.md` and `../domain-modeling/SKILL.md` next to its own directory.
 - **Reason**: one source per rule, and four other callers stop failing in opencode.
 - **Trade-off**: Specify depends on two sibling skills being installed.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F1): "the dimensions sweep as closing branches" became the private risk check.
 
 ### D-grill-in-spec-driven.15 · Changed Decisions are rewritten in place
 - **Choice**: when a review Disposition, a later phase or a later feature changes a Decision, the Decision's text is rewritten in its original record and gains one line: `Changed: <date> by <feature> (<source, e.g. spec-review-1 SR1-F3>): <what changed>`. Git keeps the old text. New Decisions that a review adds go into the record's `## Review` section with the next ID. The Session path is never rewritten; a review grill appends its own subsection to it. A Finding that changes no Decision leaves only its Disposition line. The `summary.md` row is updated when the record's summary or Areas change.
@@ -355,11 +357,13 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: project · **Decided by**: user
 
 ### D-grill-in-spec-driven.20 · Reviewer checks against Grilling Records
-- **Choice**: both reviewers follow the read rule. spec-reviewer adds: Thought Partnership (high-impact `Decided by: agent` Decisions; branches never asked), Truthful Reporting (a Session-path answer the spec dropped or contradicts; spec content with no answer, Existing Capability or Repo Standard behind it), Practical Judgment (a conflict with an active project Decision or a discovered outside source that the record does not address), Communication (an incomplete record: thin Context, missing rejected options, a Decision without trade-off, several choices under one ID). change-reviewer adds: a Change contradicting an active Decision that was not rewritten, and a silent departure from a `Decided by: user` choice as a false Claim. Severity follows finding-format rules.
+- **Choice**: both reviewers follow the read rule. spec-reviewer adds: Thought Partnership (high-impact `Decided by: agent` Decisions; branches never asked that bear on the purpose or are hard to reverse and appear nowhere in the Session path, the Decisions or the listed defaults), Truthful Reporting (a Session-path answer the spec dropped or contradicts; spec content with no answer, Existing Capability or Repo Standard behind it), Practical Judgment (a conflict with an active project Decision or a discovered outside source that the record does not address), Communication (an incomplete record: thin Context, missing rejected options, a Decision without trade-off, several choices under one ID). change-reviewer adds: a Change contradicting an active Decision that was not rewritten, and a silent departure from a `Decided by: user` choice as a false Claim. Severity follows finding-format rules.
 - **Reason**: the reviewer is the only completeness guard now that there is no validator (D-grill-in-spec-driven.6).
 - **Trade-off**: more reviewer reading per run.
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F2, SR1-F11): legacy `context.md` moved into the read rule, "without an amendment" became "not rewritten", bundled choices added to Communication.
+- **Changed**: 2026-11-30 by prevent-overengineering (Verifier round 3): "branches never asked" is limited by the filter of D-prevent-overengineering.6.
+
 ### D-grill-in-spec-driven.21 · Retirements and the review distinction
 - **Choice**: retire `ask-matt`, `implement`, `to-spec`, `to-tickets`, `triage`, `wayfinder` and `wizard`; delete `skills/engineering-README.md`; drop the "matt-pocock" naming. Implementation happens only through spec-driven, with no exception. spec-driven absorbs tickets; the useful parts of `to-tickets` (vertical slices, expand–contract for wide refactors, per-tracker publishing shapes) move into a spec-driven reference. The Verifier stays model-triggered and automatic; `/code-review` stays human-triggered; nothing model-driven runs `/code-review`. The README keeps a "based on mattpocock/skills" attribution, as MIT requires.
 - **Reason**: the skills have diverged into a different workflow; one implementation path keeps every change specified, reviewed and verified. `wizard` committed scripts to the repo outside that path and the user had never used it.
@@ -391,11 +395,13 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F4, SR1-F10): review precondition, write-back per issue, skip-if-published, stop-and-resume on failure, and no `ready-for-agent` label.
 ### D-grill-in-spec-driven.26 · `tdd` is Execute's loop; no side doors
-- **Choice**: Execute calls `tdd` by name and runs red, green, refactor per Scenario. `tdd`'s seam confirmation is satisfied by the Scenarios and Design; it asks only for interfaces neither names. `tdd` no longer advertises building features on its own; bug fixes go through spec-driven at Small scope. `diagnosing-bugs` keeps Phases 1–4 and hands its repro, root cause and seam to a Small Specify instead of applying the fix. `prototype` keeps the prototype on a throwaway branch as evidence and hands its verdict to Specify instead of folding it into the real code. `improve-codebase-architecture` treats active Decisions as it treated ADRs and records rejection reasons as Decisions in its Grilling Record.
+- **Choice**: Execute calls `tdd` by name and runs red, green, refactor per Scenario. `tdd`'s seam confirmation is satisfied by the Scenarios and Design; it asks only for interfaces neither names. `tdd` no longer advertises building features on its own; bug fixes go through spec-driven like any other Change, at the scope the user confirms at the end of the grill (D-prevent-overengineering.19). `diagnosing-bugs` keeps Phases 1–4 and hands its repro, root cause and seam to Specify instead of applying the fix. `prototype` keeps the prototype on a throwaway branch as evidence and hands its verdict to Specify instead of folding it into the real code. `improve-codebase-architecture` treats active Decisions as it treated ADRs and records rejection reasons as Decisions in its Grilling Record.
 - **Reason**: closes every route to implementation outside spec-driven; a test that fails first proves it can catch the bug.
-- **Trade-off**: a one-line bug fix now needs a Small spec, a Spec Review and an Execution Approval.
+- **Trade-off**: a one-line bug fix now needs a spec, a Spec Review and an Execution Approval.
 - **Binds**: project · **Decided by**: user (diagnosing-bugs and improve-codebase-architecture handling: agent, not objected to)
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F10): `prototype` hands its verdict to Specify.
+- **Changed**: 2026-11-30 by prevent-overengineering (full audit): no skill presets the scope to Small; the scope is proposed at the end of the grill and confirmed by the user.
+
 ### D-grill-in-spec-driven.27 · Dogfood this change
 - **Choice**: this record, `summary.md`, `.specs/features/integrate-skills/spec.md`, `design.md` and `tasks.md` are written by hand to the new rules; the human runs `/spec-review`, records Dispositions and gives Execution Approval before anything is built.
 - **Reason**: tests the new templates on a real case before any skill depends on them.
@@ -403,17 +409,19 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: feature · **Decided by**: user
 
 ### D-grill-in-spec-driven.28 · Design at Medium scope and above
-- **Choice**: Design is required for Medium, Large and Complex. Medium's `design.md` holds components, the reuse table and links to its Decisions; the approach question is asked only when real alternatives exist. Small skips Design when there is no architectural choice.
+- **Choice**: Design is required for Medium, Large and Complex. `design.md` holds the core, the three structures (modules, components and connectors, allocation), the reuse table and links to its Decisions (D-prevent-overengineering.14, .15); the approach question is asked only when real alternatives exist, at every scope (D-prevent-overengineering.43). Small skips Design when there is no architectural choice.
 - **Reason**: the user corrected the default at the shared-understanding check.
 - **Trade-off**: more planning for Medium features.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-11-30 by prevent-overengineering (full audit): `design.md` holds the core and the three structures, and the approach question needs real alternatives at every scope.
 
-### D-grill-in-spec-driven.29 · The sweep closes the grill
-- **Choice**: the implicit-requirement dimensions sweep becomes the grill's closing branches, tiered by scope as before (every dimension for Large and Complex, present ones for Medium, none for Small). Each dimension resolves to a criterion or an `N/A because ...` line in the spec.
-- **Reason**: keeps the sweep's coverage without a second interview.
-- **Trade-off**: long grills get a few more questions at the end.
-- **Binds**: project · **Decided by**: agent (listed at the shared-understanding check, not objected to)
+### D-grill-in-spec-driven.29 · The sweep closes the grill (no longer applies)
+- **Choice**: this Decision no longer applies. The implicit-requirement dimensions are a private risk check (D-prevent-overengineering.5): the agent asks about a dimension only when it can name a concrete case, "handle it" becomes a criterion and "accept the risk" becomes a Decision, and the spec carries no sweep table and no `N/A` rows.
+- **Reason**: as a form, the sweep turned every dimension into a question and every row into a requirement, which made small requests into large plans.
+- **Trade-off**: nothing on disk proves every dimension was considered; the reviewers check failure modes against the Grilling Records instead (D-prevent-overengineering.34).
+- **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F11): split out of a bundle of nine defaults.
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F1): the sweep as closing branches was replaced by the private risk check of D-prevent-overengineering.5.
 
 ### D-grill-in-spec-driven.30 · Record names and sections
 - **Choice**: Grilling Records are named `<slug>.md` with Decision IDs `D-<slug>.k` (D-grill-in-spec-driven.7). A feature's record grows `## Design` and `## Review` sections.

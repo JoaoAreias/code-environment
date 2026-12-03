@@ -49,6 +49,7 @@ Each candidate is one `<article>`:
 - **Before / After diagram**: the centrepiece. Two columns, side by side. See patterns below.
 - **Problem**: one sentence. What hurts.
 - **Solution**: one sentence. What changes.
+- **Removes**: one line. What the deepening removes, stated concretely: modules, lines, concepts or cases to handle (e.g. "3 shallow modules and about 60 lines fewer").
 - **Wins**: bullets, ≤6 words each. e.g. "Tests hit one interface", "Pricing logic stops leaking", "Delete 4 shallow wrappers".
 - **Decision callout** (if applicable): one line in an amber-tinted box, shown when the candidate contradicts an active Decision. It names the Decision by ID (e.g. `D-billing-rules.3`) and says in a few words why it is worth reopening.
 
@@ -107,9 +108,9 @@ One larger card. Candidate name, one sentence on why, anchor link to its card. T
 
 Plain English, concise, but the architectural nouns and verbs come straight from the `/codebase-design` skill. Concision is not an excuse to drift.
 
-**Use exactly:** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
+**Use exactly:** the vocabulary of spec-driven's `design.md` as the base (module, component, connector, allocation, core, periphery), the terms `/codebase-design` adds on top of it (depth, deep, shallow, leverage, locality, seam, adapter), and interface and implementation.
 
-**Never substitute:** component, service, unit (for module) · API, signature (for interface) · boundary (for seam) · layer, wrapper (for module, when you mean module).
+**Never substitute:** service, unit (for module) · API, signature (for interface) · boundary (for seam) · layer, wrapper (for module, when you mean module).
 
 **Phrasings that fit the style:**
 

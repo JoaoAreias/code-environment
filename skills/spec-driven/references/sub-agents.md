@@ -6,10 +6,10 @@ Full mechanics for phase-batch workers and the Verifier sub-agent used during Ex
 
 **Two layers - keep them distinct:**
 
-- **Phase** = the semantic / dependency unit (Foundation → Core → Integration), authored during Tasks. Indivisible.
+- **Phase** = one Ticket, the semantic / dependency unit authored during Tasks ([tasks.md](tasks.md)). Indivisible.
 - **Batch** = the execution / logistics unit - one or more *consecutive whole phases* assigned to a single worker.
 
-Conflating the two (one worker per phase) is what fragments execution: a feature's dependency-layer count has nothing to do with the ideal per-worker workload. Batching by task budget separates the two concerns without breaking phases.
+Conflating the two (one worker per phase) is what fragments execution: a feature's Ticket count has nothing to do with the ideal per-worker workload. Batching by task budget separates the two concerns without breaking phases.
 
 **Trigger:** Count total tasks across all phases. If the feature packs into **more than one batch** (> ~8 tasks), offer the user phase-batch sub-agents before starting Execute. If it fits a single batch (≤ ~8 tasks), execute inline in the main window - no sub-agents spawned.
 
@@ -29,7 +29,7 @@ Result ≈ `ceil(T / 7)` workers, scaling linearly. Unevenness is absorbed by gr
 - Phases `[8,2,2,8]` → `{P1=8, P2+P3=4, P4=8}` = **3 workers** (no even split needed)
 - Phases `[5,5,5,5]` → `{P1+P2=10, P3+P4=10}` = **2 workers** (phases too coarse to hit 3 - see below)
 
-**Coarse-phase caveat:** Because the cut lands only on phase boundaries, very coarse phases limit how finely you can pack. If a single phase alone exceeds ~1.5× the budget (~10+ tasks), that is a Tasks-authoring smell - split it into real sub-phases during Tasks (at a genuine dependency/cohesion boundary), never at dispatch time.
+**Coarse-phase caveat:** Because the cut lands only on phase boundaries, very coarse phases limit how finely you can pack. If a single phase alone exceeds ~1.5× the budget (~10+ tasks), that is a Tasks-authoring smell - split its Ticket into two Tickets during Tasks (at a genuine dependency/cohesion boundary), never at dispatch time.
 
 **Offer-then-confirm (never auto-spawn):**
 
@@ -134,8 +134,8 @@ Judge the tier by the work in front of the role, not by the role's title:
 | Role / work | Characteristic | Suggested tier |
 | ----------- | -------------- | -------------- |
 | Design phase | High ambiguity, hard-to-reverse structural decisions | High-reasoning |
-| Batch worker - core-domain or high-ambiguity phase | Non-obvious logic, tricky edge cases, novel integration | High-reasoning |
-| Batch worker - mechanical phase | Entities, DTOs, config, wiring, straightforward CRUD against a settled pattern | Faster / cheaper |
+| Batch worker - Core or high-ambiguity phase | Non-obvious logic, tricky edge cases, novel integration | High-reasoning |
+| Batch worker - mechanical phase | Periphery only: config, wiring, straightforward CRUD against a settled pattern | Faster / cheaper |
 | Verifier | Adversarial reasoning: designs mutations, re-derives coverage, judges outcome precision | Mid-to-high |
 | Specify / Tasks authoring | Structured but judgment-heavy | Mid-to-high |
 

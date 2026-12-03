@@ -62,9 +62,7 @@ Start from the Repo Standards already listed in the spec's `## Standards` sectio
 - Contributor guides: `CONTRIBUTING.md`, `docs/` (testing, quality, or standards subdocs), README testing section
 - Tool configuration: coverage thresholds in the test runner config (e.g., `jest.config.*`, `vitest.config.*`, `pytest.ini`, `.nycrc`, `Makefile` coverage targets, CI coverage gates)
 
-**If guidelines are found:** the Coverage Expectation (see matrix below) conforms to them. Existing test samples fill gaps in style/location/framework only. Cite the specific files found in the matrix provenance note.
-
-**If no guidelines are found:** apply the strong default - cover every spec AC and every listed edge case; domain/business logic maps 1:1 to spec ACs; routes/e2e cover happy + edge + error paths. This default may exceed the current repo's depth, which is intentional.
+**If guidelines are found:** the matrix's test types, locations and commands conform to them. Existing test samples fill gaps in style/location/framework only. Cite the specific files found in the matrix provenance note.
 
 **Decision:**
 
@@ -73,7 +71,7 @@ Start from the Repo Standards already listed in the spec's `## Standards` sectio
 
 **How to infer (path 1 - existing tests):**
 
-1. **Sample test files.** Locate 5-10 existing test files. Map each file's location relative to its source file to identify which code layers are exercised and at what level (unit, integration, e2e). Use these samples for style, location patterns, framework, and test type - and as a **floor** (never produce tests less thorough than existing ones for the same layer). Existing tests are NOT a ceiling on thoroughness; the thoroughness target comes from the spec ACs, listed edge cases, and guidelines (or strong default). The Coverage Expectation column captures the target per layer.
+1. **Sample test files.** Locate 5-10 existing test files. Map each file's location relative to its source file to identify which code layers are exercised and at what level (unit, integration, e2e). Use these samples for style, location patterns, framework, and test type. They do not set how many tests a Task writes: the Scenarios do (see the matrix below).
 2. **Discover commands from the repo.** Do NOT invent commands and do NOT assume an ecosystem. Read the project's own build/task manifests, test config, and CI workflows to extract the actual commands - for example: `package.json` / `project.json` (JS/TS), `Makefile`, `pyproject.toml` / `tox.ini` / `pytest` (Python), `Cargo.toml` (Rust), `go test` invocations (Go), `pom.xml` / `build.gradle` (Java/Kotlin), `Gemfile` / `Rakefile` (Ruby), `composer.json` (PHP), `.github/workflows` / `.gitlab-ci.yml`. The list is illustrative; detect what this repo actually uses. Capture the **linter/formatter** command too (e.g. the configured `lint`/`format`/`typecheck` script, or a `.pre-commit-config`, `.golangci.yml`, `ruff`/`eslint`/`biome` config) - the Build gate runs it alongside the tests.
 
 **Output contract - render these two sections verbatim into `tasks.md`** (the exact headings downstream phases reference):
@@ -82,11 +80,11 @@ Start from the Repo Standards already listed in the spec's `## Standards` sectio
 
 ## Test Coverage Matrix
 
-> Generated from codebase, project guidelines, and spec - confirm before Execute. Guidelines found: [list files, e.g. `AGENTS.md`, `jest.config.ts` - or "none - strong defaults applied"].
+> Generated from codebase, project guidelines, and spec - confirm before Execute. Guidelines found: [list files, e.g. `AGENTS.md`, `jest.config.ts` - or "none"].
 
-| Code Layer | Required Test Type | Proof type | Coverage Expectation | Location Pattern | Run Command |
-| ---------- | ------------------ | ---------- | -------------------- | ---------------- | ----------- |
-| [layer] | [unit/integration/e2e/inspect/none] | [test/inspect/none] | [depth target for this layer] | [glob or path pattern, or where the Verifier records the proof] | [command] |
+| Code Layer | Required Test Type | Proof type | Location Pattern | Run Command |
+| ---------- | ------------------ | ---------- | ---------------- | ----------- |
+| [layer] | [unit/integration/e2e/inspect/none] | [test/inspect/none] | [glob or path pattern, or where the Verifier records the proof] | [command] |
 
 **Proof type** says how the Scenarios of a layer are proven. It repeats the `**Proof**:` line each Scenario carries in the spec ([specify.md](specify.md) step 3.5):
 
@@ -94,27 +92,17 @@ Start from the Repo Standards already listed in the spec's `## Standards` sectio
 - `inspect`: the layer is something no test can exercise (a prompt or other skill prose, infrastructure code, configuration). The Required Test Type is also `inspect`. No test is written; after the last Task the Verifier reads the final files and records one row per Scenario in the Scenario-Anchored table of `validation.md`. Never choose `inspect` for a layer a test could exercise.
 - `none`: the layer has no Scenario of its own (the Required Test Type is `none`).
 
-**Coverage Expectation values** - set from guidelines first; use strong defaults when no guideline applies:
-
-| Layer type | Strong default (no guideline) |
-| ---------- | ----------------------------- |
-| Domain / business-logic (service, use-case, domain model) | All branches; 1:1 to spec ACs; every listed edge case has a test |
-| Route / controller / e2e / integration | All routes in scope: happy path + every listed edge case + error/failure paths |
-| Repository / data-access | Key query paths + error handling; infer from existing repo tests |
-| Entity / config / schema | none - build gate only |
-| Prompt / skill prose / IaC / configuration with `inspect` Scenarios | Every `inspect` Scenario checked once by the Verifier against the final files |
-
-These defaults may exceed the current repo's depth. That is intentional - they are a **target**, not a reflection of what already exists.
+**The Scenarios set the tests.** Every `test` Scenario gets one test, and no test exists without a Scenario. The matrix lists only the mechanics of each layer: the test type, where the tests live and the command that runs them. It sets no depth target by layer. An error path or a query that matters gets a Scenario first, through the grill or the risk check, and then its test.
 
 *Example (filled in):*
 
-| Code Layer | Required Test Type | Proof type | Coverage Expectation | Location Pattern | Run Command |
-| ---------- | ------------------ | ---------- | -------------------- | ---------------- | ----------- |
-| Service | unit | test | All branches; 1:1 to spec ACs; all listed edge cases | `src/**/__test__/*.spec.ts` | `yarn test:unit` |
-| Repository | integration | test | Key query paths + error paths | `src/**/__test__/*.e2e-spec.ts` | `yarn test:e2e` |
-| Controller/Resolver | e2e | test | All routes: happy + edge + error | `src/**/__test__/*.e2e-spec.ts` | `yarn test:e2e` |
-| Entity / Config | none | none | - (build gate only) | - | build gate only |
-| Agent prompts (`prompts/*.md`) | inspect | inspect | Every `inspect` Scenario, one row each in `validation.md` | `validation.md` Scenario-Anchored table | build gate only |
+| Code Layer | Required Test Type | Proof type | Location Pattern | Run Command |
+| ---------- | ------------------ | ---------- | ---------------- | ----------- |
+| Service | unit | test | `src/**/__test__/*.spec.ts` | `yarn test:unit` |
+| Repository | integration | test | `src/**/__test__/*.e2e-spec.ts` | `yarn test:e2e` |
+| Controller/Resolver | e2e | test | `src/**/__test__/*.e2e-spec.ts` | `yarn test:e2e` |
+| Entity / Config | none | none | - | build gate only |
+| Agent prompts (`prompts/*.md`) | inspect | inspect | `validation.md` Scenario-Anchored table, one row per `inspect` Scenario | build gate only |
 
 ## Gate Check Commands
 
@@ -124,19 +112,18 @@ These defaults may exceed the current repo's depth. That is intentional - they a
 | ---------- | ----------- | ------- |
 | Quick | After tasks with unit tests only | [unit test command] |
 | Full | After tasks with e2e/integration tests | [unit + e2e commands] |
-| Build | After phase completion or config/entity-only tasks | [build + lint + all tests] |
+| Build | After phase completion, or for a Task without tests (`Tests: none`, or only `inspect` Scenarios) | [build + lint + all tests] |
 
 ---
 
-**Co-located tests:** Every task that creates or modifies a code layer with a required test type MUST include writing/updating those tests in the same task. Tests are NOT separate tasks. The tests must satisfy the layer's **Coverage Expectation** from the matrix - not merely exist.
+**Co-located tests:** Every task that names a `test` Scenario MUST write that Scenario's test in the same task. Tests are NOT separate tasks. The task writes one test for each `test` Scenario it names, and no test without one. The code layer a task touches never adds a test on its own: periphery code that no Scenario names gets no test.
 
-| Task creates...                           | Done When must include...                                                                                          |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Code layer with "unit" requirement        | Unit tests written satisfying the layer's Coverage Expectation (e.g., 1:1 AC mapping for domain logic; all listed edge cases covered) + quick gate passes |
-| Code layer with "e2e" requirement         | E2E tests written satisfying the layer's Coverage Expectation (e.g., every route the task adds: happy path + edge + error paths) + full gate passes |
-| Code layer with "integration" requirement | Integration tests written satisfying the layer's Coverage Expectation + full gate passes                           |
-| Code layer with "inspect" requirement     | The `inspect` Scenarios the task's change delivers are named in its `Scenarios` field + gate check at the appropriate level. No test is written; the Verifier proves them after the last task |
-| Code layer with "none" requirement        | Gate check at appropriate level                                                                                    |
+| Task names...                                    | Done When must include...                                                                                  |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| a `test` Scenario whose layer's test type is unit | One unit test per such Scenario + quick gate passes                                                         |
+| a `test` Scenario whose layer's test type is e2e or integration | One E2E or integration test per such Scenario + full gate passes                              |
+| only `inspect` Scenarios                          | The `inspect` Scenarios the task's change delivers are named in its `Scenarios` field + gate check at the appropriate level. No test is written; the Verifier proves them after the last task |
+| no Scenario                                       | Gate check at appropriate level                                                                             |
 
 ### 2. Slice the Spec into Tickets, then cut each Ticket into Tasks
 
@@ -154,7 +141,7 @@ Write each Ticket into the `## Tickets` section of `tasks.md` in the markup show
 
 **Task = ONE deliverable**. Examples:
 
-- ✅ "Create UserService interface" (one file, one concept)
+- ✅ "Decline an expired card in PaymentService" (one file, one behaviour)
 - ❌ "Implement user management" (too vague, multiple files)
 
 **Each Task claims only the Scenarios its own change delivers**, and they are Scenarios its Ticket covers. A Task whose Scenarios have proof type `test` writes their tests and names their IDs in `**Scenarios**`. A Task whose Scenarios have proof type `inspect` (prose, infrastructure code, configuration) says `**Tests**: inspect` and names those IDs in `**Scenarios**` the same way; it writes no test for them.
@@ -178,13 +165,13 @@ This keeps phase boundaries meaningful while letting the packing hit its target 
 
 Before showing tasks to the user, run ALL four pre-approval checks. These are NOT optional - they are gates. If any check fails, restructure the Tickets and tasks and re-run until all pass.
 
-**Deterministic backing (run it, do not eyeball it).** `python3 <skill-dir>/scripts/validate_tasks.py <tasks-path-or-feature>` enforces the structural half of these checks so they cannot drift: it flags a `Where` that names multiple files (granularity smell, Check 1), a diagram edge with no matching `Depends on` within a phase and vice-versa (Check 2), a task missing its `Tests` or `Gate` field, a `Tests: none` to confirm against the matrix (Check 3), any dependency pointing to a later phase, and the Ticket rules (Check 4). A non-zero exit means restructure before presenting. The script checks structure; you still build the two tables below (the layer-to-test co-location judgment is yours). If no code-execution tool is available, run the checks by reading `tasks.md`.
+**Deterministic backing (run it, do not eyeball it).** `python3 <skill-dir>/scripts/validate_tasks.py <tasks-path-or-feature>` enforces the structural half of these checks so they cannot drift: it flags a `Where` that names multiple files (granularity smell, Check 1), a diagram edge with no matching `Depends on` within a phase and vice-versa (Check 2), a task missing its `Tests` or `Gate` field, a `Tests: none` task to confirm names no Scenario (Check 3), any dependency pointing to a later phase, and the Ticket rules (Check 4). A non-zero exit means restructure before presenting. The script checks structure; you still build the two tables below (judging whether each task's `Tests` field follows its Scenarios is yours). If no code-execution tool is available, run the checks by reading `tasks.md`.
 
 **Check 1: Task Granularity** - verify each task is atomic (see Granularity Check section).
 
 **Check 2: Diagram-Definition Cross-Check** - verify the execution diagram matches every task's `Depends on` field (see Diagram-Definition Cross-Check section). Build the cross-check table and include it in the output.
 
-**Check 3: Test Co-location Validation** - verify every task's `Tests` field matches the **Test Coverage Matrix** generated above (see Test Co-location Validation section). Build the validation table and include it in the output.
+**Check 3: Test Co-location Validation** - verify every task's `Tests` field follows the Scenarios it names, using the **Test Coverage Matrix** above only for the test type of a `test` Scenario (see Test Co-location Validation section). Build the validation table and include it in the output.
 
 **Check 4: Tickets** - `validate_tasks.py` reads the `## Tickets` section and fails when any of these is true:
 
@@ -207,14 +194,9 @@ For a **legacy plan** (the `spec.md` beside `tasks.md` has no `**Grilling Record
 
 **Fix Tickets come later.** When a Verifier round or a Change Review produces fix tasks, they are appended to this file together with one new fix Ticket for that round ([tickets.md](tickets.md)). Every fix task belongs to a Ticket like any other Task.
 
-### 6. ASK About MCPs and Skills
+### 6. Pick each Task's tools
 
-**CRITICAL**: Before execution, ask the user:
-
-> "For each task, which tools should I use?"
->
-> **Available MCPs**: [list from project or user]
-> **Available Skills**: [list from project or user]
+You pick the MCPs and skills each Task uses; no question is asked about them. Name them in a Task's `**Tools**` field only when the Task needs one (T4 in the template below), and leave the field out otherwise. The user overrides a choice when reviewing `tasks.md`.
 
 ---
 
@@ -303,28 +285,24 @@ T4
 
 ### Phase 1: K1 [Ticket title]
 
-#### T1: [Create X Interface]
+#### T1: [Add X to the Y module]
 
 **What**: [One sentence: exact deliverable]
 **Where**: `src/path/to/file.ts`
 **Depends on**: None
-**Reuses**: `src/existing/BaseInterface.ts`
+**Reuses**: `src/existing/helper.ts`
 **Requirement**: [FEAT]-01
-
-**Tools**:
-
-- MCP: `filesystem` (or NONE)
-- Skill: NONE
 
 **Done when**:
 
-- [ ] Interface defined with all methods from design
-- [ ] Types exported correctly
-- [ ] No TypeScript errors
+- [ ] [The outcome [FEAT]-01.S1 names] holds through the public interface
+- [ ] Gate check passes: `[the command for this task's Gate level, from the Gate Check Commands above]`
+- [ ] `validate_scenarios.py [feature] --only [FEAT]-01.S1` passes
+- [ ] Test count: [N] tests pass (no silent deletions)
 
-**Tests**: [unit/e2e/integration/inspect/none - from coverage matrix]
-**Scenarios**: [none - this task proves no Scenario]
-**Gate**: [quick/full/build - from gate check commands]
+**Tests**: [unit/e2e/integration/inspect/none - follows the Scenarios the task names; the coverage matrix gives a `test` Scenario's test type]
+**Scenarios**: [FEAT]-01.S1
+**Gate**: [quick/full - from gate check commands]
 
 ---
 
@@ -334,23 +312,17 @@ T4
 **Where**: `src/services/YService.ts`
 **Depends on**: T1
 **Reuses**: `src/services/BaseService.ts` patterns
-**Requirement**: [FEAT]-01, [FEAT]-02
-
-**Tools**:
-
-- MCP: `filesystem`, `context7`
-- Skill: NONE
+**Requirement**: [FEAT]-02
 
 **Done when**:
 
-- [ ] Implements interface from T1
-- [ ] Handles error cases from design
+- [ ] [The outcome [FEAT]-02.S1 names] holds through the public interface
 - [ ] Gate check passes: `[quick gate command from the Gate Check Commands above]`
-- [ ] `validate_scenarios.py [feature] --only [FEAT]-01.S1,[FEAT]-02.S1` passes (only `test` Scenario IDs are passed to `--only`; never an `inspect` ID)
+- [ ] `validate_scenarios.py [feature] --only [FEAT]-02.S1` passes (only `test` Scenario IDs are passed to `--only`; never an `inspect` ID)
 - [ ] Test count: [N] tests pass (no silent deletions)
 
 **Tests**: unit
-**Scenarios**: [FEAT]-01.S1, [FEAT]-02.S1
+**Scenarios**: [FEAT]-02.S1
 **Gate**: quick
 
 ---
@@ -362,11 +334,6 @@ T4
 **Depends on**: T2
 **Reuses**: `prompts/base-agent.md` structure
 **Requirement**: [FEAT]-03
-
-**Tools**:
-
-- MCP: `filesystem`
-- Skill: NONE
 
 **Done when**:
 
@@ -390,9 +357,9 @@ T4
 **Reuses**: Existing service patterns
 **Requirement**: [FEAT]-04
 
-**Tools**:
+**Tools** (only because this Task needs them, step 6):
 
-- MCP: `filesystem`, `github`
+- MCP: `github`
 - Skill: `api-design`
 
 **Done when**:
@@ -487,30 +454,34 @@ For each task, check:
 
 ## Test Co-location Validation
 
-Before approving tasks, verify EVERY task's `Tests` field is consistent with the **Test Coverage Matrix** generated above. This is a hard gate - tasks that fail this check MUST be fixed.
+Before approving tasks, verify EVERY task's `Tests` field against the Scenarios it names. This is a hard gate - tasks that fail this check MUST be fixed.
 
-For each task, check: does the task create or modify a code layer that has a required test type in the coverage matrix? If yes, the task's `Tests` field MUST match.
+A task's `Tests` field follows the Scenarios it names, never the code layer it touches:
 
-| Task | Code Layer Created/Modified | Matrix Requires | Task Says | Status |
-| ---- | --------------------------- | --------------- | --------- | ------ |
-| T[N]: [name] | [layer from coverage matrix] | [test type] | [task's Tests field] | ✅ OK or ❌ VIOLATION |
+- It names a `test` Scenario: the test type the **Test Coverage Matrix** gives the layer where that Scenario's behaviour lives.
+- Every Scenario it names is `inspect`: `inspect`.
+- It names no Scenario: `none`.
+
+| Task | Scenarios Named | Matrix Test Type for Them | Task Says | Status |
+| ---- | --------------- | ------------------------- | --------- | ------ |
+| T[N]: [name] | [Scenario IDs, or none] | [test type, inspect, or none] | [task's Tests field] | ✅ OK or ❌ VIOLATION |
 
 **Rules:**
 
-- "Tested in another task" is NOT a valid justification for `Tests: none`. That is test deferral - the exact anti-pattern this validation prevents.
-- `Tests: none` is only valid when the coverage matrix says "none" for that code layer.
-- `Tests: inspect` is only valid when the coverage matrix gives that layer proof type `inspect`. The task still names its Scenarios; the Verifier proves them.
-- If a task creates MULTIPLE code layers (e.g., service + controller), use the HIGHEST test type required by any of them.
-- Any ❌ VIOLATION → restructure the task to include its required tests before proceeding.
+- "Tested in another task" is NOT a valid justification for `Tests: none` on a task that names a `test` Scenario. That is test deferral - the exact anti-pattern this validation prevents.
+- `Tests: none` is valid only when the task names no Scenario.
+- `Tests: inspect` is valid only when every Scenario the task names is `inspect`. The task still names its Scenarios; the Verifier proves them.
+- If a task's Scenarios need several test types (e.g., unit and e2e), use the HIGHEST of them.
+- Any ❌ VIOLATION → restructure the task so it writes the tests its Scenarios need before proceeding.
 
 **Resolving compilation dependencies:**
 
-When a task creates code that can't be tested until a later task completes (e.g., a controller that needs module wiring before its e2e tests can run), do NOT defer the tests to a separate task. Instead, restructure:
+When a task names a Scenario whose test can't run until a later task completes (e.g., a controller that needs module wiring before its e2e test can run), do NOT defer the test to a separate task. Instead, restructure:
 
 1. **Merge forward:** Move the untestable task's tests into the earliest task where they become runnable (e.g., the wiring task includes wiring + e2e tests for the controller it enables).
 2. **Merge backward:** Absorb the blocking dependency into the current task so it becomes self-testable (e.g., controller task includes its own module registration).
 
-Pick whichever option keeps tasks atomic and cohesive. The goal: no task produces unverified code. If code can't be tested in the task that creates it, the task boundaries are wrong.
+Pick whichever option keeps tasks atomic and cohesive. The goal: every Scenario is proven in the task that delivers it. If a Scenario can't be proven in that task, the task boundaries are wrong.
 
 ---
 
@@ -521,7 +492,7 @@ Pick whichever option keeps tasks atomic and cohesive. The goal: no task produce
 - **One Task, one Ticket** - every Task is listed in exactly one Ticket's `Tasks` field
 - **Phases are ordered** - One phase per Ticket; each phase completes before the next; tasks run in order within a phase
 - **Reuses = Token saver** - Always reference existing code
-- **Tools per task** - MCPs and Skills prevent wrong approaches
+- **Tools only when needed** - you pick them; a Task names an MCP or skill only when it needs one
 - **Dependencies are gates** - Clear what blocks what
 - **Done when = Testable** - If you can't verify it, rewrite it
 - **Requirement ID = Traceable** - Every task traces back to a spec requirement

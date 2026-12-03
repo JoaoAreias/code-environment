@@ -78,5 +78,20 @@ class LegacyTaskPlans(unittest.TestCase):
         self.assertRegex(out, r"WARN .*Tickets")
 
 
+class TasksWithoutTests(unittest.TestCase):
+
+    def test_tests_none_points_to_scenarios(self):
+        """
+        Scenario: FIX-31.S1 a Task without tests names no Scenario
+          Given a native tasks.md whose Task T2 has Tests: none
+          When validate_tasks.py runs on it
+          Then it exits 0
+          And its output warns that T2 must name no Scenario
+        """
+        code, out = validate(self, "base")
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, r"WARN\s+T2: Tests: none - .*names no Scenario")
+
+
 if __name__ == "__main__":
     unittest.main()

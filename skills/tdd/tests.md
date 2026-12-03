@@ -2,15 +2,22 @@
 
 ## Good Tests
 
-**Integration-style**: Test through real interfaces, not mocks of internal parts.
+**Behaviour through real code**: Run the behaviour the Scenario names for real, and fake only what lies outside it. [mocking.md](mocking.md) says what a test fakes and how.
 
 ```typescript
-// GOOD: Tests observable behavior
+// GOOD: runs the real checkout; the payment gateway lies outside the Scenario, so it is a fake
 test("user can checkout with valid cart", async () => {
   const cart = createCart();
   cart.add(product);
-  const result = await checkout(cart, paymentMethod);
+  const result = await checkout(cart, new FakeGateway({ approves: true }));
   expect(result.status).toBe("confirmed");
+});
+
+// GOOD: the charge sent to the payment gateway is the behaviour, so the test asserts what the fake received
+test("checkout charges the cart total", async () => {
+  const gateway = new FakeGateway({ approves: true });
+  await checkout(cartWithTotal(1500), gateway);
+  expect(gateway.charges).toEqual([{ amountCents: 1500 }]);
 });
 ```
 
@@ -27,19 +34,26 @@ Characteristics:
 **Implementation-detail tests**: Coupled to internal structure.
 
 ```typescript
-// BAD: Tests implementation details
-test("checkout calls paymentService.process", async () => {
-  const mockPayment = jest.mock(paymentService);
-  await checkout(cart, payment);
-  expect(mockPayment.process).toHaveBeenCalledWith(cart.total);
+// BAD: fakes the discount the Scenario is about, so the test proves only the fake
+test("checkout applies the member discount", async () => {
+  jest.mock("./discount", () => ({ applyMemberDiscount: () => 90 }));
+  const result = await checkout(memberCartWithTotal(100), new FakeGateway({ approves: true }));
+  expect(result.total).toBe(90);
+});
+
+// BAD: only checks a mock call; nothing checkout produces is asserted, and no message leaves the system
+test("checkout calls calculateTotal", async () => {
+  const spy = jest.spyOn(pricing, "calculateTotal");
+  await checkout(cart, new FakeGateway({ approves: true }));
+  expect(spy).toHaveBeenCalledTimes(1);
 });
 ```
 
 Red flags:
 
-- Mocking internal collaborators
+- Faking the behaviour the Scenario names instead of running it
+- Asserting a call on a fake when the behaviour is not a message sent outside the system (a charge sent to a payment gateway, an email sent)
 - Testing private methods
-- Asserting on call counts/order
 - Test breaks when refactoring without behavior change
 - Test name describes HOW not WHAT
 - Verifying through external means instead of interface

@@ -5,7 +5,7 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and the Decisions down the moment they crystallise. (Merely *reading* `CONTEXT.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, testing the concept boundaries that matter, and writing the glossary and the Decisions down the moment they crystallise. (Merely *reading* `CONTEXT.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
 ## File structure
 
@@ -44,6 +44,8 @@ This skill owns three formats: the glossary ([CONTEXT-FORMAT.md](./CONTEXT-FORMA
 
 ## During the session
 
+`grilling` decides what is asked. This skill decides what is written and how.
+
 ### Challenge against the glossary
 
 When the user uses a term that conflicts with the existing language in `CONTEXT.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
@@ -52,9 +54,9 @@ When the user uses a term that conflicts with the existing language in `CONTEXT.
 
 When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
 
-### Discuss concrete scenarios
+### Test boundaries that matter
 
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
+When domain relationships are being discussed, use a concrete scenario to test a concept's boundary only when that boundary bears on the purpose or on a hard-to-reverse decision. Settle any other boundary yourself with the simplest rule, as a one-line default listed at the shared-understanding check. In an FX backtest, whether a *Rate* is the day's closing rate or its average changes every result, so ask it with a scenario; which Rate a holiday uses becomes a default ("the last business day's Rate").
 
 ### Cross-reference with code
 
@@ -62,9 +64,9 @@ When the user states how something works, check whether the code agrees. If you 
 
 ### Update CONTEXT.md inline
 
-When a term is resolved, update `CONTEXT.md` right there. Don't batch these up: capture them as they happen. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
+When a term is resolved, update `CONTEXT.md` right there. When the grill settles a relationship between terms or a rule (a rule that always holds, or a lifecycle), write it the moment it is settled too. Don't batch these up: capture them as they happen. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
 
-`CONTEXT.md` should be totally devoid of implementation details. Do not treat `CONTEXT.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
+`CONTEXT.md` holds the domain model: the terms, then the Relationships between them, then the Rules. It should be totally devoid of implementation details. Do not treat `CONTEXT.md` as a spec, a scratch pad, or a repository for implementation decisions.
 
 ### Write the Grilling Record as the session goes
 

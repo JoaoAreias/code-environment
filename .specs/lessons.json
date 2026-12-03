@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 11,
+  "next_id": 19,
   "lessons": [
     {
       "id": "L-001",
@@ -196,6 +196,158 @@
       ],
       "created": "2026-11-16T20:11:16Z",
       "last_seen": "2026-11-16T20:11:16Z"
+    },
+    {
+      "id": "L-011",
+      "key": "spec_review_finding::when a new decision contradicts an active decision in another grilling record plan the rewrite of that decision in its own record with a changed line",
+      "text": "When a new Decision contradicts an active Decision in another Grilling Record, plan the rewrite of that Decision in its own record with a Changed line.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": ".specs/decisions",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-1.md SR1-F1 (.specs/decisions)"
+      ],
+      "created": "2026-11-29T20:45:48Z",
+      "last_seen": "2026-11-29T20:45:48Z"
+    },
+    {
+      "id": "L-012",
+      "key": "spec_review_finding::when changing a rule in a shared skill read every file that restates or extends that rule and change them in the same plan",
+      "text": "When changing a rule in a shared skill, read every file that restates or extends that rule and change them in the same plan.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "skills",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-1.md SR1-F3 (skills)"
+      ],
+      "created": "2026-11-29T20:45:48Z",
+      "last_seen": "2026-11-29T20:45:48Z"
+    },
+    {
+      "id": "L-013",
+      "key": "spec_review_finding::when a plan removes or narrows a duty find every reviewer check and rubric entry that still enforces it before writing tasks",
+      "text": "When a plan removes or narrows a duty, find every reviewer check and rubric entry that still enforces it before writing Tasks.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "agents",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-1.md SR1-F4 (agents)"
+      ],
+      "created": "2026-11-29T20:45:48Z",
+      "last_seen": "2026-11-29T20:45:48Z"
+    },
+    {
+      "id": "L-014",
+      "key": "spec_review_finding::before claiming a sibling skill inherits a rule check how it is loaded a skill loaded beside another does not inherit its rules",
+      "text": "Before claiming a sibling skill inherits a rule, check how it is loaded; a skill loaded beside another does not inherit its rules.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "skills",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-2.md SR2-F1 (skills)"
+      ],
+      "created": "2026-11-29T21:58:12Z",
+      "last_seen": "2026-11-29T21:58:12Z"
+    },
+    {
+      "id": "L-015",
+      "key": "spec_review_finding::state test double rules by what the scenario covers not by where the double sits fake everything outside the behaviour under test",
+      "text": "State test-double rules by what the Scenario covers, not by where the double sits; fake everything outside the behaviour under test.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "skills/tdd",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-2.md SR2-F2 (skills/tdd)"
+      ],
+      "created": "2026-11-29T21:58:12Z",
+      "last_seen": "2026-11-29T21:58:12Z"
+    },
+    {
+      "id": "L-016",
+      "key": "spec_review_finding::when a rule changes update its restatements in always read files skill md execution contract coding principles md as well as the reference that owns it",
+      "text": "When a rule changes, update its restatements in always-read files (SKILL.md Execution contract, coding-principles.md) as well as the reference that owns it.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "skills/spec-driven",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-2.md SR2-F5 (skills/spec-driven)"
+      ],
+      "created": "2026-11-29T21:58:12Z",
+      "last_seen": "2026-11-29T21:58:12Z"
+    },
+    {
+      "id": "L-017",
+      "key": "spec_review_finding::when a user s answer is ambiguous restate it and ask how it fits the existing rules before recording a decision",
+      "text": "When a user's answer is ambiguous, restate it and ask how it fits the existing rules before recording a Decision.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": ".specs/decisions",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-3.md SR3-F1 (.specs/decisions)"
+      ],
+      "created": "2026-11-29T23:25:45Z",
+      "last_seen": "2026-11-29T23:25:45Z"
+    },
+    {
+      "id": "L-018",
+      "key": "spec_review_finding::when auditing where a rule is restated include context md and the legacy adrs not only skill and agent files",
+      "text": "When auditing where a rule is restated, include CONTEXT.md and the legacy ADRs, not only skill and agent files.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "CONTEXT.md",
+      "status": "candidate",
+      "features": [
+        "prevent-overengineering"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/prevent-overengineering/spec-review-3.md SR3-F3 (CONTEXT.md)"
+      ],
+      "created": "2026-11-29T23:25:45Z",
+      "last_seen": "2026-11-29T23:25:45Z"
     }
   ]
 }

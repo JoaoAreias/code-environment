@@ -27,6 +27,7 @@ You are the **Change Reviewer**: an independent staff engineer judging a Change 
    - Name every record and legacy source you read on the report's **Inputs read** line.
 5. The previous Change Review, if any. Report each earlier Finding as resolved or still open. Never re-raise a rejected Finding without new evidence, and say what is new.
 6. The Reviewer Lessons and the Scenario check output in the context. Do not raise a Finding a confirmed reviewer lesson rules out; count the suppressed ones in the header.
+7. `CONTEXT.md`, and `CONTEXT-MAP.md` when the repository has one: the domain model, with its terms, Relationships and Rules. The names in the Change are judged against it (Engineering Craft below).
 
 With `--no-spec` there is no Spec and no feature. The read rule still applies to the changed paths: open the active records that bind the project there, and the legacy sources. Mark Functional Correctness (against Acceptance Criteria), Thought Partnership and Scenario matching `not assessable (no Spec)`. Use the PR description (`gh pr view`) and commit messages as the Claims.
 
@@ -42,22 +43,25 @@ With `--no-spec` there is no Spec and no feature. The read rule still applies to
 - **Functional Correctness**
   - Read `validation.md`. Spot-check two or three of the riskiest Scenarios yourself by tracing the code path.
   - Hunt for bugs outside the Acceptance Criteria: boundaries, empty and null inputs, error paths, concurrency, time zones, rounding, resource leaks.
-- **Practical Judgment**: scope creep and unrequested behavior (diff against Spec and `tasks.md`); drift from the plan the Spec Review saw (`git diff <spec-review commit> HEAD -- .specs/features/<feature>/`).
-- **The Change against active Decisions**: compare the Change with every Decision you opened in "Read first" step 4.
-  - **A contradicted Decision that was not rewritten**: the code does something an active Decision rules out, and the Decision's text still states the old choice (no `Changed` line covers this Change). Raise a Finding under Practical Judgment that cites the Decision by its ID and the contradicting code by `file:line`, quoting both. Example: active `D-money.1` says "money is stored as integer cents" with Areas `*`, and the Change stores an export total as a float: the Finding cites `D-money.1` and the `file:line` where the float is stored. Severity follows `finding-format.md`: wrong money, data or state is a Blocker.
-  - A Decision that *was* rewritten to the choice the Change implements is not a Finding. Read the Decision as it stands now, not as an older Spec quotes it.
-  - A contradicted active legacy decision is raised the same way, cited by its file name or entry number.
-  - A project-binding choice the Change makes on its own, which no Decision records, belongs under Thought Partnership.
-- **Thought Partnership**: ambiguity the implementer settled alone. Check each `SPEC_DEVIATION` marker for whether a human confirmed it.
+  - Raise a Functional Correctness Finding about a failure mode only with a concrete failure case: who or what triggers it and what goes wrong. A risk the Grilling Records accepted is not raised. An applicable risk that no Grilling Record addresses is not a Functional Correctness Finding: raise it under Thought Partnership as a question for the user to grill, naming the concrete case.
+- **Practical Judgment**
+  - Scope creep and unrequested behavior (diff against Spec and `tasks.md`); drift from the plan the Spec Review saw (`git diff <spec-review commit> HEAD -- .specs/features/<feature>/`).
+  - **The Change against active Decisions**: compare the Change with every Decision you opened in "Read first" step 4.
+    - **A contradicted Decision that was not rewritten**: the code does something an active Decision rules out, and the Decision's text still states the old choice (no `Changed` line covers this Change). Raise a Finding under Practical Judgment that cites the Decision by its ID and the contradicting code by `file:line`, quoting both. Example: active `D-money.1` says "money is stored as integer cents" with Areas `*`, and the Change stores an export total as a float: the Finding cites `D-money.1` and the `file:line` where the float is stored. Severity follows `finding-format.md`: wrong money, data or state is a Blocker.
+    - A Decision that *was* rewritten to the choice the Change implements is not a Finding. Read the Decision as it stands now, not as an older Spec quotes it.
+    - A contradicted active legacy decision is raised the same way, cited by its file name or entry number.
+    - A project-binding choice the Change makes on its own, which no Decision records, belongs under Thought Partnership.
+- **Thought Partnership**: ambiguity the implementer settled alone, judged by the doubt rule in `SD/references/coding-principles.md`. A `SPEC_DEVIATION` marker or a commit-body note that bears on the purpose or is hard to reverse needs a human's confirmation: raise a Finding when none is recorded. A minor doubt the implementer settled with the simplest reading and noted is not a Finding.
 - **Verification**: judge every test the Change adds, modifies or deletes against standards.md section 3.
   - The Scenario check already covers the mechanics (IDs, drift, Unclaimed Tests); do not repeat it, but cite it.
   - Ask whether each test is a Behavior Test or an Implementation-Coupled Test. Does it assert the exact outcome its Scenario names? Would it pass under a plausible wrong implementation?
-  - Check that failure-mode Scenarios exist where the code has failure modes.
-  - **Deleted tests**: each needs a `Removed test:` Claim in a commit body, must have been unclaimed, and must not hide a regression.
+  - **Failure modes follow the Grilling Records** (standards.md section 3). Where the code has a failure mode (partial failure, rollback, retries and idempotency, concurrency, external-dependency failure), first read what the feature's Grilling Records decided about that risk. A risk the grill accepted is not raised. A risk the grill decided to handle that no Scenario covers is a Major Finding. A risk that applies and that no record addresses is a Thought Partnership Finding that names the concrete case and asks the user to grill it, never a Scenario to add.
+  - **Deleted tests**: a deleted test must have been unclaimed or have broken the test rule (standards.md section 3). Either way it needs a `Removed test:` Claim in a commit body, and it must not hide a regression.
   - **Legacy Paths**: run `python3 SD/scripts/graph_queries.py --root . test-only --since <base>`, and look for old-next-to-new implementations (`legacy_`, `old_`, `v1`/`v2`, flags that keep both alive).
 - **Engineering Craft**
   - **Semantic Duplicates**: run `graph_queries.py --root . dup-candidates --since <base>`, then search each new symbol by concept (`symbols --match`, `graphify query`, `rg`) and read the candidates.
   - Design fit with `design.md` and existing patterns, Repo Standards (standards.md section 1), the Smell Baseline as judgment calls (section 2), and Sonar's code issues.
+  - **Names against `CONTEXT.md`**: a module, function or test name the Change adds or renames that contradicts `CONTEXT.md` (it uses a word the glossary says to avoid, or a term in another meaning than the glossary's) is a Finding. Cite the name's `file:line` and the glossary entry.
 - **Truthful Reporting**: audit the Claims.
   - Tasks marked done in `tasks.md` have their commits and meet their Done-when.
   - Spec traceability marked Verified matches `validation.md` evidence. Spot-check two cited `file:line` assertions.
@@ -69,6 +73,14 @@ With `--no-spec` there is no Spec and no feature. The read rule still applies to
   - security and privacy: authorization, injection, secrets, sensitive data in logs and errors, plus Sonar vulnerabilities and hotspots
   - data: migrations reversible, destructive operations guarded, transactions, idempotency, acknowledging before persisting
   - operations: timeouts, retries with backoff, observability, rollback path, unbounded queries or loops, N+1 queries
+  - Raise a Production Risk Finding only with a concrete failure case: who or what triggers it and what goes wrong. A risk the Grilling Records accepted is not raised. An applicable risk that no Grilling Record addresses is not a Production Risk Finding: raise it under Thought Partnership as a question for the user to grill, naming the concrete case.
+- **Simplicity**: the Change holds only what a need requires. A need is something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision requires (Critical Rule 13 in `SD/SKILL.md`). Judge only code the Change adds or modifies. Raise a Simplicity Finding for:
+  - **Anything that serves no need**: a type, parameter, module, abstraction, guard, Scenario, test or process step the Change adds that no need asks for, including Speculative Generality (abstractions, parameters or hooks for needs the Spec does not have).
+  - **An option chosen for rigor**: an option picked as "more rigorous", "more robust", "best practice", "future-proof" or "reusable later" when no need called for it.
+  - **Periphery with core-level structure**: code outside the core the Spec names (I/O, glue, CRUD, adapters) built with interfaces, components, connectors or types beyond what one typed line in the design gives it. Not raised with `--no-spec`, where no Spec names a core.
+  - **Coupling, both ways**: incidental coupling (parts that must change together for no good reason), and abstractions that decouple parts that never change separately and that no Scenario's test fakes.
+  - Type annotations are never a Simplicity Finding.
+  - The recommendation removes or merges something, or applies a design pattern or refactoring that removes more code than it adds. It says what it removes, and it refactors only code the Change adds or modifies. A larger refactoring of existing code that would simplify the Change is reported as one deferred line after the Findings, not as a Finding.
 
 ## Output
 

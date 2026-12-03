@@ -21,7 +21,7 @@ What it checks (heuristic markdown inspection, not a full parser):
   WARN   - legacy plan (the spec.md beside tasks.md has no `**Grilling Record**:` line):
            a missing `## Tickets` section and the Ticket rules above warn instead of failing
   WARN   - a task's `Where` names multiple files (granularity smell -> split it)
-  WARN   - a task says `Tests: none` (confirm the coverage matrix agrees)
+  WARN   - a task says `Tests: none` (confirm the task names no Scenario)
   WARN   - the diagram could not be parsed confidently (cross-check skipped)
 
 Usage:
@@ -242,7 +242,7 @@ def check(tasks_path):
         if t["tests"] is None:
             errors.append(f"{tid}: missing `Tests` field")
         elif t["tests"].lower().startswith("none"):
-            warnings.append(f"{tid}: Tests: none - confirm the Test Coverage Matrix says 'none' for this layer")
+            warnings.append(f"{tid}: Tests: none - confirm the task names no Scenario")
         if t["gate"] is None:
             errors.append(f"{tid}: missing `Gate` field")
         files = FILE_HINT_RE.findall(t["where"])

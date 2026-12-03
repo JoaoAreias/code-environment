@@ -7,7 +7,7 @@ description: The test-first loop that spec-driven Execute runs for each Task, on
 
 This skill is the test-first loop that spec-driven's Execute phase runs for each Task. Execute loads it by name, and for every Scenario of the Task whose proof type is `test` it runs one red → green cycle: write that Scenario's test, see it fail, then write the code that makes it pass.
 
-It is not a way to build on its own. A feature, and a bug fix too, starts in spec-driven: Specify writes the Scenarios, the human runs `/spec-review` and gives Execution Approval, and only then does Execute run this loop. If you were asked to "build X test-first" and there is no approved Task for it, do not start a loop here. Say that the work goes through spec-driven (a bug fix is a Small Specify) and start there.
+It is not a way to build on its own. A feature, and a bug fix too, starts in spec-driven: Specify writes the Scenarios, the human runs `/spec-review` and gives Execution Approval, and only then does Execute run this loop. If you were asked to "build X test-first" and there is no approved Task for it, do not start a loop here. Say that the work goes through spec-driven, a bug fix included, and start its Specify phase there.
 
 The rest of this file is the reference that makes the loop produce tests worth keeping: what to read first, what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
@@ -42,17 +42,17 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking g
 
 ## Seams: where tests go
 
-A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
+A **seam** is where a module's public interface lives: the place where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at agreed seams.** The seams are agreed during planning, not in this loop. The Task's Scenarios say what is observed and through which interface, and `design.md` names the components and their interfaces. The human approved both, so that approval is the seam confirmation: do not ask the user to confirm those seams again.
+**Test only at agreed seams.** The seams are agreed during planning, not in this loop. The Task's Scenarios say what is observed and through which interface, and `design.md` names the core and its public interfaces. The human approved both, so that approval is the seam confirmation: do not ask the user to confirm those seams again.
 
 Ask the user only about an interface that neither the Scenarios nor the Design names. Then ask one question about that interface ("the Scenario does not say where this is observed; I would test it through `X`. Is that the right interface?") and wait for the answer. No test is written at a seam that is neither named in the plan nor confirmed this way.
 
-When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
+When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design". The design vocabulary is the one `design.md` uses (modules, components and connectors, core and periphery); `codebase-design` adds its terms on top of it: depth, leverage, locality, seam and adapter. It is a reference to consult, not a session to run.
 
 ## Anti-patterns
 
-- **Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed.
+- **Implementation-coupled**: fakes the behaviour the Scenario names instead of running it, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed. A test fakes what lies outside the Scenario's behaviour and never the behaviour itself; [mocking.md](mocking.md) says what a test fakes and how.
 - **Tautological**: the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth: a known-good literal, a worked example, the spec.
 - **Horizontal slicing**: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead: one test → one implementation → repeat, each test a **tracer bullet** that responds to what the last cycle taught you.
 

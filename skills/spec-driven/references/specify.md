@@ -6,16 +6,16 @@ Specify is the grill. The agent interviews the user one question per turn until 
 
 Two sibling skills own the rules Specify runs on, so they are stated once:
 
-- **`grilling`** owns the interview: one question per turn, options, one recommendation, the "you decide" and "decide the rest" escapes.
-- **`domain-modeling`** owns the formats: the glossary (`CONTEXT.md`), the Grilling Record and `.specs/decisions/summary.md`.
+- **`grilling`** owns the interview: the glossary and the purpose first, the domain questions, what is asked and what is settled as a default, the simplest recommendation, ideas for improvement, one question per turn, the "you decide" and "decide the rest" escapes and the shared-understanding check.
+- **`domain-modeling`** owns what is written: the glossary (`CONTEXT.md`), the Grilling Record and `.specs/decisions/summary.md`.
 
-This file adds only what is specific to a spec: what happens before the first question, what the grill must cover, and how its answers become `spec.md`.
+This file does not restate or extend those rules. It adds only what is specific to a spec: what happens before the first question, the order of the grill, the private risk check, the scope, what the grill must settle, and how its answers become `spec.md`.
 
 `<skill-dir>` below is the `spec-driven` skill directory.
 
 ## Implicit-Requirement Dimensions
 
-The canonical rubric for requirements that are easy to miss. The grill closes with it (step 2); it is defined here, not duplicated.
+The canonical checklist for risks that are easy to miss. It is the private risk check of step 2, not a form: no dimension becomes a question or a row by itself. It is defined here, not duplicated.
 
 | Dimension | What to cover |
 | --------- | ------------- |
@@ -46,7 +46,7 @@ Do all of this before you ask the user anything. It is reading, not planning: no
 - **Read `.specs/decisions/summary.md`** and open the `active` Grilling Records that bind the project in the area this feature touches, or that name this feature. Skip `draft` records, except this feature's own (1.6).
 - **If the index is broken** (a row names a missing file or cannot be parsed, or an `active` record has no row), warn the user, name each problem (for example "`summary.md` names `gone.md`, which does not exist; `billing-rules.md` is active but has no row"), and decide which records to open from each record's header instead. A record whose header is `active`, binds the project and covers your area is opened even though it has no row.
 - **Check the legacy decision sources** that exist: root and per-context `docs/adr/`, `.specs/STATE.md` `## Decisions`, and this feature's `context.md` when it has one.
-- **Read the glossary**: `CONTEXT.md`, or the `CONTEXT.md` files `CONTEXT-MAP.md` points to for this area. Use its terms in every question and in the spec.
+- **Read the glossary**: `CONTEXT.md`, or the `CONTEXT.md` files `CONTEXT-MAP.md` points to for this area, as `grilling` requires before the first question. The spec uses its terms too.
 
 Everything this step finds is given. Do not ask the user to decide again what an active Decision already decides; if the feature has to contradict one, that conflict is a question for the grill, named by Decision ID.
 
@@ -71,63 +71,50 @@ Everything this step finds is given. Do not ask the user to decide again what an
 
 ### 2. Grill until shared understanding
 
-Run the interview by the `grilling` rules. They hold for every scope, Small included:
+Run the interview by the `grilling` rules. They are not restated here. The grill is the same for every feature, because the scope is set only at its end. Two spec-specific points apply to the `grilling` rules:
 
-- **Every turn of yours contains exactly one question.** Never two, even when they look independent.
-- **Every question lists its options and marks one as recommended**, with a line of reasoning. Options are concrete ("download the file" or "email the file"), never "Option A" or "how should it work?". The recommendation also says what the answer would bind (`project` or `feature`, by the Binds test in [decisions.md](decisions.md) section 5).
-- **Ask in dependency order.** A question whose answer prunes others comes first.
-- **Facts you look up; decisions you ask.** Anything discoverable by reading the environment (the codebase, config, docs, existing conventions, the Decisions from 1.2) you resolve yourself through the Knowledge Verification Chain. Reserve questions for decisions that are the user's to make: scope, priorities, product behavior, trade-offs. A question you could have answered by reading the code erodes trust and wastes a turn.
-- **Challenge vagueness.** Never accept fuzzy answers. "Good" means what? "Users" means who? "Simple" means how? Make the abstract concrete: "Walk me through using this."
-- **Sharpen the language as you go.** `domain-modeling` updates `CONTEXT.md` inline the moment a term is resolved.
+- When a recommendation states what the answer binds, use the Binds test in [decisions.md](decisions.md) section 5.
+- The facts you look up instead of asking include the Decisions from step 1.2, and you find them through the Knowledge Verification Chain.
 
-**What the grill has to settle.** Walk the decision tree until you can write every acceptance criterion without guessing:
+**The order of the grill.**
 
-- the problem, who has it, and what success looks like;
+1. **The Redundant Feature question**, when step 1.3 found one (see "Your first message").
+2. **The purpose**, made clear as `grilling` says.
+3. **The domain and the other questions**, the private risk check included (below).
+4. **The scope**, as the last question before the shared-understanding check. Propose Small, Medium, Large or Complex with one line of reasoning tied to the purpose and the domain model; the user confirms or corrects it. After that, never raise or lower the scope without asking ([SKILL.md](../SKILL.md), Auto-Sizing).
+
+**What the grill has to settle.** Ask until you can write every acceptance criterion without guessing:
+
+- the purpose, and the core: the part of the feature that answers the purpose, named in the glossary's terms. Both go into the spec's Problem Statement;
 - what is in scope and what is explicitly out;
-- every piece of user-visible behavior that could reasonably go more than one way. The kind of feature tells you where to look:
+- the behavior that bears on the purpose or is hard to reverse. Any other behavior branch is a menial default, as `grilling` says.
 
-  | The feature is something users... | Branches to look for |
-  | --------------------------------- | -------------------- |
-  | **SEE** | Layout, density, interactions, empty states |
-  | **CALL** (an API) | Response format, errors, auth, versioning |
-  | **RUN** (a CLI) | Output format, flags, modes, verbosity |
-  | **READ** | Structure, tone, depth |
-  | have **ORGANIZED** | Grouping, naming, duplicates, exceptions |
-  | rely on for **state or contracts** | The implicit-requirement dimensions above |
+**What to build here, how to build in Design.** Raise only the ideas for improvement that change what is built: dropping a requirement that does not serve the purpose, a cheaper source or approach to the same result, or an existing capability that already does the job. Do not raise design patterns, libraries or code structure: they are how it is built, and Design raises them with the same `grilling` core. How to build waits for the domain and the behavior, because choosing it before they are settled is guessing.
 
-Do not ask about architecture, libraries or code structure; those are Design's questions.
+**After "decide the rest".** Write nothing to `spec.md` until the user replies to the list of defaults. The scope question and the shared-understanding check still follow.
 
-**The two escapes.**
+**Write the Grilling Record as you go**, by the rules `domain-modeling` and its `GRILLING-RECORD-FORMAT.md` set: when the record is created, what each answer appends, and what a finished record holds. They are not restated here. The record is what survives a compaction, a crash or a pause, so it is never written from memory at the end. Two points are specific to a spec:
 
-- **"you decide"**: when the user answers a question with "you decide", your recommended option becomes that question's answer. Record it in the Grilling Record as a Decision that chooses the recommended option and reads `Decided by: agent`. Then ask the next question.
-- **"decide the rest"**: when the user answers "decide the rest", your next turn lists one default for every branch you have not asked yet, each with a short reason, and asks which of them the user wants to change. Then wait. Write nothing to `spec.md` until the user replies. The defaults the user leaves alone become Decisions with `Decided by: agent`; the ones the user changes are `Decided by: user`. "Decide the rest" is not the confirmation of shared understanding: the closing branches and the check below still follow.
+- The record's `Specs` header names the feature, and its slug is normally the feature's name.
+- Its Context holds what step 1 found, and cites every plan, RFC or document from another flow that shaped a question or an answer.
 
-**Write the Grilling Record as you go.** Follow `GRILLING-RECORD-FORMAT.md` in `domain-modeling`. The record is what survives a compaction, a crash or a pause, so it is never written from memory at the end.
+**Keep the feature's boundary fixed.** The grill clarifies the feature the user asked for; it does not add capabilities. When the user or you raise an idea that belongs to another feature, say so, note it as a deferred idea, and return to the current branch. Deferred ideas become rows of the spec's Out of Scope table with reason `deferred`. Products or behaviors the user points at ("I want it like X") go into the spec's optional `## References` section.
 
-- **First answer: create the record.** As soon as the user answers the first question, create `.specs/decisions/<slug>.md` with the header line `Status: draft` and `Specs` naming the feature. Its Context holds what step 1 found, and its Session path holds that first question, its options, the recommendation and the answer. The slug is 2 to 4 words, normally the feature's name, and no existing record may use it: list `.specs/decisions/` first. If `<slug>.md` already exists and belongs to other work (an earlier feature, another grill), create the record under a different slug and leave the existing file unchanged.
-- **Every later answer: append before you ask again.** Append the question, every option offered, the recommendation and the answer to the Session path, and add the Decision the answer settles, before the next question is shown. After the third answer the file holds three answered questions; the fourth question comes after that write.
-- **Rejected options stay.** The Session path lists every option that was offered, including the ones the user turned down and any question that had to be asked a second time.
-- **One choice per Decision**, each with choice, reason, trade-off, Binds and Decided by.
-- **Cite the outside sources you used.** Every plan, RFC or document from another flow that shaped a question or an answer is cited in the record's Context, by path with its commit or date.
+**The private risk check.** Read every feature against the implicit-requirement dimensions above, silently, during the domain questions and before the scope is set. Ask about a dimension only when you can name a concrete case in this feature: who or what triggers it, and what goes wrong. Otherwise move on; a dimension you skip leaves no trace, no row and no `N/A`. A named case becomes one grill question with two options:
 
-**Keep the scope fixed.** The grill clarifies the feature the user asked for; it does not add capabilities. When the user or you raise an idea that belongs to another feature, say so, note it as a deferred idea, and return to the current branch. Deferred ideas become rows of the spec's Out of Scope table with reason `deferred`. Products or behaviors the user points at ("I want it like X") go into the spec's optional `## References` section.
+- **"handle it"**, with the simplest handling. It becomes an acceptance criterion, with a Scenario that covers the failure mode.
+- **"accept the risk"**. It becomes a Decision in the Grilling Record, and no criterion.
 
-**Close with the dimensions sweep.** When the main branches are answered, the implicit-requirement dimensions become the grill's closing branches. Take them one at a time, like any other question:
+A research script that calls a public API gets one question (a rate limit, solved by one bulk request) and nothing for the other dimensions. A payment webhook gets three (duplicate delivery, a partial failure, an unsigned request).
 
-- **Large / Complex:** go through every dimension in the table above. Resolve a dimension yourself when earlier answers or the code already settle it; ask about each dimension you cannot resolve that way, one question per turn. Every dimension ends as a requirement or as an explicit `N/A because [reason]`. No blank entries.
-- **Medium:** cover only the dimensions obviously present in this feature's domain; collapse the rest into a single `remaining dimensions N/A for this scope`.
-- **Small:** skip the sweep.
-
-The `N/A because ...` escape is mandatory: it prevents inventing requirements to fill the checklist. Bound the sweep to THIS feature's scope; never add requirements outside the feature boundary. The spec records the outcome: its `## Decisions & Assumptions` section lists every dimension with the ID of the criterion that covers it or with its `N/A because` reason.
-
-**Shared-understanding check.** When no branch is left, list the defaults you chose for branches that were never asked, summarise the Decisions, and ask the user to confirm shared understanding. That is the last question of the grill. Corrections the user makes here are answers like any other and go into the record.
+**Shared-understanding check.** Close with the `grilling` shared-understanding check, right after the scope question. Corrections the user makes here are answers like any other and go into the record.
 
 #### Starting from a foreign plan
 
 When the user asks to specify or build a feature from a foreign plan (a teammate's PRD, RFC or design document, another tool's spec folder), the plan is the input to Specify. spec-driven never executes it directly.
 
 - **Read it first, completely**, during step 1. Treat what it already answers as given.
-- **Ask only about its gaps**: what the plan leaves open, leaves ambiguous, or does not cover and a spec needs (precise outcomes, failure behavior, the dimensions sweep), and any place where it contradicts the code or an active Decision. Do not ask about anything the plan already answers.
+- **Ask only about the gaps you can name a concrete case for**: a branch the plan leaves open or ambiguous that bears on the purpose or a hard-to-reverse decision, a risk with a concrete case (the private risk check), and any place where it contradicts the code or an active Decision. Do not ask about anything the plan already answers, and settle any other gap as a default.
 - **Never edit the foreign plan.** It stays unchanged, byte for byte. If it looks wrong, say so to the user; its author changes it.
 - **Link it, copy none of it.** The native `spec.md` carries a `**Source plan**:` line that links the plan with the commit that last changed it (`git log -1 --format=%h -- <path>`), or with the date you read it when the file is not committed. The spec states requirements in its own criteria and Scenarios and does not paste text from the plan. The record's Context cites the plan the same way and says which of its answers were taken as given.
 
@@ -141,12 +128,7 @@ When the feature grows out of a Grilling Record whose `Specs` is `none`, Specify
 
 ### 2.5 Close the record, then write the spec
 
-When the user confirms shared understanding, finish the record **before** writing `spec.md`:
-
-1. **Complete the record.** Every Decision has its choice, reason, trade-off, Binds and Decided by, and holds exactly one choice. The record has all five required sections: Context, Session path, Decisions, Consequences and Related. Write Consequences and Related now.
-2. **Set the header to `Status: active`.**
-3. **Add the record's row to `.specs/decisions/summary.md`**, at its place in Date order (after every row with an earlier Date, then by File). The row holds File, Date, a one-to-two-sentence Summary, Status `active`, Binds, Areas, and Specs naming the feature.
-4. **If this is the first Grilling Record in the repository**, create `summary.md` with it and add the legacy lines under `## Legacy decision sources`: one line naming `docs/adr/` when that directory exists (one per context that has its own), and one line naming `.specs/STATE.md` when it has a `## Decisions` section.
+When the user confirms shared understanding, finish the record as `domain-modeling` and its `GRILLING-RECORD-FORMAT.md` say, including its row in `.specs/decisions/summary.md`, **before** writing `spec.md`. The spec links a finished record, so the record comes first.
 
 Then write `.specs/features/[feature]/spec.md` from the template below:
 
@@ -157,7 +139,7 @@ Then write `.specs/features/[feature]/spec.md` from the template below:
 - **Deferred ideas** are Out of Scope rows with reason `deferred`; references are the optional `## References` section.
 - **Do not write `context.md`.** The feature folder gets `spec.md` and nothing else from this phase.
 
-**User stories and priorities.** Group the criteria into user stories: **P1 = MVP** (must ship), **P2** (should have), **P3** (nice to have). Each story MUST be **independently testable** - you can implement and demo just that story.
+**User stories and priorities.** Group the criteria into user stories: **P1 = MVP** (must ship), **P2** (should have), **P3** (nice to have). Write a P2 or P3 story only when the grill settled one; otherwise the spec has P1 stories only. Each story MUST be **independently testable** - you can implement and demo just that story.
 
 ### 3. Write Acceptance Criteria (EARS notation)
 
@@ -196,7 +178,7 @@ Every Acceptance Criterion carries its own requirement ID and at least one Gherk
 
 - IDs: the criterion is `<CAT>-<NN>`; its Scenarios are `<CAT>-<NN>.S1`, `.S2`, ... Edge cases use the same format.
 - Concrete values, one observable outcome through the public interface, behavior a caller cares about. A Scenario that says *how* ("calls the gateway client") is a future Implementation-Coupled Test; rewrite it as *what*.
-- Where an implicit-requirement dimension applies (partial failure, rollback, retries, concurrency, external-dependency failure), at least one Scenario covers the failure mode.
+- Where a risk applies to the feature (partial failure, rollback, retries, concurrency, external-dependency failure), read the Grilling Record first. A risk the record says to handle has at least one Scenario that covers its failure mode. A risk the record accepts gets no Scenario. An applicable risk the record does not address gets no Scenario either: it becomes a grill question (the private risk check).
 - **Proof type.** Each Scenario's fence is followed by a `**Proof**:` line. `test` means a Behavior Test proves it; it is the default and is assumed when the line is absent. `inspect` is for a change no test can exercise (a prompt, infrastructure code, configuration): the Verifier proves it by reading the final files. Never mark a Scenario `inspect` to avoid writing a test that could be written.
 - `validate_spec.py` rejects a criterion without an ID or without a Scenario, and a Scenario without Given/When/Then.
 
@@ -204,15 +186,15 @@ Every Acceptance Criterion carries its own requirement ID and at least one Gherk
 
 Before presenting the spec for confirmation, run the three checks below. The spec is not presentable for confirmation until every item is resolved or assumption-logged - this is the guarantee that no requirement leaves the spec silently unclear.
 
-**Scope-tiered:** Large/Complex = full gate; Medium = resolve obvious ambiguities, log the rest as assumptions; Small = skip entirely (consistent with skipping the sweep).
+**Scope-tiered:** Large/Complex = full gate; Medium = resolve obvious ambiguities, log the rest as assumptions; Small = skip entirely.
 
-1. **Unambiguity + precision (hard).** Every AC must (a) have a single interpretation and (b) define a precise, spec-defined expected outcome. Any AC that fails either check: resolve with the user, split it, or log it as an explicit assumption with the chosen interpretation and rationale. No AC proceeds readable two ways or with an undefined outcome.
+1. **Unambiguity + precision (hard).** Every AC must (a) have a single interpretation and (b) define a precise, spec-defined expected outcome. An AC that reads two ways is put to the user only when the ambiguity bears on the purpose; otherwise pick the reading yourself and log it as an explicit assumption with the chosen interpretation and rationale. An AC with an undefined outcome is split or given a precise outcome. No AC proceeds readable two ways or with an undefined outcome.
 
 2. **Open-questions / assumptions closure.** Enumerate every unresolved decision that surfaced during clarification. Each must be either (a) resolved with the user OR (b) recorded as an **assumption** (chosen default + rationale) in the spec's Decisions & Assumptions section. Nothing proceeds unmarked.
 
 3. **Agent-made choices are marked.** Every branch the user handed over with "you decide" or "decide the rest", and every default you chose for a branch that was never asked, is a Decision with `Decided by: agent` in the Grilling Record and a row in the spec's Decisions & Assumptions section (chosen default + rationale) - never silently dropped.
 
-Fix inline. This gate is bounded to THIS feature's stated dimensions and actual behavior - never to "anything imaginable." The Out of Scope table and anti-scope-creep rules remain the counterweights: the gate clarifies existing requirements, it never invents new ones.
+Fix inline. This gate is bounded to THIS feature's actual behavior - never to "anything imaginable." The Out of Scope table and anti-scope-creep rules remain the counterweights: the gate clarifies existing requirements, it never invents new ones.
 
 **Deterministic backing (run before you present the spec).** The structural half of this gate is enforced by a script so it cannot drift when a step is forgotten: `python3 <skill-dir>/scripts/validate_spec.py <spec-path-or-feature>` checks that required sections exist, every AC is EARS-shaped (has a SHALL), no Decisions row has an empty Choice or Rationale, no Assumptions row has an empty Chosen default or Rationale, and requirement IDs are well-formed. A non-zero exit means fix before confirming. The script checks structure; you still own the judgment calls (is the interpretation right, is the outcome precise). If no code-execution tool is available, run the same checks by reading the spec.
 
@@ -220,7 +202,7 @@ Fix inline. This gate is bounded to THIS feature's stated dimensions and actual 
 
 ## Template: `.specs/features/[feature]/spec.md` (Small scope)
 
-Small changes still get a spec on disk so both reviewers can read it, and still get a short grill and a Grilling Record. No sweep, no closure gate, no traceability table.
+Small changes still get a spec on disk so both reviewers can read it, and still get the same grill and a Grilling Record. No closure gate, no traceability table.
 
 ````markdown
 # [Feature Name] Specification
@@ -231,7 +213,7 @@ Small changes still get a spec on disk so both reviewers can read it, and still 
 
 ## Problem Statement
 
-[1-2 sentences.]
+[1-2 sentences: the purpose settled by the grill, and the core, the part of the feature that answers it, named in the glossary's terms.]
 
 ## Existing Capabilities
 
@@ -282,7 +264,7 @@ Small changes still get a spec on disk so both reviewers can read it, and still 
 
 ## Problem Statement
 
-[Describe the problem in 2-3 sentences. What pain point are we solving? Why now?]
+[2-3 sentences: the problem, the purpose settled by the grill (why this is being built), and the core, the part of the feature that answers the purpose, named in the glossary's terms.]
 
 ## Existing Capabilities
 
@@ -293,6 +275,8 @@ Small changes still get a spec on disk so both reviewers can read it, and still 
 [Repo Standard sources found, then one line per rule that touches this feature, including active project Decisions by ID - or "none found - Smell Baseline only".]
 
 ## Goals
+
+[Only when it has content: goals the grill settled. Leave the section out otherwise.]
 
 - [ ] [Primary goal with measurable outcome]
 - [ ] [Secondary goal with measurable outcome]
@@ -320,20 +304,6 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 | --- | --- | --- | --- |
 | [a fact assumed without being verified] | [what we'll do] | [why] | [y/n] |
 
-**Implicit-requirement sweep** (every dimension for Large and Complex; for Medium, the dimensions present plus one line `remaining dimensions N/A for this scope`):
-
-| Dimension | Resolution |
-| --- | --- |
-| Input validation & bounds | [criterion ID, or "N/A because ..."] |
-| Failure / partial-failure states | [criterion ID, or "N/A because ..."] |
-| Idempotency / retry / duplicate handling | [criterion ID, or "N/A because ..."] |
-| Auth boundaries & rate limits | [criterion ID, or "N/A because ..."] |
-| Concurrency / ordering | [criterion ID, or "N/A because ..."] |
-| Data lifecycle / expiry | [criterion ID, or "N/A because ..."] |
-| Observability | [criterion ID, or "N/A because ..."] |
-| External-dependency failure | [criterion ID, or "N/A because ..."] |
-| State-transition integrity | [criterion ID, or "N/A because ..."] |
-
 **Open questions:** none - all resolved or logged above (required before the spec is confirmed).
 
 ---
@@ -359,7 +329,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: test
 
-2. **[FEAT]-02**: IF [invalid input / failure] THEN the system SHALL [graceful handling]
+2. **[FEAT]-02**: IF [invalid input / failure] THEN the system SHALL [concrete outcome, e.g. reject the request with error `X`] (only for a risk the Grilling Record says to handle)
 
    ```gherkin
    Scenario: [FEAT]-02.S1
@@ -375,6 +345,8 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 ---
 
 ### P2: [Story Title]
+
+[Only when the grill settled a P2 (should have) story. Leave the story out otherwise.]
 
 **User Story**: As a [role], I want [capability] so that [benefit].
 
@@ -399,6 +371,8 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
 ### P3: [Story Title]
 
+[Only when the grill settled a P3 (nice to have) story. Leave the story out otherwise.]
+
 **User Story**: As a [role], I want [capability] so that [benefit].
 
 **Why P3**: [Why this is nice-to-have]
@@ -420,9 +394,11 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
 ## Edge Cases
 
+[Only when it has content. Leave the section out otherwise. A failure criterion here is written only for a risk the Grilling Record says to handle.]
+
 Edge cases are usually unwanted-behavior (IF/THEN) or boundary (WHEN) criteria, written like any other criterion: ID, EARS rule, Scenarios.
 
-1. **[FEAT]-05**: IF [error scenario] THEN the system SHALL [graceful handling]
+1. **[FEAT]-05**: IF [error scenario] THEN the system SHALL [concrete outcome, e.g. return status 409 and save nothing]
 
    ```gherkin
    Scenario: [FEAT]-05.S1
@@ -457,6 +433,8 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 
 ## Success Criteria
 
+[Only when it has content: measurable outcomes the grill settled. Leave the section out otherwise.]
+
 How we know the feature is successful:
 
 - [ ] [Measurable outcome - e.g., "User can complete X in < 2 minutes"]
@@ -466,7 +444,7 @@ How we know the feature is successful:
 
 ## References
 
-[Optional. Products, screens or behaviors the user pointed at during the grill ("I want it like X"). Leave the section out when there are none.]
+[Only when it has content: products, screens or behaviors the user pointed at during the grill ("I want it like X"). Leave the section out when there are none.]
 ````
 
 **The Decision link.** A row's ID links to the Decision's heading in the record. For the heading `### D-csv-export.1 · Delimiter` the link is `../../decisions/csv-export.md#d-csv-export1--delimiter`: the heading in lowercase, punctuation dropped, each space turned into a hyphen.
@@ -478,11 +456,10 @@ How we know the feature is successful:
 - **P1 = Vertical Slice** - A complete, demo-able feature, not just backend or frontend
 - **EARS is code** - If you can't write a criterion as a test, rewrite it; pick the pattern (WHEN / WHILE / WHERE / IF / ubiquitous) that fits
 - **Requirement IDs are mandatory** - Every story maps to trackable IDs
-- **Edge cases matter** - What breaks? What's empty? What's huge?
 - **Out of Scope prevents creep** - If it's not here, it doesn't get built; deferred ideas land here, not in a side file
-- **One question per turn** - with options and one recommendation; "you decide" and "decide the rest" keep trivial branches cheap
-- **The record is written as you go** - created at the first answer, appended after every answer, finished and indexed before `spec.md` exists
-- **Closure gate before confirm** - Three checks: unambiguity + precision, open-questions/assumptions closure, agent-made choices marked; scope-tiered; bounded to stated dimensions; never invents requirements
+- **One question per turn** - with options and one recommendation; what is asked, what is settled as a default and the two escapes follow `grilling`
+- **The record is written as you go** - by `domain-modeling`'s rules, and finished before `spec.md` exists
+- **Closure gate before confirm** - Three checks: unambiguity + precision, open-questions/assumptions closure, agent-made choices marked; scope-tiered; bounded to the feature's behavior; never invents requirements
 - **Scenarios are the test contract** - every AC has an ID and at least one concrete Given/When/Then Scenario, each with its proof type
 - **Search before you specify** - `## Existing Capabilities` records the graph search; a Redundant Feature is raised before anything else
 - **Present after the gate passes** - Present the spec only after the closure gate passes and `validate_spec.py` exits clean. The user's agreement here is provisional: it means "continue planning", never "build". Building waits for `/spec-review` and Execution Approval ([review.md](review.md))

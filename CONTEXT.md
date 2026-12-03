@@ -74,6 +74,20 @@ _Avoid_: guideline, convention, style guide
 A fixed set of design smells checked in every codebase, each one a judgment call rather than a violation, suppressed where a Repo Standard endorses the pattern.
 _Avoid_: lint rules, code smells (alone)
 
+## Simplicity
+
+**Need**:
+What justifies adding anything to a plan or a Change: something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision already requires. "More rigorous", "more robust", "best practice", "future-proof" and "reusable later" are never the agent's justification; when the user says one of them, the concrete case they mean is the need.
+_Avoid_: requirement (alone), nice-to-have, best practice
+
+**Core**:
+The part of a feature that answers its purpose, named in the domain's terms. Every feature has one; when the feature touches the business's core domain, the Core usually lies there. It gets typed public interfaces, explicit connectors and a deliberate dependency direction.
+_Avoid_: domain layer, business logic (alone), main module
+
+**Periphery**:
+Every part of a feature outside its Core: I/O, glue, adapters, CRUD. It depends on the Core, never the reverse, and gets the simplest structure that works.
+_Avoid_: infrastructure, utils, support code
+
 ## Duplication
 
 **Redundant Feature**:
@@ -115,12 +129,20 @@ A test that asserts how the code works (internal calls, private state, structure
 _Avoid_: unit test (as a pejorative), brittle test, mock test
 
 **Grandfathered Test**:
-A test written before Scenarios existed that no Change has yet modified or broken. It keeps its protection until a Change touches it; then it must be claimed by a back-filled Scenario or treated as an Unclaimed Test.
+A test written before Scenarios existed that no Change has yet modified or broken. It keeps its protection until a Change touches it; then it must be claimed by a back-filled Scenario or treated as an Unclaimed Test. A touched one that breaks the test rule is removed instead, never claimed (`skills/spec-driven/references/standards.md` section 3).
 _Avoid_: legacy test, old test
 
 **Legacy Path**:
 An older implementation kept alive beside its replacement only because some test still exercises it.
 _Avoid_: dead code, old version, compat layer
+
+**Collaborator**:
+An object the project or a third party provides, with behaviour of its own, such as a repository, a gateway, an HTTP client or other core functionality. It is passed in as a typed dependency; `skills/tdd/mocking.md` says when and how a test fakes it.
+_Avoid_: dependency (alone), helper
+
+**Runtime facility**:
+Part of the language itself, such as the clock, sleeping, randomness or environment variables. Code reads it directly, never as a parameter, and a test mocks it with the test framework.
+_Avoid_: test hook, injected clock
 
 ## Learning
 
@@ -141,3 +163,15 @@ _Avoid_: spec validator, planner
 **Change Reviewer**:
 The independent judge that runs after the Verifier and assesses a Change the way a staff engineer would: judgment, production risk, design fit, and whether the Claims about it hold.
 _Avoid_: reviewer (alone), code-review skill, critic, auditor
+
+## Relationships
+
+- A **Spec** has many **Tickets**; a **Ticket** has many **Tasks**, and each **Task** belongs to exactly one **Ticket** and is finished by exactly one commit.
+- A feature has exactly one **Core**; every other part of it is **Periphery**, and the **Periphery** depends on the **Core**, never the reverse.
+- Each `test` **Scenario** is proven by exactly one **Behavior Test**, and each **Behavior Test** proves exactly one **Scenario**: the Scenarios set how many tests exist.
+
+## Rules
+
+- Nothing is added to a **Spec** or a **Change** without a **Need**.
+- A test fakes only what lies outside its **Scenario**'s behaviour, never the behaviour itself.
+- Work goes Specify, Design (Medium scope and above), Tasks, **Spec Review**, **Execution Approval**, Execute, **Verifier**, **Change Review**, in that order; nothing is built before **Execution Approval**.

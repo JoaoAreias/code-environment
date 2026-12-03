@@ -20,6 +20,16 @@ _Avoid_: Bill, payment request
 **Customer**:
 A person or organization that places orders.
 _Avoid_: Client, buyer, account
+
+## Relationships
+
+- A **Customer** places many **Orders**; an **Order** belongs to exactly one **Customer**.
+- An **Order** has at most one **Invoice**; an **Invoice** belongs to exactly one **Order**.
+
+## Rules
+
+- An **Invoice**'s total never changes after it is issued.
+- An **Invoice** goes Draft, Issued, Paid, and never backwards.
 ```
 
 ## Rules
@@ -28,6 +38,9 @@ _Avoid_: Client, buyer, account
 - **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
 - **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
 - **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
+- **Relationships and Rules follow the terms.** `## Relationships` says how the terms relate: how many, and which belongs to which. `## Rules` holds the rules that always hold and the lifecycles, the states a term goes through in order. Each entry is one line.
+- **Write an entry only when the grill settles it.** Never invent a relationship or a rule to fill a section.
+- **No implementation details in an entry.** "An Invoice belongs to exactly one Order" is the domain; a foreign key or a status column is not.
 
 ## Single vs multi-context repos
 

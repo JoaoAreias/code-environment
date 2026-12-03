@@ -74,6 +74,54 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: .specs/features/integrate-skills/change-review-1.md CR1-F4 (install.sh)
 - last seen: 2026-11-16T20:11:16Z
 
+### L-011 - When a new Decision contradicts an active Decision in another Grilling Record, plan the rewrite of that Decision in its own record with a Changed line.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `.specs/decisions` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-1.md SR1-F1 (.specs/decisions)
+- last seen: 2026-11-29T20:45:48Z
+
+### L-012 - When changing a rule in a shared skill, read every file that restates or extends that rule and change them in the same plan.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `skills` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-1.md SR1-F3 (skills)
+- last seen: 2026-11-29T20:45:48Z
+
+### L-013 - When a plan removes or narrows a duty, find every reviewer check and rubric entry that still enforces it before writing Tasks.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `agents` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-1.md SR1-F4 (agents)
+- last seen: 2026-11-29T20:45:48Z
+
+### L-014 - Before claiming a sibling skill inherits a rule, check how it is loaded; a skill loaded beside another does not inherit its rules.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `skills` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-2.md SR2-F1 (skills)
+- last seen: 2026-11-29T21:58:12Z
+
+### L-015 - State test-double rules by what the Scenario covers, not by where the double sits; fake everything outside the behaviour under test.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `skills/tdd` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-2.md SR2-F2 (skills/tdd)
+- last seen: 2026-11-29T21:58:12Z
+
+### L-016 - When a rule changes, update its restatements in always-read files (SKILL.md Execution contract, coding-principles.md) as well as the reference that owns it.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `skills/spec-driven` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-2.md SR2-F5 (skills/spec-driven)
+- last seen: 2026-11-29T21:58:12Z
+
+### L-017 - When a user's answer is ambiguous, restate it and ask how it fits the existing rules before recording a Decision.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `.specs/decisions` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-3.md SR3-F1 (.specs/decisions)
+- last seen: 2026-11-29T23:25:45Z
+
+### L-018 - When auditing where a rule is restated, include CONTEXT.md and the legacy ADRs, not only skill and agent files.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `CONTEXT.md` · harmful: 0
+- features: prevent-overengineering
+- evidence: .specs/features/prevent-overengineering/spec-review-3.md SR3-F3 (CONTEXT.md)
+- last seen: 2026-11-29T23:25:45Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

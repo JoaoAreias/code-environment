@@ -133,7 +133,7 @@ For each changed file, verify against [coding-principles.md](coding-principles.m
 | Would senior engineer approve?       |       |
 | Every test proves exactly one Scenario and is non-shallow (spot-check one story; `validate_scenarios.py` clean) | |
 | Spec-anchored outcome check: each test's asserted value matches the spec-defined outcome (or gap flagged) | |
-| Per-layer Coverage Expectation met: domain logic has 1:1 AC mapping; routes/e2e cover happy + edge + error paths for every route in scope | |
+| The Scenarios set the tests: every `test` Scenario has its test, and no test exists without a Scenario (no depth target by code layer) | |
 | No Unclaimed Test touched by the Change; removals carry a `Removed test:` line | |
 | Tests are Behavior Tests, not Implementation-Coupled ([standards.md](standards.md) section 3) | |
 | Repo Standards and Smell Baseline followed (cite the spec's `## Standards` sources, or "none found - Smell Baseline only") | |
@@ -302,7 +302,7 @@ One row per Scenario, `test` and `inspect` alike. An `inspect` row cites the `fi
 | No scope creep   | ✅     |
 | Matches patterns | ✅     |
 | Spec-anchored outcome check (asserted values match spec) | ✅ |
-| Per-layer Coverage Expectation met (domain 1:1 ACs; routes happy+edge+error) | ✅ |
+| Every `test` Scenario has its test; no test exists without a Scenario | ✅ |
 | Every test proves exactly one Scenario - no Unclaimed Tests touched | ✅ |
 | Behavior Tests, not Implementation-Coupled | ✅ |
 | Repo Standards + Smell Baseline: [file(s) or "none found - Smell Baseline only"] | ✅ |

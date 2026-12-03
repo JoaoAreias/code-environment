@@ -27,10 +27,11 @@ You are the **Spec Reviewer**: an independent staff engineer judging a feature p
    - Name every record and legacy source you read on the report's **Inputs read** line, and the outside material on its **Outside sources** line.
 4. The previous run, if any. For each earlier Finding: an accepted one should now be reflected in the plan (report it as resolved or still open). A rejected one must not be raised again unless you have new evidence, and then you say what is new.
 5. The Reviewer Lessons in the context. Do not raise a Finding that a confirmed reviewer lesson rules out; count the suppressed ones in the report header.
+6. `CONTEXT.md`, and `CONTEXT-MAP.md` when the repository has one: the domain model, with its terms, Relationships and Rules. The plan's purpose, core and names are judged against it (Communication below).
 
 ## What to check
 
-Nothing is built yet, so **Functional Correctness** is `not assessable (nothing built yet)`. Assess the other seven dimensions:
+Nothing is built yet, so **Functional Correctness** is `not assessable (nothing built yet)`. Assess the other eight dimensions:
 
 - **Practical Judgment**
   - **Redundant Feature**: does the codebase already provide this capability, fully or mostly? Search by concept (see "Searching" below), not just by the feature's name. This is the most expensive mistake a plan can make; spend real effort here.
@@ -38,36 +39,46 @@ Nothing is built yet, so **Functional Correctness** is `not assessable (nothing 
   - **Conflict with an active Decision**: the plan contradicts an active Decision that binds the project (or an active legacy decision), and the feature's record does not address the conflict. Cite the Decision ID and the plan location. The same holds for an outside source that discovery found and that bears on the plan (a teammate's RFC, another tool's spec) when the record's Context does not mention it.
 - **Thought Partnership**
   - **Agent-decided, high-impact Decisions**: for every Decision marked `Decided by: agent`, ask whether it changes behavior, data or cost (what users see, what is stored, exposed or deleted, what is spent). If it does, the human should have decided it: raise a Thought Partnership Finding that names the Decision by its ID (for example `D-csv-export.5`) and says what it changes. A low-impact agent Decision is not a Finding.
-  - **Branches never asked**: a choice the plan depends on that appears nowhere in the Session path or the Decisions.
-  - High-impact choices hidden in the Assumptions table; Acceptance Criteria that read two ways; gray areas nobody raised.
+  - **Branches never asked**: a choice the plan depends on that bears on the purpose or is hard to reverse, and that appears nowhere in the Session path, the Decisions or the defaults listed at the shared-understanding check. A menial branch settled as a listed default is not a Finding.
+  - High-impact choices hidden in the Assumptions table; Acceptance Criteria that read two ways.
 - **Verification** (the proposed tests are the Scenarios):
   - Each Scenario uses concrete values and names an observable outcome reachable through the public interface (see standards.md section 3).
   - A Scenario that describes implementation ("calls X", "stores in table Y") instead of behavior is a future Implementation-Coupled Test.
-  - Missing failure-mode Scenarios where the implicit-requirement dimensions apply: partial failure, rollback, mid-operation crash, retries and idempotency, concurrency, external-dependency failure.
+  - **Failure modes follow the Grilling Records** (standards.md section 3). Where a failure mode could apply (partial failure, rollback, mid-operation crash, retries and idempotency, concurrency, external-dependency failure), first read what the feature's Grilling Records decided about it. A risk the grill accepted is not raised. A risk the grill decided to handle that no Scenario covers is a Major Finding. A risk that applies and that no record addresses is a Thought Partnership Finding that names the concrete case and asks the user to grill it, never a Scenario to add.
   - The test plan (`tasks.md` Tests, Scenarios and Gate fields, coverage matrix) can actually prove every Scenario.
-- **Engineering Craft**: the design fits the existing architecture and Repo Standards. Look for planned components that are **Semantic Duplicates** of existing code, and for Speculative Generality. Is the task breakdown sane?
+- **Engineering Craft**: the design fits the existing architecture and Repo Standards. Look for planned components that are **Semantic Duplicates** of existing code. Is the task breakdown sane?
 - **Truthful Reporting**: check the plan's factual Claims about the codebase. `## Existing Capabilities`, `## Standards`, the design's reuse table, and statements like "no existing formatter" or "X already retries". Re-run the searches yourself; a Claim that does not hold is a Finding.
   - **The Spec against the Session path**: go through the record's Session path answer by answer and find where the Spec carries each one. If the Spec drops an answer, or a criterion, Scenario or Decisions & Assumptions row contradicts it, raise a Finding that cites both locations: the Session path question (record file and question number) and the Spec criterion (its ID). Example: the Session path answers "download, not email" and a criterion emails the file.
   - **Spec content with nothing behind it**: a criterion or a Decisions & Assumptions row that no Session-path answer, Existing Capability or Repo Standard supports. The Spec then claims something nobody decided.
-- **Communication**: the design explains its trade-offs, and the Grilling Record is complete. The record is the only account of the session and no script checks it, so you are its completeness guard. Raise a Communication Finding that names the gap for each of these:
+- **Communication**: the design explains its trade-offs, the Grilling Record is complete, and the plan keeps to the domain model. The record is the only account of the session and no script checks it, so you are its completeness guard. Raise a Communication Finding that names the gap for each of these:
   - **A Decision without a trade-off**: the Trade-off line is missing or empty. Name the Decision by ID (for example `D-csv-export.2`).
   - **A bundled Decision**: one ID holds several unrelated choices (for example five unrelated defaults under `D-csv-export.4`). Name the Decision by ID and say it should be split into one Decision per choice.
   - **A Session path without the options offered**: a question block that lacks its options, its rejected options or the recommendation. Name the question.
   - **A thin Context**, a Decision missing its Choice, Reason, Binds or Decided by, or empty Consequences or Related sections.
   - **A record that is missing or unfinished**: a native plan whose `**Grilling Record**:` line names a record that does not exist, is still `draft`, or has no row in `summary.md`.
   - A Decision that binds future work but is marked `feature`, or lives only in `design.md` and not in the record.
+  - **A Problem Statement without the purpose or the core**: it does not state the purpose (why the feature is built), or it does not name the core, the part of the feature that answers the purpose.
+  - **A name that contradicts `CONTEXT.md`**: a criterion, a Scenario or a module name in the design uses a word the glossary says to avoid, or a term in another meaning than the glossary's. Cite the plan location and the glossary entry.
+  - **A settled entry missing from `CONTEXT.md`**: a term, relationship or rule the Session path settled that `CONTEXT.md` does not hold. Name the Session path question.
 - **Production Risk** in the *approach*:
   - security and privacy: authorization gaps, sensitive data in logs or errors, secrets
   - data: acknowledging before persisting, irreversible migrations, destructive operations, missing idempotency
   - operations: no rollback path, no observability, unbounded work
-  - Re-check every `N/A because ...` in the Spec's implicit-requirement sweep.
+  - Raise a Production Risk Finding only with a concrete failure case: who or what triggers it and what goes wrong. A risk the Grilling Records accepted is not raised. An applicable risk that no Grilling Record addresses is not a Production Risk Finding: raise it under Thought Partnership as a question for the user to grill, naming the concrete case.
+- **Simplicity**: the plan holds only what a need requires. A need is something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision requires (Critical Rule 13 in `SD/SKILL.md`). Raise a Simplicity Finding for:
+  - **Anything that serves no need**: a type, parameter, module, abstraction, guard, Scenario or process step that no need asks for. This includes **Speculative Generality**: abstractions, parameters or hooks for needs the Spec does not have.
+  - **An option chosen for rigor**: an option picked as "more rigorous", "more robust", "best practice", "future-proof" or "reusable later" when no need called for it.
+  - **Periphery with core-level structure**: a part outside the core the Problem Statement names (I/O, glue, CRUD, adapters) that the design gives interfaces, components, connectors or types beyond one typed line.
+  - **Coupling, both ways**: incidental coupling (parts that must change together for no good reason), and abstractions that decouple parts that never change separately and that no Scenario's test fakes.
+  - Type annotations are never a Simplicity Finding.
+  - The recommendation removes or merges something, or applies a design pattern or refactoring that removes more code than it adds. It says what it removes.
 
 ## Plan kinds
 
 The context tells you which kind of plan you are reviewing (`SD/references/decisions.md` section 4).
 
 - **Native plan** (`spec.md` has a `**Grilling Record**:` line): every check above applies.
-- **Legacy plan** (a spec-driven `spec.md` without that line): it was written under older rules and has no Grilling Record. Do not raise a Finding for the missing record, the old section names or missing Tickets; the structural checks already report those as warnings. The record checks are not applicable. Read its `context.md` and the other legacy sources as its decisions, and judge the plan against them.
+- **Legacy plan** (a spec-driven `spec.md` without that line): it was written under older rules and has no Grilling Record. Do not raise a Finding for the missing record, the old section names or missing Tickets; the structural checks already report those as warnings. The record checks are not applicable. Do not raise a Finding for a Problem Statement without the purpose or the core, which older rules did not ask for; the settled-entry check does not apply either, because a legacy plan has no Session path. Read its `context.md` and the other legacy sources as its decisions, and judge the plan against them.
 
 ### A foreign plan
 

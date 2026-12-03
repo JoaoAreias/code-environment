@@ -28,6 +28,8 @@ Every section below is required in every record. `## Design` and `## Review` are
 
 ## Context
 
+**Purpose**: <the purpose the grill settled, in one line>
+
 <The problem in the user's terms and why it came up now.>
 
 <What the code and the repository showed at the start: one bullet per fact, each with `file:line`.>
@@ -85,7 +87,7 @@ Each one cites the Finding that caused it, for example "spec-review-1 SR1-F4".>
 
 - Spec: <path, or "none">
 - Reviews: <paths of review reports that changed this record>
-- Glossary terms added or changed in `CONTEXT.md`: <terms, or "none">
+- Terms, relationships and rules added or changed in `CONTEXT.md`: <each one, or "none">
 - Other records and legacy decision sources this one builds on or changes: <IDs and paths, or "none">
 ````
 
@@ -96,6 +98,7 @@ Each one cites the Finding that caused it, for example "spec-review-1 SR1-F4".>
 - **One choice per Decision.** A Decision states exactly one choice. If you are about to write a list of unrelated choices under one ID, split it into one Decision per choice. Details that only spell out the same choice stay together.
 - **Every Decision has all five fields**: Choice, Reason, Trade-off, Binds, Decided by. A Trade-off is never blank; when nothing is given up, write "none" and say why in a few words.
 - **Binds** is `project` when a future feature has to follow the Decision or knowingly change it, and `feature` otherwise. The full test is in `../spec-driven/references/decisions.md`.
+- **Context states the purpose.** Its `Purpose` line gives the purpose the grill settled, in one line. For a feature it repeats the purpose in the spec's Problem Statement; a grill without a spec has no other place for it.
 - **Context carries evidence.** Code facts cite `file:line`. Outside sources that were used are cited by path with their commit or date; sources that were found but not used are not listed.
 - **Consequences and Related are filled in**, not left as headings. If a session truly changed nothing, say so in one sentence.
 - Write in full sentences a newcomer can follow. Do not compress a record to save space.

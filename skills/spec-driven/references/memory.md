@@ -22,7 +22,7 @@ Captures mid-task / in-flight state so work can resume without re-reading the fu
 ## Handoff
 
 - **Feature**: [feature name / .specs path]
-- **Phase / Task**: [e.g., Phase 2 / T4 - implement repository layer]
+- **Phase / Task**: [e.g., Phase 2 / T4 - a cancelled contract is not invoiced (INV-02.S1)]
 - **Completed**: [comma-separated task IDs or "none"]
 - **In-progress** (file:line): [e.g., `src/billing/subscription.service.ts:88` - mid-write]
 - **Next step**: [one sentence - exactly what to do next]
