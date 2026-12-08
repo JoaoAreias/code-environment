@@ -6,7 +6,11 @@
 
 ## Problem Statement
 
-A comparison of spec-driven with Google's Elephant-Goldfish Model, Kiro's specs and OpenSpec found ten places where spec-driven is weaker (`docs/research/sdd-comparison.md` section 7). A later feature has no defined way to change an earlier feature's Scenario, and nothing checks that older features' tests survive a new Change. The Verifier can fall back to the agent that wrote the code. The reviewers' read-only rule is only a prompt. Reviews do not show how the reviewer read the plan. Bug fixes have no place for behavior that must not change, property-based tests are not mentioned, Kiro and OpenSpec material is only partly read, requirement sets are not checked as a whole, and review grills let the author argue without evidence. This feature closes those ten gaps.
+**Purpose**: Changes built through spec-driven honor their Specs more reliably, and the Specs say what the user actually wants, by adopting the best ideas of similar tools (EGM, Kiro specs, OpenSpec; `docs/research/sdd-comparison.md` section 7).
+
+**Core**: keeping Scenarios true and proven. A later feature can change or retire an earlier Scenario, every feature's `test` Scenarios are checked on every Change, and only an independent Verifier passes a Change. Today no step lets a later feature change an earlier Scenario (`prevent-overengineering` left `integrate-skills` Scenario GRILL-10.S1 untrue), nothing checks older features' tests, two features can use one Scenario ID, and the Verifier can fall back to the agent that wrote the code.
+
+**Periphery**: reviewers that cannot edit files and that open with their reading, an optional place for behavior a bug fix must not change, property-based tests as proofs, Kiro and OpenSpec material read as standards and review context, two checks on the criteria as a set, and review grills argued only from evidence.
 
 ## Existing Capabilities
 
@@ -30,11 +34,12 @@ This is not a Redundant Feature: each item extends one of these.
 
 ## Standards
 
-Sources: `.specs/decisions/grill-in-spec-driven.md` (active, binds the project over every touched area), `docs/adr/0001` to `0003`. No `AGENTS.md`, `CLAUDE.md`, contributor docs or linter config exist.
+Sources: `.specs/decisions/grill-in-spec-driven.md` and `.specs/decisions/prevent-overengineering.md` (both active, binding the project over the touched areas), `docs/adr/0001` to `0003`. No `AGENTS.md`, `CLAUDE.md`, contributor docs or linter config exist.
 
 - D-grill-in-spec-driven.15: a changed Decision is rewritten in place with a `Changed` line; this feature applies the same rule to Scenarios.
 - D-grill-in-spec-driven.38: deterministic behavior is proven by stdlib `unittest` tests under `tests/` with fixtures under `tests/fixtures/` and the real graphify; prose is `inspect`.
 - D-grill-in-spec-driven.42: proof types and the one Scenario-Anchored table in `validation.md`.
+- D-prevent-overengineering.1, .2: every addition names a Need. .25: optional spec sections appear only with content. .34: failure-mode Findings follow the Grilling Records. .40: one test per `test` Scenario and none without one.
 - D-grill-in-spec-driven.43: foreign plans are never edited or validated.
 - ADR 0001: only Execution Approval authorizes building. ADR 0002: Scenarios, not tests, are the contract. ADR 0003: one harness-neutral source per agent, rendered per harness; generated files are never edited by hand.
 
@@ -55,6 +60,7 @@ Sources: `.specs/decisions/grill-in-spec-driven.md` (active, binds the project o
 | A human-run `/drift-report` that re-reads `inspect` Scenarios | rejected (D-adopt-sdd-ideas.5) |
 | Search-and-read-only reviewers with the trigger skill running every query | rejected (D-adopt-sdd-ideas.7) |
 | A `property` proof type or mandatory property tests | rejected (D-adopt-sdd-ideas.10) |
+| Retiring `integrate-skills` Scenario GRILL-10.S1, which no longer holds | deferred: a later feature retires it with the mechanism built here (D-adopt-sdd-ideas.27) |
 | An SMT solver for requirement analysis | the checks are model judgment (D-adopt-sdd-ideas.12) |
 
 ---
@@ -73,39 +79,31 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-adopt-sdd-ideas.6](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas6--no-same-agent-verifier) | No sub-agent available | stop; `validate_state.py` requires the independence line | author ≠ verifier | user | project |
 | [D-adopt-sdd-ideas.7](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas7--reviewers-lose-the-tools-they-never-need) | Reviewer tools | no edit tools, no sub-agent tool | closes real accidents | user | project |
 | [D-adopt-sdd-ideas.8](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas8--both-reviews-open-with-the-reviewers-own-summary) | Reviewer summary | both reports open with it; a wrong one is a Finding | misreading shows first | user | project |
-| [D-adopt-sdd-ideas.9](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas9--optional--unchanged-behavior-section) | Unchanged behavior | optional `## Unchanged Behavior` section | named home, gate accepts it | user | project |
+| [D-adopt-sdd-ideas.9](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas9--optional--unchanged-behavior-section) | Unchanged behavior | optional `## Unchanged Behavior` section, only with content; diagnosis hands over behaviors with a concrete case | named home, no automatic criteria | user | project |
 | [D-adopt-sdd-ideas.10](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas10--property-based-tests-are-an-allowed-test-proof) | Property-based tests | allowed `test` proof | no new syntax or dependency | user | project |
 | [D-adopt-sdd-ideas.11](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas11--kiro-and-openspec-interop) | Interop | steering and config as standards, OpenSpec baselines, glossary note | teammates' rules bind | user | project |
-| [D-adopt-sdd-ideas.12](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas12--requirement-set-checks-in-specify-and-the-spec-reviewer) | Requirement-set checks | one list, run by Specify and the Spec Reviewer | cheap first, independent second | user | project |
+| [D-adopt-sdd-ideas.12](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas12--requirement-set-checks-in-specify-and-the-spec-reviewer) | Requirement-set checks | two checks (conflict, surprising behavior as a question), run by Specify and the Spec Reviewer | the two gaps the revamp left | user | project |
 | [D-adopt-sdd-ideas.13](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas13--checkable-contests-and-escalate-in-review-grills) | Arguing a Finding | checkable contests and `ESCALATE` | limits author bias | user | project |
 | [D-adopt-sdd-ideas.14](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas14----all-blocks-only-on-breaks-the-change-made) | `--all` failures | block only breaks the Change made | no blocking on old debt | user | project |
-| [D-adopt-sdd-ideas.15](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas15--a-mistyped-proof-type-fails-the-spec-gate) | Unknown proof value | fails `validate_spec.py` | typos no longer pass silently | agent | project |
+| [D-adopt-sdd-ideas.15](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas15--a-mistyped-proof-type-fails-the-spec-gate-no-longer-applies) | Unknown proof value | no longer applies: no guard | names no Need | agent | project |
 | [D-adopt-sdd-ideas.16](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas16--a-retired-scenario-returns-only-through-a-later-plan) | Reviving a retired Scenario | only through a later `## Changes to Earlier Specs` row | one route | agent | project |
 | [D-adopt-sdd-ideas.17](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas17--cross-spec-changes-cover-criteria-too) | Criteria in cross-spec changes | covered; fully retired criterion says so | no contradiction | agent | project |
 | [D-adopt-sdd-ideas.18](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas18--legacy-specs-can-be-changed-foreign-plans-cannot) | Plan kinds | legacy changeable, foreign never | existing plan rules | agent | project |
 | [D-adopt-sdd-ideas.19](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas19--concurrent-changes-collide-in-git) | Concurrent changes | git conflict, no lock | visible is enough | agent | project |
 | [D-adopt-sdd-ideas.20](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas20--a-harness-that-cannot-limit-tools-keeps-the-prompt-rule) | Harness without tool limits | render what it can, keep prompt rule | opencode unverified | agent | project |
-| [D-adopt-sdd-ideas.21](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas21--implicit-requirement-sweep-for-this-feature) | Implicit-requirement sweep | outcomes below | Large scope | agent | feature |
+| [D-adopt-sdd-ideas.21](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas21--implicit-requirement-sweep-for-this-feature-no-longer-applies) | Implicit-requirement sweep | no longer applies: private risk check | the form was removed | agent | feature |
+| [D-adopt-sdd-ideas.22](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas22--the-core-is-keeping-scenarios-true-and-proven) | The Core | keeping Scenarios true and proven (items 4, 5, 2) | code interfaces and costly choices | user | feature |
+| [D-adopt-sdd-ideas.23](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas23--a-test-proves-the-scenario-whose-id-and-text-it-carries) | A Scenario ID two features use | a test proves the Scenario whose ID and text it carries | no renames, no new rule | user | project |
+| [D-adopt-sdd-ideas.24](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas24--this-feature-is-large-scope) | Scope | Large | five scripts, renderer, agents, ten prompt files | user | feature |
+| [D-adopt-sdd-ideas.25](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas25--details-of-matching-by-id-and-text) | Matching details | same ID and text proves both; a retired claim fails only on matching text | follows from .23 | agent | project |
+| [D-adopt-sdd-ideas.26](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas26--reviewer-summaries-come-before-the-dimension-table) | Summary position | before the dimension table | reading first | agent | project |
+| [D-adopt-sdd-ideas.27](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas27--the-stale-grill-10s1-is-left-for-a-later-feature) | Stale GRILL-10.S1 | left for a later feature | nobody asked for it here | agent | feature |
 
 | Assumption | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
 | Claude Code agent frontmatter can limit an agent's tools | Design picks `tools` or `disallowedTools` after checking Claude Code's docs | the research did not verify it | n |
 | An OpenSpec change folder keeps its deltas under `specs/<capability>/spec.md` | baselines are looked up as `openspec/specs/<capability>/spec.md` | OpenSpec `schemas/spec-driven/schema.yaml:127-134` per the research note | n |
 | A delta for a capability with no current spec is a new capability | the Review context names it as having no current spec | an ADDED-only capability has no baseline | n |
-
-**Implicit-requirement sweep:**
-
-| Dimension | Resolution |
-| --- | --- |
-| Input validation & bounds | XSPEC-03 |
-| Failure / partial-failure states | XSPEC-05 (one atomic commit), DRIFT-02 |
-| Idempotency / retry / duplicate handling | N/A because every new check is read-only and safe to rerun |
-| Auth boundaries & rate limits | N/A because there is no service |
-| Concurrency / ordering | N/A because two branches changing one earlier Scenario collide as a git conflict (D-adopt-sdd-ideas.19) |
-| Data lifecycle / expiry | XSPEC-01 (retired Scenarios keep their text and are never deleted) |
-| Observability | N/A because nothing runs unattended; `validation.md` and review reports are the trail |
-| External-dependency failure | TOOLS-02 |
-| State-transition integrity | XSPEC-02, XSPEC-06 |
 
 **Open questions:** none - all resolved or logged above.
 
@@ -144,19 +142,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
-3. **XSPEC-03**: IF a `**Proof**:` line holds a value other than `test`, `inspect` or `retired` THEN `validate_spec.py` SHALL fail with a message naming the line number and the value.
-
-   ```gherkin
-   Scenario: XSPEC-03.S1 mistyped proof type
-     Given a native spec whose only Scenario is followed by the line "**Proof**: retierd"
-     When validate_spec.py runs on that spec
-     Then it exits non-zero
-     And the output names the line number and the value "retierd"
-   ```
-
-   **Proof**: test
-
-4. **XSPEC-04**: The `specify.md` spec templates SHALL define an optional `## Changes to Earlier Specs` section with one row per changed or retired criterion or Scenario of another feature, giving its ID, the new text or `retired`, and the reason.
+3. **XSPEC-04**: The `specify.md` spec templates SHALL define an optional `## Changes to Earlier Specs` section with one row per changed or retired criterion or Scenario of another feature, giving its ID, the new text or `retired`, and the reason.
 
    ```gherkin
    Scenario: XSPEC-04.S1 templates carry the section
@@ -168,7 +154,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: inspect
 
-5. **XSPEC-05**: WHEN a spec has a `## Changes to Earlier Specs` section THEN `references/tasks.md` and `references/implement.md` SHALL require one Task per changed earlier spec that rewrites it with a `Changed` line and updates or removes the affected tests in the same commit.
+4. **XSPEC-05**: WHEN a spec has a `## Changes to Earlier Specs` section THEN `references/tasks.md` and `references/implement.md` SHALL require one Task per changed earlier spec that rewrites it with a `Changed` line and updates or removes the affected tests in the same commit.
 
    ```gherkin
    Scenario: XSPEC-05.S1 one atomic Task per earlier spec
@@ -180,7 +166,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: inspect
 
-6. **XSPEC-06**: The spec-driven references SHALL state that a retired Scenario returns only through a later feature's `## Changes to Earlier Specs` row, that the rules apply to legacy specs, and that foreign plans are never changed this way.
+5. **XSPEC-06**: The spec-driven references SHALL state that a retired Scenario returns only through a later feature's `## Changes to Earlier Specs` row, that the rules apply to legacy specs, and that foreign plans are never changed this way.
 
    ```gherkin
    Scenario: XSPEC-06.S1 revival, legacy and foreign rules
@@ -193,7 +179,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: inspect
 
-7. **XSPEC-07**: WHEN a spec has a `## Changes to Earlier Specs` section THEN the Spec Reviewer SHALL judge each row against the earlier spec and its tests.
+6. **XSPEC-07**: WHEN a spec has a `## Changes to Earlier Specs` section THEN the Spec Reviewer SHALL judge each row against the earlier spec and its tests.
 
    ```gherkin
    Scenario: XSPEC-07.S1 reviewer judges cross-spec rows
@@ -272,6 +258,29 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: inspect
 
+4. **DRIFT-04**: WHERE two features define a Scenario with the same ID, the validators SHALL treat a test as proving the Scenario whose ID and Given/When/Then text it carries.
+
+   ```gherkin
+   Scenario: DRIFT-04.S1 the second feature's own test is not reported as drifted
+     Given features alpha and beta that each define test Scenario REV-01.S1 with different text
+     And each feature has a test carrying its own Scenario's text
+     When validate_scenarios.py runs on beta
+     Then it exits 0
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: DRIFT-04.S2 another feature's test does not prove a Scenario with other text
+     Given features alpha and beta that each define test Scenario REV-01.S1 with different text
+     And only alpha has a test, carrying alpha's text
+     When validate_scenarios.py runs on beta
+     Then it exits non-zero
+     And the output names REV-01.S1 as having no test proving it
+   ```
+
+   **Proof**: test
+
 **Independent Test**: delete another feature's test in a fixture and run `--all`.
 
 ---
@@ -312,11 +321,11 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
 ---
 
-### P2: Reviewers that are limited and show their reading
+### P1: Reviewers that are limited and show their reading ⭐ MVP
 
 **User Story**: As the human running reviews, I want reviewers that cannot edit files or start sub-agents and that open with their reading of what they reviewed, so that I can trust what they judged.
 
-**Why P2**: the current guards are prompt rules, and a misread plan is only found by inference.
+**Why P1**: the user asked for every item of this feature; the grill settled no lower priority.
 
 **Acceptance Criteria**:
 
@@ -343,24 +352,24 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
-3. **SUMM-01**: The Spec Reviewer SHALL open each report with "What this plan proposes" and "How the existing system works, according to this plan", two to five sentences each, before its Findings.
+3. **SUMM-01**: The Spec Reviewer SHALL open each report with "What this plan proposes" and "How the existing system works, according to this plan", two to five sentences each, at the top of the report before the dimension table.
 
    ```gherkin
    Scenario: SUMM-01.S1 Spec Review opens with the reading
      Given the final agents/spec-reviewer.md and references/finding-format.md
      When the Verifier reads the report layout
-     Then a Spec Review report opens with both summary sections of two to five sentences, before the Findings
+     Then a Spec Review report opens with both summary sections of two to five sentences, before the dimension table
    ```
 
    **Proof**: inspect
 
-4. **SUMM-02**: The Change Reviewer SHALL open each report with "What this Change does" before its Findings.
+4. **SUMM-02**: The Change Reviewer SHALL open each report with "What this Change does", at the top of the report before the dimension table.
 
    ```gherkin
    Scenario: SUMM-02.S1 Change Review opens with the reading
      Given the final agents/change-reviewer.md and references/finding-format.md
      When the Verifier reads the report layout
-     Then a Change Review report opens with "What this Change does" before the Findings
+     Then a Change Review report opens with "What this Change does" before the dimension table
    ```
 
    **Proof**: inspect
@@ -380,21 +389,22 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
 ---
 
-### P2: Better specs and review grills
+### P1: Better specs and review grills ⭐ MVP
 
 **User Story**: As the developer planning a change, I want specs that state unchanged behavior, allow property-based proofs and are checked as a whole, and review grills that stay honest, so that plans miss less.
 
-**Why P2**: each closes a known gap, none blocks the P1 stories.
+**Why P1**: the user asked for every item of this feature; the grill settled no lower priority.
 
 **Acceptance Criteria**:
 
-1. **UNCH-01**: The `specify.md` spec templates SHALL offer an optional `## Unchanged Behavior` section of criteria in the form "WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]", each with an ID, Scenarios and proof types.
+1. **UNCH-01**: The `specify.md` spec templates SHALL offer an optional `## Unchanged Behavior` section, written only when the grill settled such a behavior, of criteria in the form "WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]", each with an ID, Scenarios and proof types.
 
    ```gherkin
    Scenario: UNCH-01.S1 templates carry the section
      Given the final skills/spec-driven/references/specify.md
      When the Verifier reads the Small and the Medium-and-above templates
      Then both offer an optional "## Unchanged Behavior" section with SHALL CONTINUE TO criteria that carry IDs, Scenarios and proof types
+     And they say the section is written only when the grill settled such a behavior
    ```
 
    **Proof**: inspect
@@ -411,13 +421,14 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
-3. **UNCH-03**: WHEN `diagnosing-bugs` hands a confirmed root cause to Specify THEN it SHALL include a list of candidate unchanged behaviors.
+3. **UNCH-03**: WHEN `diagnosing-bugs` hands a confirmed root cause to Specify THEN it SHALL include the behaviors its diagnosis showed the fix could break, each with a concrete case, as questions for the grill.
 
    ```gherkin
    Scenario: UNCH-03.S1 diagnosis hands over unchanged behaviors
      Given the final skills/diagnosing-bugs/SKILL.md
      When the Verifier reads its hand-off to Specify
-     Then the hand-off lists the repro, the root cause, the seam and candidate unchanged behaviors
+     Then the hand-off lists the repro, the root cause, the seam and the behaviors the diagnosis showed the fix could break, each with a concrete case
+     And it says each one becomes a grill question, never a criterion by default
    ```
 
    **Proof**: inspect
@@ -433,18 +444,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: inspect
 
-5. **PBT-02**: WHEN a property-based test carries a Scenario's ID and text in its docstring THEN `validate_scenarios.py` SHALL accept it as that Scenario's proof.
-
-   ```gherkin
-   Scenario: PBT-02.S1 property test claims a Scenario
-     Given a feature whose only test Scenario is claimed by a test decorated with a property-testing decorator
-     When validate_scenarios.py runs on that feature
-     Then it exits 0
-   ```
-
-   **Proof**: test
-
-6. **INTEROP-01**: WHEN `prep_review.py` gathers Repo Standard sources THEN it SHALL list every `.kiro/steering/*.md` file and `openspec/config.yaml` that exist.
+5. **INTEROP-01**: WHEN `prep_review.py` gathers Repo Standard sources THEN it SHALL list every `.kiro/steering/*.md` file and `openspec/config.yaml` that exist.
 
    ```gherkin
    Scenario: INTEROP-01.S1 Kiro steering and OpenSpec config are standards
@@ -455,7 +455,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
-7. **INTEROP-02**: WHEN `prep_review.py` prepares a Spec Review of an `openspec/changes/<name>/` folder THEN the Review context SHALL list `openspec/specs/<capability>/spec.md` for every capability that has a delta under the change's `specs/`, and SHALL name a capability with no current spec as new.
+6. **INTEROP-02**: WHEN `prep_review.py` prepares a Spec Review of an `openspec/changes/<name>/` folder THEN the Review context SHALL list `openspec/specs/<capability>/spec.md` for every capability that has a delta under the change's `specs/`, and SHALL name a capability with no current spec as new.
 
    ```gherkin
    Scenario: INTEROP-02.S1 baselines listed for an OpenSpec change
@@ -475,7 +475,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
-8. **INTEROP-03**: The `references/standards.md` section 1 SHALL name `.kiro/steering/` and `openspec/config.yaml` as Repo Standard sources.
+7. **INTEROP-03**: The `references/standards.md` section 1 SHALL name `.kiro/steering/` and `openspec/config.yaml` as Repo Standard sources.
 
    ```gherkin
    Scenario: INTEROP-03.S1 standards name the sources
@@ -486,32 +486,34 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: inspect
 
-9. **REQS-01**: The `specify.md` reference SHALL define one list of requirement-set checks (a criterion that reads two ways, two criteria that conflict, a situation no criterion covers, behavior the criteria allow or forbid that a user would find surprising) and run it in closure-gate step 1.
+8. **REQS-01**: The `specify.md` reference SHALL define one list of two requirement-set checks (two criteria that conflict; behavior the criteria allow or forbid that the user would find surprising) and run it in the closure gate, raising a surprising behavior only as a question that names the concrete case.
 
    ```gherkin
    Scenario: REQS-01.S1 Specify runs the list
      Given the final skills/spec-driven/references/specify.md
      When the Verifier reads the Requirement Closure Gate
-     Then step 1 runs the four requirement-set checks defined once in that file
+     Then it runs the two requirement-set checks defined once in that file
+     And a surprising behavior is put to the user as a question naming the concrete case, never added as a criterion by default
    ```
 
    **Proof**: inspect
 
-10. **REQS-02**: The Spec Reviewer SHALL run the same list under Verification and raise each problem as a Finding that names the criteria involved.
+9. **REQS-02**: The Spec Reviewer SHALL run the same list under Verification, raising a conflict as a Finding that names the criteria involved and a surprising behavior as a Thought Partnership Finding that names the concrete case.
 
     ```gherkin
     Scenario: REQS-02.S1 reviewer runs the list
       Given the final agents/spec-reviewer.md
       When the Verifier reads its Verification dimension
-      Then it runs the requirement-set checks from specify.md and raises each problem as a Finding naming the criterion IDs
+      Then it runs the requirement-set checks from specify.md
+      And a conflict is a Finding naming the criterion IDs, while a surprising behavior is a Thought Partnership Finding naming the concrete case
     ```
 
     **Proof**: inspect
 
-11. **GRILL-01**: WHILE a Finding is being grilled the agent SHALL dispute it only with evidence the reviewer could have read, such as a `file:line` or a command's output.
+10. **CONTEST-01**: WHILE a Finding is being grilled the agent SHALL dispute it only with evidence the reviewer could have read, such as a `file:line` or a command's output.
 
     ```gherkin
-    Scenario: GRILL-01.S1 contests need checkable evidence
+    Scenario: CONTEST-01.S1 contests need checkable evidence
       Given the final references/review.md
       When the Verifier reads the grill step
       Then it says a disagreement without evidence the reviewer could have read is not offered as an argument
@@ -519,10 +521,10 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
     **Proof**: inspect
 
-12. **GRILL-02**: IF a disagreement rests on knowledge outside the repository THEN the agent SHALL mark it `ESCALATE: <what only the human knows>` and put it to the human without arguing either side, and the `**Grill notes**:` line SHALL record whether it was a contest or an escalation.
+11. **CONTEST-02**: IF a disagreement rests on knowledge outside the repository THEN the agent SHALL mark it `ESCALATE: <what only the human knows>` and put it to the human without arguing either side, and the `**Grill notes**:` line SHALL record whether it was a contest or an escalation.
 
     ```gherkin
-    Scenario: GRILL-02.S1 escalation to the human
+    Scenario: CONTEST-02.S1 escalation to the human
       Given the final references/review.md
       When the Verifier reads the grill step
       Then it describes the ESCALATE marker and says the Grill notes line records contest or escalation
@@ -534,26 +536,15 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
 ---
 
-### P3: Glossary and README
+### P1: README ⭐ MVP
 
-**User Story**: As a reader of this repository, I want the glossary and the README to match the new rules, so that nobody learns the old ones.
+**User Story**: As a reader of this repository, I want the README to match the new rules, so that nobody learns the old ones.
 
-**Why P3**: documentation only.
+**Why P1**: the user asked for every item of this feature; the grill settled no lower priority.
 
 **Acceptance Criteria**:
 
-1. **DOC-01**: The `CONTEXT.md` glossary SHALL list `retired` under Proof type and SHALL note that OpenSpec's "change" is a planning folder, not a Change.
-
-   ```gherkin
-   Scenario: DOC-01.S1 glossary updated
-     Given the final CONTEXT.md
-     When the Verifier reads the Proof type and Change entries
-     Then Proof type includes retired and Change notes that OpenSpec's "change" is a planning folder
-   ```
-
-   **Proof**: inspect
-
-2. **DOC-02**: The `README.md` SHALL describe retired Scenarios, the cross-feature `--all` check, the independent-only Verifier and the tool-limited reviewers.
+1. **DOC-02**: The `README.md` SHALL describe retired Scenarios, the cross-feature `--all` check, the independent-only Verifier and the tool-limited reviewers.
 
    ```gherkin
    Scenario: DOC-02.S1 README updated
@@ -564,7 +555,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: inspect
 
-**Independent Test**: read both files.
+**Independent Test**: read the README.
 
 ---
 
@@ -574,7 +565,6 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | --- | --- | --- | --- |
 | XSPEC-01 | P1: Change an earlier Scenario | Design | Pending |
 | XSPEC-02 | P1: Change an earlier Scenario | Design | Pending |
-| XSPEC-03 | P1: Change an earlier Scenario | Design | Pending |
 | XSPEC-04 | P1: Change an earlier Scenario | Design | Pending |
 | XSPEC-05 | P1: Change an earlier Scenario | Design | Pending |
 | XSPEC-06 | P1: Change an earlier Scenario | Design | Pending |
@@ -582,35 +572,34 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | DRIFT-01 | P1: Cross-feature regressions | Design | Pending |
 | DRIFT-02 | P1: Cross-feature regressions | Design | Pending |
 | DRIFT-03 | P1: Cross-feature regressions | Design | Pending |
+| DRIFT-04 | P1: Cross-feature regressions | Design | Pending |
 | VERI-01 | P1: Independent verification | Design | Pending |
 | VERI-02 | P1: Independent verification | Design | Pending |
-| TOOLS-01 | P2: Reviewers | Design | Pending |
-| TOOLS-02 | P2: Reviewers | Design | Pending |
-| SUMM-01 | P2: Reviewers | Design | Pending |
-| SUMM-02 | P2: Reviewers | Design | Pending |
-| SUMM-03 | P2: Reviewers | Design | Pending |
-| UNCH-01 | P2: Specs and grills | Design | Pending |
-| UNCH-02 | P2: Specs and grills | Design | Pending |
-| UNCH-03 | P2: Specs and grills | Design | Pending |
-| PBT-01 | P2: Specs and grills | Design | Pending |
-| PBT-02 | P2: Specs and grills | Design | Pending |
-| INTEROP-01 | P2: Specs and grills | Design | Pending |
-| INTEROP-02 | P2: Specs and grills | Design | Pending |
-| INTEROP-03 | P2: Specs and grills | Design | Pending |
-| REQS-01 | P2: Specs and grills | Design | Pending |
-| REQS-02 | P2: Specs and grills | Design | Pending |
-| GRILL-01 | P2: Specs and grills | Design | Pending |
-| GRILL-02 | P2: Specs and grills | Design | Pending |
-| DOC-01 | P3: Glossary and README | Design | Pending |
-| DOC-02 | P3: Glossary and README | Design | Pending |
+| TOOLS-01 | P1: Reviewers | Design | Pending |
+| TOOLS-02 | P1: Reviewers | Design | Pending |
+| SUMM-01 | P1: Reviewers | Design | Pending |
+| SUMM-02 | P1: Reviewers | Design | Pending |
+| SUMM-03 | P1: Reviewers | Design | Pending |
+| UNCH-01 | P1: Specs and grills | Design | Pending |
+| UNCH-02 | P1: Specs and grills | Design | Pending |
+| UNCH-03 | P1: Specs and grills | Design | Pending |
+| PBT-01 | P1: Specs and grills | Design | Pending |
+| INTEROP-01 | P1: Specs and grills | Design | Pending |
+| INTEROP-02 | P1: Specs and grills | Design | Pending |
+| INTEROP-03 | P1: Specs and grills | Design | Pending |
+| REQS-01 | P1: Specs and grills | Design | Pending |
+| REQS-02 | P1: Specs and grills | Design | Pending |
+| CONTEST-01 | P1: Specs and grills | Design | Pending |
+| CONTEST-02 | P1: Specs and grills | Design | Pending |
+| DOC-02 | P1: README | Design | Pending |
 
-**Coverage:** 31 total, 0 mapped to tasks, 31 unmapped ⚠️ (Tasks not written yet)
+**Coverage:** 29 total, 0 mapped to tasks, 29 unmapped ⚠️ (Tasks not written yet)
 
 ---
 
 ## Success Criteria
 
-- [ ] All 34 Scenarios pass the Verifier: 15 by tests, 19 by inspection.
+- [ ] All 33 Scenarios pass the Verifier: 15 by tests, 18 by inspection.
 - [ ] The existing suite (`python3 -m unittest discover -s tests`) still passes.
 - [ ] `validate_scenarios.py --all` exits 0 on this repository after the Change.
 

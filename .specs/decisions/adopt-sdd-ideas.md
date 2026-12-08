@@ -1,6 +1,6 @@
 # adopt-sdd-ideas · Adopt ten ideas from EGM, Kiro and OpenSpec into spec-driven
 
-- **Date**: 2026-11-24
+- **Date**: 2026-11-24 to 2026-12-03
 - **Started from**: `/spec-driven` Specify in Claude Code, main session, branch `feat/integrate-open-spec`
 - **Specs**: `adopt-sdd-ideas`
 - **Binds**: project
@@ -8,6 +8,8 @@
 - **Status**: active
 
 ## Context
+
+**Purpose**: Changes built through spec-driven honor their Specs more reliably, and the Specs say what the user actually wants, by adopting the best ideas of similar tools (EGM, Kiro specs, OpenSpec).
 
 The user asked to plan items 1 to 10 of the "Worth adopting" list in the research note that compares this repository's spec-driven flow with Google's Elephant-Goldfish Model (EGM), Kiro's specs and OpenSpec. Item 11, a light path for trivial changes, is excluded: the user said it cuts against what they are planning for the skill.
 
@@ -27,18 +29,27 @@ The ten items, as the note ranks them (`docs/research/sdd-comparison.md:226-256`
 What the code showed at the start:
 
 - `render-adapters.js:68-69` writes each Claude Code agent with only `name` and `description` in its frontmatter, so no tool allowlist is set; `render-adapters.js:71-72` writes the opencode agents with `description`, `mode` and `hidden` only.
-- `skills/spec-driven/SKILL.md:159` and `skills/spec-driven/references/sub-agents.md:124` let the Verifier run as a "fresh-eyes pass" by the same agent when sub-agents are missing.
+- `skills/spec-driven/SKILL.md:161` and `skills/spec-driven/references/sub-agents.md:124` let the Verifier run as a "fresh-eyes pass" by the same agent when sub-agents are missing.
 - `skills/spec-driven/references/validate.md:242` already has a `**Verifier**: independent sub-agent (author ≠ verifier)` line in the report template; `tests/` has no test for `validate_state.py`.
 - `skills/spec-driven/scripts/prep_review.py:48-53` lists the Repo Standard sources review prep gathers: `AGENTS.md`, `CLAUDE.md`, contributor docs, `.editorconfig`, Copilot instructions, `docs/` standards globs, `.cursor/rules/` and `.claude/rules/`. Nothing from `.kiro/` or `openspec/`.
-- `skills/spec-driven/references/implement.md:97` tells the agent to stop and ask when a Scenario-proving test looks wrong; no reference says how a later feature changes or retires another feature's Scenario.
-- D-grill-in-spec-driven.38 accepted that `inspect` Scenarios "are not re-checked automatically on later Changes" (`.specs/decisions/grill-in-spec-driven.md:476`).
+- `skills/spec-driven/references/implement.md:98` tells the agent to stop and ask when a Scenario-proving test looks wrong; no reference says how a later feature changes or retires another feature's Scenario.
+- D-grill-in-spec-driven.38 accepted that `inspect` Scenarios "are not re-checked automatically on later Changes" (`.specs/decisions/grill-in-spec-driven.md:484`).
 - The graph search for drift, verifier independence, tool allowlists, permissions, steering, property-based tests, escalation and paraphrase found no existing symbol; none of the ten items exists today.
+
+What changed before the re-grill of 2026-12-03:
+
+- The `prevent-overengineering` feature merged to `main` as `d49fc96` after this record was closed. Its record, `.specs/decisions/prevent-overengineering.md`, is active and binds the project over `skills/`, `agents/`, `CONTEXT.md` and `README.md`. This branch was rebased onto it on 2026-12-03, and the line numbers in the list above were brought up to date.
+- It built none of the ten items. It did not touch `skills/spec-driven/references/review.md`, `render-adapters.js`, `install.sh`, `skills/spec-driven/scripts/prep_review.py` or any script except `validate_tasks.py`.
+- It removed the implicit-requirement sweep, but `.specs/features/integrate-skills/spec.md:297-304` still holds criterion GRILL-10 and Scenario GRILL-10.S1, which promise the sweep, and `.specs/features/integrate-skills/validation.md:44` still shows that Scenario as PASS, citing lines of `specify.md` that no longer say it. No step retired the Scenario.
+- Scenario IDs are not unique across features: REV-01.S1 to REV-06.S1 exist in both `integrate-skills` and `prevent-overengineering`, and this feature's first spec reused GRILL-01.S1 and GRILL-02.S1 from `integrate-skills`. `skills/spec-driven/scripts/scenarios_lib.py:189-202` keeps only the first feature, in alphabetical order, for each ID.
+- `main` holds 178 Scenarios in two features: 144 `inspect` and 34 `test`.
 
 Forces and constraints:
 
 - Active record `grill-in-spec-driven` binds every area this feature touches. In particular D-grill-in-spec-driven.15 (Decisions rewritten in place), .20 (what the reviewers check), .38 (test strategy), .42 (proof types) and .43 (three kinds of plan) shape these items.
 - Legacy ADRs apply: 0001 (only Execution Approval authorizes building), 0002 (Scenarios, not tests, are the contract), 0003 (one harness-neutral source rendered per harness; it rejected plain skills partly because they do not enforce tool limits).
 - Everything must keep working in Claude Code, opencode and omp.
+- Since 2026-12-03 the active record `prevent-overengineering` applies as well: the need rule (D-prevent-overengineering.1, .2), the private risk check (.5), the purpose and the Core in the Problem Statement (.24), optional spec sections only with content (.25), the narrower closure gate (.26), failure-mode Findings that follow the Grilling Records (.34), one test per `test` Scenario (.40), `CONTEXT.md` as the domain model (.42) and the scope set by the user at the end of the grill (.19).
 
 Outside sources used:
 
@@ -122,6 +133,39 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - The agent summarised D-adopt-sdd-ideas.1 to .14 and listed its defaults for the implicit-requirement sweep, which this Large feature runs on every dimension: a mistyped `**Proof**:` value fails `validate_spec.py` (input validation, D-adopt-sdd-ideas.15); a retired Scenario returns only through another feature's `## Changes to Earlier Specs` row (state transitions, .16); that section covers criterion text too, and a criterion whose Scenarios are all retired is rewritten to say it no longer applies (.17); the rules apply when the earlier spec is a legacy plan, and foreign plans stay untouched (.18); two branches changing the same earlier Scenario collide as a git conflict, with no lock (concurrency, .19); a harness that cannot express a tool limit gets what it supports plus the prompt rule, and Design checks opencode (external dependency, .20); retired Scenarios are never deleted; a cross-spec Task is one atomic commit and `--all` catches what a Change breaks (partial failure); idempotency, auth and rate limits, and observability are N/A (.21).
 - The user corrected none of them and confirmed shared understanding: "Yes, write the spec".
 
+### Re-grill after prevent-overengineering (2026-12-03)
+
+The user asked to assess what the `prevent-overengineering` revamp changed and how this plan fits the new rules. The agent read the revamp, compared it with the ten items, and reported: items 1, 2, 3, 4, 7, 8 and 10 carry over, item 6 needs narrowing, item 9 partly conflicts, and item 5 needs a decision about Scenario IDs that clash across features. It listed the fixes that follow existing Decisions and that it would make without asking: rebase onto `main`; remove the sweep table and rewrite D-adopt-sdd-ideas.21 as no longer applying; add the Purpose line; write `retired` and the OpenSpec "change" note into `CONTEXT.md` now and drop criterion DOC-01; rename this spec's `GRILL-` criteria; make every story P1; re-point the citations whose lines moved; and drop two additions of its own that name no Need, the mistyped-proof guard (XSPEC-03, D-adopt-sdd-ideas.15) and the test that pins existing validator behavior (PBT-02). The user objected to none of them. The questions below follow the new `grilling` rules: the purpose first.
+
+### Q15 · What is this feature's purpose, which the Problem Statement must state and the Core must answer?
+- **Options**: (a) "A Spec stays true after later features change behavior": the Core is the Scenario's life across features, changing or retiring an earlier Scenario and checking every feature's `test` Scenarios (items 4 and 5); the other eight items stay because the user asked for them. (b) "The Verifier and the reviewers can be trusted": the Core is independent verification and limited reviewers (items 2, 3, 1 and 10); the rest stay because the user asked for them. (c) No single purpose: the ten items are separate improvements, so the plan is split into about three features, each with its own spec and review, which changes D-adopt-sdd-ideas.1.
+- **Recommended**: (a). The revamp itself just hit this gap (GRILL-10.S1), it is the OpenSpec idea the branch is named for, and it keeps the plan as one feature. Binds the feature.
+- **Answer**: none of them. The user said: "This spec was originally meant to review my current workflow to review embrace the best ideas from similar skills, so I can create software that is more reliable and more adherent to what I actually want". That is the purpose, and the Context's Purpose line states it in the glossary's terms. It covers all ten items, so D-adopt-sdd-ideas.1 stands and option (c) is off. The Core is asked next.
+
+### Q16 · Which part of the feature is its Core, the part that answers that purpose?
+- **Options**: (a) Keeping Scenarios true and proven: a later feature can change or retire an earlier Scenario, every feature's `test` Scenarios are checked on every Change, and only an independent Verifier can pass a Change (items 4, 5 and 2); the "more reliable" half, where the scripts change. (b) Getting the Spec to say what the user wants: reviewer summaries, the check for conflicting criteria, unchanged behavior, and review grills that argue only from evidence (items 1, 9, 6 and 10); the "what I actually want" half, all prompt text. (c) Both halves: nearly the whole feature becomes Core, so Design gives every item full treatment.
+- **Recommended**: (a). It is the only part with code interfaces and with choices that are costly to undo (the `retired` marker, how Scenario IDs work across features); the items in (b) are a paragraph or two of prompt text each and need no design. Naming the Core drops nothing: all ten items are built either way. Binds the feature.
+- **Answer**: (a). → D-adopt-sdd-ideas.22
+
+### Q17 · How do the validators treat a Scenario ID that two features use?
+- **Options**: (a) Match by ID and text: the index keeps every feature's Scenario for an ID, and a test proves the one whose Given/When/Then text it carries; no renames and no new rule for spec authors; a small change in `scenarios_lib.py` and the two lookups in `validate_scenarios.py`. (b) Make IDs unique across the repository: `validate_spec.py` fails a new spec that reuses another feature's Scenario ID, and the six existing clashes are renamed in `prevent-overengineering`'s spec, tasks and validation report. (c) Accept the risk: leave the validator as it is and record the gap; `--all` can pass a missing test once two features have a `test` Scenario under one ID.
+- **Recommended**: (a). It is the simplest option that makes `--all` give the right answer, and the test already carries the Scenario's full text. Binds the project.
+- **Answer**: (a). → D-adopt-sdd-ideas.23
+
+### Q18 · What does item 9, the requirement-set checks, keep after the revamp?
+- **Options**: (a) Only the conflict check: Specify's closure gate and the Spec Reviewer each look for two criteria that cannot both hold. (b) The conflict check and the surprising-behavior check, the second raised only as a question that names the concrete case. (c) Drop item 9. (d) All four checks as decided in Q12, which contradicts the revamp's rule on uncovered situations (D-prevent-overengineering.34).
+- **Recommended**: (a). It adds the one missing check and can only shrink or correct a plan; the surprising-behavior check invites the reviewer to imagine cases. Binds the project.
+- **Answer**: (b). The user first asked for a recap of where the session stood, then chose (b). → D-adopt-sdd-ideas.12 rewritten
+
+### Q19 · What scope does this feature get?
+- **Options**: (a) Large: Design covers the Core and the three structures, Tasks gets the full breakdown with dependencies. (b) Medium: a briefer Design and a task list meant to stay under about ten Tasks. (c) Complex: adds a research step in Design and an interactive walkthrough during Execute.
+- **Recommended**: (a). The feature changes five scripts, the agent renderer, both reviewer agents and about ten prompt files, with roughly 28 criteria, which is too much for Medium; nothing in it is a new domain or still ambiguous, so Complex adds steps with nothing to resolve. Binds the feature.
+- **Answer**: (a). → D-adopt-sdd-ideas.24
+
+### Shared-understanding check (re-grill, 2026-12-08)
+- The agent summarised the re-grill's Decisions (the purpose, D-adopt-sdd-ideas.22, .23, the rewritten .12, and .24) and listed its defaults: item 6 narrowed so that `## Unchanged Behavior` appears only when the grill settled such a behavior and `diagnosing-bugs` hands over only behaviors its diagnosis showed the fix could break, each with a concrete case (D-adopt-sdd-ideas.9 rewritten); criteria XSPEC-03, PBT-02 and DOC-01 dropped; the `GRILL-` criteria renamed `CONTEST-`; every story P1; one test proves both Scenarios when two features share an ID and its text, and a test fails for claiming a retired Scenario only when its text matches the retired one (D-adopt-sdd-ideas.25); the reviewer summaries sit before the dimension table (D-adopt-sdd-ideas.26); the stale GRILL-10.S1 of `integrate-skills` is not retired by this feature and becomes a deferred Out of Scope row (D-adopt-sdd-ideas.27).
+- The user corrected none of them and confirmed shared understanding: "Yes, we do".
+
 ## Decisions
 
 ### D-adopt-sdd-ideas.1 · One feature for the ten items
@@ -162,7 +206,7 @@ Each question was asked alone, with a recommendation, and answered before the ne
 
 ### D-adopt-sdd-ideas.7 · Reviewers lose the tools they never need
 - **Choice**: `render-adapters.js` renders both reviewer agents, for Claude Code and opencode, without file-editing tools (Edit, notebook editing) and without the tool that starts sub-agents. Read, Grep, Glob, Bash and Write stay, and the change-reviewer keeps the SonarQube MCP tools. The read-only prompt rule and the post-review `git status` check stay, because Bash can still write.
-- **Reason**: It closes the realistic accidents (an Edit to the plan, a reviewer starting sub-agents) at low cost, and keeps the reviewers able to re-run graphify searches as Claims (`agents/spec-reviewer.md:49`).
+- **Reason**: It closes the realistic accidents (an Edit to the plan, a reviewer starting sub-agents) at low cost, and keeps the reviewers able to re-run graphify searches as Claims (`agents/spec-reviewer.md:50`).
 - **Trade-off**: Bash can still write files, so isolation is partial and the prompt rule and `git status` check stay. Two harness syntaxes must be maintained in `render-adapters.js`.
 - **Binds**: project · **Decided by**: user
 
@@ -173,10 +217,11 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Binds**: project · **Decided by**: user
 
 ### D-adopt-sdd-ideas.9 · Optional `## Unchanged Behavior` section
-- **Choice**: every spec template, Small included, gains an optional `## Unchanged Behavior` section of EARS criteria in the form "WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]", each with an ID, Scenarios and proof types like any criterion. `diagnosing-bugs` hands Specify a list of candidate unchanged behaviors with the repro and root cause.
-- **Reason**: Behavior that must keep working gets a named home the grill and the reviewer can point to, and `validate_spec.py` already accepts its criteria because they contain SHALL.
-- **Trade-off**: The section is optional, so a bug fix can still leave it out; only the reviewer asks for it.
+- **Choice**: every spec template, Small included, offers an optional `## Unchanged Behavior` section of EARS criteria in the form "WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]", each with an ID, Scenarios and proof types like any criterion. The section appears only when the grill settled such a behavior. `diagnosing-bugs` hands Specify, with the repro and root cause, only the behaviors its diagnosis showed the fix could break, each with a concrete case; each one becomes a grill question and never a criterion by default.
+- **Reason**: behavior that must keep working gets a named home the grill and the reviewer can point to, and `validate_spec.py` already accepts its criteria because they contain SHALL.
+- **Trade-off**: the section is optional, so a bug fix can still leave it out; a behavior the diagnosis did not see at risk is not listed.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-08 by adopt-sdd-ideas (re-grill after prevent-overengineering): the hand-off went from "a list of candidate unchanged behaviors" to behaviors with a concrete case that become grill questions, and the section appears only with content (D-prevent-overengineering.2, .5, .25).
 
 ### D-adopt-sdd-ideas.10 · Property-based tests are an allowed `test` proof
 - **Choice**: `standards.md` and `tdd` state that a property-based test may prove a Scenario whose Given ranges over many inputs. It proves exactly one Scenario, carries the Scenario text in its docstring, runs with a fixed seed, and uses the property-testing library the project already has. Its proof type is `test`; the validators do not change for it.
@@ -191,10 +236,11 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Binds**: project · **Decided by**: user
 
 ### D-adopt-sdd-ideas.12 · Requirement-set checks in Specify and the Spec Reviewer
-- **Choice**: `specify.md` defines one list of requirement-set checks: a criterion that reads two ways, two criteria that conflict, a situation no criterion covers, and behavior the criteria allow or forbid that a user would find surprising. Specify runs it in closure-gate step 1; the Spec Reviewer runs it under Verification and raises each problem as a Finding naming the criteria involved.
-- **Reason**: Specify catches most of these problems cheaply during the grill, the Spec Reviewer is the independent second look, and one list keeps the two from drifting.
-- **Trade-off**: The checks are model judgment, not Kiro's solver, and the reviewer reads more.
+- **Choice**: `specify.md` defines two requirement-set checks: two criteria that conflict, and behavior the criteria allow or forbid that the user would find surprising. Specify runs them in its closure gate, and the Spec Reviewer runs them under Verification. A conflict is raised naming the criteria involved and is resolved by changing or removing a criterion. A surprising behavior is raised only as a question that names the concrete case (in a review, a Thought Partnership Finding); the user decides whether it becomes a criterion. A criterion that reads two ways is already checked in both places, and a situation no criterion covers follows D-prevent-overengineering.34, so neither is part of this list.
+- **Reason**: nothing checks conflicts or surprising consequences today; Specify catches most of them cheaply during the grill, the Spec Reviewer is the independent second look, and one list keeps the two from drifting.
+- **Trade-off**: the checks are model judgment, not Kiro's solver, and the surprising-behavior check can cost the user a question for a case that turns out not to matter.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-08 by adopt-sdd-ideas (re-grill after prevent-overengineering, Q18): the list went from four checks to two; "reads two ways" was already covered, and "a situation no criterion covers" was removed by D-prevent-overengineering.34.
 
 ### D-adopt-sdd-ideas.13 · Checkable contests and ESCALATE in review grills
 - **Choice**: while grilling a Finding, the agent disputes it only with evidence the reviewer could have read (`file:line`, command output). A disagreement that rests on knowledge outside the repository is marked `ESCALATE: <what only the human knows>` and put to the human without arguing either side. The Finding's `**Grill notes**:` line records whether it was a contest or an escalation.
@@ -208,11 +254,12 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Trade-off**: Pre-existing breakage can linger as warnings until someone plans a fix.
 - **Binds**: project · **Decided by**: user
 
-### D-adopt-sdd-ideas.15 · A mistyped proof type fails the spec gate
-- **Choice**: `validate_spec.py` fails a `**Proof**:` line whose value is not `test`, `inspect` or `retired`, naming the line. Today such a line is ignored and the Scenario silently counts as `test`.
-- **Reason**: with `retired` added, a typo such as `retierd` would otherwise make a retired Scenario demand a test, or an `inspect` Scenario demand one, with no hint why.
-- **Trade-off**: none worth naming: no spec in this repository uses any other value.
-- **Binds**: project · **Decided by**: agent (listed at the shared-understanding check, not objected to)
+### D-adopt-sdd-ideas.15 · A mistyped proof type fails the spec gate (no longer applies)
+- **Choice**: this Decision no longer applies. A `**Proof**:` line with an unknown value is treated as it is today: the line is ignored and the Scenario counts as `test`, so the check for a missing test reports that Scenario.
+- **Reason**: the guard was the agent's own default from the old sweep and names no Need (D-prevent-overengineering.2); the mistake already surfaces as a missing test.
+- **Trade-off**: the error names a missing test, not the typo.
+- **Binds**: project · **Decided by**: agent (listed in the re-grill assessment of 2026-12-03, not objected to)
+- **Changed**: 2026-12-03 by adopt-sdd-ideas (re-grill after prevent-overengineering): the guard was dropped because it names no Need.
 
 ### D-adopt-sdd-ideas.16 · A retired Scenario returns only through a later plan
 - **Choice**: a retired Scenario becomes `test` or `inspect` again only through a `## Changes to Earlier Specs` row of a later feature, applied the same way with a `Changed` line.
@@ -244,24 +291,62 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Trade-off**: opencode's reviewers may stay prompt-limited only.
 - **Binds**: project · **Decided by**: agent (listed at the shared-understanding check, not objected to)
 
-### D-adopt-sdd-ideas.21 · Implicit-requirement sweep for this feature
-- **Choice**: input validation: D-adopt-sdd-ideas.15. State-transition integrity: D-adopt-sdd-ideas.3 and .16. Concurrency: D-adopt-sdd-ideas.19. External-dependency failure: D-adopt-sdd-ideas.20; a missing graphify still stops review prep and the Verifier as today. Failure and partial failure: D-adopt-sdd-ideas.4 (one atomic commit) and .14. Data lifecycle: retired Scenarios are never deleted (D-adopt-sdd-ideas.3). Idempotency and retry: N/A because every new check is read-only and safe to rerun. Auth and rate limits: N/A because there is no service. Observability: N/A because nothing runs unattended; `validation.md` and the review reports are the trail.
-- **Reason**: Large scope runs the full sweep (D-grill-in-spec-driven.29).
-- **Trade-off**: none: it records outcomes already decided.
-- **Binds**: feature · **Decided by**: agent (listed at the shared-understanding check, not objected to)
+### D-adopt-sdd-ideas.21 · Implicit-requirement sweep for this feature (no longer applies)
+- **Choice**: this Decision no longer applies. The implicit-requirement dimensions are a private risk check (D-prevent-overengineering.5), so the spec carries no sweep table and no `N/A` rows. The outcomes that are Decisions of their own stand where they are: D-adopt-sdd-ideas.16 to .20.
+- **Reason**: the form this Decision filled in was removed.
+- **Trade-off**: none: nothing it listed is lost.
+- **Binds**: feature · **Decided by**: agent (listed in the re-grill assessment of 2026-12-03, not objected to)
+- **Changed**: 2026-12-03 by adopt-sdd-ideas (re-grill after prevent-overengineering): the sweep table was replaced by the private risk check.
+
+### D-adopt-sdd-ideas.22 · The Core is keeping Scenarios true and proven
+- **Choice**: the Core of this feature is the part that keeps Scenarios true and proven: a later feature changes or retires an earlier Scenario, every feature's `test` Scenarios are checked on every Change, and only an independent Verifier passes a Change (items 4, 5 and 2). Every other item is Periphery and is still built.
+- **Reason**: it is the "more reliable" half of the purpose and the only part with code interfaces and with choices that are costly to undo: the `retired` marker and how Scenario IDs work across features.
+- **Trade-off**: the items that make the Spec say what the user wants (reviewer summaries, conflicting criteria, unchanged behavior, review grills) get one line each in the design and no structure of their own.
+- **Binds**: feature · **Decided by**: user
+
+### D-adopt-sdd-ideas.23 · A test proves the Scenario whose ID and text it carries
+- **Choice**: Scenario IDs stay local to their feature. The validators' index keeps every feature's Scenario for an ID, and a test proves the Scenario whose ID and Given/When/Then text it carries. A test whose text matches no Scenario of that ID is reported as drifted, as today.
+- **Reason**: REV-01.S1 to REV-06.S1 already exist in two features, and with first-feature-wins a correct test can be reported as drifted and a missing test can count as proven; the test already carries the text, so no rename and no new rule for spec authors is needed.
+- **Trade-off**: an ID alone no longer names one Scenario across the repository; a reader needs the feature as well.
+- **Binds**: project · **Decided by**: user
+
+### D-adopt-sdd-ideas.24 · This feature is Large scope
+- **Choice**: `adopt-sdd-ideas` is planned at Large scope, confirmed by the user as the last question of the re-grill.
+- **Reason**: it changes five scripts, the agent renderer, both reviewer agents and about ten prompt files, with roughly 28 criteria; nothing in it is a new domain.
+- **Trade-off**: the Periphery items ride through a Large plan's review and task breakdown although each is small.
+- **Binds**: feature · **Decided by**: user
+
+### D-adopt-sdd-ideas.25 · Details of matching by ID and text
+- **Choice**: when two features define a Scenario with the same ID and the same text, one test carrying that text proves both. A test fails for claiming a retired Scenario only when its text matches the retired one.
+- **Reason**: both follow from D-adopt-sdd-ideas.23 with no extra rule: the text decides which Scenario a test proves.
+- **Trade-off**: two features that copy a Scenario word for word share one proof.
+- **Binds**: project · **Decided by**: agent (listed at the re-grill's shared-understanding check, not objected to)
+
+### D-adopt-sdd-ideas.26 · Reviewer summaries come before the dimension table
+- **Choice**: the summary sections of D-adopt-sdd-ideas.8 sit at the top of a review report, before the dimension table.
+- **Reason**: the reader sees how the reviewer read the plan before any count of Findings.
+- **Trade-off**: none: it only fixes a position.
+- **Binds**: project · **Decided by**: agent (listed at the re-grill's shared-understanding check, not objected to)
+
+### D-adopt-sdd-ideas.27 · The stale GRILL-10.S1 is left for a later feature
+- **Choice**: this feature does not retire `integrate-skills` Scenario GRILL-10.S1, which `prevent-overengineering` made untrue. It is an Out of Scope row with reason `deferred`.
+- **Reason**: retiring it needs the mechanism this feature builds, and nobody asked for the cleanup here.
+- **Trade-off**: that Scenario keeps a PASS row that no longer holds until a later feature retires it.
+- **Binds**: feature · **Decided by**: agent (listed at the re-grill's shared-understanding check, not objected to)
 
 ## Consequences
 
 - spec-driven's `specify.md` gains the `## Changes to Earlier Specs` and `## Unchanged Behavior` sections and the requirement-set checks; `implement.md` gains the cross-spec Task; `standards.md` gains property-based tests as proofs and the Kiro and OpenSpec standard sources; `review.md` gains checkable contests and ESCALATE; `finding-format.md` gains the reviewer summaries; `validate.md`, `sub-agents.md` and `SKILL.md` lose the same-agent Verifier fallback and gain the `--all` check.
 - `scenarios_lib.py`, `validate_spec.py`, `validate_scenarios.py`, `validate_state.py` and `prep_review.py` change; `tests/` gains tests for each, including a first `tests/test_validate_state.py`.
 - `render-adapters.js` writes tool limits into both reviewer agents; both reviewer agents open with a summary and run the requirement-set checks (spec-reviewer).
-- `tdd` and `diagnosing-bugs` change; `CONTEXT.md` gains the retired Scenario and the OpenSpec "change" note; `README.md` reflects the new rules.
+- `tdd` and `diagnosing-bugs` change; `README.md` reflects the new rules. `CONTEXT.md` already holds `retired`, the OpenSpec "change" note and the rule that a Scenario changes only in the Spec that owns it, written during the re-grill.
+- `scenarios_lib.py` keeps every feature's Scenario for an ID, and a test proves the one whose text it carries (D-adopt-sdd-ideas.23).
 - Off-limits from now on: a same-agent Verifier; editing another feature's spec outside a declared `## Changes to Earlier Specs` row and its Task; a test that claims a retired Scenario.
 
 ## Related
 
 - Spec: `.specs/features/adopt-sdd-ideas/spec.md`
 - Reviews: none yet
-- Glossary terms added or changed in `CONTEXT.md`: Proof type (`retired`), Change (OpenSpec note)
-- Other records and legacy decision sources this one builds on: D-grill-in-spec-driven.15, .20, .29, .38, .42, .43 in `.specs/decisions/grill-in-spec-driven.md`; `docs/adr/0001` to `0003`
+- Terms, relationships and rules added or changed in `CONTEXT.md`: Proof type (`retired`), Change (the OpenSpec note), and the rule that a Scenario changes only in the Spec that owns it; written on 2026-12-03
+- Other records and legacy decision sources this one builds on: D-grill-in-spec-driven.15, .20, .38, .42, .43 in `.specs/decisions/grill-in-spec-driven.md`; D-prevent-overengineering.1, .2, .5, .19, .24, .25, .26, .34, .40, .42 in `.specs/decisions/prevent-overengineering.md`; `docs/adr/0001` to `0003`
 - Source of the ten items: `docs/research/sdd-comparison.md` section 7
