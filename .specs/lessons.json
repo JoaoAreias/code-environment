@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 19,
+  "next_id": 22,
   "lessons": [
     {
       "id": "L-001",
@@ -348,6 +348,63 @@
       ],
       "created": "2026-11-29T23:25:45Z",
       "last_seen": "2026-11-29T23:25:45Z"
+    },
+    {
+      "id": "L-019",
+      "key": "spec_review_finding::take each gate command from implement md instead of composing one no missing switches off the check only narrows",
+      "text": "Take each gate command from implement.md instead of composing one; --no-missing switches off the check --only narrows.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "tasks",
+      "status": "candidate",
+      "features": [
+        "adopt-sdd-ideas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "spec-review-1.md SR1-F2 (tasks)"
+      ],
+      "created": "2026-12-08T17:49:34Z",
+      "last_seen": "2026-12-08T17:49:34Z"
+    },
+    {
+      "id": "L-020",
+      "key": "spec_review_finding::after writing a design decision re read the user decisions it implements and check that every case they name is kept",
+      "text": "After writing a Design Decision, re-read the user Decisions it implements and check that every case they name is kept.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "design",
+      "status": "candidate",
+      "features": [
+        "adopt-sdd-ideas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "spec-review-1.md SR1-F3 (design)"
+      ],
+      "created": "2026-12-08T17:49:34Z",
+      "last_seen": "2026-12-08T17:49:34Z"
+    },
+    {
+      "id": "L-021",
+      "key": "spec_review_finding::a sample test stored under tests is scanned as a real test store it under a name is test path rejects",
+      "text": "A sample test stored under tests/ is scanned as a real test; store it under a name is_test_path rejects.",
+      "signal": "spec_review_finding",
+      "audience": "author",
+      "scope": "tests",
+      "status": "candidate",
+      "features": [
+        "adopt-sdd-ideas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "spec-review-1.md SR1-F1 (tests)"
+      ],
+      "created": "2026-12-08T17:49:34Z",
+      "last_seen": "2026-12-08T17:49:34Z"
     }
   ]
 }

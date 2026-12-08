@@ -122,6 +122,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: .specs/features/prevent-overengineering/spec-review-3.md SR3-F3 (CONTEXT.md)
 - last seen: 2026-11-29T23:25:45Z
 
+### L-019 - Take each gate command from implement.md instead of composing one; --no-missing switches off the check --only narrows.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `tasks` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: spec-review-1.md SR1-F2 (tasks)
+- last seen: 2026-12-08T17:49:34Z
+
+### L-020 - After writing a Design Decision, re-read the user Decisions it implements and check that every case they name is kept.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `design` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: spec-review-1.md SR1-F3 (design)
+- last seen: 2026-12-08T17:49:34Z
+
+### L-021 - A sample test stored under tests/ is scanned as a real test; store it under a name is_test_path rejects.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `tests` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: spec-review-1.md SR1-F1 (tests)
+- last seen: 2026-12-08T17:49:34Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
