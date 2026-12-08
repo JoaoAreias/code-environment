@@ -98,10 +98,16 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-adopt-sdd-ideas.25](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas25--details-of-matching-by-id-and-text) | Matching details | same ID and text proves both; a retired claim fails only on matching text | follows from .23 | agent | project |
 | [D-adopt-sdd-ideas.26](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas26--reviewer-summaries-come-before-the-dimension-table) | Summary position | before the dimension table | reading first | agent | project |
 | [D-adopt-sdd-ideas.27](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas27--the-stale-grill-10s1-is-left-for-a-later-feature) | Stale GRILL-10.S1 | left for a later feature | nobody asked for it here | agent | feature |
+| [D-adopt-sdd-ideas.28](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas28--the-core-lives-in-the-three-existing-scripts) | Core modules | the three existing scripts, no new module | changes extend existing functions | user | feature |
+| [D-adopt-sdd-ideas.29](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas29--claude-code-reviewers-get-a-disallowedtools-line) | Claude Code tool limit | `disallowedTools: Edit, NotebookEdit, Agent` | denylist keeps the rest | agent | feature |
+| [D-adopt-sdd-ideas.30](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas30--opencode-reviewers-are-denied-sub-agents-only) | opencode tool limit | deny `subagent` only | `edit` there covers write | agent | feature |
+| [D-adopt-sdd-ideas.31](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas31----since-decides-by-what-the-base-commit-held) | `--since` rule | fails when a test at the base claimed the ID | one `git grep` | agent | feature |
+| [D-adopt-sdd-ideas.32](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas32--openspec-baselines-come-from-the-changes-specs-folders) | OpenSpec baselines | from the change's `specs/<capability>/` folders | OpenSpec layout | agent | feature |
+| [D-adopt-sdd-ideas.33](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas33---unchanged-behavior-is-parsed-like--edge-cases) | `## Unchanged Behavior` parsing | like `## Edge Cases` | unknown headings are not parsed | agent | feature |
 
 | Assumption | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Claude Code agent frontmatter can limit an agent's tools | Design picks `tools` or `disallowedTools` after checking Claude Code's docs | the research did not verify it | n |
+| opencode at work accepts the `permissions` list that v2.4.6 documents | the renderer writes that form | only the local install was checked | n |
 | An OpenSpec change folder keeps its deltas under `specs/<capability>/spec.md` | baselines are looked up as `openspec/specs/<capability>/spec.md` | OpenSpec `schemas/spec-driven/schema.yaml:127-134` per the research note | n |
 | A delta for a capability with no current spec is a new capability | the Review context names it as having no current spec | an ADDED-only capability has no baseline | n |
 
@@ -336,18 +342,19 @@ Full text, reasons and trade-offs live in the Grilling Record.
      Given a fresh CLAUDE_CONFIG_DIR
      When install.sh runs
      Then the frontmatter of agents/spec-reviewer.md and agents/change-reviewer.md under that directory excludes Edit, NotebookEdit and the sub-agent tool
-     And it leaves Read, Grep, Glob, Bash and Write available
+     And it names none of Read, Grep, Glob, Bash or Write as disallowed
    ```
 
    **Proof**: test
 
-2. **TOOLS-02**: WHERE opencode is installed, the rendered opencode reviewer agents SHALL deny file edits through the agent file when opencode supports it, and SHALL otherwise keep only the prompt rule.
+2. **TOOLS-02**: WHERE opencode is installed, the rendered opencode reviewer agents SHALL deny the `subagent` action and SHALL leave file edits to the prompt rule.
 
    ```gherkin
-   Scenario: TOOLS-02.S1 opencode reviewers deny edits
+   Scenario: TOOLS-02.S1 opencode reviewers cannot start sub-agents
      Given a fresh OPENCODE_CONFIG_DIR with opencode on PATH
      When install.sh runs
-     Then the rendered opencode spec-reviewer and change-reviewer agent files deny file edits in the form Design chose
+     Then the rendered opencode spec-reviewer and change-reviewer agent files each hold a permissions rule that denies the subagent action
+     And neither holds a rule that denies the edit action
    ```
 
    **Proof**: test

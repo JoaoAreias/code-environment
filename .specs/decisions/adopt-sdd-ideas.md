@@ -166,6 +166,13 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - The agent summarised the re-grill's Decisions (the purpose, D-adopt-sdd-ideas.22, .23, the rewritten .12, and .24) and listed its defaults: item 6 narrowed so that `## Unchanged Behavior` appears only when the grill settled such a behavior and `diagnosing-bugs` hands over only behaviors its diagnosis showed the fix could break, each with a concrete case (D-adopt-sdd-ideas.9 rewritten); criteria XSPEC-03, PBT-02 and DOC-01 dropped; the `GRILL-` criteria renamed `CONTEST-`; every story P1; one test proves both Scenarios when two features share an ID and its text, and a test fails for claiming a retired Scenario only when its text matches the retired one (D-adopt-sdd-ideas.25); the reviewer summaries sit before the dimension table (D-adopt-sdd-ideas.26); the stale GRILL-10.S1 of `integrate-skills` is not retired by this feature and becomes a deferred Out of Scope row (D-adopt-sdd-ideas.27).
 - The user corrected none of them and confirmed shared understanding: "Yes, we do".
 
+### Design (2026-12-08)
+
+#### Which modules hold the Core?
+- **Options**: (a) The three existing scripts, with no new module: `scenarios_lib.py` gains the `retired` proof type and an index that keeps every feature's Scenario for an ID; `validate_scenarios.py` gains matching by ID and text, the retired rules and the `--all` mode with its `--since` comparison; `validate_state.py` gains the check for the independent-Verifier line. (b) A new module `scenario_index.py` for the index, the matching and `--all`, called by `validate_scenarios.py`. (c) A new script `validate_all_scenarios.py` for the cross-feature check, leaving `validate_scenarios.py` per-feature.
+- **Recommended**: (a). Each change extends a function that already does that job, so nothing new is wired, installed or documented; a new module would split logic that changes together. Binds the feature.
+- **Answer**: (a). → D-adopt-sdd-ideas.28
+
 ## Decisions
 
 ### D-adopt-sdd-ideas.1 · One feature for the ten items
@@ -334,6 +341,44 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Trade-off**: that Scenario keeps a PASS row that no longer holds until a later feature retires it.
 - **Binds**: feature · **Decided by**: agent (listed at the re-grill's shared-understanding check, not objected to)
 
+## Design
+
+### D-adopt-sdd-ideas.28 · The Core lives in the three existing scripts
+- **Choice**: the Core is held by `skills/spec-driven/scripts/scenarios_lib.py` (the `retired` proof type and the index that keeps every feature's Scenario for an ID), `validate_scenarios.py` (matching by ID and text, the retired rules, `--all` with `--since`) and `validate_state.py` (the independent-Verifier line). No new module is added.
+- **Reason**: each change extends a function that already does that job, and the index, the matching and the missing-proof check change together.
+- **Trade-off**: `validate_scenarios.py` grows, and its per-feature and cross-feature modes share one `run` path.
+- **Binds**: feature · **Decided by**: user
+
+### D-adopt-sdd-ideas.29 · Claude Code reviewers get a `disallowedTools` line
+- **Choice**: `render-adapters.js` writes `disallowedTools: Edit, NotebookEdit, Agent` into the frontmatter of every Claude Code agent it renders from `agents/`. It is one constant in the renderer, not a key in each agent source.
+- **Reason**: Claude Code's subagent frontmatter accepts `disallowedTools`, a denylist applied to the inherited tools, so Read, Grep, Glob, Bash, Write and the SonarQube MCP tools stay without being listed (https://code.claude.com/docs/en/sub-agents, read 2026-12-08). Both agents in `agents/` are reviewers and need the same limits.
+- **Trade-off**: an agent added to `agents/` later that needs Edit has to change the renderer.
+- **Binds**: feature · **Decided by**: agent
+
+### D-adopt-sdd-ideas.30 · opencode reviewers are denied sub-agents only
+- **Choice**: `render-adapters.js` writes a `permissions` list into each opencode agent that denies the `subagent` action. It does not deny `edit`: in opencode that action covers the edit, write and patch tools together, and the reviewer needs to write its report. File edits stay limited by the prompt rule there (D-adopt-sdd-ideas.20).
+- **Reason**: opencode v2.4.6 is installed here, and its agent docs give `permissions` as a list of `action`, `resource`, `effect` rules, with `edit` covering write (https://opencode.ai/docs/agents/, read 2026-12-08).
+- **Trade-off**: on opencode a reviewer can still edit files with its edit tool; only the prompt rule and the post-review `git status` check guard that.
+- **Binds**: feature · **Decided by**: agent
+
+### D-adopt-sdd-ideas.31 · `--since` decides by what the base commit held
+- **Choice**: with `--all --since <base>`, a `test` Scenario with no test fails when a test at `<base>` claimed that Scenario's ID, and is a warning otherwise. Without `--since`, every missing test fails. Drifted text is reported as today, for every test in the tree.
+- **Reason**: "a test claimed it at the base and none does now" is exactly a break this Change made (D-adopt-sdd-ideas.14), and one `git grep` at the base answers it.
+- **Trade-off**: a test that was already drifted at the base still fails, as it does today in every per-feature run.
+- **Binds**: feature · **Decided by**: agent
+
+### D-adopt-sdd-ideas.32 · OpenSpec baselines come from the change's `specs/` folders
+- **Choice**: when the target of a Spec Review is a folder under `openspec/changes/`, `prep_review.py` lists, for every `specs/<capability>/` folder inside it, `openspec/specs/<capability>/spec.md` when that file exists, and names the capability as new when it does not.
+- **Reason**: that is where OpenSpec keeps deltas and current specs (`docs/research/sdd-comparison.md` section 3.3).
+- **Trade-off**: a team that moved OpenSpec's folders gets no baselines listed.
+- **Binds**: feature · **Decided by**: agent
+
+### D-adopt-sdd-ideas.33 · `## Unchanged Behavior` is parsed like `## Edge Cases`
+- **Choice**: `parse_spec` in `scenarios_lib.py` reads criteria under a `## Unchanged Behavior` heading the way it reads `## Edge Cases`, so every existing check applies to them.
+- **Reason**: today a criterion under an unknown heading is not parsed at all, so it could lack a Scenario unnoticed (checked on 2026-12-08 with a fixture spec).
+- **Trade-off**: none: one heading name joins an existing pattern.
+- **Binds**: feature · **Decided by**: agent
+
 ## Consequences
 
 - spec-driven's `specify.md` gains the `## Changes to Earlier Specs` and `## Unchanged Behavior` sections and the requirement-set checks; `implement.md` gains the cross-spec Task; `standards.md` gains property-based tests as proofs and the Kiro and OpenSpec standard sources; `review.md` gains checkable contests and ESCALATE; `finding-format.md` gains the reviewer summaries; `validate.md`, `sub-agents.md` and `SKILL.md` lose the same-agent Verifier fallback and gain the `--all` check.
@@ -350,3 +395,4 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - Terms, relationships and rules added or changed in `CONTEXT.md`: Proof type (`retired`), Change (the OpenSpec note), and the rule that a Scenario changes only in the Spec that owns it; written on 2026-12-03
 - Other records and legacy decision sources this one builds on: D-grill-in-spec-driven.15, .20, .38, .42, .43 in `.specs/decisions/grill-in-spec-driven.md`; D-prevent-overengineering.1, .2, .5, .19, .24, .25, .26, .34, .40, .42 in `.specs/decisions/prevent-overengineering.md`; `docs/adr/0001` to `0003`
 - Source of the ten items: `docs/research/sdd-comparison.md` section 7
+- Outside sources Design used: https://code.claude.com/docs/en/sub-agents and https://opencode.ai/docs/agents/, both read 2026-12-08
