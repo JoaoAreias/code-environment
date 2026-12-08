@@ -1,6 +1,6 @@
 # adopt-sdd-ideas · Adopt ten ideas from EGM, Kiro and OpenSpec into spec-driven
 
-- **Date**: 2026-11-24 to 2026-12-03
+- **Date**: 2026-11-24 to 2026-12-08
 - **Started from**: `/spec-driven` Specify in Claude Code, main session, branch `feat/integrate-open-spec`
 - **Specs**: `adopt-sdd-ideas`
 - **Binds**: project
@@ -173,6 +173,16 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Recommended**: (a). Each change extends a function that already does that job, so nothing new is wired, installed or documented; a new module would split logic that changes together. Binds the feature.
 - **Answer**: (a). → D-adopt-sdd-ideas.28
 
+### Spec Review SR1 grill (2026-12-08)
+- **SR1-F1** (sample tests under `tests/fixtures/` are scanned as real tests). The agent confirmed the evidence and had none against it. Options: (a) store sample tests as `<name>.py.txt` and have `build_repo` drop the suffix; (b) have `is_test_path` skip `tests/fixtures/`; (c) write sample tests from inside each test function; (d) reject. Recommended (a), the smallest change, inside the test helper. Answer: (a), accept. No Decision changed; the fixture rule in `tasks.md` and the reuse table change.
+- **SR1-F2** (the Full gate passes a Scenario with no test). The agent confirmed that `--no-missing` switches off the check `--only` narrows; the mistake was its own. Options: (a) accept, using `--only <IDs> --since HEAD` as `implement.md` defines; (b) reject. Recommended (a). Answer: (a), accept. No Decision changed; the Gate Check Commands in `tasks.md` change.
+- **SR1-F3** (the `--since` Decision contradicts the answers to Q14 and Q17). The agent confirmed both points and reported one counter-fact: pre-existing drift already blocks every run today. Options: (a) make the code follow D-adopt-sdd-ideas.14, with the base compared by ID and text and one more Scenario; (b) narrow D-adopt-sdd-ideas.14 to missing tests; (c) reject. Recommended (a). Answer: the user had to leave and said "use your recommendation for all findings", so (a) stands, decided by the agent. → D-adopt-sdd-ideas.31 rewritten
+- **SR1-F4** (nothing proves an earlier `inspect` Scenario after a later feature rewrites it). Options the reviewer gave: the later Verifier re-inspects and replaces the earlier row; the later feature retires the earlier Scenario and restates the behavior as its own; accept the risk. The agent took the second under the user's hand-over: it needs no new step, because the later feature's own Verifier already proves its own Scenarios. → D-adopt-sdd-ideas.2 rewritten
+- **SR1-F5** (opencode reviewers keep edit tools against Q7). The agent could not verify a path-scoped `edit` rule from the docs and cannot run an opencode reviewer session here. Decided under the user's hand-over: keep D-adopt-sdd-ideas.30, make D-adopt-sdd-ideas.7 say so, defer the path-scoped rule, and log the omp assumption. → D-adopt-sdd-ideas.7 rewritten
+- **SR1-F6** (`TOOLS-02.S1` needs opencode on PATH). Accepted by the agent under the user's hand-over: the Given names an existing config directory. No Decision changed.
+- **SR1-F7** (one test proving two Scenarios contradicts `CONTEXT.md`). Options: correct the Relationship to "within its Spec", or drop the same-text rule. The agent took the removal under the user's hand-over. → D-adopt-sdd-ideas.25 rewritten
+- **SR1-F8** (stale bookkeeping). Accepted by the agent under the user's hand-over. No Decision changed.
+
 ## Decisions
 
 ### D-adopt-sdd-ideas.1 · One feature for the ten items
@@ -182,10 +192,11 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Binds**: feature · **Decided by**: user
 
 ### D-adopt-sdd-ideas.2 · Earlier Scenarios are rewritten in place
-- **Choice**: a later feature that changes or retires a Scenario owned by an earlier feature rewrites that Scenario in the earlier feature's `spec.md` and adds a `Changed` line naming the later feature and the reason, as Decisions are rewritten (D-grill-in-spec-driven.15). A retired Scenario is rewritten to say it no longer applies; the validators skip it. Tests keep the same Scenario ID.
+- **Choice**: a later feature that changes or retires a Scenario owned by an earlier feature rewrites that Scenario in the earlier feature's `spec.md` and adds a `Changed` line naming the later feature and the reason, as Decisions are rewritten (D-grill-in-spec-driven.15). A retired Scenario is rewritten to say it no longer applies; the validators skip it. Tests keep the same Scenario ID. This holds for `test` Scenarios. An earlier `inspect` Scenario is never rewritten in place: the later feature retires it and states the new behavior as a Scenario of its own, which its own Verifier proves.
 - **Reason**: It reuses the rule Decisions already follow (D-grill-in-spec-driven.15), needs only small validator changes, and keeps every spec showing its current promise. OpenSpec-style living specs stay open as a later feature.
 - **Trade-off**: An old spec no longer shows exactly what its own feature built; the `Changed` line points to git for that. There is still no per-capability view of current behavior as OpenSpec has.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-08 by adopt-sdd-ideas (spec-review-1 SR1-F4): an earlier `inspect` Scenario is retired and restated, not rewritten, because nothing re-reads its old PASS row. Decided by the agent under the user's hand-over of the remaining Findings.
 
 ### D-adopt-sdd-ideas.3 · `**Proof**: retired` marks a retired Scenario
 - **Choice**: a retired Scenario keeps its Given/When/Then text, its proof line becomes `**Proof**: retired`, and a `Changed` line follows it. The validators require no proof for a retired Scenario, and a test that claims a retired Scenario ID fails.
@@ -212,10 +223,11 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Binds**: project · **Decided by**: user
 
 ### D-adopt-sdd-ideas.7 · Reviewers lose the tools they never need
-- **Choice**: `render-adapters.js` renders both reviewer agents, for Claude Code and opencode, without file-editing tools (Edit, notebook editing) and without the tool that starts sub-agents. Read, Grep, Glob, Bash and Write stay, and the change-reviewer keeps the SonarQube MCP tools. The read-only prompt rule and the post-review `git status` check stay, because Bash can still write.
+- **Choice**: `render-adapters.js` renders both reviewer agents, without the tool that starts sub-agents on Claude Code and opencode, and without file-editing tools (Edit, notebook editing) on Claude Code. On opencode the reviewers keep their edit tool, because its `edit` permission also covers writing the report (D-adopt-sdd-ideas.30). Read, Grep, Glob, Bash and Write stay, and the change-reviewer keeps the SonarQube MCP tools. The read-only prompt rule and the post-review `git status` check stay, because Bash can still write.
 - **Reason**: It closes the realistic accidents (an Edit to the plan, a reviewer starting sub-agents) at low cost, and keeps the reviewers able to re-run graphify searches as Claims (`agents/spec-reviewer.md:50`).
 - **Trade-off**: Bash can still write files, so isolation is partial and the prompt rule and `git status` check stay. Two harness syntaxes must be maintained in `render-adapters.js`.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-08 by adopt-sdd-ideas (spec-review-1 SR1-F5): the Choice now says opencode reviewers keep their edit tool. Decided by the agent under the user's hand-over of the remaining Findings.
 
 ### D-adopt-sdd-ideas.8 · Both reviews open with the reviewer's own summary
 - **Choice**: a Spec Review report opens with "What this plan proposes" and "How the existing system works, according to this plan", 2 to 5 sentences each, before its Findings; a Change Review report opens with "What this Change does". When the human finds the summary wrong, that is recorded as a Finding against the plan (it can be misread) and gets a Disposition like any other.
@@ -323,11 +335,12 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Trade-off**: the Periphery items ride through a Large plan's review and task breakdown although each is small.
 - **Binds**: feature · **Decided by**: user
 
-### D-adopt-sdd-ideas.25 · Details of matching by ID and text
-- **Choice**: when two features define a Scenario with the same ID and the same text, one test carrying that text proves both. A test fails for claiming a retired Scenario only when its text matches the retired one.
-- **Reason**: both follow from D-adopt-sdd-ideas.23 with no extra rule: the text decides which Scenario a test proves.
-- **Trade-off**: two features that copy a Scenario word for word share one proof.
+### D-adopt-sdd-ideas.25 · A retired claim is matched by text
+- **Choice**: a test fails for claiming a retired Scenario only when its text matches the retired one. The case of two features defining a Scenario with the same ID and the same text is left undecided until it occurs.
+- **Reason**: it follows from D-adopt-sdd-ideas.23 with no extra rule: the text decides which Scenario a test proves.
+- **Trade-off**: the validator's behavior for a Scenario copied word for word into two features is not specified.
 - **Binds**: project · **Decided by**: agent (listed at the re-grill's shared-understanding check, not objected to)
+- **Changed**: 2026-12-08 by adopt-sdd-ideas (spec-review-1 SR1-F7): the rule that one test proves both same-text Scenarios was dropped; it contradicted a `CONTEXT.md` Relationship and nobody asked for it.
 
 ### D-adopt-sdd-ideas.26 · Reviewer summaries come before the dimension table
 - **Choice**: the summary sections of D-adopt-sdd-ideas.8 sit at the top of a review report, before the dimension table.
@@ -362,10 +375,11 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Binds**: feature · **Decided by**: agent
 
 ### D-adopt-sdd-ideas.31 · `--since` decides by what the base commit held
-- **Choice**: with `--all --since <base>`, a `test` Scenario with no test fails when a test at `<base>` claimed that Scenario's ID, and is a warning otherwise. Without `--since`, every missing test fails. Drifted text is reported as today, for every test in the tree.
-- **Reason**: "a test claimed it at the base and none does now" is exactly a break this Change made (D-adopt-sdd-ideas.14), and one `git grep` at the base answers it.
-- **Trade-off**: a test that was already drifted at the base still fails, as it does today in every per-feature run.
+- **Choice**: with `--all --since <base>`, a `test` Scenario whose test is missing or drifted fails when a test at `<base>` carried that Scenario's ID and text, and is a warning otherwise. Without `--since`, every missing or drifted test fails.
+- **Reason**: "a test carried this Scenario's ID and text at the base and none does now" is exactly a break this Change made (D-adopt-sdd-ideas.14), and the text is what tells two features' Scenarios apart (D-adopt-sdd-ideas.23).
+- **Trade-off**: the base comparison parses the test files of the base commit instead of running one `git grep`.
 - **Binds**: feature · **Decided by**: agent
+- **Changed**: 2026-12-08 by adopt-sdd-ideas (spec-review-1 SR1-F3): drifted tests follow the same rule as missing ones, and the base is compared by ID and text, not by ID alone.
 
 ### D-adopt-sdd-ideas.32 · OpenSpec baselines come from the change's `specs/` folders
 - **Choice**: when the target of a Spec Review is a folder under `openspec/changes/`, `prep_review.py` lists, for every `specs/<capability>/` folder inside it, `openspec/specs/<capability>/spec.md` when that file exists, and names the capability as new when it does not.
@@ -382,7 +396,7 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 ## Consequences
 
 - spec-driven's `specify.md` gains the `## Changes to Earlier Specs` and `## Unchanged Behavior` sections and the requirement-set checks; `implement.md` gains the cross-spec Task; `standards.md` gains property-based tests as proofs and the Kiro and OpenSpec standard sources; `review.md` gains checkable contests and ESCALATE; `finding-format.md` gains the reviewer summaries; `validate.md`, `sub-agents.md` and `SKILL.md` lose the same-agent Verifier fallback and gain the `--all` check.
-- `scenarios_lib.py`, `validate_spec.py`, `validate_scenarios.py`, `validate_state.py` and `prep_review.py` change; `tests/` gains tests for each, including a first `tests/test_validate_state.py`.
+- `scenarios_lib.py`, `validate_scenarios.py`, `validate_state.py` and `prep_review.py` change; `tests/` gains tests for each, including a first `tests/test_validate_state.py`.
 - `render-adapters.js` writes tool limits into both reviewer agents; both reviewer agents open with a summary and run the requirement-set checks (spec-reviewer).
 - `tdd` and `diagnosing-bugs` change; `README.md` reflects the new rules. `CONTEXT.md` already holds `retired`, the OpenSpec "change" note and the rule that a Scenario changes only in the Spec that owns it, written during the re-grill.
 - `scenarios_lib.py` keeps every feature's Scenario for an ID, and a test proves the one whose text it carries (D-adopt-sdd-ideas.23).
@@ -391,7 +405,7 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 ## Related
 
 - Spec: `.specs/features/adopt-sdd-ideas/spec.md`
-- Reviews: none yet
+- Reviews: `.specs/features/adopt-sdd-ideas/spec-review-1.md` (SR1; changed D-adopt-sdd-ideas.2, .7, .25 and .31)
 - Terms, relationships and rules added or changed in `CONTEXT.md`: Proof type (`retired`), Change (the OpenSpec note), and the rule that a Scenario changes only in the Spec that owns it; written on 2026-12-03
 - Other records and legacy decision sources this one builds on: D-grill-in-spec-driven.15, .20, .38, .42, .43 in `.specs/decisions/grill-in-spec-driven.md`; D-prevent-overengineering.1, .2, .5, .19, .24, .25, .26, .34, .40, .42 in `.specs/decisions/prevent-overengineering.md`; `docs/adr/0001` to `0003`
 - Source of the ten items: `docs/research/sdd-comparison.md` section 7
