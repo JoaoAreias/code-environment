@@ -4,6 +4,8 @@
 
 **Grilling Record**: [`.specs/decisions/adopt-sdd-ideas.md`](../../decisions/adopt-sdd-ideas.md)
 
+**Spec Reviews**: [`spec-review-1.md`](spec-review-1.md) (Dispositions recorded; changes applied in place)
+
 ## Problem Statement
 
 **Purpose**: Changes built through spec-driven honor their Specs more reliably, and the Specs say what the user actually wants, by adopting the best ideas of similar tools (EGM, Kiro specs, OpenSpec; `docs/research/sdd-comparison.md` section 7).
@@ -61,6 +63,7 @@ Sources: `.specs/decisions/grill-in-spec-driven.md` and `.specs/decisions/preven
 | Search-and-read-only reviewers with the trigger skill running every query | rejected (D-adopt-sdd-ideas.7) |
 | A `property` proof type or mandatory property tests | rejected (D-adopt-sdd-ideas.10) |
 | Retiring `integrate-skills` Scenario GRILL-10.S1, which no longer holds | deferred: a later feature retires it with the mechanism built here (D-adopt-sdd-ideas.27) |
+| A path-scoped opencode rule that denies `edit` except for the report | deferred: the opencode docs show no such rule, and it could not be tried here (spec-review-1 SR1-F5) |
 | An SMT solver for requirement analysis | the checks are model judgment (D-adopt-sdd-ideas.12) |
 
 ---
@@ -72,12 +75,12 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | ID | Decision | Choice | Rationale | Decided by | Binds |
 | --- | --- | --- | --- | --- | --- |
 | [D-adopt-sdd-ideas.1](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas1--one-feature-for-the-ten-items) | Packaging | one Large feature, Tickets per item | shared files, one review | user | feature |
-| [D-adopt-sdd-ideas.2](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas2--earlier-scenarios-are-rewritten-in-place) | Changing an earlier Scenario | rewrite in place with a `Changed` line | mirrors the Decision rule | user | project |
+| [D-adopt-sdd-ideas.2](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas2--earlier-scenarios-are-rewritten-in-place) | Changing an earlier Scenario | rewrite a `test` Scenario in place with a `Changed` line; retire and restate an `inspect` one | mirrors the Decision rule | user | project |
 | [D-adopt-sdd-ideas.3](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas3--proof-retired-marks-a-retired-scenario) | Retired marker | `**Proof**: retired`, text kept | parser already reads the line | user | project |
 | [D-adopt-sdd-ideas.4](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas4--cross-spec-changes-are-declared-in-the-plan-and-applied-by-a-task) | When the change happens | declared in `## Changes to Earlier Specs`, applied by one Task | reviewed, atomic | user | project |
 | [D-adopt-sdd-ideas.5](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas5--the-verifier-checks-every-features-test-scenarios) | Drift check | `validate_scenarios.py --all` in the Verifier, no `/drift-report` | cheap, deterministic | user | project |
 | [D-adopt-sdd-ideas.6](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas6--no-same-agent-verifier) | No sub-agent available | stop; `validate_state.py` requires the independence line | author ≠ verifier | user | project |
-| [D-adopt-sdd-ideas.7](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas7--reviewers-lose-the-tools-they-never-need) | Reviewer tools | no edit tools, no sub-agent tool | closes real accidents | user | project |
+| [D-adopt-sdd-ideas.7](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas7--reviewers-lose-the-tools-they-never-need) | Reviewer tools | no sub-agent tool; no edit tools on Claude Code | closes real accidents | user | project |
 | [D-adopt-sdd-ideas.8](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas8--both-reviews-open-with-the-reviewers-own-summary) | Reviewer summary | both reports open with it; a wrong one is a Finding | misreading shows first | user | project |
 | [D-adopt-sdd-ideas.9](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas9--optional--unchanged-behavior-section) | Unchanged behavior | optional `## Unchanged Behavior` section, only with content; diagnosis hands over behaviors with a concrete case | named home, no automatic criteria | user | project |
 | [D-adopt-sdd-ideas.10](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas10--property-based-tests-are-an-allowed-test-proof) | Property-based tests | allowed `test` proof | no new syntax or dependency | user | project |
@@ -95,19 +98,20 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-adopt-sdd-ideas.22](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas22--the-core-is-keeping-scenarios-true-and-proven) | The Core | keeping Scenarios true and proven (items 4, 5, 2) | code interfaces and costly choices | user | feature |
 | [D-adopt-sdd-ideas.23](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas23--a-test-proves-the-scenario-whose-id-and-text-it-carries) | A Scenario ID two features use | a test proves the Scenario whose ID and text it carries | no renames, no new rule | user | project |
 | [D-adopt-sdd-ideas.24](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas24--this-feature-is-large-scope) | Scope | Large | five scripts, renderer, agents, ten prompt files | user | feature |
-| [D-adopt-sdd-ideas.25](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas25--details-of-matching-by-id-and-text) | Matching details | same ID and text proves both; a retired claim fails only on matching text | follows from .23 | agent | project |
+| [D-adopt-sdd-ideas.25](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas25--a-retired-claim-is-matched-by-text) | Retired claims | a test fails for a retired Scenario only on matching text | follows from .23 | agent | project |
 | [D-adopt-sdd-ideas.26](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas26--reviewer-summaries-come-before-the-dimension-table) | Summary position | before the dimension table | reading first | agent | project |
 | [D-adopt-sdd-ideas.27](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas27--the-stale-grill-10s1-is-left-for-a-later-feature) | Stale GRILL-10.S1 | left for a later feature | nobody asked for it here | agent | feature |
 | [D-adopt-sdd-ideas.28](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas28--the-core-lives-in-the-three-existing-scripts) | Core modules | the three existing scripts, no new module | changes extend existing functions | user | feature |
 | [D-adopt-sdd-ideas.29](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas29--claude-code-reviewers-get-a-disallowedtools-line) | Claude Code tool limit | `disallowedTools: Edit, NotebookEdit, Agent` | denylist keeps the rest | agent | feature |
 | [D-adopt-sdd-ideas.30](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas30--opencode-reviewers-are-denied-sub-agents-only) | opencode tool limit | deny `subagent` only | `edit` there covers write | agent | feature |
-| [D-adopt-sdd-ideas.31](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas31----since-decides-by-what-the-base-commit-held) | `--since` rule | fails when a test at the base claimed the ID | one `git grep` | agent | feature |
+| [D-adopt-sdd-ideas.31](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas31----since-decides-by-what-the-base-commit-held) | `--since` rule | fails when a test at the base carried the ID and text, for missing and drifted tests | a break this Change made | agent | feature |
 | [D-adopt-sdd-ideas.32](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas32--openspec-baselines-come-from-the-changes-specs-folders) | OpenSpec baselines | from the change's `specs/<capability>/` folders | OpenSpec layout | agent | feature |
 | [D-adopt-sdd-ideas.33](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas33---unchanged-behavior-is-parsed-like--edge-cases) | `## Unchanged Behavior` parsing | like `## Edge Cases` | unknown headings are not parsed | agent | feature |
 
 | Assumption | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
 | opencode at work accepts the `permissions` list that v2.4.6 documents | the renderer writes that form | only the local install was checked | n |
+| omp, which reads the Claude Code agent files, accepts or ignores `disallowedTools` | the renderer writes it for both | not checked | n |
 | An OpenSpec change folder keeps its deltas under `specs/<capability>/spec.md` | baselines are looked up as `openspec/specs/<capability>/spec.md` | OpenSpec `schemas/spec-driven/schema.yaml:127-134` per the research note | n |
 | A delta for a capability with no current spec is a new capability | the Review context names it as having no current spec | an ADDED-only capability has no baseline | n |
 
@@ -140,7 +144,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    ```gherkin
    Scenario: XSPEC-02.S1 test still claims a retired Scenario
-     Given a feature whose retired Scenario is still claimed by a test
+     Given a feature whose retired Scenario is still claimed by a test carrying its text
      When validate_scenarios.py runs on that feature
      Then it exits non-zero
      And the output names that test and that Scenario ID as retired
@@ -172,13 +176,14 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: inspect
 
-5. **XSPEC-06**: The spec-driven references SHALL state that a retired Scenario returns only through a later feature's `## Changes to Earlier Specs` row, that the rules apply to legacy specs, and that foreign plans are never changed this way.
+5. **XSPEC-06**: The spec-driven references SHALL state that an earlier `inspect` Scenario is retired and restated in the later feature instead of rewritten, that a retired Scenario returns only through a later feature's `## Changes to Earlier Specs` row, that the rules apply to legacy specs, and that foreign plans are never changed this way.
 
    ```gherkin
    Scenario: XSPEC-06.S1 revival, legacy and foreign rules
      Given the final skills/spec-driven/references/specify.md
      When the Verifier reads the Changes to Earlier Specs rules
-     Then they say a retired Scenario returns only through a later feature's row
+     Then they say an earlier inspect Scenario is retired and restated as a Scenario of the later feature, never rewritten in place
+     And they say a retired Scenario returns only through a later feature's row
      And they say the rules apply when the earlier spec is a legacy plan
      And they say foreign plans are never changed this way
    ```
@@ -230,7 +235,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
-2. **DRIFT-02**: WHEN `validate_scenarios.py --all --since <base>` runs THEN it SHALL fail only on breaks introduced after `<base>` and SHALL report breaks already present at `<base>` as warnings.
+2. **DRIFT-02**: WHEN `validate_scenarios.py --all --since <base>` runs THEN it SHALL fail only on a missing or drifted test for which a test at `<base>` carried the Scenario's ID and text, and SHALL report the others as warnings.
 
    ```gherkin
    Scenario: DRIFT-02.S1 pre-existing break is a warning
@@ -248,6 +253,16 @@ Full text, reasons and trade-offs live in the Grilling Record.
      When validate_scenarios.py --all --since <base> runs
      Then it exits non-zero
      And the output names beta's Scenario as missing a test
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: DRIFT-02.S3 a test already drifted at the base is a warning
+     Given a repository where beta's test already carried drifted text at the base commit
+     When validate_scenarios.py --all --since <base> runs
+     Then it exits 0
+     And the output lists beta's Scenario as a pre-existing warning
    ```
 
    **Proof**: test
@@ -351,7 +366,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    ```gherkin
    Scenario: TOOLS-02.S1 opencode reviewers cannot start sub-agents
-     Given a fresh OPENCODE_CONFIG_DIR with opencode on PATH
+     Given an existing OPENCODE_CONFIG_DIR
      When install.sh runs
      Then the rendered opencode spec-reviewer and change-reviewer agent files each hold a permissions rule that denies the subagent action
      And neither holds a rule that denies the edit action
@@ -570,43 +585,43 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| XSPEC-01 | P1: Change an earlier Scenario | Design | Pending |
-| XSPEC-02 | P1: Change an earlier Scenario | Design | Pending |
-| XSPEC-04 | P1: Change an earlier Scenario | Design | Pending |
-| XSPEC-05 | P1: Change an earlier Scenario | Design | Pending |
-| XSPEC-06 | P1: Change an earlier Scenario | Design | Pending |
-| XSPEC-07 | P1: Change an earlier Scenario | Design | Pending |
-| DRIFT-01 | P1: Cross-feature regressions | Design | Pending |
-| DRIFT-02 | P1: Cross-feature regressions | Design | Pending |
-| DRIFT-03 | P1: Cross-feature regressions | Design | Pending |
-| DRIFT-04 | P1: Cross-feature regressions | Design | Pending |
-| VERI-01 | P1: Independent verification | Design | Pending |
-| VERI-02 | P1: Independent verification | Design | Pending |
-| TOOLS-01 | P1: Reviewers | Design | Pending |
-| TOOLS-02 | P1: Reviewers | Design | Pending |
-| SUMM-01 | P1: Reviewers | Design | Pending |
-| SUMM-02 | P1: Reviewers | Design | Pending |
-| SUMM-03 | P1: Reviewers | Design | Pending |
-| UNCH-01 | P1: Specs and grills | Design | Pending |
-| UNCH-02 | P1: Specs and grills | Design | Pending |
-| UNCH-03 | P1: Specs and grills | Design | Pending |
-| PBT-01 | P1: Specs and grills | Design | Pending |
-| INTEROP-01 | P1: Specs and grills | Design | Pending |
-| INTEROP-02 | P1: Specs and grills | Design | Pending |
-| INTEROP-03 | P1: Specs and grills | Design | Pending |
-| REQS-01 | P1: Specs and grills | Design | Pending |
-| REQS-02 | P1: Specs and grills | Design | Pending |
-| CONTEST-01 | P1: Specs and grills | Design | Pending |
-| CONTEST-02 | P1: Specs and grills | Design | Pending |
-| DOC-02 | P1: README | Design | Pending |
+| XSPEC-01 | P1: Change an earlier Scenario | Tasks | In Tasks |
+| XSPEC-02 | P1: Change an earlier Scenario | Tasks | In Tasks |
+| XSPEC-04 | P1: Change an earlier Scenario | Tasks | In Tasks |
+| XSPEC-05 | P1: Change an earlier Scenario | Tasks | In Tasks |
+| XSPEC-06 | P1: Change an earlier Scenario | Tasks | In Tasks |
+| XSPEC-07 | P1: Change an earlier Scenario | Tasks | In Tasks |
+| DRIFT-01 | P1: Cross-feature regressions | Tasks | In Tasks |
+| DRIFT-02 | P1: Cross-feature regressions | Tasks | In Tasks |
+| DRIFT-03 | P1: Cross-feature regressions | Tasks | In Tasks |
+| DRIFT-04 | P1: Cross-feature regressions | Tasks | In Tasks |
+| VERI-01 | P1: Independent verification | Tasks | In Tasks |
+| VERI-02 | P1: Independent verification | Tasks | In Tasks |
+| TOOLS-01 | P1: Reviewers | Tasks | In Tasks |
+| TOOLS-02 | P1: Reviewers | Tasks | In Tasks |
+| SUMM-01 | P1: Reviewers | Tasks | In Tasks |
+| SUMM-02 | P1: Reviewers | Tasks | In Tasks |
+| SUMM-03 | P1: Reviewers | Tasks | In Tasks |
+| UNCH-01 | P1: Specs and grills | Tasks | In Tasks |
+| UNCH-02 | P1: Specs and grills | Tasks | In Tasks |
+| UNCH-03 | P1: Specs and grills | Tasks | In Tasks |
+| PBT-01 | P1: Specs and grills | Tasks | In Tasks |
+| INTEROP-01 | P1: Specs and grills | Tasks | In Tasks |
+| INTEROP-02 | P1: Specs and grills | Tasks | In Tasks |
+| INTEROP-03 | P1: Specs and grills | Tasks | In Tasks |
+| REQS-01 | P1: Specs and grills | Tasks | In Tasks |
+| REQS-02 | P1: Specs and grills | Tasks | In Tasks |
+| CONTEST-01 | P1: Specs and grills | Tasks | In Tasks |
+| CONTEST-02 | P1: Specs and grills | Tasks | In Tasks |
+| DOC-02 | P1: README | Tasks | In Tasks |
 
-**Coverage:** 29 total, 0 mapped to tasks, 29 unmapped ⚠️ (Tasks not written yet)
+**Coverage:** 29 total, 29 mapped to tasks, 0 unmapped
 
 ---
 
 ## Success Criteria
 
-- [ ] All 33 Scenarios pass the Verifier: 15 by tests, 18 by inspection.
+- [ ] All 34 Scenarios pass the Verifier: 16 by tests, 18 by inspection.
 - [ ] The existing suite (`python3 -m unittest discover -s tests`) still passes.
 - [ ] `validate_scenarios.py --all` exits 0 on this repository after the Change.
 

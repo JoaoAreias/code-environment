@@ -27,7 +27,7 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 | Installer and renderer (`install.sh`, `render-adapters.js`) | integration (`unittest`, temp `CLAUDE_CONFIG_DIR` and `OPENCODE_CONFIG_DIR`) | test | `tests/test_install.py` | `python3 -m unittest discover -s tests` |
 | Skill and agent prose (`skills/**/*.md`, `agents/*.md`, `README.md`) | inspect | inspect | `validation.md` Scenario-Anchored table, one row per `inspect` Scenario | build gate only |
 
-Fixture rule (D-grill-in-spec-driven.38): sample specs, tests and reports are files under `tests/fixtures/<case>/`, copied in by `tests/fixtures.py`; no test function contains sample Scenario text.
+Fixture rule (D-grill-in-spec-driven.38): sample specs and reports are files under `tests/fixtures/<case>/`, copied in by `tests/fixtures.py`; no test function contains sample Scenario text. A sample test is stored as `<name>.py.txt`, which `is_test_path` rejects, and `build_repo` drops the `.txt` suffix when it copies the file, so sample tests are never scanned as this repository's own tests (spec-review-1 SR1-F1). T1 makes that change to `tests/fixtures.py`.
 
 ## Gate Check Commands
 
@@ -36,7 +36,7 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs, tests and reports are fi
 | Gate Level | When to Use | Command |
 | ---------- | ----------- | ------- |
 | Quick | After tasks with unit tests only | not used: this repository has no unit-only tests |
-| Full | After tasks with integration tests | `python3 -m unittest discover -s tests && python3 skills/spec-driven/scripts/validate_scenarios.py adopt-sdd-ideas --root . --no-missing --only <the task's test Scenario IDs>` |
+| Full | After tasks with integration tests | `python3 -m unittest discover -s tests && python3 skills/spec-driven/scripts/validate_scenarios.py adopt-sdd-ideas --root . --only <the task's test Scenario IDs> --since HEAD` |
 | Build | After phase completion, or for a Task with only `inspect` Scenarios | `bash -n install.sh && node --check render-adapters.js && python3 -m py_compile skills/spec-driven/scripts/*.py && python3 -m unittest discover -s tests && python3 skills/spec-driven/scripts/validate_spec.py adopt-sdd-ideas --root . && python3 skills/spec-driven/scripts/validate_tasks.py adopt-sdd-ideas --root .` |
 
 ---
@@ -51,7 +51,7 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs, tests and reports are fi
 
 ### K2: Check every feature's tests, by ID and text
 **Delivers**: One command checks the test Scenarios of every feature; two features may use the same Scenario ID without a wrong result, and breaks older than the base commit only warn.
-**Covers**: DRIFT-04, DRIFT-01, DRIFT-02 · DRIFT-04.S1, DRIFT-04.S2, DRIFT-01.S1, DRIFT-01.S2, DRIFT-02.S1, DRIFT-02.S2
+**Covers**: DRIFT-04, DRIFT-01, DRIFT-02 · DRIFT-04.S1, DRIFT-04.S2, DRIFT-01.S1, DRIFT-01.S2, DRIFT-02.S1, DRIFT-02.S2, DRIFT-02.S3
 **Blocked by**: K1
 **Tasks**: T4, T5, T6
 
@@ -142,7 +142,7 @@ T25 → T26 → T27 → T28
 #### T1: Parse the `retired` proof type
 
 **What**: `parse_spec` accepts `**Proof**: retired`, and `validate_scenarios.py` requires neither a test nor a `validation.md` row for a retired Scenario.
-**Where**: `skills/spec-driven/scripts/scenarios_lib.py` (also `skills/spec-driven/scripts/validate_scenarios.py`; test in `tests/test_validate_scenarios.py`, fixture under `tests/fixtures/`)
+**Where**: `skills/spec-driven/scripts/scenarios_lib.py` (also `skills/spec-driven/scripts/validate_scenarios.py` and `tests/fixtures.py`; test in `tests/test_validate_scenarios.py`, fixture under `tests/fixtures/`)
 **Depends on**: None
 **Reuses**: `PROOF_RE`, `parse_spec`, `tests/fixtures.py` `build_repo`
 **Requirement**: XSPEC-01
@@ -253,7 +253,7 @@ T25 → T26 → T27 → T28
 
 #### T6: Make `--all --since` warn on breaks older than the base
 
-**What**: with `--all --since <base>`, a missing test is an error only when a test at `<base>` claimed that Scenario ID, and a warning otherwise.
+**What**: with `--all --since <base>`, a missing or drifted test is an error only when a test at `<base>` carried that Scenario's ID and text, and a warning otherwise.
 **Where**: `skills/spec-driven/scripts/validate_scenarios.py` (tests in `tests/test_validate_scenarios.py`, fixtures under `tests/fixtures/`)
 **Depends on**: T5
 **Reuses**: `scenarios_lib.git`
@@ -261,12 +261,12 @@ T25 → T26 → T27 → T28
 
 **Done when**:
 
-- [ ] Each of DRIFT-02.S1, DRIFT-02.S2 holds through the script's command line, proven by one test per Scenario
-- [ ] Gate check passes: full, with `--only DRIFT-02.S1,DRIFT-02.S2`
-- [ ] Test count: the suite grows by 2 and no test is removed
+- [ ] Each of DRIFT-02.S1, DRIFT-02.S2, DRIFT-02.S3 holds through the script's command line, proven by one test per Scenario
+- [ ] Gate check passes: full, with `--only DRIFT-02.S1,DRIFT-02.S2,DRIFT-02.S3`
+- [ ] Test count: the suite grows by 3 and no test is removed
 
 **Tests**: integration
-**Scenarios**: DRIFT-02.S1, DRIFT-02.S2
+**Scenarios**: DRIFT-02.S1, DRIFT-02.S2, DRIFT-02.S3
 **Gate**: full
 
 **Commit**: `feat(spec-driven): warn on breaks that predate the base`
@@ -364,7 +364,7 @@ T25 → T26 → T27 → T28
 
 #### T11: State the revival, legacy and foreign rules
 
-**What**: the rules say a retired Scenario returns only through a later feature's row, that they apply to legacy specs, and that foreign plans are never changed this way.
+**What**: the rules say an earlier `inspect` Scenario is retired and restated in the later feature instead of rewritten, that a retired Scenario returns only through a later feature's row, that they apply to legacy specs, and that foreign plans are never changed this way.
 **Where**: `skills/spec-driven/references/specify.md`
 **Depends on**: T10
 **Reuses**: the section added by the previous Task
@@ -849,7 +849,7 @@ T8, T9, T12, T16, T17 and T22 each state one rule in two or three prose files; t
 | T3: Read criteria under `## Unchanged Behavior` | UNCH-02.S1 | integration | integration | ✅ OK |
 | T4: Match a test to a Scenario by ID and text | DRIFT-04.S1, DRIFT-04.S2 | integration | integration | ✅ OK |
 | T5: Add `--all` to check every feature | DRIFT-01.S1, DRIFT-01.S2 | integration | integration | ✅ OK |
-| T6: Make `--all --since` warn on breaks older than the base | DRIFT-02.S1, DRIFT-02.S2 | integration | integration | ✅ OK |
+| T6: Make `--all --since` warn on breaks older than the base | DRIFT-02.S1, DRIFT-02.S2, DRIFT-02.S3 | integration | integration | ✅ OK |
 | T7: Require the independent-Verifier line | VERI-01.S1 | integration | integration | ✅ OK |
 | T8: Remove the same-agent Verifier fallback | VERI-02.S1 | inspect | inspect | ✅ OK |
 | T9: Run the cross-feature check in the Verifier | DRIFT-03.S1 | inspect | inspect | ✅ OK |
