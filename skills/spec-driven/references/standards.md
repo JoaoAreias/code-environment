@@ -69,6 +69,15 @@ Every test proves the behaviour one Scenario names, in the Core or in periphery 
 - A test asserts what a fake received only when the behaviour is a message sent outside the system, such as a charge sent to the payment gateway or an email sent.
 - No test only asserts a configuration value, and no test exists only to call a mock.
 
+### Property-based tests
+
+A property-based test is an allowed `test` proof for a Scenario whose Given ranges over many inputs ("Given any order total between 0.01 and 9999.99"), because it checks the rule over the whole range where one example checks a single point. Its proof type stays `test`, and it counts only under four conditions:
+
+1. **One Scenario per test.** It proves exactly one Scenario, like any other test.
+2. **A fixed seed.** It runs with a fixed seed, so every run generates the same inputs and a failure can be reproduced.
+3. **The Scenario text in its docstring.** It carries the Scenario's ID and Given/When/Then text verbatim, as above.
+4. **The project's own library.** It uses the property-testing library the project already has. A project without one proves the Scenario with example tests; no dependency is added for this.
+
 ### Behavior Test or Implementation-Coupled Test
 
 A **Behavior Test** exercises the public interface, asserts the outcome the Scenario names, and survives any refactor that keeps that outcome. Two questions decide it:

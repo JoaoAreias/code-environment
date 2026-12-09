@@ -38,6 +38,8 @@ Tests verify behavior through public interfaces, not implementation details. Cod
 
 Inside Execute, each test proves exactly one Scenario and asserts the outcome that Scenario's Then steps name. The Scenario is the source of the expected values, never the code.
 
+A property-based test is an allowed `test` proof when the Scenario's Given ranges over many inputs. Four conditions apply: it proves one Scenario, runs with a fixed seed, carries the Scenario text in its docstring, and uses the property-testing library the project already has. spec-driven's `references/standards.md` section 3 (`../spec-driven/references/standards.md`) holds the rule.
+
 See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
 
 ## Seams: where tests go
