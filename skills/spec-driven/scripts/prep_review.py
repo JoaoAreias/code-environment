@@ -47,10 +47,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL_DIR = os.path.dirname(HERE)
 STANDARD_SOURCES = [
     "AGENTS.md", "CLAUDE.md", "CONTRIBUTING.md", "CODING_STANDARDS.md", "STYLEGUIDE.md",
-    "docs/CONTRIBUTING.md", ".editorconfig", ".github/copilot-instructions.md",
+    "docs/CONTRIBUTING.md", ".editorconfig", ".github/copilot-instructions.md", "openspec/config.yaml",
 ]
 STANDARD_GLOBS = ["docs/**/*standard*.md", "docs/**/*style*.md", "docs/**/*convention*.md",
-                  "docs/**/*guideline*.md", ".cursor/rules/*", ".claude/rules/*"]
+                  "docs/**/*guideline*.md", ".cursor/rules/*", ".claude/rules/*", ".kiro/steering/*.md"]
 # Shared planning files the pre-review commit protects next to the feature folder.
 # Every file named CONTEXT.md is protected too (see in_plan).
 SHARED_PLAN_PATHS = [".specs/decisions/", ".specs/STATE.md", ".specs/LESSONS.md", ".specs/lessons.json", "CONTEXT-MAP.md"]
