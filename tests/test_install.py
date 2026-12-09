@@ -49,6 +49,19 @@ def frontmatter(*parts):
     return read(*parts).decode().split("---\n")[1].splitlines()
 
 
+def permission_rules(lines):
+    """Return the rules of the frontmatter's `permissions` list, one dict of its keys per rule."""
+    rules = []
+    for line in lines[lines.index("permissions:") + 1:] if "permissions:" in lines else []:
+        if not line.startswith(" "):
+            break
+        if line.lstrip().startswith("- "):
+            rules.append({})
+        key, value = line.lstrip(" -").split(":", 1)
+        rules[-1][key] = value.strip().strip('"')
+    return rules
+
+
 class RetiredSkills(unittest.TestCase):
 
     def test_retired_skills_removed(self):
@@ -144,6 +157,23 @@ class ReviewerTools(unittest.TestCase):
                 self.assertIn(tool, tools, name)
             for tool in ("Read", "Grep", "Glob", "Bash", "Write"):
                 self.assertNotIn(tool, tools, name)
+
+    def test_opencode_reviewers_cannot_start_sub_agents(self):
+        """
+        Scenario: TOOLS-02.S1 opencode reviewers cannot start sub-agents
+          Given an existing OPENCODE_CONFIG_DIR
+          When install.sh runs
+          Then the rendered opencode spec-reviewer and change-reviewer agent files each hold a permissions rule that denies the subagent action
+          And neither holds a rule that denies the edit action
+        """
+        tmp, claude = sandbox(self)
+        os.makedirs(os.path.join(tmp, "opencode"))
+        code, out = install(tmp, claude)
+        self.assertEqual(code, 0, out)
+        for name in ("spec-reviewer", "change-reviewer"):
+            rules = permission_rules(frontmatter(tmp, "opencode", "agents", f"{name}.md"))
+            self.assertIn({"action": "subagent", "resource": "*", "effect": "deny"}, rules, name)
+            self.assertNotIn("edit", [rule.get("action") for rule in rules if rule.get("effect") == "deny"], name)
 
 
 if __name__ == "__main__":

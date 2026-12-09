@@ -29,6 +29,9 @@ const specDriven = path.join(claudeDir, 'skills', 'spec-driven');
 // Every agent in agents/ is a reviewer: it writes one report and edits nothing
 // else, and it starts no sub-agents (D-adopt-sdd-ideas.29).
 const CLAUDE_TOOL_LIMIT = 'disallowedTools: Edit, NotebookEdit, Agent';
+// opencode's `edit` action also covers writing the report, so only sub-agents
+// are denied there (D-adopt-sdd-ideas.30).
+const OPENCODE_TOOL_LIMIT = 'permissions:\n  - action: subagent\n    resource: "*"\n    effect: deny';
 
 function split(text) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
@@ -73,7 +76,7 @@ for (const f of fs.existsSync(agentsDir) ? fs.readdirSync(agentsDir).filter((x) 
     frontmatter([['name', name], ['description', meta.description]], [CLAUDE_TOOL_LIMIT]) + text);
   if (opencodeDir) {
     write(path.join(opencodeDir, 'agents', `${name}.md`),
-      frontmatter([['description', meta.description], ['mode', 'subagent'], ['hidden', true]]) + text);
+      frontmatter([['description', meta.description], ['mode', 'subagent'], ['hidden', true]], [OPENCODE_TOOL_LIMIT]) + text);
   }
   console.log(`  agent ${name}`);
 }
