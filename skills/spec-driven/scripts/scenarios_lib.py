@@ -189,7 +189,10 @@ def parse_spec(text):
 
 
 def load_all_specs(root):
-    """Return {scenario_id: (feature, scenario)} across every feature spec."""
+    """Return {scenario_id: [(feature, scenario), ...]} across every feature spec.
+
+    Scenario IDs are local to a feature, so one ID may list several features.
+    """
     index = {}
     base = os.path.join(root, ".specs", "features")
     if not os.path.isdir(base):
@@ -200,7 +203,7 @@ def load_all_specs(root):
             continue
         parsed = parse_spec(open(path, encoding="utf-8", errors="replace").read())
         for sid, sc in parsed["scenarios"].items():
-            index.setdefault(sid, (feat, sc))
+            index.setdefault(sid, []).append((feat, sc))
     return index
 
 

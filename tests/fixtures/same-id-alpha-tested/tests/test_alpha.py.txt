@@ -1,0 +1,12 @@
+import unittest
+
+
+class Alpha(unittest.TestCase):
+
+    def test_alpha_report(self):
+        """
+        Scenario: REV-01.S1 alpha lists open reviews
+          Given two open reviews
+          When the alpha report runs
+          Then it lists both reviews
+        """

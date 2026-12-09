@@ -1,0 +1,12 @@
+import unittest
+
+
+class Beta(unittest.TestCase):
+
+    def test_beta_report(self):
+        """
+        Scenario: REV-01.S1 beta counts closed reviews
+          Given three closed reviews
+          When the beta report runs
+          Then it prints the count 3
+        """

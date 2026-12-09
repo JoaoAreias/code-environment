@@ -3,7 +3,8 @@
 validate_scenarios.py - cross-check tests against the Spec's Scenarios.
 
 Scenarios, not tests, are the contract. Every test proves exactly one Scenario
-and carries its ID plus Given/When/Then text in a comment or docstring:
+and carries its ID plus Given/When/Then text in a comment or docstring. Scenario
+IDs are local to a feature: a test proves the Scenario of its ID whose text it carries.
 
     def test_rejects_expired_card():
         \"\"\"
@@ -105,7 +106,8 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None):
 
     files = tests if tests else [f for f in tracked_and_untracked(root) if is_test_path(f)]
     touched = changed_lines(root, since, files) if since else {}
-    claimed_by = {}
+    claimed_by = {}      # (feature, Scenario ID) -> tests carrying that Scenario's ID and text
+    unmatched = set()    # Scenario IDs claimed by a test whose text matches no Scenario of that ID
     grandfathered = 0
     for rel in files:
         path = os.path.join(root, rel)
@@ -117,19 +119,22 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None):
             if len(claims) > 1:
                 errors.append(f"{where}: claims {len(claims)} Scenarios ({', '.join(sorted(claims))}); a test proves exactly one")
             for sid, steps in claims.items():
-                claimed_by.setdefault(sid, []).append(where)
                 if sid not in index:
                     errors.append(f"{where}: Scenario {sid} is not defined in any spec")
                     continue
-                spec_steps = index[sid][1]["steps"]
+                match = next(((feat, sc) for feat, sc in index[sid] if sc["steps"] == steps), None)
                 if not steps:
+                    unmatched.add(sid)
                     errors.append(f"{where}: Scenario {sid} has no Given/When/Then text; copy it from the spec")
-                elif steps != spec_steps:
-                    errors.append(f"{where}: Scenario {sid} text drifted from the spec\n"
-                                  f"      spec: {' | '.join(spec_steps)}\n"
+                elif match is None:
+                    unmatched.add(sid)
+                    specs = "".join(f"      spec ({feat}): {' | '.join(sc['steps'])}\n" for feat, sc in index[sid])
+                    errors.append(f"{where}: Scenario {sid} text drifted from the spec\n{specs}"
                                   f"      test: {' | '.join(steps)}")
-                elif index[sid][1]["proof"] == "retired":
-                    errors.append(f"{where}: Scenario {sid} is retired; remove the test or the claim")
+                else:
+                    claimed_by.setdefault((match[0], sid), []).append(where)
+                    if match[1]["proof"] == "retired":
+                        errors.append(f"{where}: Scenario {sid} is retired; remove the test or the claim")
             if not claims:
                 lines = touched.get(rel, set())
                 if since and any(t["start"] <= ln <= t["end"] for ln in lines):
@@ -140,7 +145,7 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None):
     wanted = set(own) if not only else {s for s in only if s in own}
     for sid in sorted(set(only or ()) - set(own)):
         errors.append(f"--only names {sid}, which {name}'s spec does not define")
-    proven = {s for s in own if s in claimed_by and own[s]["proof"] == "test"}
+    proven = {s for s in own if (name, s) in claimed_by and own[s]["proof"] == "test"}
     if check_missing:
         results = inspect_results(os.path.join(os.path.dirname(spec_path), "validation.md"))
         for sid in sorted(wanted):
@@ -152,10 +157,10 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None):
                     errors.append(error)
                 else:
                     proven.add(sid)
-            elif sid not in claimed_by:
+            elif (name, sid) not in claimed_by and sid not in unmatched:
                 errors.append(f"Scenario {sid} has no test proving it")
-    for sid, where in sorted(claimed_by.items()):
-        if len(where) > 1 and sid in own:
+    for (feat, sid), where in sorted(claimed_by.items()):
+        if len(where) > 1 and feat == name:
             warnings.append(f"Scenario {sid} is claimed by {len(where)} tests: {', '.join(where)}")
     infos.append(f"{len(own)} Scenario(s) in {name}; {len(proven)} proven; "
                  f"{grandfathered} test(s) without a Scenario left untouched (Grandfathered or outside --since)")

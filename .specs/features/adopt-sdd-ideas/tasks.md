@@ -217,9 +217,9 @@ T25 → T26 → T27 → T28
 
 **Done when**:
 
-- [ ] Each of DRIFT-04.S1, DRIFT-04.S2 holds through the script's command line, proven by one test per Scenario
-- [ ] Gate check passes: full, with `--only DRIFT-04.S1,DRIFT-04.S2`
-- [ ] Test count: the suite grows by 2 and no test is removed
+- [x] Each of DRIFT-04.S1, DRIFT-04.S2 holds through the script's command line, proven by one test per Scenario
+- [x] Gate check passes: full, with `--only DRIFT-04.S1,DRIFT-04.S2`
+- [x] Test count: the suite grows by 2 and no test is removed
 
 **Tests**: integration
 **Scenarios**: DRIFT-04.S1, DRIFT-04.S2

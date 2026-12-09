@@ -1,13 +1,13 @@
-"""Scenario tests for validate_scenarios.py (inspect proofs). Fixtures: tests/fixtures/proof-*/."""
+"""Scenario tests for validate_scenarios.py. Fixtures: tests/fixtures/<case>/."""
 
 import unittest
 
 import fixtures
 
 
-def validate(test, *cases):
+def validate(test, *cases, args=("demo",)):
     repo = fixtures.build_repo(test, *cases)
-    return fixtures.run_script(repo, "validate_scenarios.py", "demo", "--root", repo)
+    return fixtures.run_script(repo, "validate_scenarios.py", *args, "--root", repo)
 
 
 class InspectProofs(unittest.TestCase):
@@ -98,6 +98,33 @@ class RetiredScenarios(unittest.TestCase):
         code, out = validate(self, "base", "retired-no-test", "retired-claimed")
         self.assertNotEqual(code, 0, out)
         self.assertRegex(out, r"ERROR .*test_rows_are_exported_as_csv: Scenario DEMO-02\.S1 is retired")
+
+
+class SameIdInTwoFeatures(unittest.TestCase):
+
+    def test_second_features_own_test_is_not_reported_as_drifted(self):
+        """
+        Scenario: DRIFT-04.S1 the second feature's own test is not reported as drifted
+          Given features alpha and beta that each define test Scenario REV-01.S1 with different text
+          And each feature has a test carrying its own Scenario's text
+          When validate_scenarios.py runs on beta
+          Then it exits 0
+        """
+        code, out = validate(self, "same-id-alpha-tested", "same-id-beta-tested", args=("beta",))
+        self.assertEqual(code, 0, out)
+
+    def test_another_features_test_does_not_prove_a_scenario_with_other_text(self):
+        """
+        Scenario: DRIFT-04.S2 another feature's test does not prove a Scenario with other text
+          Given features alpha and beta that each define test Scenario REV-01.S1 with different text
+          And only alpha has a test, carrying alpha's text
+          When validate_scenarios.py runs on beta
+          Then it exits non-zero
+          And the output names REV-01.S1 as having no test proving it
+        """
+        code, out = validate(self, "same-id-alpha-tested", args=("beta",))
+        self.assertNotEqual(code, 0, out)
+        self.assertRegex(out, r"ERROR Scenario REV-01\.S1 has no test proving it")
 
 
 if __name__ == "__main__":
