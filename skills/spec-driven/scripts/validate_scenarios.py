@@ -17,6 +17,7 @@ What it checks (heuristic, stack-agnostic):
   ERROR  - a test names a Scenario ID that no spec defines
   ERROR  - a test's Given/When/Then text drifted from the spec (or is missing)
   ERROR  - a test claims more than one Scenario
+  ERROR  - a test carries the ID and text of a Scenario marked `**Proof**: retired`
   ERROR  - a Scenario of this feature has no test proving it (skip with --no-missing)
            (a Scenario marked `**Proof**: retired` needs no test and no validation.md row)
   ERROR  - a Scenario marked `**Proof**: inspect` does not have exactly one row with
@@ -127,6 +128,8 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None):
                     errors.append(f"{where}: Scenario {sid} text drifted from the spec\n"
                                   f"      spec: {' | '.join(spec_steps)}\n"
                                   f"      test: {' | '.join(steps)}")
+                elif index[sid][1]["proof"] == "retired":
+                    errors.append(f"{where}: Scenario {sid} is retired; remove the test or the claim")
             if not claims:
                 lines = touched.get(rel, set())
                 if since and any(t["start"] <= ln <= t["end"] for ln in lines):

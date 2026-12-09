@@ -171,9 +171,9 @@ T25 → T26 → T27 → T28
 
 **Done when**:
 
-- [ ] XSPEC-02.S1 holds through the script's command line, proven by one test per Scenario
-- [ ] Gate check passes: full, with `--only XSPEC-02.S1`
-- [ ] Test count: the suite grows by 1 and no test is removed
+- [x] XSPEC-02.S1 holds through the script's command line, proven by one test per Scenario
+- [x] Gate check passes: full, with `--only XSPEC-02.S1`
+- [x] Test count: the suite grows by 1 and no test is removed
 
 **Tests**: integration
 **Scenarios**: XSPEC-02.S1
