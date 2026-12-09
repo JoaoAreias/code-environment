@@ -28,6 +28,9 @@ What it checks (heuristic, stack-agnostic):
   ERROR  - with --since: a test added or modified since REF claims no Scenario
            (Unclaimed Test touched by the Change; claim it or drop it)
   WARN   - several tests claim the same Scenario
+  WARN   - with --all --since: a missing or drifted test of a Scenario whose ID and text
+           no test carried at REF (a break that predates REF); it is an ERROR when a
+           test at REF carried them
   INFO   - count of Grandfathered Tests (no Scenario, untouched)
 
 Usage:
@@ -38,6 +41,7 @@ Usage:
   --all         Check the `test` Scenarios of every feature for a missing test; takes no
                 feature and no --only. `inspect` Scenarios are not re-checked.
   --since REF   Git ref; tests touched between REF and the working tree must be claimed.
+                With --all, breaks that predate REF are warnings.
   --only IDS    Limit the missing-proof check to these Scenario IDs (per-task gate).
   --no-missing  Skip the missing-proof check (e.g. before Execute).
   --tests       Explicit test files (default: git-tracked + untracked files that look like tests).
@@ -50,7 +54,7 @@ import os
 import re
 import sys
 
-from scenarios_lib import (SCEN_ID_RE, changed_lines, find_tables, is_test_path, load_all_specs,
+from scenarios_lib import (SCEN_ID_RE, changed_lines, find_tables, git, is_test_path, load_all_specs,
                            parse_spec, parse_test_file, tracked_and_untracked)
 
 
@@ -99,6 +103,17 @@ def check_inspect(sid, results):
     return None
 
 
+def base_claims(root, since):
+    """Return the (Scenario ID, steps) pairs that the test files of commit `since` carried."""
+    carried = set()
+    _, out, _ = git(root, "ls-tree", "-r", "--name-only", since)
+    for rel in (f for f in out.splitlines() if is_test_path(f)):
+        _, text, _ = git(root, "show", f"{since}:./{rel}")
+        for t in parse_test_file(text):
+            carried.update((sid, tuple(steps)) for sid, steps in t["claims"].items())
+    return carried
+
+
 def run(root, feature, since=None, only=None, check_missing=True, tests=None, all_features=False):
     errors, warnings, infos = [], [], []
     index = load_all_specs(root)
@@ -111,7 +126,7 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None, al
     files = tests if tests else [f for f in tracked_and_untracked(root) if is_test_path(f)]
     touched = changed_lines(root, since, files) if since else {}
     claimed_by = {}      # (feature, Scenario ID) -> tests carrying that Scenario's ID and text
-    unmatched = set()    # Scenario IDs claimed by a test whose text matches no Scenario of that ID
+    drifted = []         # (Scenario ID, message) per test whose text matches no Scenario of that ID
     grandfathered = 0
     for rel in files:
         path = os.path.join(root, rel)
@@ -128,13 +143,11 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None, al
                     continue
                 match = next(((feat, sc) for feat, sc in index[sid] if sc["steps"] == steps), None)
                 if not steps:
-                    unmatched.add(sid)
-                    errors.append(f"{where}: Scenario {sid} has no Given/When/Then text; copy it from the spec")
+                    drifted.append((sid, f"{where}: Scenario {sid} has no Given/When/Then text; copy it from the spec"))
                 elif match is None:
-                    unmatched.add(sid)
                     specs = "".join(f"      spec ({feat}): {' | '.join(sc['steps'])}\n" for feat, sc in index[sid])
-                    errors.append(f"{where}: Scenario {sid} text drifted from the spec\n{specs}"
-                                  f"      test: {' | '.join(steps)}")
+                    drifted.append((sid, f"{where}: Scenario {sid} text drifted from the spec\n{specs}"
+                                         f"      test: {' | '.join(steps)}"))
                 else:
                     claimed_by.setdefault((match[0], sid), []).append(where)
                     if match[1]["proof"] == "retired":
@@ -146,15 +159,30 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None, al
                 else:
                     grandfathered += 1
 
+    unmatched = {sid for sid, _ in drifted}
     if all_features:
-        checked = sorted((feat, sid) for sid, defs in index.items() for feat, sc in defs if sc["proof"] == "test")
-        missing = [(feat, sid) for feat, sid in checked if (feat, sid) not in claimed_by and sid not in unmatched]
-        for feat, sid in missing if check_missing else ():
-            errors.append(f"Scenario {sid} of feature {feat} has no test proving it")
-        infos.append(f"{len(checked)} test Scenario(s) in every feature; {len(checked) - len(missing)} proven; "
+        carried = base_claims(root, since) if since else set()
+        checked = sorted((feat, sid, tuple(sc["steps"]))
+                         for sid, defs in index.items() for feat, sc in defs if sc["proof"] == "test")
+        unproven = [c for c in checked if c[:2] not in claimed_by]
+        # A break predates the base when no test at the base carried the Scenario's ID and text.
+        old = {c for c in unproven if since and c[1:] not in carried}
+        problems = []
+        for sid, msg in drifted:
+            mine = [c for c in unproven if c[1] == sid]
+            problems.append((msg, bool(mine) and all(c in old for c in mine)))
+        problems += [(f"Scenario {c[1]} of feature {c[0]} has no test proving it", c in old)
+                     for c in unproven if check_missing and c[1] not in unmatched]
+        for msg, predates in problems:
+            if predates:
+                warnings.append(f"pre-existing (no test carried it at {since}): {msg}")
+            else:
+                errors.append(msg)
+        infos.append(f"{len(checked)} test Scenario(s) in every feature; {len(checked) - len(unproven)} proven; "
                      f"{grandfathered} test(s) without a Scenario left untouched (Grandfathered or outside --since)")
         return errors, warnings, infos
 
+    errors += [msg for _, msg in drifted]
     wanted = set(own) if not only else {s for s in only if s in own}
     for sid in sorted(set(only or ()) - set(own)):
         errors.append(f"--only names {sid}, which {name}'s spec does not define")
