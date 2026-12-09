@@ -4,7 +4,8 @@ scenarios_lib.py - shared parsing for Acceptance Criteria, Scenarios and test cl
 Imported by validate_spec.py, validate_tasks.py, validate_scenarios.py and
 prep_review.py (same directory). Pure standard library.
 
-Spec format (inside `**Acceptance Criteria**` lists and `## Edge Cases`):
+Spec format (inside `**Acceptance Criteria**` lists, `## Edge Cases` and
+`## Unchanged Behavior`):
 
     1. **PAY-01**: WHEN ... THEN the system SHALL ...
 
@@ -105,7 +106,7 @@ def parse_spec(text):
     """
     lines = text.splitlines()
     acs, scenarios, problems = [], {}, []
-    in_list = False      # inside an Acceptance Criteria / Edge Cases list
+    in_list = False      # inside an Acceptance Criteria / Edge Cases / Unchanged Behavior list
     current_ac = None
     in_fence = False
     current_scen = None
@@ -147,7 +148,7 @@ def parse_spec(text):
                 current_scen["steps"].append(norm_step(s))
             continue
 
-        if re.match(r"^\*{0,2}Acceptance Criteria\*{0,2}", s) or re.match(r"^#{1,4}\s+(Acceptance Criteria|Edge Cases)\b", s):
+        if re.match(r"^\*{0,2}Acceptance Criteria\*{0,2}", s) or re.match(r"^#{1,4}\s+(Acceptance Criteria|Edge Cases|Unchanged Behavior)\b", s):
             in_list, current_ac = True, None
             continue
         if re.match(r"^#{1,4}\s", s):

@@ -90,5 +90,20 @@ class LegacySpecs(unittest.TestCase):
         self.assertRegex(out, r"WARN .*Decisions & Assumptions")
 
 
+class UnchangedBehavior(unittest.TestCase):
+
+    def test_unchanged_behavior_criterion_without_a_scenario(self):
+        """
+        Scenario: UNCH-02.S1 unchanged-behavior criterion without a Scenario
+          Given a native Small spec whose Unchanged Behavior section holds one SHALL CONTINUE TO criterion with no Scenario
+          When validate_spec.py runs on that spec
+          Then it exits non-zero
+          And the output names that criterion's ID
+        """
+        code, out = validate(self, "base", "spec-unchanged-no-scenario")
+        self.assertNotEqual(code, 0, out)
+        self.assertRegex(out, r"ERROR .*DEMO-02 has no Scenario")
+
+
 if __name__ == "__main__":
     unittest.main()
