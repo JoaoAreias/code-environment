@@ -1,0 +1,26 @@
+"""Scenario tests for validate_state.py. Fixtures: tests/fixtures/state-*/ laid over tests/fixtures/base/."""
+
+import unittest
+
+import fixtures
+
+
+class IndependentVerifier(unittest.TestCase):
+
+    def test_report_without_the_independence_line(self):
+        """
+        Scenario: VERI-01.S1 report without the independence line
+          Given a feature whose validation.md has a PASS verdict and file:line evidence but no Verifier line
+          When validate_state.py runs on that feature
+          Then it exits non-zero
+          And the output names the missing "**Verifier**: independent sub-agent" line
+        """
+        repo = fixtures.build_repo(self, "base", "state-no-verifier-line")
+        code, out = fixtures.run_script(repo, "validate_state.py", "demo", "--root", repo)
+        self.assertNotEqual(code, 0, out)
+        self.assertRegex(out, r"ERROR demo: .*lacks the line '\*\*Verifier\*\*: independent sub-agent'")
+        self.assertIn("validate_state: 1 error(s)", out)
+
+
+if __name__ == "__main__":
+    unittest.main()
