@@ -331,7 +331,11 @@ def report_slug(root, rel, slug):
 
 
 def foreign_target(root, rel):
-    """Return the same tuple as feature_target for a foreign plan. The plan is only read, never written or committed."""
+    """Return the same tuple as feature_target for a foreign plan. The plan is only read, never written or committed.
+
+    For an OpenSpec change (`openspec/changes/<name>/`), the intro also names, per `specs/<capability>/` folder in it,
+    the current spec `openspec/specs/<capability>/spec.md`, or says the capability is new when that file is missing.
+    """
     path = os.path.join(root, rel)
     if os.path.isdir(path):
         files = sorted(os.path.relpath(p, root).replace(os.sep, "/")
@@ -348,6 +352,12 @@ def foreign_target(root, rel):
     slug = report_slug(root, rel, re.sub(r"[^A-Za-z0-9]+", "-", stem).strip("-"))
     intro = [f"- Plan: `{rel}` · foreign (not written by spec-driven): review it as it is and never edit it",
              f"- Plan files: {', '.join('`' + f + '`' for f in files)}"]
+    parts = rel.split("/")
+    if parts[:2] == ["openspec", "changes"] and len(parts) == 3:  # an OpenSpec change: name each capability's current spec
+        for cap in sorted(os.path.basename(d) for d in glob.glob(os.path.join(glob.escape(path), "specs", "*")) if os.path.isdir(d)):
+            current = f"openspec/specs/{cap}/spec.md"
+            intro.append(f"- Current spec for `{cap}`: `{current}`" if os.path.isfile(os.path.join(root, current))
+                         else f"- New capability `{cap}`: no current spec")
     checks = ["Skipped: the plan is foreign (not written by spec-driven), so `validate_spec.py` and `validate_tasks.py`, "
               "which check spec-driven's own file format, do not apply."]
     return slug, os.path.join(root, ".specs", "reviews", slug), intro, [], checks
