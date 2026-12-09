@@ -196,6 +196,14 @@ A Scenario changes only in the Spec that owns it. When this feature changes or w
 - A criterion whose Scenarios are all retired is rewritten to say it no longer applies. It gets its own row, whose new text says so.
 - In the earlier spec, a retired Scenario keeps its Given/When/Then text and its proof line becomes `**Proof**: retired`. Every rewritten criterion or Scenario is followed by a line `**Changed**: <YYYY-MM-DD> by <this feature>: <reason>`.
 
+**What a row may do** depends on the earlier Scenario and on the kind of plan that owns it ([decisions.md](decisions.md) section 4):
+
+- **An earlier `test` Scenario** is rewritten in place: its row holds the new text, and its tests keep the Scenario's ID.
+- **An earlier `inspect` Scenario** is retired and restated as a Scenario of this feature, never rewritten in place. Its proof is a PASS row in the earlier feature's `validation.md` that nothing reads again, so new text there would look proven without being checked. Its row says `retired`, and the new behavior is written as a Scenario among this feature's own criteria, which this feature's Verifier proves.
+- **A retired Scenario** returns only through a later feature's row. It becomes `test` or `inspect` again when a later feature's `## Changes to Earlier Specs` section has a row for it that holds its text. That row is applied like any other and followed by a `Changed` line.
+- **A legacy plan** is covered by the same rules. When the earlier spec is a legacy plan, its criteria and Scenarios are changed and retired exactly as a native spec's are.
+- **A foreign plan** is never changed this way. It belongs to its author, is never edited, and has no Scenarios of ours, so no row names one. Say to the user what in it no longer holds.
+
 Specify writes only the rows. One Task per earlier spec applies them during Execute ([tasks.md](tasks.md)).
 
 ### 4. Requirement Closure Gate (before confirm)
