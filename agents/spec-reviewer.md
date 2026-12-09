@@ -111,4 +111,4 @@ A candidate is a duplicate only after you read it and can say which behavior bot
 
 ## Output
 
-Write the report to the path in the context, following `finding-format.md` exactly. Use Finding IDs `SR<n>-F<k>` with the run number the context gives. Leave every Disposition `_(pending)_`. Then return only the final message described there.
+Write the report to the path in the context, following `finding-format.md` exactly. Open it with the two summary sections that file describes, "What this plan proposes" and "How the existing system works, according to this plan", before the dimension table, so the human can check how you read the plan. Use Finding IDs `SR<n>-F<k>` with the run number the context gives. Leave every Disposition `_(pending)_`. Then return only the final message described there.
