@@ -11,6 +11,7 @@ One rule list, read by everyone who writes or judges code: Specify, Design, Exec
 A **Repo Standard** is a rule the codebase documents about how its code must be written. Look in:
 
 - Agent rule files: `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, `.claude/rules/`, `.github/copilot-instructions.md`
+- Rule files of other planning tools: `.kiro/steering/` (Kiro's steering files) and `openspec/config.yaml` (OpenSpec's project context and rules). A teammate who plans with one of these tools wrote rules there that bind work in the same repository.
 - Contributor docs: `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `STYLEGUIDE.md`, `docs/` pages on standards, style, conventions or guidelines
 - Tool config: linter, formatter and type-checker settings (`eslint`, `biome`, `ruff`/`pyproject.toml`, `golangci`, `rubocop`, `tsconfig.json` strictness, `.editorconfig`)
 - Active Decisions that bind the project: every Decision with `Binds: project` in an `active` Grilling Record whose Areas overlap the paths this feature touches (or are `*`). Find them with the read rule in [decisions.md](decisions.md): run its discovery first, then read `summary.md` and open the records that apply. The legacy decision sources that file lists (`docs/adr/`, an old `## Decisions` log in `.specs/STATE.md`) count the same way where they set a convention.
