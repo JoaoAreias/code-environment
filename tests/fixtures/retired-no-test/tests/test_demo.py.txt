@@ -1,0 +1,12 @@
+import unittest
+
+
+class Demo(unittest.TestCase):
+
+    def test_rule_is_stated(self):
+        """
+        Scenario: DEMO-01.S1 rule is stated
+          Given the demo skill
+          When an agent reads step 3
+          Then the rule is stated
+        """

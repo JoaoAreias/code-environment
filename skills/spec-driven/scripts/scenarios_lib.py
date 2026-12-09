@@ -17,9 +17,10 @@ Spec format (inside `**Acceptance Criteria**` lists and `## Edge Cases`):
 
        **Proof**: inspect
 
-The optional `**Proof**: test|inspect` line after a Scenario's closing fence sets
-its proof type (default `test`). An `inspect` Scenario is proven by its row in
-the Scenario-Anchored table of the feature's validation.md, not by a test.
+The optional `**Proof**: test|inspect|retired` line after a Scenario's closing
+fence sets its proof type (default `test`). An `inspect` Scenario is proven by its
+row in the Scenario-Anchored table of the feature's validation.md, not by a test.
+A `retired` Scenario needs no proof.
 
 Test format: a comment or docstring inside (or directly above) the test carries
 `Scenario: PAY-01.S1` followed by the same Given/When/Then/And/But lines.
@@ -32,7 +33,7 @@ import subprocess
 REQ_ID = r"[A-Z][A-Z0-9]*-\d+"
 REQ_ID_RE = re.compile(r"^" + REQ_ID + r"$")
 SCEN_ID_RE = re.compile(r"\b(" + REQ_ID + r")\.S(\d+)\b")
-PROOF_RE = re.compile(r"^\*\*Proof\*\*\s*:\s*(test|inspect)\b", re.IGNORECASE)
+PROOF_RE = re.compile(r"^\*\*Proof\*\*\s*:\s*(test|inspect|retired)\b", re.IGNORECASE)
 SCEN_LINE_RE = re.compile(r"Scenario(?: Outline)?:\s*(" + REQ_ID + r"\.S\d+)\b(.*)$")
 AC_ITEM_RE = re.compile(r"^\s*\d+\.\s+(?:\*\*)?(\[?[A-Z][A-Z0-9\]]*-\d+)(?:\*\*)?\s*[:—-]\s*(.*)$")
 NUMBERED_RE = re.compile(r"^\s*\d+\.\s+(.*)$")
@@ -99,7 +100,7 @@ def parse_spec(text):
     """Parse ACs and Scenarios. Returns dict with acs, scenarios, problems.
 
     acs:       list of {id, line, text}
-    scenarios: dict id -> {ac, line, title, steps, proof}  (proof: "test" or "inspect")
+    scenarios: dict id -> {ac, line, title, steps, proof}  (proof: "test", "inspect" or "retired")
     problems:  list of (line, message) structural errors
     """
     lines = text.splitlines()

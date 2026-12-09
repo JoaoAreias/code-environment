@@ -18,6 +18,7 @@ What it checks (heuristic, stack-agnostic):
   ERROR  - a test's Given/When/Then text drifted from the spec (or is missing)
   ERROR  - a test claims more than one Scenario
   ERROR  - a Scenario of this feature has no test proving it (skip with --no-missing)
+           (a Scenario marked `**Proof**: retired` needs no test and no validation.md row)
   ERROR  - a Scenario marked `**Proof**: inspect` does not have exactly one row with
            Result PASS in the Scenario-Anchored table of the feature's validation.md
            (the table is found by its `Scenario` and `Result` headers)
@@ -140,6 +141,8 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None):
     if check_missing:
         results = inspect_results(os.path.join(os.path.dirname(spec_path), "validation.md"))
         for sid in sorted(wanted):
+            if own[sid]["proof"] == "retired":
+                continue
             if own[sid]["proof"] == "inspect":
                 error = check_inspect(sid, results)
                 if error:

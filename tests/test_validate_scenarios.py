@@ -75,5 +75,18 @@ class InspectProofs(unittest.TestCase):
         self.assertRegex(out, r"ERROR .*DEMO-01\.S1 has more than one row")
 
 
+class RetiredScenarios(unittest.TestCase):
+
+    def test_retired_scenario_needs_no_proof(self):
+        """
+        Scenario: XSPEC-01.S1 retired Scenario needs no proof
+          Given a feature whose spec has one test Scenario with its test and one Scenario marked retired with no test
+          When validate_scenarios.py runs on that feature
+          Then it exits 0
+        """
+        code, out = validate(self, "base", "retired-no-test")
+        self.assertEqual(code, 0, out)
+
+
 if __name__ == "__main__":
     unittest.main()
