@@ -158,6 +158,8 @@ Write every acceptance criterion in **EARS** (Easy Approach to Requirements Synt
 
 **Rules:** one requirement per criterion (never bundle two behaviors); use concrete values (a specific status code, a specific message, a bound) rather than "quickly" or "gracefully"; every criterion contains a SHALL and is measurable. `python3 <skill-dir>/scripts/validate_spec.py` flags any criterion without a SHALL and any that matches no recognized pattern.
 
+**Unchanged behavior.** A behavior that already works, and that the grill settled this feature must keep, is written under the optional `## Unchanged Behavior` section of the spec in the form "WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]". Each such criterion has an ID, Scenarios and proof types like any other, so a test or the Verifier proves the behavior still holds. Write the section only when the grill settled such a behavior: a behavior you only suspect is at risk is a grill question first.
+
 ### 3.5 Write Scenarios (the test contract)
 
 Every Acceptance Criterion carries its own requirement ID and at least one Gherkin **Scenario**: a concrete Given/When/Then example. Scenarios, not tests, are the contract: each test written later proves exactly one Scenario and copies its ID and text verbatim ([standards.md](standards.md) section 3).
@@ -264,6 +266,21 @@ Small changes still get a spec on disk so both reviewers can read it, and still 
      Given [state]
      When [trigger]
      Then [precise outcome]
+   ```
+
+   **Proof**: test
+
+## Unchanged Behavior
+
+[Optional. Write this section only when the grill settled a behavior that already works and that this change must keep; leave it out otherwise. Each criterion has an ID, Scenarios and proof types like any other.]
+
+1. **[FEAT]-02**: WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]
+
+   ```gherkin
+   Scenario: [FEAT]-02.S1
+     Given [state in which the existing behavior shows]
+     When [trigger]
+     Then [the outcome it already has today]
    ```
 
    **Proof**: test
@@ -438,6 +455,23 @@ Edge cases are usually unwanted-behavior (IF/THEN) or boundary (WHEN) criteria, 
      Given [state]
      When [error trigger]
      Then [handling outcome]
+   ```
+
+   **Proof**: test
+
+---
+
+## Unchanged Behavior
+
+[Optional. Write this section only when the grill settled a behavior that already works and that this feature must keep; leave it out otherwise. Each criterion has an ID, Scenarios and proof types like any other.]
+
+1. **[FEAT]-06**: WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]
+
+   ```gherkin
+   Scenario: [FEAT]-06.S1
+     Given [state in which the existing behavior shows]
+     When [trigger]
+     Then [the outcome it already has today]
    ```
 
    **Proof**: test
