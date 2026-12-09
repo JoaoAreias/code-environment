@@ -29,6 +29,15 @@ The canonical checklist for risks that are easy to miss. It is the private risk 
 | External-dependency failure | Circuit breakers, fallbacks |
 | State-transition integrity | Valid transitions, guards |
 
+## Requirement-Set Checks
+
+Two checks read the acceptance criteria together, as a set, because every criterion can be sound alone while the set is not. They are defined here once: the Requirement Closure Gate (step 4) runs them, and the Spec Reviewer runs the same two under Verification.
+
+1. **Two criteria that conflict.** For some input or state, two criteria cannot both hold. For example, one says an expired card is declined and another says every payment under 5.00 is approved, and an expired card pays 3.00. Raise it by naming both criterion IDs and the case in which they collide. It is resolved by changing or removing a criterion.
+2. **Surprising behavior.** Read together, the criteria allow or forbid a behavior the user would find surprising. For example, the criteria let a refund be larger than the payment it refunds, because none bounds it. Raise it only as a question that names the concrete case: the input or state, and what the criteria make the system do or refuse. The user decides whether it becomes a criterion; it is never added as one by default.
+
+A criterion that reads two ways belongs to the gate's first check, and a risk no criterion covers belongs to the private risk check of step 2, so neither is part of this list.
+
 ---
 
 ## Process
@@ -210,7 +219,7 @@ Specify writes only the rows. One Task per earlier spec applies them during Exec
 
 ### 4. Requirement Closure Gate (before confirm)
 
-Before presenting the spec for confirmation, run the three checks below. The spec is not presentable for confirmation until every item is resolved or assumption-logged - this is the guarantee that no requirement leaves the spec silently unclear.
+Before presenting the spec for confirmation, run the four checks below. The spec is not presentable for confirmation until every item is resolved or assumption-logged - this is the guarantee that no requirement leaves the spec silently unclear.
 
 **Scope-tiered:** Large/Complex = full gate; Medium = resolve obvious ambiguities, log the rest as assumptions; Small = skip entirely.
 
@@ -219,6 +228,8 @@ Before presenting the spec for confirmation, run the three checks below. The spe
 2. **Open-questions / assumptions closure.** Enumerate every unresolved decision that surfaced during clarification. Each must be either (a) resolved with the user OR (b) recorded as an **assumption** (chosen default + rationale) in the spec's Decisions & Assumptions section. Nothing proceeds unmarked.
 
 3. **Agent-made choices are marked.** Every branch the user handed over with "you decide" or "decide the rest", and every default you chose for a branch that was never asked, is a Decision with `Decided by: agent` in the Grilling Record and a row in the spec's Decisions & Assumptions section (chosen default + rationale) - never silently dropped.
+
+4. **Requirement-set checks.** Run the two checks defined in "Requirement-Set Checks" above over all the criteria of the spec. Resolve a conflict by changing or removing one of the two criteria, and ask the user which when the choice bears on the purpose. Put a surprising behavior to the user as one question that names the concrete case, and write a criterion for it only when the user asks for one; it is never added as a criterion by default.
 
 Fix inline. This gate is bounded to THIS feature's actual behavior - never to "anything imaginable." The Out of Scope table and anti-scope-creep rules remain the counterweights: the gate clarifies existing requirements, it never invents new ones.
 
@@ -537,7 +548,7 @@ How we know the feature is successful:
 - **Out of Scope prevents creep** - If it's not here, it doesn't get built; deferred ideas land here, not in a side file
 - **One question per turn** - with options and one recommendation; what is asked, what is settled as a default and the two escapes follow `grilling`
 - **The record is written as you go** - by `domain-modeling`'s rules, and finished before `spec.md` exists
-- **Closure gate before confirm** - Three checks: unambiguity + precision, open-questions/assumptions closure, agent-made choices marked; scope-tiered; bounded to the feature's behavior; never invents requirements
+- **Closure gate before confirm** - Four checks: unambiguity + precision, open-questions/assumptions closure, agent-made choices marked, the two requirement-set checks; scope-tiered; bounded to the feature's behavior; never invents requirements
 - **Scenarios are the test contract** - every AC has an ID and at least one concrete Given/When/Then Scenario, each with its proof type
 - **Search before you specify** - `## Existing Capabilities` records the graph search; a Redundant Feature is raised before anything else
 - **Present after the gate passes** - Present the spec only after the closure gate passes and `validate_spec.py` exits clean. The user's agreement here is provisional: it means "continue planning", never "build". Building waits for `/spec-review` and Execution Approval ([review.md](review.md))

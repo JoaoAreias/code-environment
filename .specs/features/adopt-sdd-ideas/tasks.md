@@ -630,8 +630,8 @@ T25 → T26 → T27 → T28
 
 **Done when**:
 
-- [ ] The text states every Then step of REQS-01.S1 explicitly
-- [ ] Gate check passes: build
+- [x] The text states every Then step of REQS-01.S1 explicitly
+- [x] Gate check passes: build
 
 **Tests**: inspect
 **Scenarios**: REQS-01.S1
