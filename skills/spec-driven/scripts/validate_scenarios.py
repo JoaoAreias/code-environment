@@ -19,7 +19,8 @@ What it checks (heuristic, stack-agnostic):
   ERROR  - a test's Given/When/Then text drifted from the spec (or is missing)
   ERROR  - a test claims more than one Scenario
   ERROR  - a test carries the ID and text of a Scenario marked `**Proof**: retired`
-  ERROR  - a Scenario of this feature has no test proving it (skip with --no-missing)
+  ERROR  - a Scenario of this feature has no test proving it (skip with --no-missing);
+           with --all, a `test` Scenario of any feature, named with its feature
            (a Scenario marked `**Proof**: retired` needs no test and no validation.md row)
   ERROR  - a Scenario marked `**Proof**: inspect` does not have exactly one row with
            Result PASS in the Scenario-Anchored table of the feature's validation.md
@@ -30,10 +31,12 @@ What it checks (heuristic, stack-agnostic):
   INFO   - count of Grandfathered Tests (no Scenario, untouched)
 
 Usage:
-  python3 <skill-dir>/scripts/validate_scenarios.py [feature] [--root DIR]
+  python3 <skill-dir>/scripts/validate_scenarios.py [feature] [--all] [--root DIR]
           [--since REF] [--only ID[,ID...]] [--no-missing] [--tests PATH ...]
 
   feature       Feature name under .specs/features/ (auto-detected when only one).
+  --all         Check the `test` Scenarios of every feature for a missing test; takes no
+                feature and no --only. `inspect` Scenarios are not re-checked.
   --since REF   Git ref; tests touched between REF and the working tree must be claimed.
   --only IDS    Limit the missing-proof check to these Scenario IDs (per-task gate).
   --no-missing  Skip the missing-proof check (e.g. before Execute).
@@ -96,13 +99,14 @@ def check_inspect(sid, results):
     return None
 
 
-def run(root, feature, since=None, only=None, check_missing=True, tests=None):
+def run(root, feature, since=None, only=None, check_missing=True, tests=None, all_features=False):
     errors, warnings, infos = [], [], []
-    name, spec_path = resolve_feature(root, feature)
-    if not spec_path or not os.path.isfile(spec_path):
-        raise SystemExit("validate_scenarios: could not locate the feature spec; pass the feature name")
-    own = parse_spec(open(spec_path, encoding="utf-8", errors="replace").read())["scenarios"]
     index = load_all_specs(root)
+    if not all_features:
+        name, spec_path = resolve_feature(root, feature)
+        if not spec_path or not os.path.isfile(spec_path):
+            raise SystemExit("validate_scenarios: could not locate the feature spec; pass the feature name")
+        own = parse_spec(open(spec_path, encoding="utf-8", errors="replace").read())["scenarios"]
 
     files = tests if tests else [f for f in tracked_and_untracked(root) if is_test_path(f)]
     touched = changed_lines(root, since, files) if since else {}
@@ -142,6 +146,15 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None):
                 else:
                     grandfathered += 1
 
+    if all_features:
+        checked = sorted((feat, sid) for sid, defs in index.items() for feat, sc in defs if sc["proof"] == "test")
+        missing = [(feat, sid) for feat, sid in checked if (feat, sid) not in claimed_by and sid not in unmatched]
+        for feat, sid in missing if check_missing else ():
+            errors.append(f"Scenario {sid} of feature {feat} has no test proving it")
+        infos.append(f"{len(checked)} test Scenario(s) in every feature; {len(checked) - len(missing)} proven; "
+                     f"{grandfathered} test(s) without a Scenario left untouched (Grandfathered or outside --since)")
+        return errors, warnings, infos
+
     wanted = set(own) if not only else {s for s in only if s in own}
     for sid in sorted(set(only or ()) - set(own)):
         errors.append(f"--only names {sid}, which {name}'s spec does not define")
@@ -170,6 +183,7 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None):
 def main(argv=None):
     p = argparse.ArgumentParser(prog="validate_scenarios.py", description="Cross-check tests against spec Scenarios.")
     p.add_argument("feature", nargs="?", default=None)
+    p.add_argument("--all", action="store_true", dest="all_features")
     p.add_argument("--root", default=".")
     p.add_argument("--since", default=None)
     p.add_argument("--only", default="")
@@ -178,7 +192,10 @@ def main(argv=None):
     args = p.parse_args(argv)
     root = os.path.abspath(args.root)
     only = [s.strip() for s in args.only.split(",") if s.strip()] or None
-    errors, warnings, infos = run(root, args.feature, args.since, only, not args.no_missing, args.tests)
+    if args.all_features and (args.feature or only):
+        p.error("--all checks every feature: it takes no feature and no --only")
+    errors, warnings, infos = run(root, args.feature, args.since, only, not args.no_missing, args.tests,
+                                  args.all_features)
     for i in infos:
         print(f"  INFO  {i}")
     for w in warnings:

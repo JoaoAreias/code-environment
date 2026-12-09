@@ -1,5 +1,6 @@
 """Scenario tests for validate_scenarios.py. Fixtures: tests/fixtures/<case>/."""
 
+import os
 import unittest
 
 import fixtures
@@ -125,6 +126,34 @@ class SameIdInTwoFeatures(unittest.TestCase):
         code, out = validate(self, "same-id-alpha-tested", args=("beta",))
         self.assertNotEqual(code, 0, out)
         self.assertRegex(out, r"ERROR Scenario REV-01\.S1 has no test proving it")
+
+
+class EveryFeature(unittest.TestCase):
+
+    def test_another_features_test_is_gone(self):
+        """
+        Scenario: DRIFT-01.S1 another feature's test is gone
+          Given two features, alpha and beta, each with one test Scenario and its test
+          And beta's test file has been deleted
+          When validate_scenarios.py --all runs
+          Then it exits non-zero
+          And the output names feature beta and its Scenario ID as missing a test
+        """
+        repo = fixtures.build_repo(self, "two-features", "two-features-beta-test")
+        os.remove(os.path.join(repo, "tests", "test_beta.py"))
+        code, out = fixtures.run_script(repo, "validate_scenarios.py", "--all", "--root", repo)
+        self.assertNotEqual(code, 0, out)
+        self.assertRegex(out, r"ERROR Scenario BETA-01\.S1 of feature beta has no test proving it")
+
+    def test_inspect_scenarios_are_not_rechecked(self):
+        """
+        Scenario: DRIFT-01.S2 inspect Scenarios are not re-checked
+          Given a feature whose only Scenario is inspect and whose validation.md has no row for it
+          When validate_scenarios.py --all runs
+          Then it exits 0
+        """
+        code, out = validate(self, "base", "proof-missing-row", args=("--all",))
+        self.assertEqual(code, 0, out)
 
 
 if __name__ == "__main__":
