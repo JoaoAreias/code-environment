@@ -115,6 +115,16 @@ Follow [coding-principles.md](coding-principles.md):
 - Touch ONLY listed files
 - No scope creep
 
+### 4c. A Task that changes an earlier spec
+
+When the spec has a `## Changes to Earlier Specs` section, `tasks.md` holds one Task per changed earlier spec ([tasks.md](tasks.md) step 2.2). Such a Task applies every row for that spec in one commit:
+
+1. **The spec rewrite.** In the earlier feature's `spec.md`, rewrite each criterion and Scenario the rows name, as [specify.md](specify.md) step 3.6 describes. A retired Scenario keeps its text, and its proof line becomes `**Proof**: retired`.
+2. **Its `Changed` line.** After each rewritten criterion or Scenario, add `**Changed**: <YYYY-MM-DD> by <this feature>: <reason>`.
+3. **The test updates or removals.** A test that carries a rewritten Scenario's ID is updated to carry the new text and to assert the new outcome. A test that claims a retired Scenario is removed, with a commit-body line `Removed test: <file>::<name> - Scenario <ID> retired; asserted <what it checked>`.
+
+The Task's single commit holds all three. Committed apart, the earlier spec and its tests would disagree and `validate_scenarios.py` would fail in between. The reviewed plan declared these test changes, so the test-integrity rules of step 4 allow them without asking again. They allow nothing else: a change to another feature's spec or tests that no row declares is surfaced to the user (step 8).
+
 ### 5. Gate Check (VERIFY)
 
 Run the gate check command from the task definition. This is MANDATORY - not "if applicable."

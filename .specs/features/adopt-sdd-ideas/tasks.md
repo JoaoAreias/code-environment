@@ -393,8 +393,8 @@ T25 → T26 → T27 → T28
 
 **Done when**:
 
-- [ ] The text states every Then step of XSPEC-05.S1 explicitly
-- [ ] Gate check passes: build
+- [x] The text states every Then step of XSPEC-05.S1 explicitly
+- [x] Gate check passes: build
 
 **Tests**: inspect
 **Scenarios**: XSPEC-05.S1
