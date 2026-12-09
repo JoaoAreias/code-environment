@@ -585,35 +585,35 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| XSPEC-01 | P1: Change an earlier Scenario | Tasks | In Tasks |
-| XSPEC-02 | P1: Change an earlier Scenario | Tasks | In Tasks |
-| XSPEC-04 | P1: Change an earlier Scenario | Tasks | In Tasks |
-| XSPEC-05 | P1: Change an earlier Scenario | Tasks | In Tasks |
-| XSPEC-06 | P1: Change an earlier Scenario | Tasks | In Tasks |
-| XSPEC-07 | P1: Change an earlier Scenario | Tasks | In Tasks |
-| DRIFT-01 | P1: Cross-feature regressions | Tasks | In Tasks |
-| DRIFT-02 | P1: Cross-feature regressions | Tasks | In Tasks |
-| DRIFT-03 | P1: Cross-feature regressions | Tasks | In Tasks |
-| DRIFT-04 | P1: Cross-feature regressions | Tasks | In Tasks |
-| VERI-01 | P1: Independent verification | Tasks | In Tasks |
-| VERI-02 | P1: Independent verification | Tasks | In Tasks |
-| TOOLS-01 | P1: Reviewers | Tasks | In Tasks |
-| TOOLS-02 | P1: Reviewers | Tasks | In Tasks |
-| SUMM-01 | P1: Reviewers | Tasks | In Tasks |
-| SUMM-02 | P1: Reviewers | Tasks | In Tasks |
-| SUMM-03 | P1: Reviewers | Tasks | In Tasks |
-| UNCH-01 | P1: Specs and grills | Tasks | In Tasks |
-| UNCH-02 | P1: Specs and grills | Tasks | In Tasks |
-| UNCH-03 | P1: Specs and grills | Tasks | In Tasks |
-| PBT-01 | P1: Specs and grills | Tasks | In Tasks |
-| INTEROP-01 | P1: Specs and grills | Tasks | In Tasks |
-| INTEROP-02 | P1: Specs and grills | Tasks | In Tasks |
-| INTEROP-03 | P1: Specs and grills | Tasks | In Tasks |
-| REQS-01 | P1: Specs and grills | Tasks | In Tasks |
-| REQS-02 | P1: Specs and grills | Tasks | In Tasks |
-| CONTEST-01 | P1: Specs and grills | Tasks | In Tasks |
-| CONTEST-02 | P1: Specs and grills | Tasks | In Tasks |
-| DOC-02 | P1: README | Tasks | In Tasks |
+| XSPEC-01 | P1: Change an earlier Scenario | Execute | Verified |
+| XSPEC-02 | P1: Change an earlier Scenario | Execute | Verified |
+| XSPEC-04 | P1: Change an earlier Scenario | Execute | Verified |
+| XSPEC-05 | P1: Change an earlier Scenario | Execute | Verified |
+| XSPEC-06 | P1: Change an earlier Scenario | Execute | Verified |
+| XSPEC-07 | P1: Change an earlier Scenario | Execute | Verified |
+| DRIFT-01 | P1: Cross-feature regressions | Execute | Verified |
+| DRIFT-02 | P1: Cross-feature regressions | Execute | Verified |
+| DRIFT-03 | P1: Cross-feature regressions | Execute | Verified |
+| DRIFT-04 | P1: Cross-feature regressions | Execute | Verified |
+| VERI-01 | P1: Independent verification | Execute | Verified |
+| VERI-02 | P1: Independent verification | Execute | Verified |
+| TOOLS-01 | P1: Reviewers | Execute | Verified |
+| TOOLS-02 | P1: Reviewers | Execute | Verified |
+| SUMM-01 | P1: Reviewers | Execute | Verified |
+| SUMM-02 | P1: Reviewers | Execute | Verified |
+| SUMM-03 | P1: Reviewers | Execute | Verified |
+| UNCH-01 | P1: Specs and grills | Execute | Verified |
+| UNCH-02 | P1: Specs and grills | Execute | Verified |
+| UNCH-03 | P1: Specs and grills | Execute | Verified |
+| PBT-01 | P1: Specs and grills | Execute | Verified |
+| INTEROP-01 | P1: Specs and grills | Execute | Verified |
+| INTEROP-02 | P1: Specs and grills | Execute | Verified |
+| INTEROP-03 | P1: Specs and grills | Execute | Verified |
+| REQS-01 | P1: Specs and grills | Execute | Verified |
+| REQS-02 | P1: Specs and grills | Execute | Verified |
+| CONTEST-01 | P1: Specs and grills | Execute | Verified |
+| CONTEST-02 | P1: Specs and grills | Execute | Verified |
+| DOC-02 | P1: README | Execute | Verified |
 
 **Coverage:** 29 total, 29 mapped to tasks, 0 unmapped
 
