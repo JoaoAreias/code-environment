@@ -7,7 +7,7 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
-This skill finds the cause of a bug. It does not fix it. When the root cause is confirmed, Phase 5 hands the repro, the root cause and the seam to spec-driven, which is the only path that builds code.
+This skill finds the cause of a bug. It does not fix it. When the root cause is confirmed, Phase 5 hands the repro, the root cause, the seam and the behaviors the fix could break to spec-driven, which is the only path that builds code.
 
 When exploring the codebase, read `CONTEXT.md` (if it exists) to get a clear mental model of the relevant modules, and read the Decisions that bind the area you're touching. To find them, follow the read rule in spec-driven's `references/decisions.md` (`../spec-driven/references/decisions.md` from this skill's directory). That file is the one source of the rule: read it completely and run its steps in order. A diagnosis has no feature, so open the `active` Grilling Records that bind the project where you work, and check the legacy decision sources it lists.
 
@@ -147,11 +147,12 @@ Keep the Phase 1 loop: the one command, and the script or test file behind it if
 
 ### 4. Start Specify
 
-Load `spec-driven` by name with your harness's skill tool (the Skill tool in Claude Code, the `skill` tool in opencode), or read `../spec-driven/SKILL.md` from this skill's directory when the harness cannot load a skill by name. Start its Specify phase and give it these three things as input:
+Load `spec-driven` by name with your harness's skill tool (the Skill tool in Claude Code, the `skill` tool in opencode), or read `../spec-driven/SKILL.md` from this skill's directory when the harness cannot load a skill by name. Start its Specify phase and give it these four things as input:
 
 1. **The repro.** The one command from Phase 1, the minimised scenario from Phase 2, the user's exact symptom, and the redacted red output.
 2. **The root cause**, as stated in step 1.
 3. **The seam**, as named in step 2, or the finding that no correct seam exists.
+4. **The behaviors the fix could break.** List only the behaviors your diagnosis showed the fix could break, such as another caller that the probes showed relies on what the faulty code does today. Give each one with a concrete case: the caller or input, and what it produces today. For the example above: "the invoice PDF also calls `format_date`, and for an invoice issued at 2026-03-14 22:30 in America/Sao_Paulo it prints 2026-03-15". When the diagnosis showed none, say so and list nothing.
 
 **The repro is the spec's first Scenario.** Write the minimised scenario as Given and When, and the behavior the user expected, which is the opposite of the symptom, as Then. For the example above:
 
@@ -163,6 +164,8 @@ Scenario: an order placed late in the evening keeps its local date
 ```
 
 Specify gives the Scenario its ID. The root cause goes into the spec's Problem Statement and into the Context of the Grilling Record, so the next debugger learns which hypothesis was correct. The seam tells Specify and `tdd` where the Scenario is observed.
+
+Each behavior the fix could break becomes a grill question in Specify, never a criterion by default. The diagnosis shows that the behavior is at risk, not that it must stay: the user decides that in the grill, and only then is it written as a criterion under the spec's `## Unchanged Behavior` section.
 
 Specify treats what the diagnosis established as given and does not ask it again. It still does its own reading, and it asks about what the diagnosis left open by the `grilling` rules. Name no scope in the hand-off: Specify proposes the scope as the last question of its grill, and the user confirms or corrects it.
 
