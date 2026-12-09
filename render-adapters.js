@@ -26,6 +26,9 @@ if (!repoDir || !claudeDir) {
 const TOKEN = /\{\{SPEC_DRIVEN_DIR\}\}/g;
 const COMMAND_SKILLS = ['spec-review', 'code-review'];
 const specDriven = path.join(claudeDir, 'skills', 'spec-driven');
+// Every agent in agents/ is a reviewer: it writes one report and edits nothing
+// else, and it starts no sub-agents (D-adopt-sdd-ideas.29).
+const CLAUDE_TOOL_LIMIT = 'disallowedTools: Edit, NotebookEdit, Agent';
 
 function split(text) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
@@ -38,8 +41,9 @@ function split(text) {
   return { meta, body: m[2] };
 }
 
-const frontmatter = (pairs) =>
-  '---\n' + pairs.map(([k, v]) => `${k}: ${typeof v === 'string' ? JSON.stringify(v) : v}`).join('\n') + '\n---\n';
+// `lines` are frontmatter lines written as given, after the pairs.
+const frontmatter = (pairs, lines = []) =>
+  '---\n' + pairs.map(([k, v]) => `${k}: ${typeof v === 'string' ? JSON.stringify(v) : v}`).concat(lines).join('\n') + '\n---\n';
 
 function write(file, text) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -66,7 +70,7 @@ for (const f of fs.existsSync(agentsDir) ? fs.readdirSync(agentsDir).filter((x) 
   const name = meta.name || f.replace(/\.md$/, '');
   const text = body.replace(TOKEN, specDriven);
   write(path.join(claudeDir, 'agents', `${name}.md`),
-    frontmatter([['name', name], ['description', meta.description]]) + text);
+    frontmatter([['name', name], ['description', meta.description]], [CLAUDE_TOOL_LIMIT]) + text);
   if (opencodeDir) {
     write(path.join(opencodeDir, 'agents', `${name}.md`),
       frontmatter([['description', meta.description], ['mode', 'subagent'], ['hidden', true]]) + text);

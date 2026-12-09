@@ -44,6 +44,11 @@ def read(*parts):
         return f.read()
 
 
+def frontmatter(*parts):
+    """Return the frontmatter lines of a rendered file, without the `---` fences."""
+    return read(*parts).decode().split("---\n")[1].splitlines()
+
+
 class RetiredSkills(unittest.TestCase):
 
     def test_retired_skills_removed(self):
@@ -115,6 +120,30 @@ class NewSkills(unittest.TestCase):
         self.assertEqual(code, 0, out)
         for name in ("grilling", "setup-spec-driven"):
             self.assertTrue(os.path.isfile(os.path.join(claude, "skills", name, "SKILL.md")), out)
+
+
+class ReviewerTools(unittest.TestCase):
+
+    def test_rendered_claude_code_reviewers_are_tool_limited(self):
+        """
+        Scenario: TOOLS-01.S1 rendered Claude Code reviewers are tool-limited
+          Given a fresh CLAUDE_CONFIG_DIR
+          When install.sh runs
+          Then the frontmatter of agents/spec-reviewer.md and agents/change-reviewer.md under that directory excludes Edit, NotebookEdit and the sub-agent tool
+          And it names none of Read, Grep, Glob, Bash or Write as disallowed
+        """
+        tmp, claude = sandbox(self)
+        code, out = install(tmp, claude)
+        self.assertEqual(code, 0, out)
+        for name in ("spec-reviewer", "change-reviewer"):
+            lines = frontmatter(claude, "agents", f"{name}.md")
+            disallowed = [line.split(":", 1)[1] for line in lines if line.startswith("disallowedTools:")]
+            self.assertEqual(len(disallowed), 1, lines)
+            tools = [tool.strip() for tool in disallowed[0].split(",")]
+            for tool in ("Edit", "NotebookEdit", "Agent"):
+                self.assertIn(tool, tools, name)
+            for tool in ("Read", "Grep", "Glob", "Bash", "Write"):
+                self.assertNotIn(tool, tools, name)
 
 
 if __name__ == "__main__":
