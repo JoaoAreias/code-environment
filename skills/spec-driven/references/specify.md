@@ -179,8 +179,24 @@ Every Acceptance Criterion carries its own requirement ID and at least one Gherk
 - IDs: the criterion is `<CAT>-<NN>`; its Scenarios are `<CAT>-<NN>.S1`, `.S2`, ... Edge cases use the same format.
 - Concrete values, one observable outcome through the public interface, behavior a caller cares about. A Scenario that says *how* ("calls the gateway client") is a future Implementation-Coupled Test; rewrite it as *what*.
 - Where a risk applies to the feature (partial failure, rollback, retries, concurrency, external-dependency failure), read the Grilling Record first. A risk the record says to handle has at least one Scenario that covers its failure mode. A risk the record accepts gets no Scenario. An applicable risk the record does not address gets no Scenario either: it becomes a grill question (the private risk check).
-- **Proof type.** Each Scenario's fence is followed by a `**Proof**:` line. `test` means a Behavior Test proves it; it is the default and is assumed when the line is absent. `inspect` is for a change no test can exercise (a prompt, infrastructure code, configuration): the Verifier proves it by reading the final files. Never mark a Scenario `inspect` to avoid writing a test that could be written.
+- **Proof type.** Each Scenario's fence is followed by a `**Proof**:` line. `test` means a Behavior Test proves it; it is the default and is assumed when the line is absent. `inspect` is for a change no test can exercise (a prompt, infrastructure code, configuration): the Verifier proves it by reading the final files. Never mark a Scenario `inspect` to avoid writing a test that could be written. `retired` marks a Scenario that a later feature withdrew through its `## Changes to Earlier Specs` section (step 3.6): the Scenario keeps its text and needs no proof, and a test that still carries its ID and text fails `validate_scenarios.py`.
 - `validate_spec.py` rejects a criterion without an ID or without a Scenario, and a Scenario without Given/When/Then.
+
+### 3.6 Changes to Earlier Specs
+
+A Scenario changes only in the Spec that owns it. When this feature changes or withdraws behavior that an earlier feature's spec promises, this feature's spec declares it in an optional `## Changes to Earlier Specs` section. The change is then reviewed with the rest of the plan, and the earlier spec stays as it is until Execute. Write the section only when the grill settled such a change. It has one row per changed or retired criterion or Scenario of the other feature, in three columns:
+
+| Column | What it holds |
+| ------ | ------------- |
+| ID | The earlier feature and the ID of its criterion or Scenario. Scenario IDs are local to a feature, so the feature is always named. |
+| New text or `retired` | The complete new text (the EARS sentence of a criterion, the Given/When/Then of a Scenario), or the single word `retired` for a Scenario that no longer holds. |
+| Reason | Why this feature changes the earlier promise. |
+
+- A criterion and its Scenarios stay consistent. When a Scenario's new text no longer fits its criterion, the criterion gets a row too.
+- A criterion whose Scenarios are all retired is rewritten to say it no longer applies. It gets its own row, whose new text says so.
+- In the earlier spec, a retired Scenario keeps its Given/When/Then text and its proof line becomes `**Proof**: retired`. Every rewritten criterion or Scenario is followed by a line `**Changed**: <YYYY-MM-DD> by <this feature>: <reason>`.
+
+Specify writes only the rows. One Task per earlier spec applies them during Execute ([tasks.md](tasks.md)).
 
 ### 4. Requirement Closure Gate (before confirm)
 
@@ -243,6 +259,15 @@ Small changes still get a spec on disk so both reviewers can read it, and still 
    ```
 
    **Proof**: test
+
+## Changes to Earlier Specs
+
+[Only when this feature changes or retires a criterion or Scenario that another feature's spec owns (specify.md step 3.6). Leave the section out otherwise.]
+
+| ID | New text or `retired` | Reason |
+| --- | --- | --- |
+| `[earlier-feature]` [OLD]-02.S1 | Given [state] / When [trigger] / Then [new outcome] | [why the earlier promise changes] |
+| `[earlier-feature]` [OLD]-03.S1 | `retired` | [why it no longer holds] |
 
 ## Steps
 
@@ -408,6 +433,17 @@ Edge cases are usually unwanted-behavior (IF/THEN) or boundary (WHEN) criteria, 
    ```
 
    **Proof**: test
+
+---
+
+## Changes to Earlier Specs
+
+[Only when this feature changes or retires a criterion or Scenario that another feature's spec owns (specify.md step 3.6). Leave the section out otherwise.]
+
+| ID | New text or `retired` | Reason |
+| --- | --- | --- |
+| `[earlier-feature]` [OLD]-02.S1 | Given [state] / When [trigger] / Then [new outcome] | [why the earlier promise changes] |
+| `[earlier-feature]` [OLD]-03.S1 | `retired` | [why it no longer holds] |
 
 ---
 
