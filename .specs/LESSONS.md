@@ -146,6 +146,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: change-review-1.md CR1-F1 CR1-F3 (design)
 - last seen: 2026-12-10T17:08:06Z
 
+### L-023 - When a new mode reuses a rule proven for another mode, give the new mode its own Scenario for that rule.
+- audience: author · signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tests` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: validation.md round 2, validate_scenarios.py:149 (tests)
+- last seen: 2026-12-10T17:21:42Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

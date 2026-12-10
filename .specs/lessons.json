@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 23,
+  "next_id": 24,
   "lessons": [
     {
       "id": "L-001",
@@ -424,6 +424,25 @@
       ],
       "created": "2026-12-10T17:08:06Z",
       "last_seen": "2026-12-10T17:08:06Z"
+    },
+    {
+      "id": "L-023",
+      "key": "surviving_mutant::when a new mode reuses a rule proven for another mode give the new mode its own scenario for that rule",
+      "text": "When a new mode reuses a rule proven for another mode, give the new mode its own Scenario for that rule.",
+      "signal": "surviving_mutant",
+      "audience": "author",
+      "scope": "tests",
+      "status": "candidate",
+      "features": [
+        "adopt-sdd-ideas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md round 2, validate_scenarios.py:149 (tests)"
+      ],
+      "created": "2026-12-10T17:21:42Z",
+      "last_seen": "2026-12-10T17:21:42Z"
     }
   ]
 }

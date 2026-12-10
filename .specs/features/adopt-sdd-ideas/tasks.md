@@ -13,7 +13,7 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 **Spec**: `.specs/features/adopt-sdd-ideas/spec.md`
 **Design**: `.specs/features/adopt-sdd-ideas/design.md`
 **Grilling Record**: `.specs/decisions/adopt-sdd-ideas.md`
-**Status**: Done
+**Status**: In Progress
 
 ---
 
@@ -91,6 +91,12 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs and reports are files und
 **Blocked by**: K2, K3, K4, K7
 **Tasks**: T29, T30, T31
 
+### K9: Fix Verifier round 1
+**Delivers**: a test proves that the cross-feature check asks no proof of a retired Scenario, and the Spec Reviewer no longer expects a row for a fully retired criterion.
+**Covers**: XSPEC-01, XSPEC-07 · XSPEC-01.S2, XSPEC-07.S1
+**Blocked by**: K8
+**Tasks**: T32, T33
+
 ---
 
 ## Execution Plan
@@ -143,6 +149,12 @@ T25 → T26 → T27 → T28
 
 ```
 T29 → T30 → T31
+```
+
+### Phase 9: K9 Fix Verifier round 1
+
+```
+T32 → T33
 ```
 
 ---
@@ -829,6 +841,54 @@ T29 → T30 → T31
 **Gate**: build
 
 **Commit**: `fix(spec-driven): keep the text of a fully retired criterion`
+
+---
+
+### Phase 9: K9 Fix Verifier round 1
+
+#### T32: Prove that `--all` asks no proof of a retired Scenario
+
+**What**: one test runs `validate_scenarios.py --all` on a feature with one tested Scenario and one retired Scenario without a test, and expects exit 0. No production code changes: the behavior exists and no test proved it.
+**Where**: `tests/test_validate_scenarios.py`
+**Depends on**: None
+**Reuses**: fixtures `base` and `retired-no-test`
+**Requirement**: XSPEC-01
+**Fixes**: Verifier round 2 gap 1 (surviving mutant at `validate_scenarios.py:149`, `== "test"` changed to `!= "inspect"`)
+
+**Done when**:
+
+- [ ] XSPEC-01.S2 holds through the script's command line, proven by one test
+- [ ] The test fails when `validate_scenarios.py:149` reads `sc["proof"] != "inspect"`
+- [ ] Gate check passes: full, with `--only XSPEC-01.S2`
+- [ ] Test count: 49
+
+**Tests**: integration
+**Scenarios**: XSPEC-01.S2
+**Gate**: full
+
+**Commit**: `test(spec-driven): prove --all asks no proof of a retired Scenario`
+
+---
+
+#### T33: Stop the Spec Reviewer expecting a row for a fully retired criterion
+
+**What**: the Spec Reviewer's check of `## Changes to Earlier Specs` says a criterion whose Scenarios are all retired keeps its text and needs no row, matching `specify.md`.
+**Where**: `agents/spec-reviewer.md`
+**Depends on**: T32
+**Reuses**: the check T13 wrote
+**Requirement**: XSPEC-07
+**Fixes**: Verifier round 2 gap 2 (D-adopt-sdd-ideas.17 as changed by CR1-F4)
+
+**Done when**:
+
+- [ ] The text states every Then step of XSPEC-07.S1 explicitly and agrees with `specify.md` on a fully retired criterion
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: XSPEC-07.S1
+**Gate**: build
+
+**Commit**: `fix(agents): spec-reviewer expects no row for a fully retired criterion`
 
 ---
 

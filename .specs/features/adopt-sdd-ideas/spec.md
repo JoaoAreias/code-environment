@@ -142,6 +142,15 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
+   ```gherkin
+   Scenario: XSPEC-01.S2 retired Scenario needs no proof under --all
+     Given a feature whose spec has one test Scenario with its test and one Scenario marked retired with no test
+     When validate_scenarios.py --all runs
+     Then it exits 0
+   ```
+
+   **Proof**: test
+
 2. **XSPEC-02**: IF a test claims a Scenario marked `**Proof**: retired` THEN `validate_scenarios.py` SHALL fail with a message naming the test and the retired Scenario ID.
 
    ```gherkin
@@ -608,12 +617,12 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| XSPEC-01 | P1: Change an earlier Scenario | Execute | Verified |
+| XSPEC-01 | P1: Change an earlier Scenario | Execute | Implementing |
 | XSPEC-02 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-04 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-05 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-06 | P1: Change an earlier Scenario | Execute | Verified |
-| XSPEC-07 | P1: Change an earlier Scenario | Execute | Verified |
+| XSPEC-07 | P1: Change an earlier Scenario | Execute | Implementing |
 | DRIFT-01 | P1: Cross-feature regressions | Execute | Verified |
 | DRIFT-02 | P1: Cross-feature regressions | Execute | Verified |
 | DRIFT-03 | P1: Cross-feature regressions | Execute | Verified |
@@ -644,7 +653,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
 ## Success Criteria
 
-- [ ] All 32 live Scenarios pass the Verifier: 14 by tests, 18 by inspection; 3 Scenarios are retired.
+- [ ] All 33 live Scenarios pass the Verifier: 15 by tests, 18 by inspection; 3 Scenarios are retired.
 - [ ] The existing suite (`python3 -m unittest discover -s tests`) still passes.
 - [ ] `validate_scenarios.py --all` exits 0 on this repository after the Change.
 
