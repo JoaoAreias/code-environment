@@ -204,7 +204,7 @@ A Scenario changes only in the Spec that owns it. When this feature changes or w
 | Reason | Why this feature changes the earlier promise. |
 
 - A criterion and its Scenarios stay consistent. When a Scenario's new text no longer fits its criterion, the criterion gets a row too.
-- A criterion whose Scenarios are all retired is rewritten to say it no longer applies. It gets its own row, whose new text says so.
+- A criterion whose Scenarios are all retired keeps its text and gets no row. Its retired Scenarios and their `Changed` lines say that it no longer holds, and `validate_spec.py` still finds the SHALL it requires in every criterion.
 - In the earlier spec, a retired Scenario keeps its Given/When/Then text and its proof line becomes `**Proof**: retired`. Every rewritten criterion or Scenario is followed by a line `**Changed**: <YYYY-MM-DD> by <this feature>: <reason>`.
 
 **What a row may do** depends on the earlier Scenario and on the kind of plan that owns it ([decisions.md](decisions.md) section 4):

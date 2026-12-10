@@ -610,7 +610,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | --- | --- | --- | --- |
 | XSPEC-01 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-02 | P1: Change an earlier Scenario | Execute | Verified |
-| XSPEC-04 | P1: Change an earlier Scenario | Execute | Implementing |
+| XSPEC-04 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-05 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-06 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-07 | P1: Change an earlier Scenario | Execute | Verified |
