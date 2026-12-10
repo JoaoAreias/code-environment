@@ -35,8 +35,9 @@ Usage:
           [--since REF] [--only ID[,ID...]] [--no-missing] [--tests PATH ...]
 
   feature       Feature name under .specs/features/ (auto-detected when only one).
-  --all         Check the `test` Scenarios of every feature for a missing test; takes no
-                feature and no --only. `inspect` Scenarios are not re-checked.
+  --all         Check the `test` Scenarios of every feature for a missing or drifted test;
+                takes no feature and no --only. `inspect` Scenarios are not re-checked,
+                and `retired` ones need no proof.
   --since REF   Git ref; tests touched between REF and the working tree must be claimed.
   --only IDS    Limit the missing-proof check to these Scenario IDs (per-task gate).
   --no-missing  Skip the missing-proof check (e.g. before Execute).

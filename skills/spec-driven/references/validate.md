@@ -34,7 +34,7 @@ Go through tasks.md:
 
 ### 2. Scenario-Anchored Check
 
-Every Scenario in `spec.md` has a proof type: `test` (the default) or `inspect`, set by the `**Proof**:` line after the Scenario. The Verifier checks every Scenario of either type and records each one in the Scenario-Anchored table below. This is the only results table: exactly one row per Scenario, whatever its proof type.
+Every Scenario in `spec.md` has a proof type: `test` (the default), `inspect` or `retired`, set by the `**Proof**:` line after the Scenario. The Verifier checks every `test` and `inspect` Scenario and records each one in the Scenario-Anchored table below. This is the only results table: exactly one row per `test` or `inspect` Scenario. A `retired` Scenario needs no proof and gets no row; check only that no test still claims it.
 
 For each Scenario, re-derive the **spec-defined expected outcome** from its Then steps, then:
 

@@ -13,7 +13,7 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 **Spec**: `.specs/features/adopt-sdd-ideas/spec.md`
 **Design**: `.specs/features/adopt-sdd-ideas/design.md`
 **Grilling Record**: `.specs/decisions/adopt-sdd-ideas.md`
-**Status**: In Progress
+**Status**: Done
 
 ---
 
@@ -941,8 +941,8 @@ T34 → T35
 
 **Done when**:
 
-- [ ] Both descriptions match what the script does
-- [ ] Gate check passes: build
+- [x] Both descriptions match what the script does
+- [x] Gate check passes: build
 
 **Tests**: none
 **Gate**: build
