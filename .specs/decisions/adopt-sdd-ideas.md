@@ -1,6 +1,6 @@
 # adopt-sdd-ideas · Adopt ten ideas from EGM, Kiro and OpenSpec into spec-driven
 
-- **Date**: 2026-11-24 to 2026-12-08
+- **Date**: 2026-11-24 to 2026-12-10
 - **Started from**: `/spec-driven` Specify in Claude Code, main session, branch `feat/integrate-open-spec`
 - **Specs**: `adopt-sdd-ideas`
 - **Binds**: project
@@ -183,6 +183,13 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **SR1-F7** (one test proving two Scenarios contradicts `CONTEXT.md`). Options: correct the Relationship to "within its Spec", or drop the same-text rule. The agent took the removal under the user's hand-over. → D-adopt-sdd-ideas.25 rewritten
 - **SR1-F8** (stale bookkeeping). Accepted by the agent under the user's hand-over. No Decision changed.
 
+### Change Review CR1 grill (2026-12-10)
+- **CR1-F1 and CR1-F3** (old drift still blocks through the per-feature run; `--all --since` calls a break pre-existing when the Change made it by editing a spec). The agent confirmed both in the code and had no evidence against them. Options: (a) decide "pre-existing" from the base commit's specs and tests, and narrow the per-feature run; (b) narrow D-adopt-sdd-ideas.14 and record the limit; (c) accept F3 only; (d) reject both. Recommended (a). Answer: none of them; the user said "this all is becoming much more complicated than what it should be, is there a way to simplify the validate_scenarios?". The agent then offered: (a) `--all` fails on any missing or drifted test, with no base comparison and no pre-existing warning, removing `base_claims`, the sorting logic and criterion DRIFT-02; (b) keep the rule and fix it by reading the base's specs and tests; (c) keep the code and record its limits. Recommended (a), which removes code and a concept; its cost is that an existing break must be fixed before any feature passes. Answer: (a). → D-adopt-sdd-ideas.14 and .31 rewritten
+- **CR1-F2** (an unresolvable `--since` ref turns every break into a warning). Settled by the answer to CR1-F1 and CR1-F3: the base comparison is removed. No separate question was asked.
+- **CR1-F3**: see the entry for CR1-F1 and CR1-F3 above.
+- **CR1-F4** (the "no longer applies" rule makes the earlier spec fail `validate_spec.py`). The agent confirmed both lines and had no evidence against the Finding. Options: (a) remove the rule, so a criterion whose Scenarios are all retired keeps its text; (b) prescribe a sentence form that keeps SHALL; (c) have `validate_spec.py` skip the SHALL check for such a criterion; (d) reject. Recommended (a), which removes a rule nobody asked for. Answer: (a). → D-adopt-sdd-ideas.17 rewritten
+- **CR1-F5** (the Verifier's `validate_tasks.py` defect does not occur in the real flow). The agent ran the reviewer's deciding case on fixture `base` with DEMO-01.S1 marked retired: `validate_tasks.py` exits 0. Options: (a) accept and drop the item, no code change; (b) reject and teach `validate_tasks.py` about `retired`. Recommended (a). Answer: (a). No Decision changed.
+
 ## Decisions
 
 ### D-adopt-sdd-ideas.1 · One feature for the ten items
@@ -267,11 +274,12 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Trade-off**: Grill notes carry more structure, and the agent may escalate where it could have dug further.
 - **Binds**: project · **Decided by**: user
 
-### D-adopt-sdd-ideas.14 · `--all` blocks only on breaks the Change made
-- **Choice**: the Verifier compares the `--all` result with the Change's base commit. A missing or drifted test that this Change introduced fails verification and becomes a fix Task in this feature's fix Ticket; one already present at the base is listed in `validation.md` as a warning and does not block.
-- **Reason**: The Change cannot regress another feature, and no feature is blocked by breakage it did not create.
-- **Trade-off**: Pre-existing breakage can linger as warnings until someone plans a fix.
+### D-adopt-sdd-ideas.14 · `--all` fails on any break
+- **Choice**: `validate_scenarios.py --all` fails on every `test` Scenario, in any feature, whose test is missing or drifted, whenever the break happened. There is no comparison with the base commit and no pre-existing warning. Each failure the Verifier finds becomes a fix Task in the feature's fix Ticket.
+- **Reason**: sorting breaks into "made by this Change" and "older than the base" drew a Finding in the Spec Review, a defect from the Verifier and three Findings in the Change Review; a check that fails on any break is one a reader can predict, and drift already blocked every per-feature run.
+- **Trade-off**: a repository with an existing broken test must fix it before any feature passes verification.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-10 by adopt-sdd-ideas (change-review-1 CR1-F1, CR1-F2, CR1-F3): "blocks only on breaks the Change made, older ones warn" became "fails on any break". The user asked for the simpler rule.
 
 ### D-adopt-sdd-ideas.15 · A mistyped proof type fails the spec gate (no longer applies)
 - **Choice**: this Decision no longer applies. A `**Proof**:` line with an unknown value is treated as it is today: the line is ignored and the Scenario counts as `test`, so the check for a missing test reports that Scenario.
@@ -287,10 +295,11 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Binds**: project · **Decided by**: agent (listed at the shared-understanding check, not objected to)
 
 ### D-adopt-sdd-ideas.17 · Cross-spec changes cover criteria too
-- **Choice**: `## Changes to Earlier Specs` also lists changes to an earlier criterion's text. A criterion whose Scenarios are all retired is rewritten to say it no longer applies, with a `Changed` line.
-- **Reason**: a Scenario rewritten under an unchanged criterion would contradict it.
-- **Trade-off**: more rows in the section for wide behavior changes.
+- **Choice**: `## Changes to Earlier Specs` also lists changes to an earlier criterion's text. A criterion whose Scenarios are all retired keeps its text: the retired Scenarios and their `Changed` lines say it no longer holds.
+- **Reason**: a Scenario rewritten under an unchanged criterion would contradict it; a fully retired criterion needs no rewrite, and rewriting it to "no longer applies" made the spec fail `validate_spec.py`, which requires SHALL in every criterion.
+- **Trade-off**: a reader sees the old sentence of a dead criterion and learns it is dead only from the Scenarios below it.
 - **Binds**: project · **Decided by**: agent (listed at the shared-understanding check, not objected to)
+- **Changed**: 2026-12-10 by adopt-sdd-ideas (change-review-1 CR1-F4): the rule that a fully retired criterion is rewritten to say it no longer applies was removed, by the user's choice.
 
 ### D-adopt-sdd-ideas.18 · Legacy specs can be changed; foreign plans cannot
 - **Choice**: the cross-spec rules apply when the earlier spec is a legacy plan. A foreign plan is never edited (D-grill-in-spec-driven.43) and has no Scenarios of ours to change.
@@ -374,12 +383,13 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Trade-off**: on opencode a reviewer can still edit files with its edit tool; only the prompt rule and the post-review `git status` check guard that.
 - **Binds**: feature · **Decided by**: agent
 
-### D-adopt-sdd-ideas.31 · `--since` decides by what the base commit held
-- **Choice**: with `--all --since <base>`, a `test` Scenario whose test is missing or drifted fails when a test at `<base>` carried that Scenario's ID and text, and is a warning otherwise. Without `--since`, every missing or drifted test fails.
-- **Reason**: "a test carried this Scenario's ID and text at the base and none does now" is exactly a break this Change made (D-adopt-sdd-ideas.14), and the text is what tells two features' Scenarios apart (D-adopt-sdd-ideas.23).
-- **Trade-off**: the base comparison parses the test files of the base commit instead of running one `git grep`.
+### D-adopt-sdd-ideas.31 · `--since` decides by what the base commit held (no longer applies)
+- **Choice**: this Decision no longer applies. `--all` makes no comparison with the base commit (D-adopt-sdd-ideas.14). `--since` keeps only the job it had before this feature: flagging a touched test that claims no Scenario.
+- **Reason**: the rule it implemented was removed.
+- **Trade-off**: none: nothing else depended on it.
 - **Binds**: feature · **Decided by**: agent
 - **Changed**: 2026-12-08 by adopt-sdd-ideas (spec-review-1 SR1-F3): drifted tests follow the same rule as missing ones, and the base is compared by ID and text, not by ID alone.
+- **Changed**: 2026-12-10 by adopt-sdd-ideas (change-review-1 CR1-F1, CR1-F2, CR1-F3): the base comparison was removed with the pre-existing rule.
 
 ### D-adopt-sdd-ideas.32 · OpenSpec baselines come from the change's `specs/` folders
 - **Choice**: when the target of a Spec Review is a folder under `openspec/changes/`, `prep_review.py` lists, for every `specs/<capability>/` folder inside it, `openspec/specs/<capability>/spec.md` when that file exists, and names the capability as new when it does not.
@@ -405,7 +415,7 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 ## Related
 
 - Spec: `.specs/features/adopt-sdd-ideas/spec.md`
-- Reviews: `.specs/features/adopt-sdd-ideas/spec-review-1.md` (SR1; changed D-adopt-sdd-ideas.2, .7, .25 and .31)
+- Reviews: `.specs/features/adopt-sdd-ideas/spec-review-1.md` (SR1; changed D-adopt-sdd-ideas.2, .7, .25 and .31), `.specs/features/adopt-sdd-ideas/change-review-1.md` (CR1; changed D-adopt-sdd-ideas.14, .17 and .31)
 - Terms, relationships and rules added or changed in `CONTEXT.md`: Proof type (`retired`), Change (the OpenSpec note), and the rule that a Scenario changes only in the Spec that owns it; written on 2026-12-03
 - Other records and legacy decision sources this one builds on: D-grill-in-spec-driven.15, .20, .38, .42, .43 in `.specs/decisions/grill-in-spec-driven.md`; D-prevent-overengineering.1, .2, .5, .19, .24, .25, .26, .34, .40, .42 in `.specs/decisions/prevent-overengineering.md`; `docs/adr/0001` to `0003`
 - Source of the ten items: `docs/research/sdd-comparison.md` section 7
