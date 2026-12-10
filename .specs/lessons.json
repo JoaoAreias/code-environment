@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 22,
+  "next_id": 23,
   "lessons": [
     {
       "id": "L-001",
@@ -405,6 +405,25 @@
       ],
       "created": "2026-12-08T17:49:34Z",
       "last_seen": "2026-12-08T17:49:34Z"
+    },
+    {
+      "id": "L-022",
+      "key": "change_review_finding::when a rule needs a comparison against an earlier commit to sort failures first offer the version that fails on every break",
+      "text": "When a rule needs a comparison against an earlier commit to sort failures, first offer the version that fails on every break.",
+      "signal": "change_review_finding",
+      "audience": "author",
+      "scope": "design",
+      "status": "candidate",
+      "features": [
+        "adopt-sdd-ideas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "change-review-1.md CR1-F1 CR1-F3 (design)"
+      ],
+      "created": "2026-12-10T17:08:06Z",
+      "last_seen": "2026-12-10T17:08:06Z"
     }
   ]
 }

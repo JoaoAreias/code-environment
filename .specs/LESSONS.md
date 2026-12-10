@@ -140,6 +140,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: spec-review-1.md SR1-F1 (tests)
 - last seen: 2026-12-08T17:49:34Z
 
+### L-022 - When a rule needs a comparison against an earlier commit to sort failures, first offer the version that fails on every break.
+- audience: author · signal: `change_review_finding` · recurrence: 1 feature(s) · scope: `design` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: change-review-1.md CR1-F1 CR1-F3 (design)
+- last seen: 2026-12-10T17:08:06Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
