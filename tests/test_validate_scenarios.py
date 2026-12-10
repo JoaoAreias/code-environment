@@ -137,6 +137,19 @@ class SameIdInTwoFeatures(unittest.TestCase):
         self.assertNotEqual(code, 0, out)
         self.assertRegex(out, r"ERROR Scenario REV-01\.S1 has no test proving it")
 
+    def test_another_features_test_does_not_prove_a_scenario_with_other_text_under_all(self):
+        """
+        Scenario: DRIFT-04.S3 another feature's test does not prove a Scenario with other text under --all
+          Given features alpha and beta that each define test Scenario REV-01.S1 with different text
+          And only alpha has a test, carrying alpha's text
+          When validate_scenarios.py --all runs
+          Then it exits non-zero
+          And the output names REV-01.S1 of feature beta as having no test proving it
+        """
+        code, out = validate(self, "same-id-alpha-tested", args=("--all",))
+        self.assertNotEqual(code, 0, out)
+        self.assertRegex(out, r"ERROR Scenario REV-01\.S1 of feature beta has no test proving it")
+
 
 class EveryFeature(unittest.TestCase):
 

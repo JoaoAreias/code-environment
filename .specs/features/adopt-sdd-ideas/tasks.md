@@ -917,10 +917,10 @@ T34 → T35
 
 **Done when**:
 
-- [ ] DRIFT-04.S3 holds through the script's command line, proven by one test
-- [ ] The test fails when `validate_scenarios.py:150` matches by Scenario ID alone
-- [ ] Gate check passes: full, with `--only DRIFT-04.S3`
-- [ ] Test count: 50
+- [x] DRIFT-04.S3 holds through the script's command line, proven by one test
+- [x] The test fails when `validate_scenarios.py:150` matches by Scenario ID alone
+- [x] Gate check passes: full, with `--only DRIFT-04.S3`
+- [x] Test count: 50
 
 **Tests**: integration
 **Scenarios**: DRIFT-04.S3
