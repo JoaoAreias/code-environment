@@ -88,6 +88,16 @@ class RetiredScenarios(unittest.TestCase):
         code, out = validate(self, "base", "retired-no-test")
         self.assertEqual(code, 0, out)
 
+    def test_retired_scenario_needs_no_proof_under_all(self):
+        """
+        Scenario: XSPEC-01.S2 retired Scenario needs no proof under --all
+          Given a feature whose spec has one test Scenario with its test and one Scenario marked retired with no test
+          When validate_scenarios.py --all runs
+          Then it exits 0
+        """
+        code, out = validate(self, "base", "retired-no-test", args=("--all",))
+        self.assertEqual(code, 0, out)
+
     def test_test_still_claims_a_retired_scenario(self):
         """
         Scenario: XSPEC-02.S1 test still claims a retired Scenario

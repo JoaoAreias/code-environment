@@ -857,10 +857,10 @@ T32 → T33
 
 **Done when**:
 
-- [ ] XSPEC-01.S2 holds through the script's command line, proven by one test
-- [ ] The test fails when `validate_scenarios.py:149` reads `sc["proof"] != "inspect"`
-- [ ] Gate check passes: full, with `--only XSPEC-01.S2`
-- [ ] Test count: 49
+- [x] XSPEC-01.S2 holds through the script's command line, proven by one test
+- [x] The test fails when `validate_scenarios.py:149` reads `sc["proof"] != "inspect"`
+- [x] Gate check passes: full, with `--only XSPEC-01.S2`
+- [x] Test count: 49
 
 **Tests**: integration
 **Scenarios**: XSPEC-01.S2
