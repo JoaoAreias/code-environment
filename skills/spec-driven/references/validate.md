@@ -54,10 +54,9 @@ For each Scenario, re-derive the **spec-defined expected outcome** from its Then
 
 After the table is written to `validation.md`, run the mechanics on all Scenarios: `python3 <skill-dir>/scripts/validate_scenarios.py <feature> --since <diff base>`. It reads the `Scenario` and `Result` columns of this table by header name, so keep those two header names. Any error is a gap: a `test` Scenario without a test, an `inspect` Scenario without exactly one row whose Result is `PASS`, an unknown ID, drifted text, a test claiming several Scenarios, or an Unclaimed Test the Change touched.
 
-Then run the cross-feature check: `python3 <skill-dir>/scripts/validate_scenarios.py --all --since <diff base>`. It checks the `test` Scenarios of every feature under `.specs/features/`, so a Change cannot break another feature's proof unnoticed. It does not re-check other features' `inspect` Scenarios. A missing or drifted test is an error when a test at the diff base carried that Scenario's ID and text, which means this Change broke it, and a warning when none did.
+Then run the cross-feature check: `python3 <skill-dir>/scripts/validate_scenarios.py --all`. It checks the `test` Scenarios of every feature under `.specs/features/`, so a Change cannot break another feature's proof unnoticed. It does not re-check other features' `inspect` Scenarios. Every missing or drifted test is an error, whenever the break happened: the check makes no comparison with an earlier commit.
 
-- Each error is a gap, whichever feature owns the Scenario. Put it in the ranked gaps: it becomes a fix Task in this feature's fix Ticket for the round (section 8).
-- Each warning is a break that is older than the Change. List it in `validation.md` under the table. It does not fail verification and gets no fix Task.
+Each error is a gap, whichever feature owns the Scenario. Put it in the ranked gaps: it becomes a fix Task in this feature's fix Ticket for the round (section 8).
 
 **Rules:**
 
@@ -272,9 +271,7 @@ One row per Scenario, `test` and `inspect` alike. An `inspect` row cites the `fi
 
 `validate_scenarios.py <feature> --since <base>` (run after this table is written): [0 errors | list]
 
-`validate_scenarios.py --all --since <base>` (every feature's `test` Scenarios): [0 errors | list, each one a ranked gap]
-
-**Warnings from `--all`** (breaks older than the base; they do not block): [none | one line per warning, with its feature and Scenario ID]
+`validate_scenarios.py --all` (every feature's `test` Scenarios): [0 errors | list, each one a ranked gap]
 
 **Status**: ✅ All Scenarios proven / ❌ Gaps present / ⚠️ Spec-precision gaps flagged
 

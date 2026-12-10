@@ -799,8 +799,8 @@ T29 → T30 → T31
 
 **Done when**:
 
-- [ ] The text states every Then step of DRIFT-03.S1 explicitly, and no file mentions a pre-existing warning or `--all --since`
-- [ ] Gate check passes: build
+- [x] The text states every Then step of DRIFT-03.S1 explicitly, and no file mentions a pre-existing warning or `--all --since`
+- [x] Gate check passes: build
 
 **Tests**: inspect
 **Scenarios**: DRIFT-03.S1

@@ -134,14 +134,11 @@ Specify (grill) → Design (Medium+) → Tasks + Tickets → /spec-review → Di
    infrastructure code) has no test: the Verifier reads the final files and
    records one PASS row with `file:line` evidence for it in `validation.md`.
    It also runs the cross-feature check,
-   `validate_scenarios.py --all --since <base>`, which checks the `test`
-   Scenarios of every feature under `.specs/features/`, so a Change cannot
-   break another feature's proof unnoticed. A test that is missing or whose
-   Scenario text drifted is an error when a test at the base carried that
-   Scenario's ID and text, and a warning when the break is older than the
-   base. Gaps
-   and errors come back as Tasks in one fix Ticket per round; warnings are
-   listed in `validation.md`.
+   `validate_scenarios.py --all`, which checks the `test` Scenarios of
+   every feature under `.specs/features/`, so a Change cannot break another
+   feature's proof unnoticed. A test that is missing or whose Scenario text
+   drifted is an error, whenever the break happened. Gaps and errors come
+   back as Tasks in one fix Ticket per round.
 10. **The human runs `/code-review`.** The `change-reviewer` agent judges
     the built Change like a staff engineer, with graphify and SonarQube
     evidence, checks it against the active Decisions, and, in its Simplicity
