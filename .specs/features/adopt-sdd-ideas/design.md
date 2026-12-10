@@ -25,7 +25,7 @@ Parses a Spec's Acceptance Criteria, Scenarios and proof types, and indexes the 
 
 Matches tests to Scenarios and reports missing, drifted and wrongly claimed proofs.
 
-- `run(root: str, feature: str | None, since: str | None = None, only: list[str] | None = None, check_missing: bool = True, tests: list[str] | None = None, all_features: bool = False) -> tuple[list[str], list[str], list[str]]` - errors, warnings and infos. A test proves the Scenario of its ID whose text it carries. A `retired` Scenario needs no proof, and a test carrying its text is an error. With `all_features`, the missing-test check covers the `test` Scenarios of every feature and skips `inspect` ones; with `since` as well, a missing or drifted test is an error only when a test at that commit carried the Scenario's ID and text, otherwise a warning.
+- `run(root: str, feature: str | None, since: str | None = None, only: list[str] | None = None, check_missing: bool = True, tests: list[str] | None = None, all_features: bool = False) -> tuple[list[str], list[str], list[str]]` - errors, warnings and infos. A test proves the Scenario of its ID whose text it carries. A `retired` Scenario needs no proof, and a test carrying its text is an error. With `all_features`, the missing-test and drift checks cover the `test` Scenarios of every feature and skip `inspect` ones; every break is an error, with no comparison against a base commit.
 - Command line: `validate_scenarios.py [feature] [--all] [--since <base>] [--only <ids>] [--no-missing] [--tests ...] [--root <dir>]`. `--all` takes no feature.
 
 #### `skills/spec-driven/scripts/validate_state.py`
@@ -65,7 +65,6 @@ graph LR
 | --------------------------- | ----------------- | --------- | ----------- |
 | `validate_scenarios.py` → `scenarios_lib.load_all_specs` | development, semantic (the new return shape) | caller depends on the library | none |
 | `validate_spec.py`, `validate_tasks.py` → `scenarios_lib.parse_spec` | development, semantic (the `retired` value) | callers depend on the library | none |
-| `validate_scenarios.py` → git (the test files of the base commit) | operational | the script depends on git, as it already does for `--since` | none; the tests run a real git repository |
 | Verifier → `validate_scenarios.py`, `validate_state.py` | operational (command line and exit code) | the prompt depends on the scripts | none |
 
 `load_all_specs` has one caller, `validate_scenarios.py`, so its return shape changes without a compatibility layer. No connector reaches an outside system: Postel's law has nothing to apply to.
@@ -84,7 +83,6 @@ The scripts are standard-library Python run by the agent from the installed skil
 | Index of every feature's Scenarios per ID | `symbols --match scenario,index,spec,load` | `scenarios_lib.py:189` `load_all_specs` | Extend | returns a list per ID |
 | Matching by ID and text | `rg -n 'spec_steps' skills/` | `validate_scenarios.py:119-126` drift check | Extend | compares against every Scenario of the ID |
 | `--all` missing-test check | `symbols --match drift,all,missing,proof` | `validate_scenarios.py:137-148` per-feature check | Extend | loops over features |
-| Base-commit comparison | `rg -n 'def changed_lines\|def git' skills/` | `scenarios_lib.py:287` `git`, `:242` `parse_test_file` | Reuse | reads the base commit's test files through the existing helpers |
 | Verifier-line check | `rg -n 'EVIDENCE_RE\|_check_feature' skills/` | `validate_state.py:95` `_check_feature` | Extend | one more condition |
 | Agent tool limits | `rg -n 'frontmatter' render-adapters.js` | `render-adapters.js:41` `frontmatter` | Extend | two more pairs |
 | Kiro and OpenSpec standard sources | `rg -n 'STANDARD_' skills/` | `prep_review.py:48-53` | Extend | two entries |

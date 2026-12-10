@@ -210,3 +210,10 @@ The Verifier edits no file but this one; the orchestrator applies this to `spec.
 **Issues found**: none against a Scenario. Outside the Scenarios: `validate_tasks.py` does not know `retired`; the "no longer applies" rewrite fails `validate_spec.py`; a spec-side text edit is only a warning under `--all --since`.
 
 **Next steps**: the human decides on the three defects, the third first. `/code-review` is available.
+
+---
+
+## Notes added after Change Review CR1 (2026-12-10, by the orchestrator, not the Verifier)
+
+- Item 1 of "Defects outside every Scenario" (`validate_tasks.py` and a retired Scenario) does not occur in the real flow: a feature whose `tasks.md` names a Scenario that its spec marks `**Proof**: retired` passes `validate_tasks.py` with exit 0. See change-review-1 CR1-F5.
+- Items 2 and 3 are fixed by fix Ticket K8 (change-review-1 CR1-F1 to CR1-F4). This report covers the Change up to `d77f63f`; a new Verifier round follows K8.

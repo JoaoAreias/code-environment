@@ -6,6 +6,8 @@
 
 **Spec Reviews**: [`spec-review-1.md`](spec-review-1.md) (Dispositions recorded; changes applied in place)
 
+**Change Reviews**: [`change-review-1.md`](change-review-1.md) (Dispositions recorded; fix Ticket K8)
+
 ## Problem Statement
 
 **Purpose**: Changes built through spec-driven honor their Specs more reliably, and the Specs say what the user actually wants, by adopting the best ideas of similar tools (EGM, Kiro specs, OpenSpec; `docs/research/sdd-comparison.md` section 7).
@@ -87,10 +89,10 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-adopt-sdd-ideas.11](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas11--kiro-and-openspec-interop) | Interop | steering and config as standards, OpenSpec baselines, glossary note | teammates' rules bind | user | project |
 | [D-adopt-sdd-ideas.12](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas12--requirement-set-checks-in-specify-and-the-spec-reviewer) | Requirement-set checks | two checks (conflict, surprising behavior as a question), run by Specify and the Spec Reviewer | the two gaps the revamp left | user | project |
 | [D-adopt-sdd-ideas.13](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas13--checkable-contests-and-escalate-in-review-grills) | Arguing a Finding | checkable contests and `ESCALATE` | limits author bias | user | project |
-| [D-adopt-sdd-ideas.14](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas14----all-blocks-only-on-breaks-the-change-made) | `--all` failures | block only breaks the Change made | no blocking on old debt | user | project |
+| [D-adopt-sdd-ideas.14](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas14----all-fails-on-any-break) | `--all` failures | fails on any missing or drifted test, no base comparison | predictable, less code | user | project |
 | [D-adopt-sdd-ideas.15](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas15--a-mistyped-proof-type-fails-the-spec-gate-no-longer-applies) | Unknown proof value | no longer applies: no guard | names no Need | agent | project |
 | [D-adopt-sdd-ideas.16](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas16--a-retired-scenario-returns-only-through-a-later-plan) | Reviving a retired Scenario | only through a later `## Changes to Earlier Specs` row | one route | agent | project |
-| [D-adopt-sdd-ideas.17](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas17--cross-spec-changes-cover-criteria-too) | Criteria in cross-spec changes | covered; fully retired criterion says so | no contradiction | agent | project |
+| [D-adopt-sdd-ideas.17](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas17--cross-spec-changes-cover-criteria-too) | Criteria in cross-spec changes | covered; a fully retired criterion keeps its text | no contradiction with the spec gate | agent | project |
 | [D-adopt-sdd-ideas.18](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas18--legacy-specs-can-be-changed-foreign-plans-cannot) | Plan kinds | legacy changeable, foreign never | existing plan rules | agent | project |
 | [D-adopt-sdd-ideas.19](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas19--concurrent-changes-collide-in-git) | Concurrent changes | git conflict, no lock | visible is enough | agent | project |
 | [D-adopt-sdd-ideas.20](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas20--a-harness-that-cannot-limit-tools-keeps-the-prompt-rule) | Harness without tool limits | render what it can, keep prompt rule | opencode unverified | agent | project |
@@ -104,7 +106,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-adopt-sdd-ideas.28](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas28--the-core-lives-in-the-three-existing-scripts) | Core modules | the three existing scripts, no new module | changes extend existing functions | user | feature |
 | [D-adopt-sdd-ideas.29](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas29--claude-code-reviewers-get-a-disallowedtools-line) | Claude Code tool limit | `disallowedTools: Edit, NotebookEdit, Agent` | denylist keeps the rest | agent | feature |
 | [D-adopt-sdd-ideas.30](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas30--opencode-reviewers-are-denied-sub-agents-only) | opencode tool limit | deny `subagent` only | `edit` there covers write | agent | feature |
-| [D-adopt-sdd-ideas.31](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas31----since-decides-by-what-the-base-commit-held) | `--since` rule | fails when a test at the base carried the ID and text, for missing and drifted tests | a break this Change made | agent | feature |
+| [D-adopt-sdd-ideas.31](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas31----since-decides-by-what-the-base-commit-held-no-longer-applies) | `--since` rule | no longer applies: `--all` makes no base comparison | the rule was removed | agent | feature |
 | [D-adopt-sdd-ideas.32](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas32--openspec-baselines-come-from-the-changes-specs-folders) | OpenSpec baselines | from the change's `specs/<capability>/` folders | OpenSpec layout | agent | feature |
 | [D-adopt-sdd-ideas.33](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas33---unchanged-behavior-is-parsed-like--edge-cases) | `## Unchanged Behavior` parsing | like `## Edge Cases` | unknown headings are not parsed | agent | feature |
 
@@ -159,10 +161,12 @@ Full text, reasons and trade-offs live in the Grilling Record.
      Given the final skills/spec-driven/references/specify.md
      When the Verifier reads both spec templates
      Then each offers a "## Changes to Earlier Specs" section with ID, new text or retired, and reason columns
-     And the text says a criterion whose Scenarios are all retired is rewritten to say it no longer applies
+     And the text says a criterion whose Scenarios are all retired keeps its text
    ```
 
    **Proof**: inspect
+
+   **Changed**: 2026-12-10 by adopt-sdd-ideas: a fully retired criterion keeps its text, because the rewrite to "no longer applies" failed `validate_spec.py` (change-review-1 CR1-F4).
 
 4. **XSPEC-05**: WHEN a spec has a `## Changes to Earlier Specs` section THEN `references/tasks.md` and `references/implement.md` SHALL require one Task per changed earlier spec that rewrites it with a `Changed` line and updates or removes the affected tests in the same commit.
 
@@ -235,6 +239,17 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
+   ```gherkin
+   Scenario: DRIFT-01.S3 another feature's test drifted
+     Given two features, alpha and beta, each with one test Scenario and its test
+     And beta's test carries text that differs from beta's Scenario
+     When validate_scenarios.py --all runs
+     Then it exits non-zero
+     And the output names beta's Scenario ID as drifted
+   ```
+
+   **Proof**: test
+
 2. **DRIFT-02**: WHEN `validate_scenarios.py --all --since <base>` runs THEN it SHALL fail only on a missing or drifted test for which a test at `<base>` carried the Scenario's ID and text, and SHALL report the others as warnings.
 
    ```gherkin
@@ -245,7 +260,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      And the output lists beta's Scenario as a pre-existing warning
    ```
 
-   **Proof**: test
+   **Proof**: retired
+
+   **Changed**: 2026-12-10 by adopt-sdd-ideas: `--all` makes no comparison with the base commit and fails on any break (change-review-1 CR1-F1, CR1-F2, CR1-F3).
 
    ```gherkin
    Scenario: DRIFT-02.S2 break made after the base fails
@@ -255,7 +272,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      And the output names beta's Scenario as missing a test
    ```
 
-   **Proof**: test
+   **Proof**: retired
+
+   **Changed**: 2026-12-10 by adopt-sdd-ideas: `--all` makes no comparison with the base commit and fails on any break (change-review-1 CR1-F1, CR1-F2, CR1-F3).
 
    ```gherkin
    Scenario: DRIFT-02.S3 a test already drifted at the base is a warning
@@ -265,19 +284,23 @@ Full text, reasons and trade-offs live in the Grilling Record.
      And the output lists beta's Scenario as a pre-existing warning
    ```
 
-   **Proof**: test
+   **Proof**: retired
 
-3. **DRIFT-03**: The Verifier procedure SHALL run `validate_scenarios.py --all --since <base>` on every Change, turn each failure into a fix Task in the feature's fix Ticket, and list each warning in `validation.md`.
+   **Changed**: 2026-12-10 by adopt-sdd-ideas: `--all` makes no comparison with the base commit and fails on any break (change-review-1 CR1-F1, CR1-F2, CR1-F3).
+
+3. **DRIFT-03**: The Verifier procedure SHALL run `validate_scenarios.py --all` on every Change and turn each failure into a fix Task in the feature's fix Ticket.
 
    ```gherkin
    Scenario: DRIFT-03.S1 Verifier runs the cross-feature check
      Given the final references/validate.md and references/sub-agents.md
      When the Verifier reads its own procedure
-     Then it runs validate_scenarios.py --all --since <base>
-     And failures become fix Tasks while warnings are listed in validation.md
+     Then it runs validate_scenarios.py --all
+     And each failure becomes a fix Task in the feature's fix Ticket
    ```
 
    **Proof**: inspect
+
+   **Changed**: 2026-12-10 by adopt-sdd-ideas: the Verifier runs `--all` without a base comparison, and no warning class is left (change-review-1 CR1-F1, CR1-F2, CR1-F3).
 
 4. **DRIFT-04**: WHERE two features define a Scenario with the same ID, the validators SHALL treat a test as proving the Scenario whose ID and Given/When/Then text it carries.
 
@@ -587,13 +610,13 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | --- | --- | --- | --- |
 | XSPEC-01 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-02 | P1: Change an earlier Scenario | Execute | Verified |
-| XSPEC-04 | P1: Change an earlier Scenario | Execute | Verified |
+| XSPEC-04 | P1: Change an earlier Scenario | Execute | Implementing |
 | XSPEC-05 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-06 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-07 | P1: Change an earlier Scenario | Execute | Verified |
-| DRIFT-01 | P1: Cross-feature regressions | Execute | Verified |
+| DRIFT-01 | P1: Cross-feature regressions | Execute | Implementing |
 | DRIFT-02 | P1: Cross-feature regressions | Execute | Verified |
-| DRIFT-03 | P1: Cross-feature regressions | Execute | Verified |
+| DRIFT-03 | P1: Cross-feature regressions | Execute | Implementing |
 | DRIFT-04 | P1: Cross-feature regressions | Execute | Verified |
 | VERI-01 | P1: Independent verification | Execute | Verified |
 | VERI-02 | P1: Independent verification | Execute | Verified |
@@ -621,7 +644,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
 ## Success Criteria
 
-- [ ] All 34 Scenarios pass the Verifier: 16 by tests, 18 by inspection.
+- [ ] All 32 live Scenarios pass the Verifier: 14 by tests, 18 by inspection; 3 Scenarios are retired.
 - [ ] The existing suite (`python3 -m unittest discover -s tests`) still passes.
 - [ ] `validate_scenarios.py --all` exits 0 on this repository after the Change.
 

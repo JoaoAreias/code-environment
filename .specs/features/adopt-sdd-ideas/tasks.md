@@ -13,7 +13,7 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 **Spec**: `.specs/features/adopt-sdd-ideas/spec.md`
 **Design**: `.specs/features/adopt-sdd-ideas/design.md`
 **Grilling Record**: `.specs/decisions/adopt-sdd-ideas.md`
-**Status**: Done
+**Status**: In Progress
 
 ---
 
@@ -85,6 +85,12 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs and reports are files und
 **Blocked by**: K3, K5
 **Tasks**: T25, T26, T27, T28
 
+### K8: Fix CR1
+**Delivers**: the cross-feature check fails on any missing or drifted test with no comparison against a base commit, and a fully retired criterion keeps its text, so following the rules never fails the spec gate.
+**Covers**: DRIFT-01, DRIFT-02, DRIFT-03, XSPEC-04 · DRIFT-01.S3, DRIFT-03.S1, XSPEC-04.S1
+**Blocked by**: K2, K3, K4, K7
+**Tasks**: T29, T30, T31
+
 ---
 
 ## Execution Plan
@@ -131,6 +137,12 @@ T20 → T21 → T22 → T23 → T24
 
 ```
 T25 → T26 → T27 → T28
+```
+
+### Phase 8: K8 Fix CR1
+
+```
+T29 → T30 → T31
 ```
 
 ---
@@ -747,6 +759,76 @@ T25 → T26 → T27 → T28
 **Gate**: build
 
 **Commit**: `docs: describe retired Scenarios, --all and limited reviewers`
+
+---
+
+### Phase 8: K8 Fix CR1
+
+#### T29: Fix CR1-F1, CR1-F2, CR1-F3 remove the base comparison from `--all`
+
+**What**: `validate_scenarios.py --all` reports every missing or drifted test of a `test` Scenario as an error and makes no comparison with a base commit: `base_claims` and the pre-existing sorting are removed. The three tests of the retired Scenarios DRIFT-02.S1 to S3 are removed with their fixtures that nothing else uses, and one test proves DRIFT-01.S3.
+**Where**: `skills/spec-driven/scripts/validate_scenarios.py` (tests in `tests/test_validate_scenarios.py`, fixtures under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: fixture `two-features-beta-drifted`
+**Requirement**: DRIFT-01, DRIFT-02
+**Fixes**: CR1-F1, CR1-F2, CR1-F3
+
+**Done when**:
+
+- [ ] DRIFT-01.S3 holds through the script's command line, proven by one test
+- [ ] No test claims DRIFT-02.S1, DRIFT-02.S2 or DRIFT-02.S3; each removal has a `Removed test:` line in the commit body
+- [ ] Gate check passes: full, with `--only DRIFT-01.S3`
+- [ ] Test count: 50 minus 3 removed plus 1 added, 48
+
+**Tests**: integration
+**Scenarios**: DRIFT-01.S3
+**Gate**: full
+
+**Commit**: `fix(spec-driven): fail --all on any break without a base comparison`
+
+---
+
+#### T30: Fix CR1-F1, CR1-F3 describe the simpler cross-feature check
+
+**What**: the Verifier procedure runs `validate_scenarios.py --all` with no `--since` comparison and no warning class; every failure becomes a fix Task in the feature's fix Ticket. The report template loses its warnings line, and the README describes the check the same way.
+**Where**: `skills/spec-driven/references/validate.md` (also `skills/spec-driven/references/sub-agents.md`, `README.md`)
+**Depends on**: T29
+**Reuses**: the text T9 and T28 wrote
+**Requirement**: DRIFT-03
+**Fixes**: CR1-F1, CR1-F3
+
+**Done when**:
+
+- [ ] The text states every Then step of DRIFT-03.S1 explicitly, and no file mentions a pre-existing warning or `--all --since`
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: DRIFT-03.S1
+**Gate**: build
+
+**Commit**: `fix(spec-driven): verifier runs --all without a base comparison`
+
+---
+
+#### T31: Fix CR1-F4 keep the text of a fully retired criterion
+
+**What**: the rule that a criterion whose Scenarios are all retired is rewritten to say it no longer applies is replaced by: such a criterion keeps its text, and its retired Scenarios and their `Changed` lines say it no longer holds.
+**Where**: `skills/spec-driven/references/specify.md`
+**Depends on**: T30
+**Reuses**: step 3.6
+**Requirement**: XSPEC-04
+**Fixes**: CR1-F4
+
+**Done when**:
+
+- [ ] The text states every Then step of XSPEC-04.S1 explicitly, and nothing tells the reader to rewrite a fully retired criterion
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: XSPEC-04.S1
+**Gate**: build
+
+**Commit**: `fix(spec-driven): keep the text of a fully retired criterion`
 
 ---
 
