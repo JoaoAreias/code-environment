@@ -155,46 +155,18 @@ class EveryFeature(unittest.TestCase):
         code, out = validate(self, "base", "proof-missing-row", args=("--all",))
         self.assertEqual(code, 0, out)
 
-
-class EveryFeatureSinceABase(unittest.TestCase):
-
-    def test_pre_existing_break_is_a_warning(self):
+    def test_another_features_test_drifted(self):
         """
-        Scenario: DRIFT-02.S1 pre-existing break is a warning
-          Given a repository where beta's test was already missing at the base commit
-          When validate_scenarios.py --all --since <base> runs
-          Then it exits 0
-          And the output lists beta's Scenario as a pre-existing warning
-        """
-        code, out = validate(self, "two-features", args=("--all", "--since", "HEAD"))
-        self.assertEqual(code, 0, out)
-        self.assertRegex(out, r"WARN  pre-existing.*Scenario BETA-01\.S1 of feature beta has no test proving it")
-
-    def test_break_made_after_the_base_fails(self):
-        """
-        Scenario: DRIFT-02.S2 break made after the base fails
-          Given a repository where beta's test existed at the base commit and was deleted after it
-          When validate_scenarios.py --all --since <base> runs
+        Scenario: DRIFT-01.S3 another feature's test drifted
+          Given two features, alpha and beta, each with one test Scenario and its test
+          And beta's test carries text that differs from beta's Scenario
+          When validate_scenarios.py --all runs
           Then it exits non-zero
-          And the output names beta's Scenario as missing a test
+          And the output names beta's Scenario ID as drifted
         """
-        repo = fixtures.build_repo(self, "two-features", "two-features-beta-test")
-        os.remove(os.path.join(repo, "tests", "test_beta.py"))
-        code, out = fixtures.run_script(repo, "validate_scenarios.py", "--all", "--since", "HEAD", "--root", repo)
+        code, out = validate(self, "two-features", "two-features-beta-drifted", args=("--all",))
         self.assertNotEqual(code, 0, out)
-        self.assertRegex(out, r"ERROR Scenario BETA-01\.S1 of feature beta has no test proving it")
-
-    def test_test_already_drifted_at_the_base_is_a_warning(self):
-        """
-        Scenario: DRIFT-02.S3 a test already drifted at the base is a warning
-          Given a repository where beta's test already carried drifted text at the base commit
-          When validate_scenarios.py --all --since <base> runs
-          Then it exits 0
-          And the output lists beta's Scenario as a pre-existing warning
-        """
-        code, out = validate(self, "two-features", "two-features-beta-drifted", args=("--all", "--since", "HEAD"))
-        self.assertEqual(code, 0, out)
-        self.assertRegex(out, r"WARN  pre-existing.*Scenario BETA-01\.S1 text drifted from the spec\n +spec \(beta\):")
+        self.assertRegex(out, r"ERROR .*Scenario BETA-01\.S1 text drifted from the spec\n +spec \(beta\):")
 
 
 if __name__ == "__main__":

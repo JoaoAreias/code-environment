@@ -775,10 +775,10 @@ T29 → T30 → T31
 
 **Done when**:
 
-- [ ] DRIFT-01.S3 holds through the script's command line, proven by one test
-- [ ] No test claims DRIFT-02.S1, DRIFT-02.S2 or DRIFT-02.S3; each removal has a `Removed test:` line in the commit body
-- [ ] Gate check passes: full, with `--only DRIFT-01.S3`
-- [ ] Test count: 50 minus 3 removed plus 1 added, 48
+- [x] DRIFT-01.S3 holds through the script's command line, proven by one test
+- [x] No test claims DRIFT-02.S1, DRIFT-02.S2 or DRIFT-02.S3; each removal has a `Removed test:` line in the commit body
+- [x] Gate check passes: full, with `--only DRIFT-01.S3`
+- [x] Test count: 50 minus 3 removed plus 1 added, 48
 
 **Tests**: integration
 **Scenarios**: DRIFT-01.S3

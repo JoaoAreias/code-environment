@@ -614,7 +614,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | XSPEC-05 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-06 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-07 | P1: Change an earlier Scenario | Execute | Verified |
-| DRIFT-01 | P1: Cross-feature regressions | Execute | Implementing |
+| DRIFT-01 | P1: Cross-feature regressions | Execute | Verified |
 | DRIFT-02 | P1: Cross-feature regressions | Execute | Verified |
 | DRIFT-03 | P1: Cross-feature regressions | Execute | Implementing |
 | DRIFT-04 | P1: Cross-feature regressions | Execute | Verified |
