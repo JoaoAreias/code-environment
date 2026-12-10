@@ -152,6 +152,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: validation.md round 2, validate_scenarios.py:149 (tests)
 - last seen: 2026-12-10T17:21:42Z
 
+### L-024 - After a surviving mutant shows one rule unproven in a mode, check every rule of that mode before the next Verifier round.
+- audience: author · signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tests` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: validation.md round 3, validate_scenarios.py:150 (tests)
+- last seen: 2026-12-10T17:42:27Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

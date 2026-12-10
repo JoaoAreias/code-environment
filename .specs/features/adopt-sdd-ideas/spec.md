@@ -334,6 +334,17 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
+   ```gherkin
+   Scenario: DRIFT-04.S3 another feature's test does not prove a Scenario with other text under --all
+     Given features alpha and beta that each define test Scenario REV-01.S1 with different text
+     And only alpha has a test, carrying alpha's text
+     When validate_scenarios.py --all runs
+     Then it exits non-zero
+     And the output names REV-01.S1 of feature beta as having no test proving it
+   ```
+
+   **Proof**: test
+
 **Independent Test**: delete another feature's test in a fixture and run `--all`.
 
 ---
@@ -626,7 +637,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | DRIFT-01 | P1: Cross-feature regressions | Execute | Verified |
 | DRIFT-02 | P1: Cross-feature regressions | Execute | Verified |
 | DRIFT-03 | P1: Cross-feature regressions | Execute | Verified |
-| DRIFT-04 | P1: Cross-feature regressions | Execute | Verified |
+| DRIFT-04 | P1: Cross-feature regressions | Execute | Implementing |
 | VERI-01 | P1: Independent verification | Execute | Verified |
 | VERI-02 | P1: Independent verification | Execute | Verified |
 | TOOLS-01 | P1: Reviewers | Execute | Verified |
@@ -653,7 +664,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
 ## Success Criteria
 
-- [ ] All 33 live Scenarios pass the Verifier: 15 by tests, 18 by inspection; 3 Scenarios are retired.
+- [ ] All 34 live Scenarios pass the Verifier: 16 by tests, 18 by inspection; 3 Scenarios are retired.
 - [ ] The existing suite (`python3 -m unittest discover -s tests`) still passes.
 - [ ] `validate_scenarios.py --all` exits 0 on this repository after the Change.
 

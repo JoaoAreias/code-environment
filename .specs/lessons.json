@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 24,
+  "next_id": 25,
   "lessons": [
     {
       "id": "L-001",
@@ -443,6 +443,25 @@
       ],
       "created": "2026-12-10T17:21:42Z",
       "last_seen": "2026-12-10T17:21:42Z"
+    },
+    {
+      "id": "L-024",
+      "key": "surviving_mutant::after a surviving mutant shows one rule unproven in a mode check every rule of that mode before the next verifier round",
+      "text": "After a surviving mutant shows one rule unproven in a mode, check every rule of that mode before the next Verifier round.",
+      "signal": "surviving_mutant",
+      "audience": "author",
+      "scope": "tests",
+      "status": "candidate",
+      "features": [
+        "adopt-sdd-ideas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md round 3, validate_scenarios.py:150 (tests)"
+      ],
+      "created": "2026-12-10T17:42:27Z",
+      "last_seen": "2026-12-10T17:42:27Z"
     }
   ]
 }

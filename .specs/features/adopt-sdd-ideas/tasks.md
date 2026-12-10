@@ -13,7 +13,7 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 **Spec**: `.specs/features/adopt-sdd-ideas/spec.md`
 **Design**: `.specs/features/adopt-sdd-ideas/design.md`
 **Grilling Record**: `.specs/decisions/adopt-sdd-ideas.md`
-**Status**: Done
+**Status**: In Progress
 
 ---
 
@@ -91,11 +91,17 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs and reports are files und
 **Blocked by**: K2, K3, K4, K7
 **Tasks**: T29, T30, T31
 
-### K9: Fix Verifier round 1
+### K9: Fix Verifier round 2
 **Delivers**: a test proves that the cross-feature check asks no proof of a retired Scenario, and the Spec Reviewer no longer expects a row for a fully retired criterion.
 **Covers**: XSPEC-01, XSPEC-07 · XSPEC-01.S2, XSPEC-07.S1
 **Blocked by**: K8
 **Tasks**: T32, T33
+
+### K10: Fix Verifier round 3
+**Delivers**: a test proves that, under the cross-feature check, one feature's test does not prove a Scenario with the same ID in another feature, and two descriptions match the code.
+**Covers**: DRIFT-04 · DRIFT-04.S3
+**Blocked by**: K9
+**Tasks**: T34, T35
 
 ---
 
@@ -151,10 +157,16 @@ T25 → T26 → T27 → T28
 T29 → T30 → T31
 ```
 
-### Phase 9: K9 Fix Verifier round 1
+### Phase 9: K9 Fix Verifier round 2
 
 ```
 T32 → T33
+```
+
+### Phase 10: K10 Fix Verifier round 3
+
+```
+T34 → T35
 ```
 
 ---
@@ -844,7 +856,7 @@ T32 → T33
 
 ---
 
-### Phase 9: K9 Fix Verifier round 1
+### Phase 9: K9 Fix Verifier round 2
 
 #### T32: Prove that `--all` asks no proof of a retired Scenario
 
@@ -889,6 +901,53 @@ T32 → T33
 **Gate**: build
 
 **Commit**: `fix(agents): spec-reviewer expects no row for a fully retired criterion`
+
+---
+
+### Phase 10: K10 Fix Verifier round 3
+
+#### T34: Prove matching by ID and text under `--all`
+
+**What**: one test runs `validate_scenarios.py --all` where two features define the same Scenario ID with different text and only one has a test, and expects the other feature's Scenario to be reported as unproven. No production code changes: the behavior exists and no test proved it under `--all`.
+**Where**: `tests/test_validate_scenarios.py`
+**Depends on**: None
+**Reuses**: fixture `same-id-alpha-tested`
+**Requirement**: DRIFT-04
+**Fixes**: Verifier round 3 gap 1 (surviving mutant at `validate_scenarios.py:150`, matching by ID alone)
+
+**Done when**:
+
+- [ ] DRIFT-04.S3 holds through the script's command line, proven by one test
+- [ ] The test fails when `validate_scenarios.py:150` matches by Scenario ID alone
+- [ ] Gate check passes: full, with `--only DRIFT-04.S3`
+- [ ] Test count: 50
+
+**Tests**: integration
+**Scenarios**: DRIFT-04.S3
+**Gate**: full
+
+**Commit**: `test(spec-driven): prove matching by ID and text under --all`
+
+---
+
+#### T35: Bring two descriptions in line with the code
+
+**What**: the `--all` help text in `validate_scenarios.py` says it reports missing and drifted tests, and `validate.md` section 2 names the `retired` proof type and says a retired Scenario gets no row.
+**Where**: `skills/spec-driven/references/validate.md` (also the docstring of `skills/spec-driven/scripts/validate_scenarios.py`)
+**Depends on**: T34
+**Reuses**: none
+**Requirement**: DRIFT-01, XSPEC-01
+**Fixes**: Verifier round 3, defects 2 and 3 outside every Scenario
+
+**Done when**:
+
+- [ ] Both descriptions match what the script does
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(spec-driven): describe --all and retired Scenarios as built`
 
 ---
 
