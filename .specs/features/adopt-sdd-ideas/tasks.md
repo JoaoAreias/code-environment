@@ -13,7 +13,7 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 **Spec**: `.specs/features/adopt-sdd-ideas/spec.md`
 **Design**: `.specs/features/adopt-sdd-ideas/design.md`
 **Grilling Record**: `.specs/decisions/adopt-sdd-ideas.md`
-**Status**: In Progress
+**Status**: Done
 
 ---
 
@@ -881,8 +881,8 @@ T32 → T33
 
 **Done when**:
 
-- [ ] The text states every Then step of XSPEC-07.S1 explicitly and agrees with `specify.md` on a fully retired criterion
-- [ ] Gate check passes: build
+- [x] The text states every Then step of XSPEC-07.S1 explicitly and agrees with `specify.md` on a fully retired criterion
+- [x] Gate check passes: build
 
 **Tests**: inspect
 **Scenarios**: XSPEC-07.S1

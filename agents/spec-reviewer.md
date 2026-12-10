@@ -48,7 +48,7 @@ Nothing is built yet, so **Functional Correctness** is `not assessable (nothing 
   - The test plan (`tasks.md` Tests, Scenarios and Gate fields, coverage matrix) can actually prove every Scenario.
   - **Changes to Earlier Specs**: when the spec has a `## Changes to Earlier Specs` section, check each row against the earlier spec and the tests that claim the ID. Open the earlier feature's `spec.md` and find those tests (`rg -n "<ID>"`, keeping the ones that carry that Scenario's text, because two features can use one ID). A row is sound when all of this holds, by the rules in `SD/references/specify.md` step 3.6:
     - The ID exists in the earlier spec, and the row's new text or `retired` agrees with what this plan's own criteria promise.
-    - The earlier criterion still fits its Scenarios after the change: a criterion whose Scenarios are all retired has its own row.
+    - The earlier criterion still fits its Scenarios after the change. A criterion whose Scenarios are all retired keeps its text and needs no row (`SD/references/specify.md`, step 3.6).
     - An earlier `inspect` Scenario is retired and restated as a Scenario of this plan, not given new text.
     - Every test that claims the ID can prove the new text, or is removed because the Scenario is retired, and `tasks.md` has one Task for that earlier spec that makes the spec and test changes in one commit.
 
