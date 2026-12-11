@@ -976,10 +976,10 @@ T36 → T37 → T38
 
 **Done when**:
 
-- [ ] DRIFT-01.S4 holds through the script's command line, proven by one test
-- [ ] The test fails under both round 4 mutants of `validate_scenarios.py:151`
-- [ ] Gate check passes: full, with `--only DRIFT-01.S4`
-- [ ] Test count: 51
+- [x] DRIFT-01.S4 holds through the script's command line, proven by one test
+- [x] The test fails under both round 4 mutants of `validate_scenarios.py:151`
+- [x] Gate check passes: full, with `--only DRIFT-01.S4`
+- [x] Test count: 51
 
 **Tests**: integration
 **Scenarios**: DRIFT-01.S4

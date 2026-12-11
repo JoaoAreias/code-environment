@@ -191,6 +191,18 @@ class EveryFeature(unittest.TestCase):
         self.assertNotEqual(code, 0, out)
         self.assertRegex(out, r"ERROR .*Scenario BETA-01\.S1 text drifted from the spec\n +spec \(beta\):")
 
+    def test_one_of_a_features_two_test_scenarios_has_no_test(self):
+        """
+        Scenario: DRIFT-01.S4 one of a feature's two test Scenarios has no test
+          Given one feature with two test Scenarios, where only the second has a test
+          When validate_scenarios.py --all runs
+          Then it exits non-zero
+          And the output names the first Scenario of that feature as having no test proving it
+        """
+        code, out = validate(self, "one-feature-two-scenarios", args=("--all",))
+        self.assertNotEqual(code, 0, out)
+        self.assertRegex(out, r"ERROR Scenario GAMMA-01\.S1 of feature gamma has no test proving it")
+
 
 if __name__ == "__main__":
     unittest.main()
