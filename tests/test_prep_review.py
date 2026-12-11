@@ -248,14 +248,14 @@ class StandardSources(unittest.TestCase):
     def test_kiro_steering_and_openspec_config_are_standards(self):
         """
         Scenario: INTEROP-01.S1 Kiro steering and OpenSpec config are standards
-          Given a repository with .kiro/steering/tech.md and openspec/config.yaml
+          Given a repository with .kiro/steering/product.md, .kiro/steering/tech.md and openspec/config.yaml
           When prep_review.py prepares a Spec Review of a native feature
-          Then the Review context lists both files as Repo Standard sources
+          Then the Review context lists all three files as Repo Standard sources
         """
         repo = fixtures.build_repo(self, *READY, "standards-kiro-openspec")
         code, out = prep(repo, "demo")
         self.assertEqual(code, 0, out)
-        self.assertRegex(out, r"(?m)^- Repo Standard sources: `\.kiro/steering/tech\.md`, `openspec/config\.yaml`$")
+        self.assertRegex(out, r"(?m)^- Repo Standard sources: `\.kiro/steering/product\.md`, `\.kiro/steering/tech\.md`, `openspec/config\.yaml`$")
 
 
 class OpenSpecBaselines(unittest.TestCase):

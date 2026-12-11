@@ -704,7 +704,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | UNCH-02 | P1: Specs and grills | Execute | Verified |
 | UNCH-03 | P1: Specs and grills | Execute | Verified |
 | PBT-01 | P1: Specs and grills | Execute | Verified |
-| INTEROP-01 | P1: Specs and grills | Execute | Implementing |
+| INTEROP-01 | P1: Specs and grills | Execute | Verified |
 | INTEROP-02 | P1: Specs and grills | Execute | Verified |
 | INTEROP-03 | P1: Specs and grills | Execute | Verified |
 | REQS-01 | P1: Specs and grills | Execute | Verified |

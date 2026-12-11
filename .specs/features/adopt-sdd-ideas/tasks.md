@@ -13,7 +13,7 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 **Spec**: `.specs/features/adopt-sdd-ideas/spec.md`
 **Design**: `.specs/features/adopt-sdd-ideas/design.md`
 **Grilling Record**: `.specs/decisions/adopt-sdd-ideas.md`
-**Status**: In Progress
+**Status**: Done
 
 ---
 
@@ -1132,10 +1132,10 @@ T39 → T40 → T41 → T42
 
 **Done when**:
 
-- [ ] INTEROP-01.S1 holds through the script's command line, proven by one test, with the Scenario text as rewritten
-- [ ] The test fails under the round 5 mutant it answers
-- [ ] Gate check passes: full, with `--only INTEROP-01.S1`
-- [ ] Test count: 54
+- [x] INTEROP-01.S1 holds through the script's command line, proven by one test, with the Scenario text as rewritten
+- [x] The test fails under the round 5 mutant it answers
+- [x] Gate check passes: full, with `--only INTEROP-01.S1`
+- [x] Test count: 54
 
 **Tests**: integration
 **Scenarios**: INTEROP-01.S1
