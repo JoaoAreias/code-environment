@@ -15,6 +15,7 @@
    - Returns a compact verdict + ranked gap list to the orchestrator in chat
    - Gaps become **fix tasks**, all in **one fix Ticket for that round** (section 8), routed back to an implementer; re-verification follows with a maximum of **3 fix→re-verify iterations** before escalating to the user
    - A PASS ends Execute. The orchestrator tells the human that `/code-review` is available and stops; neither the Verifier nor the orchestrator runs it
+   - When no sub-agent can be started for the Verifier, Execute stops, says that independent verification cannot run, and leaves the feature not done. The agent that wrote the code never works through this checklist in the Verifier's place ([sub-agents.md](sub-agents.md))
 
 3. **Interactive UAT (for user-facing features only):** The feature has complex user-facing behavior where human judgment matters (UI flows, interaction patterns, visual design). For backend-only or infrastructure work, automated checks are sufficient.
 
@@ -33,7 +34,7 @@ Go through tasks.md:
 
 ### 2. Scenario-Anchored Check
 
-Every Scenario in `spec.md` has a proof type: `test` (the default) or `inspect`, set by the `**Proof**:` line after the Scenario. The Verifier checks every Scenario of either type and records each one in the Scenario-Anchored table below. This is the only results table: exactly one row per Scenario, whatever its proof type.
+Every Scenario in `spec.md` has a proof type: `test` (the default), `inspect` or `retired`, set by the `**Proof**:` line after the Scenario. The Verifier checks every `test` and `inspect` Scenario and records each one in the Scenario-Anchored table below. This is the only results table: exactly one row per `test` or `inspect` Scenario. A `retired` Scenario needs no proof and gets no row; check only that no test still claims it.
 
 For each Scenario, re-derive the **spec-defined expected outcome** from its Then steps, then:
 
@@ -52,6 +53,10 @@ For each Scenario, re-derive the **spec-defined expected outcome** from its Then
 ```
 
 After the table is written to `validation.md`, run the mechanics on all Scenarios: `python3 <skill-dir>/scripts/validate_scenarios.py <feature> --since <diff base>`. It reads the `Scenario` and `Result` columns of this table by header name, so keep those two header names. Any error is a gap: a `test` Scenario without a test, an `inspect` Scenario without exactly one row whose Result is `PASS`, an unknown ID, drifted text, a test claiming several Scenarios, or an Unclaimed Test the Change touched.
+
+Then run the cross-feature check: `python3 <skill-dir>/scripts/validate_scenarios.py --all`. It checks the `test` Scenarios of every feature under `.specs/features/`, so a Change cannot break another feature's proof unnoticed. It does not re-check other features' `inspect` Scenarios. Every missing or drifted test is an error, whenever the break happened: the check makes no comparison with an earlier commit.
+
+Each error is a gap, whichever feature owns the Scenario. Put it in the ranked gaps: it becomes a fix Task in this feature's fix Ticket for the round (section 8).
 
 **Rules:**
 
@@ -105,7 +110,9 @@ The sensor provides the empirical guarantee that the tests can actually detect r
 4. **Run the tests** that cover the mutated code (against the scratch). Use the Quick or Full gate command from tasks.md.
 5. **Confirm the mutant is killed** (tests FAIL). Discard the scratch (remove worktree or delete temp copies).
 6. **Verify isolation.** Re-run `git status --porcelain` on the real worktree and confirm it matches the baseline from step 2. If it differs, STOP - restore the real tree before continuing, and treat the sensor run as invalid.
-7. **If a mutant survives** (tests still pass after the fault), the tests are not discriminating for that behavior - report it as a gap; it becomes a fix task to strengthen the assertion, in the round's fix Ticket (section 8).
+7. **If a mutant survives** (tests still pass after the fault), ask which behavior the fault broke.
+   - **Behavior an Acceptance Criterion of the Spec states:** the tests do not discriminate for it. Report it as a gap; it becomes a fix task in the round's fix Ticket (section 8), which strengthens the assertion or adds the Scenario and test that criterion lacks.
+   - **Behavior no criterion states:** list it in `validation.md` as unproven behavior, with the mutation and the input that tells the two programs apart. It is not a gap and does not fail verification, because a test exists only to prove a Scenario ([standards.md](standards.md) section 3). The human decides whether that behavior deserves a criterion.
 
 **Tiering (proportional, not optional):**
 
@@ -116,7 +123,7 @@ The sensor provides the empirical guarantee that the tests can actually detect r
 
 **Stack-agnostic:** The sensor targets behavior-level semantics (what the code does), not a specific tool. Any language, any framework.
 
-**Report:** Record killed/survived for each mutation attempt. Surviving mutants → create fix tasks before marking the feature done.
+**Report:** Record killed/survived for each mutation attempt, and for each survivor whether a criterion states the behavior it broke. A survivor on stated behavior → a fix task before the feature is marked done. A survivor on behavior no criterion states → a line under "Unproven behavior" in the report.
 
 ### 6. Code Quality Check (MANDATORY)
 
@@ -204,7 +211,7 @@ After all checks complete, the Verifier MUST:
 1. **Write the persisted report** to `.specs/features/[feature]/validation.md` (see template below). This file is the evidence artifact - it survives the session and can be referenced by CI, reviewers, or future agents.
 2. **Return a compact summary in chat** to the orchestrator (see Compact Chat Summary section below). The orchestrator surfaces it to the user and turns any ranked gaps into fix tasks in one fix Ticket for the round (section 8). On PASS, the orchestrator tells the human that `/code-review` is available and stops; it never runs `/code-review` or dispatches the Change Reviewer ([implement.md](implement.md) step 9).
 
-**Deterministic backing (run it, do not eyeball it).** After writing the report, run `python3 <skill-dir>/scripts/validate_state.py <feature>`. It confirms the report is real - present, verdict filled to PASS, and backed by at least one `file:line` evidence citation - so a missing, hollow, placeholder, or FAIL report cannot slip through as done. A non-zero exit means the feature is NOT done: repair the report or route the FAIL gaps to fix tasks, then re-run. This is the closing gate of Execute and runs automatically, the same way the lessons layer runs at distillation; it is never a manual step. If no code-execution tool is available, confirm the same by reading `validation.md`.
+**Deterministic backing (run it, do not eyeball it).** After writing the report, run `python3 <skill-dir>/scripts/validate_state.py <feature>`. It confirms the report is real - present, verdict filled to PASS, backed by at least one `file:line` evidence citation, and carrying the template's line `**Verifier**: independent sub-agent` - so a missing, hollow, placeholder, or FAIL report, or one no Verifier sub-agent wrote, cannot slip through as done. A non-zero exit means the feature is NOT done: repair the report or route the FAIL gaps to fix tasks, then re-run. This is the closing gate of Execute and runs automatically, the same way the lessons layer runs at distillation; it is never a manual step. If no code-execution tool is available, confirm the same by reading `validation.md`.
 
 ### 10. Distill Lessons (MANDATORY when validation.md has signal)
 
@@ -266,6 +273,8 @@ One row per Scenario, `test` and `inspect` alike. An `inspect` row cites the `fi
 
 `validate_scenarios.py <feature> --since <base>` (run after this table is written): [0 errors | list]
 
+`validate_scenarios.py --all` (every feature's `test` Scenarios): [0 errors | list, each one a ranked gap]
+
 **Status**: ✅ All Scenarios proven / ❌ Gaps present / ⚠️ Spec-precision gaps flagged
 
 ---
@@ -276,10 +285,12 @@ One row per Scenario, `test` and `inspect` alike. An `inspect` row cites the `fi
 | -------- | --------- | ----------- | ------- |
 | 1        | `src/service.ts:42` | Flipped condition `x > 0` → `x >= 0` | ✅ Killed |
 | 2        | `src/service.ts:88` | Changed return value `status: 'active'` → `status: 'inactive'` | ✅ Killed |
-| 3        | `src/handler.ts:15` | Removed side-effect call to `notify()` | ❌ Survived → fix task created |
+| 3        | `src/handler.ts:15` | Removed side-effect call to `notify()`, which `ORD-03` requires | ❌ Survived → fix task created |
 
 **Sensor depth**: [lightweight / P0-full]
-**Result**: [N/N killed] - [PASS ✅ | FAIL ❌]
+**Result**: [N/N killed] - [PASS ✅ | FAIL ❌] (FAIL only when a survivor breaks behavior an Acceptance Criterion states)
+
+**Unproven behavior** (survivors on behavior no criterion states; they do not fail verification): [none | one line per survivor: the mutation, `file:line`, and the input that tells the two programs apart]
 
 ---
 
@@ -373,7 +384,7 @@ Update spec.md requirement statuses:
 - **Validation is never prompted** - it always runs after the last task; do not ask the user whether to run it
 - **Scenario-anchored, not just covered** - "there is an assertion" is not enough; the assertion must target the outcome the Scenario's Then names
 - **Sensor in scratch only** - never mutate the real tree; use a temp worktree or file copies (never `git stash`), run, discard, then confirm porcelain matches the pre-sensor baseline
-- **Surviving mutants are fix tasks** - do not mark the feature done if the sensor found weak tests
+- **A surviving mutant on stated behavior is a fix task** - do not mark the feature done while one stands; a survivor on behavior no criterion states is listed as unproven and does not block
 - **P1 first** - MVP must work before P2/P3
 - **WHEN/THEN = Test** - Each criterion is a test case
 - **Be specific** - "Doesn't work" isn't helpful

@@ -146,6 +146,8 @@ Write each Ticket into the `## Tickets` section of `tasks.md` in the markup show
 
 **Each Task claims only the Scenarios its own change delivers**, and they are Scenarios its Ticket covers. A Task whose Scenarios have proof type `test` writes their tests and names their IDs in `**Scenarios**`. A Task whose Scenarios have proof type `inspect` (prose, infrastructure code, configuration) says `**Tests**: inspect` and names those IDs in `**Scenarios**` the same way; it writes no test for them.
 
+**One Task per changed earlier spec.** When the spec has a `## Changes to Earlier Specs` section ([specify.md](specify.md) step 3.6), write one Task for each earlier spec its rows name. That Task applies every row for that spec, and its `**Where**` names the earlier `spec.md`. Its single commit holds the spec rewrite, its `Changed` line and the test updates or removals, so the earlier spec and the tests that claim its Scenarios never disagree between two commits. Say all three in the Task's `**What**` and `**Done when**`. [implement.md](implement.md) step 4c says how the Task is carried out.
+
 ### 3. Define Dependencies
 
 What MUST be done before this task can start?

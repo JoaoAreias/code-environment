@@ -29,6 +29,15 @@ The canonical checklist for risks that are easy to miss. It is the private risk 
 | External-dependency failure | Circuit breakers, fallbacks |
 | State-transition integrity | Valid transitions, guards |
 
+## Requirement-Set Checks
+
+Two checks read the acceptance criteria together, as a set, because every criterion can be sound alone while the set is not. They are defined here once: the Requirement Closure Gate (step 4) runs them, and the Spec Reviewer runs the same two under Verification.
+
+1. **Two criteria that conflict.** For some input or state, two criteria cannot both hold. For example, one says an expired card is declined and another says every payment under 5.00 is approved, and an expired card pays 3.00. Raise it by naming both criterion IDs and the case in which they collide. It is resolved by changing or removing a criterion.
+2. **Surprising behavior.** Read together, the criteria allow or forbid a behavior the user would find surprising. For example, the criteria let a refund be larger than the payment it refunds, because none bounds it. Raise it only as a question that names the concrete case: the input or state, and what the criteria make the system do or refuse. The user decides whether it becomes a criterion; it is never added as one by default.
+
+A criterion that reads two ways belongs to the gate's first check, and a risk no criterion covers belongs to the private risk check of step 2, so neither is part of this list.
+
 ---
 
 ## Process
@@ -158,6 +167,8 @@ Write every acceptance criterion in **EARS** (Easy Approach to Requirements Synt
 
 **Rules:** one requirement per criterion (never bundle two behaviors); use concrete values (a specific status code, a specific message, a bound) rather than "quickly" or "gracefully"; every criterion contains a SHALL and is measurable. `python3 <skill-dir>/scripts/validate_spec.py` flags any criterion without a SHALL and any that matches no recognized pattern.
 
+**Unchanged behavior.** A behavior that already works, and that the grill settled this feature must keep, is written under the optional `## Unchanged Behavior` section of the spec in the form "WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]". Each such criterion has an ID, Scenarios and proof types like any other, so a test or the Verifier proves the behavior still holds. Write the section only when the grill settled such a behavior: a behavior you only suspect is at risk is a grill question first.
+
 ### 3.5 Write Scenarios (the test contract)
 
 Every Acceptance Criterion carries its own requirement ID and at least one Gherkin **Scenario**: a concrete Given/When/Then example. Scenarios, not tests, are the contract: each test written later proves exactly one Scenario and copies its ID and text verbatim ([standards.md](standards.md) section 3).
@@ -179,12 +190,36 @@ Every Acceptance Criterion carries its own requirement ID and at least one Gherk
 - IDs: the criterion is `<CAT>-<NN>`; its Scenarios are `<CAT>-<NN>.S1`, `.S2`, ... Edge cases use the same format.
 - Concrete values, one observable outcome through the public interface, behavior a caller cares about. A Scenario that says *how* ("calls the gateway client") is a future Implementation-Coupled Test; rewrite it as *what*.
 - Where a risk applies to the feature (partial failure, rollback, retries, concurrency, external-dependency failure), read the Grilling Record first. A risk the record says to handle has at least one Scenario that covers its failure mode. A risk the record accepts gets no Scenario. An applicable risk the record does not address gets no Scenario either: it becomes a grill question (the private risk check).
-- **Proof type.** Each Scenario's fence is followed by a `**Proof**:` line. `test` means a Behavior Test proves it; it is the default and is assumed when the line is absent. `inspect` is for a change no test can exercise (a prompt, infrastructure code, configuration): the Verifier proves it by reading the final files. Never mark a Scenario `inspect` to avoid writing a test that could be written.
+- **Proof type.** Each Scenario's fence is followed by a `**Proof**:` line. `test` means a Behavior Test proves it; it is the default and is assumed when the line is absent. `inspect` is for a change no test can exercise (a prompt, infrastructure code, configuration): the Verifier proves it by reading the final files. Never mark a Scenario `inspect` to avoid writing a test that could be written. `retired` marks a Scenario that a later feature withdrew through its `## Changes to Earlier Specs` section (step 3.6): the Scenario keeps its text and needs no proof, and a test that still carries its ID and text fails `validate_scenarios.py`.
 - `validate_spec.py` rejects a criterion without an ID or without a Scenario, and a Scenario without Given/When/Then.
+
+### 3.6 Changes to Earlier Specs
+
+A Scenario changes only in the Spec that owns it. When this feature changes or withdraws behavior that an earlier feature's spec promises, this feature's spec declares it in an optional `## Changes to Earlier Specs` section. The change is then reviewed with the rest of the plan, and the earlier spec stays as it is until Execute. Write the section only when the grill settled such a change. It has one row per changed or retired criterion or Scenario of the other feature, in three columns:
+
+| Column | What it holds |
+| ------ | ------------- |
+| ID | The earlier feature and the ID of its criterion or Scenario. Scenario IDs are local to a feature, so the feature is always named. |
+| New text or `retired` | The complete new text (the EARS sentence of a criterion, the Given/When/Then of a Scenario), or the single word `retired` for a Scenario that no longer holds. |
+| Reason | Why this feature changes the earlier promise. |
+
+- A criterion and its Scenarios stay consistent. When a Scenario's new text no longer fits its criterion, the criterion gets a row too.
+- A criterion whose Scenarios are all retired keeps its text and gets no row. Its retired Scenarios and their `Changed` lines say that it no longer holds, and `validate_spec.py` still finds the SHALL it requires in every criterion.
+- In the earlier spec, a retired Scenario keeps its Given/When/Then text and its proof line becomes `**Proof**: retired`. Every rewritten criterion or Scenario is followed by a line `**Changed**: <YYYY-MM-DD> by <this feature>: <reason>`.
+
+**What a row may do** depends on the earlier Scenario and on the kind of plan that owns it ([decisions.md](decisions.md) section 4):
+
+- **An earlier `test` Scenario** is rewritten in place: its row holds the new text, and its tests keep the Scenario's ID.
+- **An earlier `inspect` Scenario** is retired and restated as a Scenario of this feature, never rewritten in place. Its proof is a PASS row in the earlier feature's `validation.md` that nothing reads again, so new text there would look proven without being checked. Its row says `retired`, and the new behavior is written as a Scenario among this feature's own criteria, which this feature's Verifier proves.
+- **A retired Scenario** returns only through a later feature's row. It becomes `test` or `inspect` again when a later feature's `## Changes to Earlier Specs` section has a row for it that holds its text. That row is applied like any other and followed by a `Changed` line.
+- **A legacy plan** is covered by the same rules. When the earlier spec is a legacy plan, its criteria and Scenarios are changed and retired exactly as a native spec's are.
+- **A foreign plan** is never changed this way. It belongs to its author, is never edited, and has no Scenarios of ours, so no row names one. Say to the user what in it no longer holds.
+
+Specify writes only the rows. One Task per earlier spec applies them during Execute ([tasks.md](tasks.md)).
 
 ### 4. Requirement Closure Gate (before confirm)
 
-Before presenting the spec for confirmation, run the three checks below. The spec is not presentable for confirmation until every item is resolved or assumption-logged - this is the guarantee that no requirement leaves the spec silently unclear.
+Before presenting the spec for confirmation, run the four checks below. The spec is not presentable for confirmation until every item is resolved or assumption-logged - this is the guarantee that no requirement leaves the spec silently unclear.
 
 **Scope-tiered:** Large/Complex = full gate; Medium = resolve obvious ambiguities, log the rest as assumptions; Small = skip entirely.
 
@@ -193,6 +228,8 @@ Before presenting the spec for confirmation, run the three checks below. The spe
 2. **Open-questions / assumptions closure.** Enumerate every unresolved decision that surfaced during clarification. Each must be either (a) resolved with the user OR (b) recorded as an **assumption** (chosen default + rationale) in the spec's Decisions & Assumptions section. Nothing proceeds unmarked.
 
 3. **Agent-made choices are marked.** Every branch the user handed over with "you decide" or "decide the rest", and every default you chose for a branch that was never asked, is a Decision with `Decided by: agent` in the Grilling Record and a row in the spec's Decisions & Assumptions section (chosen default + rationale) - never silently dropped.
+
+4. **Requirement-set checks.** Run the two checks defined in "Requirement-Set Checks" above over all the criteria of the spec. Resolve a conflict by changing or removing one of the two criteria, and ask the user which when the choice bears on the purpose. Put a surprising behavior to the user as one question that names the concrete case, and write a criterion for it only when the user asks for one; it is never added as a criterion by default.
 
 Fix inline. This gate is bounded to THIS feature's actual behavior - never to "anything imaginable." The Out of Scope table and anti-scope-creep rules remain the counterweights: the gate clarifies existing requirements, it never invents new ones.
 
@@ -243,6 +280,30 @@ Small changes still get a spec on disk so both reviewers can read it, and still 
    ```
 
    **Proof**: test
+
+## Unchanged Behavior
+
+[Optional. Write this section only when the grill settled a behavior that already works and that this change must keep; leave it out otherwise. Each criterion has an ID, Scenarios and proof types like any other.]
+
+1. **[FEAT]-02**: WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]
+
+   ```gherkin
+   Scenario: [FEAT]-02.S1
+     Given [state in which the existing behavior shows]
+     When [trigger]
+     Then [the outcome it already has today]
+   ```
+
+   **Proof**: test
+
+## Changes to Earlier Specs
+
+[Only when this feature changes or retires a criterion or Scenario that another feature's spec owns (specify.md step 3.6). Leave the section out otherwise.]
+
+| ID | New text or `retired` | Reason |
+| --- | --- | --- |
+| `[earlier-feature]` [OLD]-02.S1 | Given [state] / When [trigger] / Then [new outcome] | [why the earlier promise changes] |
+| `[earlier-feature]` [OLD]-03.S1 | `retired` | [why it no longer holds] |
 
 ## Steps
 
@@ -411,6 +472,34 @@ Edge cases are usually unwanted-behavior (IF/THEN) or boundary (WHEN) criteria, 
 
 ---
 
+## Unchanged Behavior
+
+[Optional. Write this section only when the grill settled a behavior that already works and that this feature must keep; leave it out otherwise. Each criterion has an ID, Scenarios and proof types like any other.]
+
+1. **[FEAT]-06**: WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]
+
+   ```gherkin
+   Scenario: [FEAT]-06.S1
+     Given [state in which the existing behavior shows]
+     When [trigger]
+     Then [the outcome it already has today]
+   ```
+
+   **Proof**: test
+
+---
+
+## Changes to Earlier Specs
+
+[Only when this feature changes or retires a criterion or Scenario that another feature's spec owns (specify.md step 3.6). Leave the section out otherwise.]
+
+| ID | New text or `retired` | Reason |
+| --- | --- | --- |
+| `[earlier-feature]` [OLD]-02.S1 | Given [state] / When [trigger] / Then [new outcome] | [why the earlier promise changes] |
+| `[earlier-feature]` [OLD]-03.S1 | `retired` | [why it no longer holds] |
+
+---
+
 ## Requirement Traceability
 
 Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and validation.
@@ -459,7 +548,7 @@ How we know the feature is successful:
 - **Out of Scope prevents creep** - If it's not here, it doesn't get built; deferred ideas land here, not in a side file
 - **One question per turn** - with options and one recommendation; what is asked, what is settled as a default and the two escapes follow `grilling`
 - **The record is written as you go** - by `domain-modeling`'s rules, and finished before `spec.md` exists
-- **Closure gate before confirm** - Three checks: unambiguity + precision, open-questions/assumptions closure, agent-made choices marked; scope-tiered; bounded to the feature's behavior; never invents requirements
+- **Closure gate before confirm** - Four checks: unambiguity + precision, open-questions/assumptions closure, agent-made choices marked, the two requirement-set checks; scope-tiered; bounded to the feature's behavior; never invents requirements
 - **Scenarios are the test contract** - every AC has an ID and at least one concrete Given/When/Then Scenario, each with its proof type
 - **Search before you specify** - `## Existing Capabilities` records the graph search; a Redundant Feature is raised before anything else
 - **Present after the gate passes** - Present the spec only after the closure gate passes and `validate_spec.py` exits clean. The user's agreement here is provisional: it means "continue planning", never "build". Building waits for `/spec-review` and Execution Approval ([review.md](review.md))

@@ -24,11 +24,15 @@ Remote or destructive actions (push, deploy, production data) still need their o
 
 ## After a reviewer returns
 
-1. **Show** the report path and the reviewer's summary table (ID, severity, dimension, one-line Finding). Do not paste the whole report.
+1. **Show** the report path, the summary sections that open the report, and the reviewer's table of Findings (ID, severity, dimension, one-line Finding). Do not paste the rest of the report. The summary comes first because the Findings rest on how the reviewer read the plan or the Change.
 2. **Ask for Dispositions.** Accept shorthand: `accept all`, `accept F1 F2, reject F3: we never store card data, grill F4`. IDs may drop the run prefix.
+   - **A summary the human calls wrong is a Finding.** When the human says a summary section is wrong, the reviewer misread the plan, so the plan can be misread. Record that as a Finding: append it to the report's Findings with the next free ID, under Communication, quoting the wrong sentence, what the human says is true, and the place in the plan that allows the wrong reading. Mark it as raised by the human. It gets a Disposition like any other Finding. In a Change Review the Finding says the same of the Change.
 3. **Grill** each Finding marked `grill`, one at a time, until the human accepts or rejects it:
    - Start from the Finding's evidence and its **Would change my mind** line. Re-run the queries, read the cited code, and report what you found.
    - You probably wrote the plan or the code under review. Lead with evidence, not with the reasons behind the original choice; give those reasons only when asked.
+   - **Contest with evidence the reviewer could have read.** Dispute a Finding only with something the reviewer could have opened or run itself: a `file:line`, a command's output. A disagreement you cannot back that way is not offered as an argument, because the human cannot check it and your stake in the plan would be the only thing behind it.
+   - **Escalate what only the human knows.** When a disagreement rests on knowledge outside the repository, such as a business rule, an agreement with another team or how production is really used, mark it `ESCALATE: <what only the human knows>` and put it to the human as a question, without arguing either side. Neither you nor the reviewer can check that fact.
+   - The Finding's `**Grill notes**:` line (step 4) records which of the two it was: `contest`, with the evidence cited, or `escalation`, with what the human answered.
    - A grilled Finding still ends as `accept` or `reject: <reason>`.
 4. **Record the Dispositions** in the report file, editing only the `**Disposition**` lines (`accept` or `reject: <reason>`) and, for grilled Findings, adding one `**Grill notes**:` line under it. Never edit the reviewer's text.
 5. **Rewrite the Decisions the Dispositions changed**, in the Grilling Records that hold them. The full procedure is in [Dispositions and Decisions](#dispositions-and-decisions) below. Do this before the commit, so the report and the records always agree.

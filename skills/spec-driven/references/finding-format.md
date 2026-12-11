@@ -11,6 +11,17 @@ Both reviewers write one new file per run, using this layout. A Finding must sta
 - **Evidence**: graph refreshed 2026-10-09 14:02 · Sonar: analysis 2026-10-09 13:40 of `shop-api` (current) · Scenario check: 0 errors
 - **Reviewer Lessons applied**: L-004 (1 Finding suppressed)    <!-- or: none -->
 
+## What this plan proposes
+
+The plan adds an endpoint that receives Stripe webhooks and updates the payment they name. Each event is written to an outbox and processed asynchronously. A second delivery of the same event changes nothing.
+
+## How the existing system works, according to this plan
+
+A payment's status changes only through `PaymentService`, and amounts are held as `Money`. No webhook handler exists today, so a payment that Stripe settles later stays pending until someone refreshes it by hand.
+
+<!-- Spec Review: these two sections, two to five sentences each, in the reviewer's own words -->
+<!-- Change Review: one section in their place, "## What this Change does" -->
+
 ## Dimensions
 
 | Dimension | Status | Findings |
@@ -68,6 +79,7 @@ Both reviewers write one new file per run, using this layout. A Finding must sta
 - **Confidence**: `high` when you read the code or ran the query that proves it; `medium` when one link is inferred; `low` when it is a suspicion. A low-confidence Finding names the check that would settle it.
 - **Evidence** is quoted, located (`file:line`, Spec ID, Scenario ID, query and result, Sonar rule and issue key) and reproducible. No location, no Finding.
 - **Decisions are cited by ID.** A Finding about a Decision names it by its ID (`D-csv-export.3`) and the Grilling Record that holds it, in **Where**. A Finding that the plan dropped or contradicts an answer cites both places: the Session path question in the record and the Spec criterion. A Finding that a Change contradicts a Decision cites the Decision ID and the code's `file:line`. A decision from a legacy decision source is cited by its file name or its entry number.
+- **The reviewer's reading comes first.** A Spec Review report opens with two sections, `## What this plan proposes` and `## How the existing system works, according to this plan`, of two to five sentences each. A Change Review report opens with one section, `## What this Change does`, of the same length. They come after the header lines and before the dimension table. Write them in your own words from what you read, without copying the plan's summary or the commit messages: the human reads them first, and sees a misread plan or Change before trusting the Findings built on that reading.
 - **Inputs read** lists the Grilling Records and legacy decision sources you opened through the read rule ([decisions.md](decisions.md)), so the human can see what the review was judged against.
 - **Would change my mind** names one checkable fact. It is the target when the human grills the Finding.
 - **Disposition** stays `_(pending)_`. Only the main session edits it, after the human decides: `accept` or `reject: <reason>`, plus an optional `**Grill notes**:` line. When an accepted Finding changes a Decision, the main session also rewrites that Decision in its Grilling Record ([review.md](review.md)); the reviewer never edits a record.

@@ -1,0 +1,12 @@
+import unittest
+
+
+class Gamma(unittest.TestCase):
+
+    def test_gamma_closed(self):
+        """
+        Scenario: GAMMA-02.S1 gamma counts closed reviews
+          Given three closed reviews
+          When the gamma report runs
+          Then it prints the count 3
+        """

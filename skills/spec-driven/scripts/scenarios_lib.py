@@ -4,7 +4,8 @@ scenarios_lib.py - shared parsing for Acceptance Criteria, Scenarios and test cl
 Imported by validate_spec.py, validate_tasks.py, validate_scenarios.py and
 prep_review.py (same directory). Pure standard library.
 
-Spec format (inside `**Acceptance Criteria**` lists and `## Edge Cases`):
+Spec format (inside `**Acceptance Criteria**` lists, `## Edge Cases` and
+`## Unchanged Behavior`):
 
     1. **PAY-01**: WHEN ... THEN the system SHALL ...
 
@@ -17,9 +18,10 @@ Spec format (inside `**Acceptance Criteria**` lists and `## Edge Cases`):
 
        **Proof**: inspect
 
-The optional `**Proof**: test|inspect` line after a Scenario's closing fence sets
-its proof type (default `test`). An `inspect` Scenario is proven by its row in
-the Scenario-Anchored table of the feature's validation.md, not by a test.
+The optional `**Proof**: test|inspect|retired` line after a Scenario's closing
+fence sets its proof type (default `test`). An `inspect` Scenario is proven by its
+row in the Scenario-Anchored table of the feature's validation.md, not by a test.
+A `retired` Scenario needs no proof.
 
 Test format: a comment or docstring inside (or directly above) the test carries
 `Scenario: PAY-01.S1` followed by the same Given/When/Then/And/But lines.
@@ -32,7 +34,7 @@ import subprocess
 REQ_ID = r"[A-Z][A-Z0-9]*-\d+"
 REQ_ID_RE = re.compile(r"^" + REQ_ID + r"$")
 SCEN_ID_RE = re.compile(r"\b(" + REQ_ID + r")\.S(\d+)\b")
-PROOF_RE = re.compile(r"^\*\*Proof\*\*\s*:\s*(test|inspect)\b", re.IGNORECASE)
+PROOF_RE = re.compile(r"^\*\*Proof\*\*\s*:\s*(test|inspect|retired)\b", re.IGNORECASE)
 SCEN_LINE_RE = re.compile(r"Scenario(?: Outline)?:\s*(" + REQ_ID + r"\.S\d+)\b(.*)$")
 AC_ITEM_RE = re.compile(r"^\s*\d+\.\s+(?:\*\*)?(\[?[A-Z][A-Z0-9\]]*-\d+)(?:\*\*)?\s*[:—-]\s*(.*)$")
 NUMBERED_RE = re.compile(r"^\s*\d+\.\s+(.*)$")
@@ -99,12 +101,12 @@ def parse_spec(text):
     """Parse ACs and Scenarios. Returns dict with acs, scenarios, problems.
 
     acs:       list of {id, line, text}
-    scenarios: dict id -> {ac, line, title, steps, proof}  (proof: "test" or "inspect")
+    scenarios: dict id -> {ac, line, title, steps, proof}  (proof: "test", "inspect" or "retired")
     problems:  list of (line, message) structural errors
     """
     lines = text.splitlines()
     acs, scenarios, problems = [], {}, []
-    in_list = False      # inside an Acceptance Criteria / Edge Cases list
+    in_list = False      # inside an Acceptance Criteria / Edge Cases / Unchanged Behavior list
     current_ac = None
     in_fence = False
     current_scen = None
@@ -146,7 +148,7 @@ def parse_spec(text):
                 current_scen["steps"].append(norm_step(s))
             continue
 
-        if re.match(r"^\*{0,2}Acceptance Criteria\*{0,2}", s) or re.match(r"^#{1,4}\s+(Acceptance Criteria|Edge Cases)\b", s):
+        if re.match(r"^\*{0,2}Acceptance Criteria\*{0,2}", s) or re.match(r"^#{1,4}\s+(Acceptance Criteria|Edge Cases|Unchanged Behavior)\b", s):
             in_list, current_ac = True, None
             continue
         if re.match(r"^#{1,4}\s", s):
@@ -187,7 +189,10 @@ def parse_spec(text):
 
 
 def load_all_specs(root):
-    """Return {scenario_id: (feature, scenario)} across every feature spec."""
+    """Return {scenario_id: [(feature, scenario), ...]} across every feature spec.
+
+    Scenario IDs are local to a feature, so one ID may list several features.
+    """
     index = {}
     base = os.path.join(root, ".specs", "features")
     if not os.path.isdir(base):
@@ -198,7 +203,7 @@ def load_all_specs(root):
             continue
         parsed = parse_spec(open(path, encoding="utf-8", errors="replace").read())
         for sid, sc in parsed["scenarios"].items():
-            index.setdefault(sid, (feat, sc))
+            index.setdefault(sid, []).append((feat, sc))
     return index
 
 

@@ -1,0 +1,20 @@
+import unittest
+
+
+class Demo(unittest.TestCase):
+
+    def test_rule_is_stated(self):
+        """
+        Scenario: DEMO-01.S1 rule is stated
+          Given the demo skill
+          When an agent reads step 3
+          Then the rule is stated
+        """
+
+    def test_rows_are_exported_as_csv(self):
+        """
+        Scenario: DEMO-02.S1 rows are exported as CSV
+          Given two rows
+          When the demo skill exports them
+          Then the output is a CSV file with two lines
+        """

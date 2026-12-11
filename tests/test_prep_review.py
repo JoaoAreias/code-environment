@@ -243,5 +243,47 @@ class FeaturePaths(unittest.TestCase):
         self.assertRegex(out, r"(?m)^- Feature: `demo` ")
         self.assertIn("write the report to `.specs/features/demo/spec-review-1.md`", out)
 
+class StandardSources(unittest.TestCase):
+
+    def test_kiro_steering_and_openspec_config_are_standards(self):
+        """
+        Scenario: INTEROP-01.S1 Kiro steering and OpenSpec config are standards
+          Given a repository with .kiro/steering/product.md, .kiro/steering/tech.md and openspec/config.yaml
+          When prep_review.py prepares a Spec Review of a native feature
+          Then the Review context lists all three files as Repo Standard sources
+        """
+        repo = fixtures.build_repo(self, *READY, "standards-kiro-openspec")
+        code, out = prep(repo, "demo")
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, r"(?m)^- Repo Standard sources: `\.kiro/steering/product\.md`, `\.kiro/steering/tech\.md`, `openspec/config\.yaml`$")
+
+
+class OpenSpecBaselines(unittest.TestCase):
+
+    def test_baselines_listed_for_an_openspec_change(self):
+        """
+        Scenario: INTEROP-02.S1 baselines listed for an OpenSpec change
+          Given openspec/changes/add-2fa/specs/auth/spec.md and openspec/specs/auth/spec.md
+          When prep_review.py prepares a Spec Review of openspec/changes/add-2fa/
+          Then the Review context lists openspec/specs/auth/spec.md as the current spec for auth
+        """
+        repo = fixtures.build_repo(self, "openspec-change")
+        code, out = prep(repo, "openspec/changes/add-2fa/")
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, r"(?m)^- Current spec for `auth`: `openspec/specs/auth/spec\.md`$")
+
+    def test_new_capability_has_no_baseline(self):
+        """
+        Scenario: INTEROP-02.S2 new capability has no baseline
+          Given openspec/changes/add-2fa/specs/otp/spec.md and no openspec/specs/otp/
+          When prep_review.py prepares a Spec Review of openspec/changes/add-2fa/
+          Then the Review context names otp as a new capability with no current spec
+        """
+        repo = fixtures.build_repo(self, "openspec-change")
+        code, out = prep(repo, "openspec/changes/add-2fa/")
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, r"(?m)^- New capability `otp`: no current spec$")
+
+
 if __name__ == "__main__":
     unittest.main()

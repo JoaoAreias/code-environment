@@ -11,6 +11,7 @@ One rule list, read by everyone who writes or judges code: Specify, Design, Exec
 A **Repo Standard** is a rule the codebase documents about how its code must be written. Look in:
 
 - Agent rule files: `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, `.claude/rules/`, `.github/copilot-instructions.md`
+- Rule files of other planning tools: `.kiro/steering/` (Kiro's steering files) and `openspec/config.yaml` (OpenSpec's project context and rules). A teammate who plans with one of these tools wrote rules there that bind work in the same repository.
 - Contributor docs: `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `STYLEGUIDE.md`, `docs/` pages on standards, style, conventions or guidelines
 - Tool config: linter, formatter and type-checker settings (`eslint`, `biome`, `ruff`/`pyproject.toml`, `golangci`, `rubocop`, `tsconfig.json` strictness, `.editorconfig`)
 - Active Decisions that bind the project: every Decision with `Binds: project` in an `active` Grilling Record whose Areas overlap the paths this feature touches (or are `*`). Find them with the read rule in [decisions.md](decisions.md): run its discovery first, then read `summary.md` and open the records that apply. The legacy decision sources that file lists (`docs/adr/`, an old `## Decisions` log in `.specs/STATE.md`) count the same way where they set a convention.
@@ -68,6 +69,15 @@ Every test proves the behaviour one Scenario names, in the Core or in periphery 
 
 - A test asserts what a fake received only when the behaviour is a message sent outside the system, such as a charge sent to the payment gateway or an email sent.
 - No test only asserts a configuration value, and no test exists only to call a mock.
+
+### Property-based tests
+
+A property-based test is an allowed `test` proof for a Scenario whose Given ranges over many inputs ("Given any order total between 0.01 and 9999.99"), because it checks the rule over the whole range where one example checks a single point. Its proof type stays `test`, and it counts only under four conditions:
+
+1. **One Scenario per test.** It proves exactly one Scenario, like any other test.
+2. **A fixed seed.** It runs with a fixed seed, so every run generates the same inputs and a failure can be reproduced.
+3. **The Scenario text in its docstring.** It carries the Scenario's ID and Given/When/Then text verbatim, as above.
+4. **The project's own library.** It uses the property-testing library the project already has. A project without one proves the Scenario with example tests; no dependency is added for this.
 
 ### Behavior Test or Implementation-Coupled Test
 

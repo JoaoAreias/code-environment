@@ -123,18 +123,42 @@ Specify (grill) → Design (Medium+) → Tasks + Tickets → /spec-review → Di
    code and fakes only what lies outside that behaviour
    ([`mocking.md`](skills/tdd/mocking.md)). Each Task passes its gate and
    gets one atomic Conventional Commit.
-9. **The Verifier runs automatically after the last Task.** It is a fresh
-   agent, not the author. It checks every Scenario against the built Change
-   and runs a discrimination sensor on the tests. A Scenario marked
-   `**Proof**: inspect` (a prompt, configuration, infrastructure code) has no
-   test: the Verifier reads the final files and records one PASS row with
-   `file:line` evidence for it in `validation.md`. Gaps come back as Tasks in
-   one fix Ticket per round.
+9. **The Verifier runs automatically after the last Task.** It is always a
+   separate sub-agent, never the agent that wrote the code. When no
+   sub-agent can be started, Execute stops, says that independent
+   verification cannot run, and the feature stays not done; the completion
+   gate `validate_state.py` fails a `validation.md` without the line
+   `**Verifier**: independent sub-agent`. The Verifier checks every Scenario
+   against the built Change and runs a discrimination sensor on the tests. A
+   Scenario marked `**Proof**: inspect` (a prompt, configuration,
+   infrastructure code) has no test: the Verifier reads the final files and
+   records one PASS row with `file:line` evidence for it in `validation.md`.
+   It also runs the cross-feature check,
+   `validate_scenarios.py --all`, which checks the `test` Scenarios of
+   every feature under `.specs/features/`, so a Change cannot break another
+   feature's proof unnoticed. A test that is missing or whose Scenario text
+   drifted is an error, whenever the break happened. Gaps and errors come
+   back as Tasks in one fix Ticket per round.
 10. **The human runs `/code-review`.** The `change-reviewer` agent judges
     the built Change like a staff engineer, with graphify and SonarQube
     evidence, checks it against the active Decisions, and, in its Simplicity
     dimension, flags code the Change adds that no need requires. The agent
     only says the review is available. It never starts it.
+
+A later feature can change or retire a Scenario that an earlier feature
+owns. Its spec declares each change in a `## Changes to Earlier Specs`
+section, so the Spec Review judges it with the rest of the plan, and one
+Task per earlier spec applies it in one commit together with the test
+changes. A retired Scenario keeps its text and its proof line becomes
+`**Proof**: retired`: it needs no test and no `validation.md` row, and
+`validate_scenarios.py` fails a test that still carries its ID and text.
+
+Both reviewers are tool-limited as far as each harness allows. In Claude
+Code the rendered agents carry `disallowedTools: Edit, NotebookEdit, Agent`:
+a reviewer cannot edit a file or start a sub-agent, and it writes its report
+with Write. In opencode the rendered agents are denied the `subagent` action
+only. They keep their edit tool, which there also writes the report, so the
+rule that a reviewer writes nothing but its report stays in the prompt.
 
 Every addition to a plan or a Change names the need it serves: something
 the user stated, or something an existing criterion, Repo Standard or
@@ -142,7 +166,8 @@ active Decision requires. Only a human starts a review. Terms are defined
 in [CONTEXT.md](CONTEXT.md).
 
 No other skill builds code. `diagnosing-bugs` ends at a confirmed root cause
-and hands the repro, the root cause and the seam to Specify.
+and hands the repro, the root cause, the seam and the behaviors the fix
+could break to Specify.
 `prototype` keeps the prototype on a throwaway branch and hands its verdict
 to Specify. `/grill-with-docs` and `/improve-codebase-architecture` end with
 a Grilling Record.

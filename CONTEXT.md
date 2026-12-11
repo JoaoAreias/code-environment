@@ -5,7 +5,7 @@ How a feature goes from request to accepted code: what gets specified, what gets
 ## Language
 
 **Change**:
-The set of code differences under review, taken between a fixed base and the current head.
+The set of code differences under review, taken between a fixed base and the current head. OpenSpec uses "change" for a planning folder, which here is a Foreign plan.
 _Avoid_: PR, patch, diff
 
 **Spec**:
@@ -113,7 +113,7 @@ One concrete Given/When/Then example of an Acceptance Criterion, identified with
 _Avoid_: test case, example, user story
 
 **Proof type**:
-How a Scenario is proven: `test`, by a Behavior Test, or `inspect`, by the Verifier reading the final files and recording its evidence. `inspect` is for changes a test cannot exercise, such as prompts, infrastructure code or configuration.
+How a Scenario is proven: `test`, by a Behavior Test, or `inspect`, by the Verifier reading the final files and recording its evidence. `inspect` is for changes a test cannot exercise, such as prompts, infrastructure code or configuration. `retired` marks a Scenario a later feature withdrew: it keeps its text and needs no proof.
 _Avoid_: UAT, manual test, test layer
 
 **Behavior Test**:
@@ -174,4 +174,5 @@ _Avoid_: reviewer (alone), code-review skill, critic, auditor
 
 - Nothing is added to a **Spec** or a **Change** without a **Need**.
 - A test fakes only what lies outside its **Scenario**'s behaviour, never the behaviour itself.
+- A **Scenario** changes only in the **Spec** that owns it: a later feature rewrites it there or retires it, and a retired **Scenario** keeps its text.
 - Work goes Specify, Design (Medium scope and above), Tasks, **Spec Review**, **Execution Approval**, Execute, **Verifier**, **Change Review**, in that order; nothing is built before **Execution Approval**.

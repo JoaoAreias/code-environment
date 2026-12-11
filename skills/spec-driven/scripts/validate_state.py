@@ -11,7 +11,8 @@ loudly instead of slipping through.
 It does NOT merely check that validation.md exists - a report that exists but is
 empty, still holds the template placeholder, or has no evidence would pass a
 shallow existence check while proving nothing. This gate requires a real,
-filled verdict plus at least one file:line evidence citation.
+filled verdict plus at least one file:line evidence citation, and the line
+`**Verifier**: independent sub-agent` that the Verifier sub-agent writes.
 
 Operates only on the .specs/ markdown artifacts (stack- and tool-agnostic). No
 dependencies. Run from the project root (the dir that contains .specs), or pass
@@ -36,6 +37,8 @@ import sys
 
 # A file:line citation: a path with an extension, then :<line>. e.g. src/a.ts:42
 EVIDENCE_RE = re.compile(r"[\w./-]+\.[A-Za-z0-9]+:\d+")
+# The line the Verifier writes to say it ran as a separate sub-agent (author != verifier).
+VERIFIER_LINE = "**Verifier**: independent sub-agent"
 
 
 def _feature_dirs(root):
@@ -112,6 +115,9 @@ def _check_feature(fdir, name):
         errors.append(f"{name}: validation.md verdict is FAIL - route the ranked gaps to fix tasks, then re-verify (feature is not done)")
     if verdict == "pass" and not EVIDENCE_RE.search(text):
         errors.append(f"{name}: validation.md is PASS but cites no file:line evidence - evidence-or-zero not satisfied")
+    if not any(ln.strip().startswith(VERIFIER_LINE) for ln in text.splitlines()):
+        errors.append(f"{name}: validation.md lacks the line '{VERIFIER_LINE}' - only a separate "
+                      f"Verifier sub-agent passes a feature (author != verifier)")
     return errors
 
 

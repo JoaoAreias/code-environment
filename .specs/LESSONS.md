@@ -122,6 +122,48 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: .specs/features/prevent-overengineering/spec-review-3.md SR3-F3 (CONTEXT.md)
 - last seen: 2026-11-29T23:25:45Z
 
+### L-019 - Take each gate command from implement.md instead of composing one; --no-missing switches off the check --only narrows.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `tasks` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: spec-review-1.md SR1-F2 (tasks)
+- last seen: 2026-12-08T17:49:34Z
+
+### L-020 - After writing a Design Decision, re-read the user Decisions it implements and check that every case they name is kept.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `design` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: spec-review-1.md SR1-F3 (design)
+- last seen: 2026-12-08T17:49:34Z
+
+### L-021 - A sample test stored under tests/ is scanned as a real test; store it under a name is_test_path rejects.
+- audience: author · signal: `spec_review_finding` · recurrence: 1 feature(s) · scope: `tests` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: spec-review-1.md SR1-F1 (tests)
+- last seen: 2026-12-08T17:49:34Z
+
+### L-022 - When a rule needs a comparison against an earlier commit to sort failures, first offer the version that fails on every break.
+- audience: author · signal: `change_review_finding` · recurrence: 1 feature(s) · scope: `design` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: change-review-1.md CR1-F1 CR1-F3 (design)
+- last seen: 2026-12-10T17:08:06Z
+
+### L-023 - When a new mode reuses a rule proven for another mode, give the new mode its own Scenario for that rule.
+- audience: author · signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tests` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: validation.md round 2, validate_scenarios.py:149 (tests)
+- last seen: 2026-12-10T17:21:42Z
+
+### L-024 - After a surviving mutant shows one rule unproven in a mode, check every rule of that mode before the next Verifier round.
+- audience: author · signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tests` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: validation.md round 3, validate_scenarios.py:150 (tests)
+- last seen: 2026-12-10T17:42:27Z
+
+### L-025 - Give each script mode a fixture with more than one Scenario per feature, and test the accepting case of every new check as well as the failing one.
+- audience: author · signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tests` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: validation.md round 4 (tests)
+- last seen: 2026-12-11T12:44:21Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

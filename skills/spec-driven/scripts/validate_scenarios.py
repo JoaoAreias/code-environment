@@ -3,7 +3,8 @@
 validate_scenarios.py - cross-check tests against the Spec's Scenarios.
 
 Scenarios, not tests, are the contract. Every test proves exactly one Scenario
-and carries its ID plus Given/When/Then text in a comment or docstring:
+and carries its ID plus Given/When/Then text in a comment or docstring. Scenario
+IDs are local to a feature: a test proves the Scenario of its ID whose text it carries.
 
     def test_rejects_expired_card():
         \"\"\"
@@ -17,7 +18,10 @@ What it checks (heuristic, stack-agnostic):
   ERROR  - a test names a Scenario ID that no spec defines
   ERROR  - a test's Given/When/Then text drifted from the spec (or is missing)
   ERROR  - a test claims more than one Scenario
-  ERROR  - a Scenario of this feature has no test proving it (skip with --no-missing)
+  ERROR  - a test carries the ID and text of a Scenario marked `**Proof**: retired`
+  ERROR  - a Scenario of this feature has no test proving it (skip with --no-missing);
+           with --all, a `test` Scenario of any feature, named with its feature
+           (a Scenario marked `**Proof**: retired` needs no test and no validation.md row)
   ERROR  - a Scenario marked `**Proof**: inspect` does not have exactly one row with
            Result PASS in the Scenario-Anchored table of the feature's validation.md
            (the table is found by its `Scenario` and `Result` headers)
@@ -27,10 +31,13 @@ What it checks (heuristic, stack-agnostic):
   INFO   - count of Grandfathered Tests (no Scenario, untouched)
 
 Usage:
-  python3 <skill-dir>/scripts/validate_scenarios.py [feature] [--root DIR]
+  python3 <skill-dir>/scripts/validate_scenarios.py [feature] [--all] [--root DIR]
           [--since REF] [--only ID[,ID...]] [--no-missing] [--tests PATH ...]
 
   feature       Feature name under .specs/features/ (auto-detected when only one).
+  --all         Check the `test` Scenarios of every feature for a missing or drifted test;
+                takes no feature and no --only. `inspect` Scenarios are not re-checked,
+                and `retired` ones need no proof.
   --since REF   Git ref; tests touched between REF and the working tree must be claimed.
   --only IDS    Limit the missing-proof check to these Scenario IDs (per-task gate).
   --no-missing  Skip the missing-proof check (e.g. before Execute).
@@ -93,17 +100,19 @@ def check_inspect(sid, results):
     return None
 
 
-def run(root, feature, since=None, only=None, check_missing=True, tests=None):
+def run(root, feature, since=None, only=None, check_missing=True, tests=None, all_features=False):
     errors, warnings, infos = [], [], []
-    name, spec_path = resolve_feature(root, feature)
-    if not spec_path or not os.path.isfile(spec_path):
-        raise SystemExit("validate_scenarios: could not locate the feature spec; pass the feature name")
-    own = parse_spec(open(spec_path, encoding="utf-8", errors="replace").read())["scenarios"]
     index = load_all_specs(root)
+    if not all_features:
+        name, spec_path = resolve_feature(root, feature)
+        if not spec_path or not os.path.isfile(spec_path):
+            raise SystemExit("validate_scenarios: could not locate the feature spec; pass the feature name")
+        own = parse_spec(open(spec_path, encoding="utf-8", errors="replace").read())["scenarios"]
 
     files = tests if tests else [f for f in tracked_and_untracked(root) if is_test_path(f)]
     touched = changed_lines(root, since, files) if since else {}
-    claimed_by = {}
+    claimed_by = {}      # (feature, Scenario ID) -> tests carrying that Scenario's ID and text
+    drifted = []         # (Scenario ID, message) per test whose text matches no Scenario of that ID
     grandfathered = 0
     for rel in files:
         path = os.path.join(root, rel)
@@ -115,17 +124,20 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None):
             if len(claims) > 1:
                 errors.append(f"{where}: claims {len(claims)} Scenarios ({', '.join(sorted(claims))}); a test proves exactly one")
             for sid, steps in claims.items():
-                claimed_by.setdefault(sid, []).append(where)
                 if sid not in index:
                     errors.append(f"{where}: Scenario {sid} is not defined in any spec")
                     continue
-                spec_steps = index[sid][1]["steps"]
+                match = next(((feat, sc) for feat, sc in index[sid] if sc["steps"] == steps), None)
                 if not steps:
-                    errors.append(f"{where}: Scenario {sid} has no Given/When/Then text; copy it from the spec")
-                elif steps != spec_steps:
-                    errors.append(f"{where}: Scenario {sid} text drifted from the spec\n"
-                                  f"      spec: {' | '.join(spec_steps)}\n"
-                                  f"      test: {' | '.join(steps)}")
+                    drifted.append((sid, f"{where}: Scenario {sid} has no Given/When/Then text; copy it from the spec"))
+                elif match is None:
+                    specs = "".join(f"      spec ({feat}): {' | '.join(sc['steps'])}\n" for feat, sc in index[sid])
+                    drifted.append((sid, f"{where}: Scenario {sid} text drifted from the spec\n{specs}"
+                                         f"      test: {' | '.join(steps)}"))
+                else:
+                    claimed_by.setdefault((match[0], sid), []).append(where)
+                    if match[1]["proof"] == "retired":
+                        errors.append(f"{where}: Scenario {sid} is retired; remove the test or the claim")
             if not claims:
                 lines = touched.get(rel, set())
                 if since and any(t["start"] <= ln <= t["end"] for ln in lines):
@@ -133,23 +145,37 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None):
                 else:
                     grandfathered += 1
 
+    unmatched = {sid for sid, _ in drifted}
+    if all_features:
+        checked = sorted((feat, sid) for sid, defs in index.items() for feat, sc in defs if sc["proof"] == "test")
+        unproven = [c for c in checked if c not in claimed_by]
+        errors += [msg for _, msg in drifted]
+        errors += [f"Scenario {sid} of feature {feat} has no test proving it"
+                   for feat, sid in unproven if check_missing and sid not in unmatched]
+        infos.append(f"{len(checked)} test Scenario(s) in every feature; {len(checked) - len(unproven)} proven; "
+                     f"{grandfathered} test(s) without a Scenario left untouched (Grandfathered or outside --since)")
+        return errors, warnings, infos
+
+    errors += [msg for _, msg in drifted]
     wanted = set(own) if not only else {s for s in only if s in own}
     for sid in sorted(set(only or ()) - set(own)):
         errors.append(f"--only names {sid}, which {name}'s spec does not define")
-    proven = {s for s in own if s in claimed_by and own[s]["proof"] == "test"}
+    proven = {s for s in own if (name, s) in claimed_by and own[s]["proof"] == "test"}
     if check_missing:
         results = inspect_results(os.path.join(os.path.dirname(spec_path), "validation.md"))
         for sid in sorted(wanted):
+            if own[sid]["proof"] == "retired":
+                continue
             if own[sid]["proof"] == "inspect":
                 error = check_inspect(sid, results)
                 if error:
                     errors.append(error)
                 else:
                     proven.add(sid)
-            elif sid not in claimed_by:
+            elif (name, sid) not in claimed_by and sid not in unmatched:
                 errors.append(f"Scenario {sid} has no test proving it")
-    for sid, where in sorted(claimed_by.items()):
-        if len(where) > 1 and sid in own:
+    for (feat, sid), where in sorted(claimed_by.items()):
+        if len(where) > 1 and feat == name:
             warnings.append(f"Scenario {sid} is claimed by {len(where)} tests: {', '.join(where)}")
     infos.append(f"{len(own)} Scenario(s) in {name}; {len(proven)} proven; "
                  f"{grandfathered} test(s) without a Scenario left untouched (Grandfathered or outside --since)")
@@ -159,6 +185,7 @@ def run(root, feature, since=None, only=None, check_missing=True, tests=None):
 def main(argv=None):
     p = argparse.ArgumentParser(prog="validate_scenarios.py", description="Cross-check tests against spec Scenarios.")
     p.add_argument("feature", nargs="?", default=None)
+    p.add_argument("--all", action="store_true", dest="all_features")
     p.add_argument("--root", default=".")
     p.add_argument("--since", default=None)
     p.add_argument("--only", default="")
@@ -167,7 +194,10 @@ def main(argv=None):
     args = p.parse_args(argv)
     root = os.path.abspath(args.root)
     only = [s.strip() for s in args.only.split(",") if s.strip()] or None
-    errors, warnings, infos = run(root, args.feature, args.since, only, not args.no_missing, args.tests)
+    if args.all_features and (args.feature or only):
+        p.error("--all checks every feature: it takes no feature and no --only")
+    errors, warnings, infos = run(root, args.feature, args.since, only, not args.no_missing, args.tests,
+                                  args.all_features)
     for i in infos:
         print(f"  INFO  {i}")
     for w in warnings:

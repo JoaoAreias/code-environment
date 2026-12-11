@@ -1,0 +1,6 @@
+schema: spec-driven
+context: |
+  Money is stored as integer cents.
+rules:
+  specs:
+    - Every requirement has at least one scenario.

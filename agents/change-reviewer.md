@@ -84,4 +84,4 @@ With `--no-spec` there is no Spec and no feature. The read rule still applies to
 
 ## Output
 
-Write the report to the path in the context, following `finding-format.md` exactly. Use Finding IDs `CR<n>-F<k>` with the run number the context gives. Leave every Disposition `_(pending)_`. Then return only the final message described there.
+Write the report to the path in the context, following `finding-format.md` exactly. Open it with the summary section that file describes, "What this Change does", before the dimension table, so the human can check how you read the Change. Use Finding IDs `CR<n>-F<k>` with the run number the context gives. Leave every Disposition `_(pending)_`. Then return only the final message described there.

@@ -44,6 +44,24 @@ def read(*parts):
         return f.read()
 
 
+def frontmatter(*parts):
+    """Return the frontmatter lines of a rendered file, without the `---` fences."""
+    return read(*parts).decode().split("---\n")[1].splitlines()
+
+
+def permission_rules(lines):
+    """Return the rules of the frontmatter's `permissions` list, one dict of its keys per rule."""
+    rules = []
+    for line in lines[lines.index("permissions:") + 1:] if "permissions:" in lines else []:
+        if not line.startswith(" "):
+            break
+        if line.lstrip().startswith("- "):
+            rules.append({})
+        key, value = line.lstrip(" -").split(":", 1)
+        rules[-1][key] = value.strip().strip('"')
+    return rules
+
+
 class RetiredSkills(unittest.TestCase):
 
     def test_retired_skills_removed(self):
@@ -115,6 +133,44 @@ class NewSkills(unittest.TestCase):
         self.assertEqual(code, 0, out)
         for name in ("grilling", "setup-spec-driven"):
             self.assertTrue(os.path.isfile(os.path.join(claude, "skills", name, "SKILL.md")), out)
+
+
+class ReviewerTools(unittest.TestCase):
+
+    def test_rendered_claude_code_reviewers_are_tool_limited(self):
+        """
+        Scenario: TOOLS-01.S1 rendered Claude Code reviewers are tool-limited
+          Given a fresh CLAUDE_CONFIG_DIR
+          When install.sh runs
+          Then the frontmatter of agents/spec-reviewer.md and agents/change-reviewer.md under that directory excludes Edit, NotebookEdit and the sub-agent tool
+          And it names none of Read, Grep, Glob, Bash or Write as disallowed
+        """
+        tmp, claude = sandbox(self)
+        code, out = install(tmp, claude)
+        self.assertEqual(code, 0, out)
+        for name in ("spec-reviewer", "change-reviewer"):
+            lines = frontmatter(claude, "agents", f"{name}.md")
+            disallowed = [line.split(":", 1)[1] for line in lines if line.startswith("disallowedTools:")]
+            self.assertEqual(len(disallowed), 1, lines)
+            tools = [tool.strip() for tool in disallowed[0].split(",")]
+            self.assertEqual(tools, ["Edit", "NotebookEdit", "Agent"], name)
+
+    def test_opencode_reviewers_cannot_start_sub_agents(self):
+        """
+        Scenario: TOOLS-02.S1 opencode reviewers cannot start sub-agents
+          Given an existing OPENCODE_CONFIG_DIR
+          When install.sh runs
+          Then the rendered opencode spec-reviewer and change-reviewer agent files each hold a permissions rule that denies the subagent action
+          And neither holds a rule that denies the edit action
+        """
+        tmp, claude = sandbox(self)
+        os.makedirs(os.path.join(tmp, "opencode"))
+        code, out = install(tmp, claude)
+        self.assertEqual(code, 0, out)
+        for name in ("spec-reviewer", "change-reviewer"):
+            rules = permission_rules(frontmatter(tmp, "opencode", "agents", f"{name}.md"))
+            self.assertIn({"action": "subagent", "resource": "*", "effect": "deny"}, rules, name)
+            self.assertNotIn("edit", [rule.get("action") for rule in rules if rule.get("effect") == "deny"], name)
 
 
 if __name__ == "__main__":
