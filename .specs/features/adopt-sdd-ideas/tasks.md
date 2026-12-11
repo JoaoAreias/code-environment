@@ -1060,10 +1060,10 @@ T39 → T40 → T41 → T42
 
 **Done when**:
 
-- [ ] VERI-01.S3 holds through the script's command line, proven by one test
-- [ ] The test fails under the round 5 mutant it answers
-- [ ] Gate check passes: full, with `--only VERI-01.S3`
-- [ ] Test count: 53
+- [x] VERI-01.S3 holds through the script's command line, proven by one test
+- [x] The test fails under the round 5 mutant it answers
+- [x] Gate check passes: full, with `--only VERI-01.S3`
+- [x] Test count: 53
 
 **Tests**: integration
 **Scenarios**: VERI-01.S3
