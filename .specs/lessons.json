@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 25,
+  "next_id": 26,
   "lessons": [
     {
       "id": "L-001",
@@ -462,6 +462,25 @@
       ],
       "created": "2026-12-10T17:42:27Z",
       "last_seen": "2026-12-10T17:42:27Z"
+    },
+    {
+      "id": "L-025",
+      "key": "surviving_mutant::give each script mode a fixture with more than one scenario per feature and test the accepting case of every new check as well as the failing one",
+      "text": "Give each script mode a fixture with more than one Scenario per feature, and test the accepting case of every new check as well as the failing one.",
+      "signal": "surviving_mutant",
+      "audience": "author",
+      "scope": "tests",
+      "status": "candidate",
+      "features": [
+        "adopt-sdd-ideas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md round 4 (tests)"
+      ],
+      "created": "2026-12-11T12:44:21Z",
+      "last_seen": "2026-12-11T12:44:21Z"
     }
   ]
 }

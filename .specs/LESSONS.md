@@ -158,6 +158,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: validation.md round 3, validate_scenarios.py:150 (tests)
 - last seen: 2026-12-10T17:42:27Z
 
+### L-025 - Give each script mode a fixture with more than one Scenario per feature, and test the accepting case of every new check as well as the failing one.
+- audience: author · signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tests` · harmful: 0
+- features: adopt-sdd-ideas
+- evidence: validation.md round 4 (tests)
+- last seen: 2026-12-11T12:44:21Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
