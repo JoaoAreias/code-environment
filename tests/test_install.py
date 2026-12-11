@@ -153,10 +153,7 @@ class ReviewerTools(unittest.TestCase):
             disallowed = [line.split(":", 1)[1] for line in lines if line.startswith("disallowedTools:")]
             self.assertEqual(len(disallowed), 1, lines)
             tools = [tool.strip() for tool in disallowed[0].split(",")]
-            for tool in ("Edit", "NotebookEdit", "Agent"):
-                self.assertIn(tool, tools, name)
-            for tool in ("Read", "Grep", "Glob", "Bash", "Write"):
-                self.assertNotIn(tool, tools, name)
+            self.assertEqual(tools, ["Edit", "NotebookEdit", "Agent"], name)
 
     def test_opencode_reviewers_cannot_start_sub_agents(self):
         """

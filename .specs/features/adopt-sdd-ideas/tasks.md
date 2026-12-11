@@ -1108,10 +1108,10 @@ T39 → T40 → T41 → T42
 
 **Done when**:
 
-- [ ] TOOLS-01.S1 holds through the script's command line, proven by one test, with its assertion tightened
-- [ ] The test fails under the round 5 mutant it answers
-- [ ] Gate check passes: full, with `--only TOOLS-01.S1`
-- [ ] Test count: 54
+- [x] TOOLS-01.S1 holds through the script's command line, proven by one test, with its assertion tightened
+- [x] The test fails under the round 5 mutant it answers
+- [x] Gate check passes: full, with `--only TOOLS-01.S1`
+- [x] Test count: 54
 
 **Tests**: integration
 **Scenarios**: TOOLS-01.S1

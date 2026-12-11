@@ -695,7 +695,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | VERI-01 | P1: Independent verification | Execute | Verified |
 | VERI-02 | P1: Independent verification | Execute | Verified |
 | SENSOR-01 | P1: Independent verification | Execute | Verified |
-| TOOLS-01 | P1: Reviewers | Execute | Implementing |
+| TOOLS-01 | P1: Reviewers | Execute | Verified |
 | TOOLS-02 | P1: Reviewers | Execute | Verified |
 | SUMM-01 | P1: Reviewers | Execute | Verified |
 | SUMM-02 | P1: Reviewers | Execute | Verified |
