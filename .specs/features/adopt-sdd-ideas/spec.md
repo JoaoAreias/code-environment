@@ -164,6 +164,16 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
+   ```gherkin
+   Scenario: XSPEC-02.S2 test still claims a retired Scenario under --all
+     Given a feature whose retired Scenario is still claimed by a test carrying its text
+     When validate_scenarios.py --all runs
+     Then it exits non-zero
+     And the output names that test and that Scenario ID as retired
+   ```
+
+   **Proof**: test
+
 3. **XSPEC-04**: The `specify.md` spec templates SHALL define an optional `## Changes to Earlier Specs` section with one row per changed or retired criterion or Scenario of another feature, giving its ID, the new text or `retired`, and the reason.
 
    ```gherkin
@@ -389,6 +399,16 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
+   ```gherkin
+   Scenario: VERI-01.S3 report with a different Verifier line
+     Given a feature whose validation.md has a PASS verdict, file:line evidence and the line "**Verifier**: the agent that wrote the code"
+     When validate_state.py runs on that feature
+     Then it exits non-zero
+     And the output names the missing "**Verifier**: independent sub-agent" line
+   ```
+
+   **Proof**: test
+
 2. **VERI-02**: IF no sub-agent can be started for the Verifier THEN Execute SHALL stop, say that independent verification cannot run, and leave the feature not done.
 
    ```gherkin
@@ -545,12 +565,14 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    ```gherkin
    Scenario: INTEROP-01.S1 Kiro steering and OpenSpec config are standards
-     Given a repository with .kiro/steering/tech.md and openspec/config.yaml
+     Given a repository with .kiro/steering/product.md, .kiro/steering/tech.md and openspec/config.yaml
      When prep_review.py prepares a Spec Review of a native feature
-     Then the Review context lists both files as Repo Standard sources
+     Then the Review context lists all three files as Repo Standard sources
    ```
 
    **Proof**: test
+
+   **Changed**: 2026-12-11 by adopt-sdd-ideas: the Scenario uses two steering files, because the criterion says "every" file and one file did not prove it (Verifier round 5).
 
 6. **INTEROP-02**: WHEN `prep_review.py` prepares a Spec Review of an `openspec/changes/<name>/` folder THEN the Review context SHALL list `openspec/specs/<capability>/spec.md` for every capability that has a delta under the change's `specs/`, and SHALL name a capability with no current spec as new.
 
@@ -661,7 +683,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
 | XSPEC-01 | P1: Change an earlier Scenario | Execute | Verified |
-| XSPEC-02 | P1: Change an earlier Scenario | Execute | Verified |
+| XSPEC-02 | P1: Change an earlier Scenario | Execute | Implementing |
 | XSPEC-04 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-05 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-06 | P1: Change an earlier Scenario | Execute | Verified |
@@ -670,10 +692,10 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | DRIFT-02 | P1: Cross-feature regressions | Execute | Verified |
 | DRIFT-03 | P1: Cross-feature regressions | Execute | Verified |
 | DRIFT-04 | P1: Cross-feature regressions | Execute | Verified |
-| VERI-01 | P1: Independent verification | Execute | Verified |
+| VERI-01 | P1: Independent verification | Execute | Implementing |
 | VERI-02 | P1: Independent verification | Execute | Verified |
 | SENSOR-01 | P1: Independent verification | Execute | Verified |
-| TOOLS-01 | P1: Reviewers | Execute | Verified |
+| TOOLS-01 | P1: Reviewers | Execute | Implementing |
 | TOOLS-02 | P1: Reviewers | Execute | Verified |
 | SUMM-01 | P1: Reviewers | Execute | Verified |
 | SUMM-02 | P1: Reviewers | Execute | Verified |
@@ -682,7 +704,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | UNCH-02 | P1: Specs and grills | Execute | Verified |
 | UNCH-03 | P1: Specs and grills | Execute | Verified |
 | PBT-01 | P1: Specs and grills | Execute | Verified |
-| INTEROP-01 | P1: Specs and grills | Execute | Verified |
+| INTEROP-01 | P1: Specs and grills | Execute | Implementing |
 | INTEROP-02 | P1: Specs and grills | Execute | Verified |
 | INTEROP-03 | P1: Specs and grills | Execute | Verified |
 | REQS-01 | P1: Specs and grills | Execute | Verified |
@@ -697,7 +719,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
 ## Success Criteria
 
-- [ ] All 37 live Scenarios pass the Verifier: 18 by tests, 19 by inspection; 3 Scenarios are retired.
+- [ ] All 39 live Scenarios pass the Verifier: 20 by tests, 19 by inspection; 3 Scenarios are retired.
 - [ ] The existing suite (`python3 -m unittest discover -s tests`) still passes.
 - [ ] `validate_scenarios.py --all` exits 0 on this repository after the Change.
 

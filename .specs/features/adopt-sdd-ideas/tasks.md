@@ -13,7 +13,7 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 **Spec**: `.specs/features/adopt-sdd-ideas/spec.md`
 **Design**: `.specs/features/adopt-sdd-ideas/design.md`
 **Grilling Record**: `.specs/decisions/adopt-sdd-ideas.md`
-**Status**: Done
+**Status**: In Progress
 
 ---
 
@@ -109,6 +109,12 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs and reports are files und
 **Blocked by**: K10
 **Tasks**: T36, T37, T38
 
+### K12: Fix Verifier round 5
+**Delivers**: tests prove four behaviors whose criteria were wider than their Scenarios: a wrong Verifier line fails, a retired claim fails under the cross-feature check, the reviewers' denied tools are exactly the three named, and every Kiro steering file is listed.
+**Covers**: VERI-01, XSPEC-02, TOOLS-01, INTEROP-01 · VERI-01.S3, XSPEC-02.S2, TOOLS-01.S1, INTEROP-01.S1
+**Blocked by**: K11
+**Tasks**: T39, T40, T41, T42
+
 ---
 
 ## Execution Plan
@@ -179,6 +185,12 @@ T34 → T35
 
 ```
 T36 → T37 → T38
+```
+
+### Phase 12: K12 Fix Verifier round 5
+
+```
+T39 → T40 → T41 → T42
 ```
 
 ---
@@ -1032,6 +1044,104 @@ T36 → T37 → T38
 **Gate**: build
 
 **Commit**: `feat(spec-driven): count surviving mutants as gaps only for stated behavior`
+
+---
+
+### Phase 12: K12 Fix Verifier round 5
+
+#### T39: Prove that a different Verifier line fails the completion gate
+
+**What**: one test runs `validate_state.py` on a report whose Verifier line names the authoring agent and expects the missing-line error. No production code changes.
+**Where**: `tests/test_validate_state.py` (fixture under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: existing fixtures and test helpers
+**Requirement**: VERI-01
+**Fixes**: Verifier round 5 gap 1 (mutant S6 at `validate_state.py:118`)
+
+**Done when**:
+
+- [ ] VERI-01.S3 holds through the script's command line, proven by one test
+- [ ] The test fails under the round 5 mutant it answers
+- [ ] Gate check passes: full, with `--only VERI-01.S3`
+- [ ] Test count: 53
+
+**Tests**: integration
+**Scenarios**: VERI-01.S3
+**Gate**: full
+
+**Commit**: `test(spec-driven): prove a different Verifier line fails the completion gate`
+
+---
+
+#### T40: Prove that a retired claim fails under `--all`
+
+**What**: one test runs `validate_scenarios.py --all` where a test carries a retired Scenario's ID and text and expects the retired error. No production code changes.
+**Where**: `tests/test_validate_scenarios.py`
+**Depends on**: T39
+**Reuses**: existing fixtures and test helpers
+**Requirement**: XSPEC-02
+**Fixes**: Verifier round 5 gap 3 (mutant X1 at `validate_scenarios.py:139`)
+
+**Done when**:
+
+- [ ] XSPEC-02.S2 holds through the script's command line, proven by one test
+- [ ] The test fails under the round 5 mutant it answers
+- [ ] Gate check passes: full, with `--only XSPEC-02.S2`
+- [ ] Test count: 54
+
+**Tests**: integration
+**Scenarios**: XSPEC-02.S2
+**Gate**: full
+
+**Commit**: `test(spec-driven): prove a retired claim fails under --all`
+
+---
+
+#### T41: Assert the reviewers' exact denied tools
+
+**What**: the test of TOOLS-01.S1 asserts that `disallowedTools` holds exactly `Edit`, `NotebookEdit` and `Agent`, so a tool added to the list fails it. The Scenario text is unchanged. No production code changes.
+**Where**: `tests/test_install.py`
+**Depends on**: T40
+**Reuses**: existing fixtures and test helpers
+**Requirement**: TOOLS-01
+**Fixes**: Verifier round 5 gap 2 (mutant R10 at `render-adapters.js:31`)
+
+**Done when**:
+
+- [ ] TOOLS-01.S1 holds through the script's command line, proven by one test, with its assertion tightened
+- [ ] The test fails under the round 5 mutant it answers
+- [ ] Gate check passes: full, with `--only TOOLS-01.S1`
+- [ ] Test count: 54
+
+**Tests**: integration
+**Scenarios**: TOOLS-01.S1
+**Gate**: full
+
+**Commit**: `test(install): assert the reviewers' exact denied tools`
+
+---
+
+#### T42: Prove that every Kiro steering file is listed
+
+**What**: the fixture gains a second steering file, and the test of the rewritten INTEROP-01.S1 expects all three sources. No production code changes.
+**Where**: `tests/test_prep_review.py` (fixture under `tests/fixtures/`)
+**Depends on**: T41
+**Reuses**: existing fixtures and test helpers
+**Requirement**: INTEROP-01
+**Fixes**: Verifier round 5 gap 4 (mutant X2 at `prep_review.py:165`)
+
+**Done when**:
+
+- [ ] INTEROP-01.S1 holds through the script's command line, proven by one test, with the Scenario text as rewritten
+- [ ] The test fails under the round 5 mutant it answers
+- [ ] Gate check passes: full, with `--only INTEROP-01.S1`
+- [ ] Test count: 54
+
+**Tests**: integration
+**Scenarios**: INTEROP-01.S1
+**Gate**: full
+
+**Commit**: `test(spec-driven): prove every Kiro steering file is listed`
 
 ---
 
