@@ -670,7 +670,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | DRIFT-02 | P1: Cross-feature regressions | Execute | Verified |
 | DRIFT-03 | P1: Cross-feature regressions | Execute | Verified |
 | DRIFT-04 | P1: Cross-feature regressions | Execute | Verified |
-| VERI-01 | P1: Independent verification | Execute | Implementing |
+| VERI-01 | P1: Independent verification | Execute | Verified |
 | VERI-02 | P1: Independent verification | Execute | Verified |
 | SENSOR-01 | P1: Independent verification | Execute | Implementing |
 | TOOLS-01 | P1: Reviewers | Execute | Verified |

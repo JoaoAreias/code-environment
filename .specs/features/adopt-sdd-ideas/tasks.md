@@ -1000,10 +1000,10 @@ T36 → T37 → T38
 
 **Done when**:
 
-- [ ] VERI-01.S2 holds through the script's command line, proven by one test
-- [ ] The test fails when `validate_state.py:118` always raises the error
-- [ ] Gate check passes: full, with `--only VERI-01.S2`
-- [ ] Test count: 52
+- [x] VERI-01.S2 holds through the script's command line, proven by one test
+- [x] The test fails when `validate_state.py:118` always raises the error
+- [x] Gate check passes: full, with `--only VERI-01.S2`
+- [x] Test count: 52
 
 **Tests**: integration
 **Scenarios**: VERI-01.S2
