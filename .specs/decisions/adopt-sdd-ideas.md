@@ -1,6 +1,6 @@
 # adopt-sdd-ideas · Adopt ten ideas from EGM, Kiro and OpenSpec into spec-driven
 
-- **Date**: 2026-11-24 to 2026-12-10
+- **Date**: 2026-11-24 to 2026-12-11
 - **Started from**: `/spec-driven` Specify in Claude Code, main session, branch `feat/integrate-open-spec`
 - **Specs**: `adopt-sdd-ideas`
 - **Binds**: project
@@ -189,6 +189,10 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **CR1-F3**: see the entry for CR1-F1 and CR1-F3 above.
 - **CR1-F4** (the "no longer applies" rule makes the earlier spec fail `validate_spec.py`). The agent confirmed both lines and had no evidence against the Finding. Options: (a) remove the rule, so a criterion whose Scenarios are all retired keeps its text; (b) prescribe a sentence form that keeps SHALL; (c) have `validate_spec.py` skip the SHALL check for such a criterion; (d) reject. Recommended (a), which removes a rule nobody asked for. Answer: (a). → D-adopt-sdd-ideas.17 rewritten
 - **CR1-F5** (the Verifier's `validate_tasks.py` defect does not occur in the real flow). The agent ran the reviewer's deciding case on fixture `base` with DEMO-01.S1 marked retired: `validate_tasks.py` exits 0. Options: (a) accept and drop the item, no code change; (b) reject and teach `validate_tasks.py` about `retired`. Recommended (a). Answer: (a). No Decision changed.
+
+### Verifier round 4 follow-up (2026-12-11)
+- Verifier rounds 2, 3 and 4 each returned FAIL although every live Scenario passed. Rounds 2 and 3 each found one surviving mutant in the `--all` branch; fix Tickets K9 and K10 added a Scenario and a test for each. Round 4 swept every line the Change added with 54 mutants; 8 survived. Three of them break behavior a criterion states (two gaps: `--all` on a feature with two `test` Scenarios, DRIFT-01; `validate_state.py` accepting a report that has the Verifier line, VERI-01). Five break behavior no criterion states (`--all --no-missing`, the usage error for `--all` with a feature, a test claiming an `inspect` Scenario, and two cases that change only the number of error lines).
+- The agent put the conflict to the user: `validate.md` makes every surviving mutant a fix Task, while D-prevent-overengineering.40 allows a test only for a Scenario, so each round adds Scenarios nobody asked for. Options: (a) fix the two gaps a criterion covers, accept the five other survivors, and write into `validate.md` that a surviving mutant is a gap only when it breaks behavior a criterion states; (b) fix all eight, with about six new Scenarios; (c) accept all eight and close as is. Recommended (a). The user first asked what `--all` is for; the agent explained it and what it had cost and caught so far. Answer: "I accept your recommendation", so (a). → D-adopt-sdd-ideas.34
 
 ## Decisions
 
@@ -403,6 +407,14 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Trade-off**: none: one heading name joins an existing pattern.
 - **Binds**: feature · **Decided by**: agent
 
+## Review
+
+### D-adopt-sdd-ideas.34 · A surviving mutant is a gap only for behavior a criterion states
+- **Choice**: in the Verifier's discrimination sensor, a surviving mutant is a gap, and becomes a fix Task, only when it breaks behavior an Acceptance Criterion of the Spec states. A survivor on behavior no criterion states is listed in `validation.md` as unproven behavior and does not fail verification. For this feature, the five such survivors of Verifier round 4 are accepted as unproven.
+- **Reason**: a test exists only to prove a Scenario (D-prevent-overengineering.40); treating every survivor as a gap added Scenarios nobody asked for in three rounds running.
+- **Trade-off**: behavior the code has but no criterion names stays untested, and a regression in it is caught by nothing.
+- **Binds**: project · **Decided by**: user
+
 ## Consequences
 
 - spec-driven's `specify.md` gains the `## Changes to Earlier Specs` and `## Unchanged Behavior` sections and the requirement-set checks; `implement.md` gains the cross-spec Task; `standards.md` gains property-based tests as proofs and the Kiro and OpenSpec standard sources; `review.md` gains checkable contests and ESCALATE; `finding-format.md` gains the reviewer summaries; `validate.md`, `sub-agents.md` and `SKILL.md` lose the same-agent Verifier fallback and gain the `--all` check.
@@ -415,7 +427,7 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 ## Related
 
 - Spec: `.specs/features/adopt-sdd-ideas/spec.md`
-- Reviews: `.specs/features/adopt-sdd-ideas/spec-review-1.md` (SR1; changed D-adopt-sdd-ideas.2, .7, .25 and .31), `.specs/features/adopt-sdd-ideas/change-review-1.md` (CR1; changed D-adopt-sdd-ideas.14, .17 and .31)
+- Reviews: `.specs/features/adopt-sdd-ideas/spec-review-1.md` (SR1; changed D-adopt-sdd-ideas.2, .7, .25 and .31), `.specs/features/adopt-sdd-ideas/change-review-1.md` (CR1; changed D-adopt-sdd-ideas.14, .17 and .31), `.specs/features/adopt-sdd-ideas/validation.md` (Verifier round 4; added D-adopt-sdd-ideas.34)
 - Terms, relationships and rules added or changed in `CONTEXT.md`: Proof type (`retired`), Change (the OpenSpec note), and the rule that a Scenario changes only in the Spec that owns it; written on 2026-12-03
 - Other records and legacy decision sources this one builds on: D-grill-in-spec-driven.15, .20, .38, .42, .43 in `.specs/decisions/grill-in-spec-driven.md`; D-prevent-overengineering.1, .2, .5, .19, .24, .25, .26, .34, .40, .42 in `.specs/decisions/prevent-overengineering.md`; `docs/adr/0001` to `0003`
 - Source of the ten items: `docs/research/sdd-comparison.md` section 7

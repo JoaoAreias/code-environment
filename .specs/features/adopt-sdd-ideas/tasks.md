@@ -13,7 +13,7 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 **Spec**: `.specs/features/adopt-sdd-ideas/spec.md`
 **Design**: `.specs/features/adopt-sdd-ideas/design.md`
 **Grilling Record**: `.specs/decisions/adopt-sdd-ideas.md`
-**Status**: Done
+**Status**: In Progress
 
 ---
 
@@ -103,6 +103,12 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs and reports are files und
 **Blocked by**: K9
 **Tasks**: T34, T35
 
+### K11: Fix Verifier round 4
+**Delivers**: tests prove the two behaviors a criterion states and round 4 found unproven, and the Verifier's sensor counts a surviving mutant as a gap only for behavior a criterion states.
+**Covers**: DRIFT-01, VERI-01, SENSOR-01 · DRIFT-01.S4, VERI-01.S2, SENSOR-01.S1
+**Blocked by**: K10
+**Tasks**: T36, T37, T38
+
 ---
 
 ## Execution Plan
@@ -167,6 +173,12 @@ T32 → T33
 
 ```
 T34 → T35
+```
+
+### Phase 11: K11 Fix Verifier round 4
+
+```
+T36 → T37 → T38
 ```
 
 ---
@@ -948,6 +960,78 @@ T34 → T35
 **Gate**: build
 
 **Commit**: `docs(spec-driven): describe --all and retired Scenarios as built`
+
+---
+
+### Phase 11: K11 Fix Verifier round 4
+
+#### T36: Prove `--all` on a feature with two test Scenarios
+
+**What**: one test runs `validate_scenarios.py --all` on a feature with two `test` Scenarios, of which only the second has a test, and expects the first to be reported as unproven. No production code changes.
+**Where**: `tests/test_validate_scenarios.py` (fixture under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: `build_repo`
+**Requirement**: DRIFT-01
+**Fixes**: Verifier round 4 gap 1 (survivors A8 and A15 at `validate_scenarios.py:151`)
+
+**Done when**:
+
+- [ ] DRIFT-01.S4 holds through the script's command line, proven by one test
+- [ ] The test fails under both round 4 mutants of `validate_scenarios.py:151`
+- [ ] Gate check passes: full, with `--only DRIFT-01.S4`
+- [ ] Test count: 51
+
+**Tests**: integration
+**Scenarios**: DRIFT-01.S4
+**Gate**: full
+
+**Commit**: `test(spec-driven): prove --all on a feature with two test Scenarios`
+
+---
+
+#### T37: Prove that the completion gate accepts a report with the Verifier line
+
+**What**: one test runs `validate_state.py` on a report with a PASS verdict, evidence and the Verifier line, and expects exit 0. No production code changes.
+**Where**: `tests/test_validate_state.py` (fixture under `tests/fixtures/`)
+**Depends on**: T36
+**Reuses**: fixture `state-no-verifier-line` as the model
+**Requirement**: VERI-01
+**Fixes**: Verifier round 4 gap 2 (survivor S4 at `validate_state.py:118`)
+
+**Done when**:
+
+- [ ] VERI-01.S2 holds through the script's command line, proven by one test
+- [ ] The test fails when `validate_state.py:118` always raises the error
+- [ ] Gate check passes: full, with `--only VERI-01.S2`
+- [ ] Test count: 52
+
+**Tests**: integration
+**Scenarios**: VERI-01.S2
+**Gate**: full
+
+**Commit**: `test(spec-driven): prove the completion gate accepts an independent report`
+
+---
+
+#### T38: Count a surviving mutant as a gap only for behavior a criterion states
+
+**What**: the discrimination sensor in `validate.md` says a surviving mutant is a gap, and a fix Task, only when it breaks behavior an Acceptance Criterion states; any other survivor is listed in `validation.md` as unproven behavior and does not fail verification.
+**Where**: `skills/spec-driven/references/validate.md`
+**Depends on**: T37
+**Reuses**: section 3 of that file
+**Requirement**: SENSOR-01
+**Fixes**: Verifier round 4 gaps 3 to 7 (D-adopt-sdd-ideas.34)
+
+**Done when**:
+
+- [ ] The text states every Then step of SENSOR-01.S1 explicitly, in every place of the file that says what a surviving mutant becomes
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: SENSOR-01.S1
+**Gate**: build
+
+**Commit**: `feat(spec-driven): count surviving mutants as gaps only for stated behavior`
 
 ---
 

@@ -109,6 +109,7 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | [D-adopt-sdd-ideas.31](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas31----since-decides-by-what-the-base-commit-held-no-longer-applies) | `--since` rule | no longer applies: `--all` makes no base comparison | the rule was removed | agent | feature |
 | [D-adopt-sdd-ideas.32](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas32--openspec-baselines-come-from-the-changes-specs-folders) | OpenSpec baselines | from the change's `specs/<capability>/` folders | OpenSpec layout | agent | feature |
 | [D-adopt-sdd-ideas.33](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas33---unchanged-behavior-is-parsed-like--edge-cases) | `## Unchanged Behavior` parsing | like `## Edge Cases` | unknown headings are not parsed | agent | feature |
+| [D-adopt-sdd-ideas.34](../../decisions/adopt-sdd-ideas.md#d-adopt-sdd-ideas34--a-surviving-mutant-is-a-gap-only-for-behavior-a-criterion-states) | Surviving mutants | a gap only when a criterion states the behavior | tests need a Scenario | user | project |
 
 | Assumption | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
@@ -259,6 +260,16 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
+   ```gherkin
+   Scenario: DRIFT-01.S4 one of a feature's two test Scenarios has no test
+     Given one feature with two test Scenarios, where only the second has a test
+     When validate_scenarios.py --all runs
+     Then it exits non-zero
+     And the output names the first Scenario of that feature as having no test proving it
+   ```
+
+   **Proof**: test
+
 2. **DRIFT-02**: WHEN `validate_scenarios.py --all --since <base>` runs THEN it SHALL fail only on a missing or drifted test for which a test at `<base>` carried the Scenario's ID and text, and SHALL report the others as warnings.
 
    ```gherkin
@@ -369,6 +380,15 @@ Full text, reasons and trade-offs live in the Grilling Record.
 
    **Proof**: test
 
+   ```gherkin
+   Scenario: VERI-01.S2 report with the independence line
+     Given a feature whose validation.md has a PASS verdict, file:line evidence and the Verifier line
+     When validate_state.py runs on that feature
+     Then it exits 0
+   ```
+
+   **Proof**: test
+
 2. **VERI-02**: IF no sub-agent can be started for the Verifier THEN Execute SHALL stop, say that independent verification cannot run, and leave the feature not done.
 
    ```gherkin
@@ -377,6 +397,18 @@ Full text, reasons and trade-offs live in the Grilling Record.
      When the Verifier reads the Verifier dispatch rules
      Then none of them offers a same-agent or fresh-eyes fallback
      And they say Execute stops and the feature stays not done when no sub-agent can be started
+   ```
+
+   **Proof**: inspect
+
+3. **SENSOR-01**: The Verifier procedure SHALL treat a surviving mutant as a gap only when it breaks behavior an Acceptance Criterion states, and SHALL list any other survivor in `validation.md` as unproven behavior without failing verification.
+
+   ```gherkin
+   Scenario: SENSOR-01.S1 survivors outside every criterion do not fail verification
+     Given the final references/validate.md
+     When the Verifier reads the discrimination sensor
+     Then a surviving mutant that breaks behavior an Acceptance Criterion states is a gap and becomes a fix Task
+     And a surviving mutant on behavior no criterion states is listed in validation.md as unproven behavior and does not fail verification
    ```
 
    **Proof**: inspect
@@ -634,12 +666,13 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | XSPEC-05 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-06 | P1: Change an earlier Scenario | Execute | Verified |
 | XSPEC-07 | P1: Change an earlier Scenario | Execute | Verified |
-| DRIFT-01 | P1: Cross-feature regressions | Execute | Verified |
+| DRIFT-01 | P1: Cross-feature regressions | Execute | Implementing |
 | DRIFT-02 | P1: Cross-feature regressions | Execute | Verified |
 | DRIFT-03 | P1: Cross-feature regressions | Execute | Verified |
 | DRIFT-04 | P1: Cross-feature regressions | Execute | Verified |
-| VERI-01 | P1: Independent verification | Execute | Verified |
+| VERI-01 | P1: Independent verification | Execute | Implementing |
 | VERI-02 | P1: Independent verification | Execute | Verified |
+| SENSOR-01 | P1: Independent verification | Execute | Implementing |
 | TOOLS-01 | P1: Reviewers | Execute | Verified |
 | TOOLS-02 | P1: Reviewers | Execute | Verified |
 | SUMM-01 | P1: Reviewers | Execute | Verified |
@@ -658,13 +691,13 @@ Full text, reasons and trade-offs live in the Grilling Record.
 | CONTEST-02 | P1: Specs and grills | Execute | Verified |
 | DOC-02 | P1: README | Execute | Verified |
 
-**Coverage:** 29 total, 29 mapped to tasks, 0 unmapped
+**Coverage:** 30 total, 30 mapped to tasks, 0 unmapped
 
 ---
 
 ## Success Criteria
 
-- [ ] All 34 live Scenarios pass the Verifier: 16 by tests, 18 by inspection; 3 Scenarios are retired.
+- [ ] All 37 live Scenarios pass the Verifier: 18 by tests, 19 by inspection; 3 Scenarios are retired.
 - [ ] The existing suite (`python3 -m unittest discover -s tests`) still passes.
 - [ ] `validate_scenarios.py --all` exits 0 on this repository after the Change.
 
