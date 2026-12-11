@@ -110,7 +110,9 @@ The sensor provides the empirical guarantee that the tests can actually detect r
 4. **Run the tests** that cover the mutated code (against the scratch). Use the Quick or Full gate command from tasks.md.
 5. **Confirm the mutant is killed** (tests FAIL). Discard the scratch (remove worktree or delete temp copies).
 6. **Verify isolation.** Re-run `git status --porcelain` on the real worktree and confirm it matches the baseline from step 2. If it differs, STOP - restore the real tree before continuing, and treat the sensor run as invalid.
-7. **If a mutant survives** (tests still pass after the fault), the tests are not discriminating for that behavior - report it as a gap; it becomes a fix task to strengthen the assertion, in the round's fix Ticket (section 8).
+7. **If a mutant survives** (tests still pass after the fault), ask which behavior the fault broke.
+   - **Behavior an Acceptance Criterion of the Spec states:** the tests do not discriminate for it. Report it as a gap; it becomes a fix task in the round's fix Ticket (section 8), which strengthens the assertion or adds the Scenario and test that criterion lacks.
+   - **Behavior no criterion states:** list it in `validation.md` as unproven behavior, with the mutation and the input that tells the two programs apart. It is not a gap and does not fail verification, because a test exists only to prove a Scenario ([standards.md](standards.md) section 3). The human decides whether that behavior deserves a criterion.
 
 **Tiering (proportional, not optional):**
 
@@ -121,7 +123,7 @@ The sensor provides the empirical guarantee that the tests can actually detect r
 
 **Stack-agnostic:** The sensor targets behavior-level semantics (what the code does), not a specific tool. Any language, any framework.
 
-**Report:** Record killed/survived for each mutation attempt. Surviving mutants → create fix tasks before marking the feature done.
+**Report:** Record killed/survived for each mutation attempt, and for each survivor whether a criterion states the behavior it broke. A survivor on stated behavior → a fix task before the feature is marked done. A survivor on behavior no criterion states → a line under "Unproven behavior" in the report.
 
 ### 6. Code Quality Check (MANDATORY)
 
@@ -283,10 +285,12 @@ One row per Scenario, `test` and `inspect` alike. An `inspect` row cites the `fi
 | -------- | --------- | ----------- | ------- |
 | 1        | `src/service.ts:42` | Flipped condition `x > 0` → `x >= 0` | ✅ Killed |
 | 2        | `src/service.ts:88` | Changed return value `status: 'active'` → `status: 'inactive'` | ✅ Killed |
-| 3        | `src/handler.ts:15` | Removed side-effect call to `notify()` | ❌ Survived → fix task created |
+| 3        | `src/handler.ts:15` | Removed side-effect call to `notify()`, which `ORD-03` requires | ❌ Survived → fix task created |
 
 **Sensor depth**: [lightweight / P0-full]
-**Result**: [N/N killed] - [PASS ✅ | FAIL ❌]
+**Result**: [N/N killed] - [PASS ✅ | FAIL ❌] (FAIL only when a survivor breaks behavior an Acceptance Criterion states)
+
+**Unproven behavior** (survivors on behavior no criterion states; they do not fail verification): [none | one line per survivor: the mutation, `file:line`, and the input that tells the two programs apart]
 
 ---
 
@@ -380,7 +384,7 @@ Update spec.md requirement statuses:
 - **Validation is never prompted** - it always runs after the last task; do not ask the user whether to run it
 - **Scenario-anchored, not just covered** - "there is an assertion" is not enough; the assertion must target the outcome the Scenario's Then names
 - **Sensor in scratch only** - never mutate the real tree; use a temp worktree or file copies (never `git stash`), run, discard, then confirm porcelain matches the pre-sensor baseline
-- **Surviving mutants are fix tasks** - do not mark the feature done if the sensor found weak tests
+- **A surviving mutant on stated behavior is a fix task** - do not mark the feature done while one stands; a survivor on behavior no criterion states is listed as unproven and does not block
 - **P1 first** - MVP must work before P2/P3
 - **WHEN/THEN = Test** - Each criterion is a test case
 - **Be specific** - "Doesn't work" isn't helpful

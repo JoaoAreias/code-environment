@@ -13,7 +13,7 @@ Implement these tasks with the `spec-driven` skill: **activate it by name and fo
 **Spec**: `.specs/features/adopt-sdd-ideas/spec.md`
 **Design**: `.specs/features/adopt-sdd-ideas/design.md`
 **Grilling Record**: `.specs/decisions/adopt-sdd-ideas.md`
-**Status**: In Progress
+**Status**: Done
 
 ---
 
@@ -1016,7 +1016,7 @@ T36 → T37 → T38
 #### T38: Count a surviving mutant as a gap only for behavior a criterion states
 
 **What**: the discrimination sensor in `validate.md` says a surviving mutant is a gap, and a fix Task, only when it breaks behavior an Acceptance Criterion states; any other survivor is listed in `validation.md` as unproven behavior and does not fail verification.
-**Where**: `skills/spec-driven/references/validate.md`
+**Where**: `skills/spec-driven/references/validate.md` (also the one-sentence summaries in `skills/spec-driven/references/sub-agents.md` and `skills/spec-driven/SKILL.md`)
 **Depends on**: T37
 **Reuses**: section 3 of that file
 **Requirement**: SENSOR-01
@@ -1024,8 +1024,8 @@ T36 → T37 → T38
 
 **Done when**:
 
-- [ ] The text states every Then step of SENSOR-01.S1 explicitly, in every place of the file that says what a surviving mutant becomes
-- [ ] Gate check passes: build
+- [x] The text states every Then step of SENSOR-01.S1 explicitly, in every place of the file that says what a surviving mutant becomes
+- [x] Gate check passes: build
 
 **Tests**: inspect
 **Scenarios**: SENSOR-01.S1
