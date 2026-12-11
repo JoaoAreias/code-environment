@@ -1084,10 +1084,10 @@ T39 → T40 → T41 → T42
 
 **Done when**:
 
-- [ ] XSPEC-02.S2 holds through the script's command line, proven by one test
-- [ ] The test fails under the round 5 mutant it answers
-- [ ] Gate check passes: full, with `--only XSPEC-02.S2`
-- [ ] Test count: 54
+- [x] XSPEC-02.S2 holds through the script's command line, proven by one test
+- [x] The test fails under the round 5 mutant it answers
+- [x] Gate check passes: full, with `--only XSPEC-02.S2`
+- [x] Test count: 54
 
 **Tests**: integration
 **Scenarios**: XSPEC-02.S2

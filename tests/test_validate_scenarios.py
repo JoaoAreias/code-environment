@@ -110,6 +110,18 @@ class RetiredScenarios(unittest.TestCase):
         self.assertNotEqual(code, 0, out)
         self.assertRegex(out, r"ERROR .*test_rows_are_exported_as_csv: Scenario DEMO-02\.S1 is retired")
 
+    def test_test_still_claims_a_retired_scenario_under_all(self):
+        """
+        Scenario: XSPEC-02.S2 test still claims a retired Scenario under --all
+          Given a feature whose retired Scenario is still claimed by a test carrying its text
+          When validate_scenarios.py --all runs
+          Then it exits non-zero
+          And the output names that test and that Scenario ID as retired
+        """
+        code, out = validate(self, "base", "retired-no-test", "retired-claimed", args=("--all",))
+        self.assertNotEqual(code, 0, out)
+        self.assertRegex(out, r"ERROR .*test_rows_are_exported_as_csv: Scenario DEMO-02\.S1 is retired")
+
 
 class SameIdInTwoFeatures(unittest.TestCase):
 
