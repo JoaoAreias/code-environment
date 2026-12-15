@@ -449,8 +449,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] SONAR-02.S1 holds, each proven by one test that carries its ID and text
-- [ ] Gate check passes: full, with `--only SONAR-02.S1`
+- [x] SONAR-02.S1 holds, each proven by one test that carries its ID and text
+- [x] Gate check passes: full, with `--only SONAR-02.S1`
 
 **Tests**: integration
 **Scenarios**: SONAR-02.S1

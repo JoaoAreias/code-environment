@@ -360,5 +360,22 @@ class OutsideEveryTask(unittest.TestCase):
         self.assertRegex(out, r"(?m)^- Changed outside every Task: `src/b\.py`$")
 
 
+class WithoutSonar(unittest.TestCase):
+
+    def test_the_context_says_the_sonar_evidence_is_missing(self):
+        """
+        Scenario: SONAR-02.S1 the context says the Sonar evidence is missing
+          Given a fixture repository with a verified feature demo
+          When prep_review.py change demo --no-sonar runs
+          Then the Review context holds a line that says the SonarQube evidence is missing by the user's choice
+        """
+        repo = fixtures.build_repo(self, "base", "change-outside-base")
+        base = git(repo, "rev-parse", "HEAD").strip()
+        commit_case(repo, "change-outside-edit")
+        code, out = fixtures.run_script(repo, "prep_review.py", "change", "demo", "--base", base, "--no-sonar")
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, r"(?m)^- SonarQube: the evidence is missing by the user's choice")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -12,7 +12,7 @@ silently.
 Usage:
   python3 <skill-dir>/scripts/prep_review.py spec   [feature | path] [--root DIR]
   python3 <skill-dir>/scripts/prep_review.py change [feature] [--root DIR]
-          [--base REF] [--no-spec] [--unverified]
+          [--base REF] [--no-spec] [--unverified] [--no-sonar]
   python3 <skill-dir>/scripts/prep_review.py verify feature [--root DIR] [--base REF] [--critical]
 
 spec:   requires tasks.md at every scope and design.md at Full (or the older Medium, Large or Complex);
@@ -26,6 +26,8 @@ spec:   requires tasks.md at every scope and design.md at Full (or the older Med
         .specs/reviews/<slug of the path>/spec-review-<n>.md.
 change: requires a clean tree, a non-empty Change, a Spec (unless --no-spec), and
         a PASS validation.md (unless --unverified). A FAIL verdict always stops.
+        --no-sonar adds a line saying the SonarQube evidence is missing by the
+        user's choice, so the reviewer reviews without it (D-fit-smaller-models.24).
 verify: prints the Verifier's context: the feature, its plan files and record, the
         diff base, the commands to run, the report path and the number of faults to
         inject, 3, or 5 with --critical (D-fit-smaller-models.53).
@@ -386,6 +388,8 @@ def prep_change(args, root):
         f"- Diff: `git diff {base_sha[:12]}...HEAD`",
         f"- Verifier: {verifier}",
     ]
+    if args.no_sonar:
+        out.append("- SonarQube: the evidence is missing by the user's choice; review without it and say so in the report")
     if fdir:
         sr = latest(fdir, "spec-review")
         if not sr:
@@ -460,6 +464,7 @@ def main(argv=None):
     p.add_argument("--base", default=None)
     p.add_argument("--no-spec", action="store_true")
     p.add_argument("--unverified", action="store_true")
+    p.add_argument("--no-sonar", action="store_true")
     p.add_argument("--critical", action="store_true")
     args = p.parse_args(argv)
     root = os.path.abspath(args.root)
