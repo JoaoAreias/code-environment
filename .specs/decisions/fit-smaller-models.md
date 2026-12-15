@@ -197,6 +197,23 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - The user corrected none of the defaults and confirmed: "Yes".
 - While writing the spec the agent settled one more default, the word limit for the neighboring skills (D-fit-smaller-models.40).
 
+### Design (2026-12-15)
+
+#### Where does the Core live?
+- **What Design found first**: `render-adapters.js` already renders every file under `agents/` for Claude Code and opencode with the tool limits, so a new `agents/verifier.md` needs no renderer change for those two. omp reads agent files from `~/.omp/agent/agents`, in Markdown with a header (name, description, tools, spawns), which the installer can write; the comment in `install.sh` that omp reads the Claude files is wrong. Laid out piece by piece from the audit's figures, the Main path comes to about 19,600 words against the limit of 20,000.
+- **Options**: (a) In folders, with no list to maintain: each workflow skill keeps `SKILL.md` as its entry Piece, its other Pieces go in `pieces/`, its Trigger files in `triggers/`, and `references/` goes away; a file's folder says what it is and the `Next:` lines carry the order; the phase-start command is a new script, `phase_start.py`, which reuses `prep_review.py`'s functions, and `prep_review.py` gains a `verify` mode that builds the Verifier's context. (b) In a manifest: one file lists every Piece in order with its phase, reader and word limit, the script and the tests read it, and the files stay under `references/`. (c) In file names: the files stay in `references/` with a `piece-` or `trigger-` prefix.
+- **Recommended**: (a), binds project. A folder cannot drift from the file it holds, while a manifest is a second copy of the order the `Next:` lines already state, and hand-kept copies are where the audit found the stale data. The cost is that every path under `references/` changes, so links in earlier specs and records point at files that no longer exist.
+- **Answer**: (a). → D-fit-smaller-models.41
+
+#### Do the plan templates drop three hand-kept copies?
+- **What Design found first**: three things the model types by hand although another file or a script already holds them. The spec's Decisions table repeats the Grilling Record (2,618 of this spec's 8,835 words), and in the trial the model's file edits failed while adding rows to it. The Requirement Traceability table repeats a mapping `tasks.md` holds and `validate_tasks.py` checks. The Execution Plan diagram and the `Depends on` fields both draw an order the Task list already has; the one validator failure in the trial's planning was a mismatch between the two.
+- **Options**: (a) All three go: a new spec links its record and keeps only the Assumptions table, it has no traceability table, Tasks run in the order listed, and a Ticket's `Blocked by` is the only dependency notation; plans written before the change still pass. (b) Only the two tables go; the diagram and `Depends on` stay. (c) None go; only what D-fit-smaller-models.14 decided is deleted.
+- **Recommended**: (a), binds project. Each copy costs words in every plan and has to be kept in step by a model that has shown it does not keep them in step; removing the diagram also removes two validator rules that only compare the copies with each other. The costs are that a reader opens the Grilling Record to see a spec's Decisions, which changes D-grill-in-spec-driven.3, and that a Task can no longer state a dependency on anything but its place in the list.
+- **Answer**: (a). → D-fit-smaller-models.42
+
+#### Design choices made without a question
+- The agent settled eight more choices as Decisions marked `Decided by: agent`: where the fact-finding functions live (D-fit-smaller-models.43), how a file's kind is told (.44), what the phase-start block holds (.45), how the validators tell an older plan (.46), how omp gets the agents (.47), that a rule wins over its own example (.48), that `tdd` stays the home of the test loop (.49), and how the trial is run (.50). `design.md` holds the list of the 61 high-confidence contradictions, merged into 46 rows, with the side that wins each.
+
 ## Decisions
 
 ### D-fit-smaller-models.1 · The skills shrink, and what is essential stays protected
@@ -443,7 +460,65 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 
 ## Design
 
-_(no Design Decisions yet)_
+### D-fit-smaller-models.41 · The Core lives in folders: `pieces/`, `triggers/`, and two scripts
+- **Choice**: Each workflow skill keeps `SKILL.md` as its entry Piece; its other Pieces live in `pieces/` and its Trigger files in `triggers/`; `skills/spec-driven/references/` goes away. A file's folder says what it is, and the `Next:` lines carry the order: there is no manifest. The phase-start command is a new script, `skills/spec-driven/scripts/phase_start.py`, which reuses functions of `prep_review.py`. `prep_review.py` gains a `verify` mode that builds the Verifier's context.
+- **Reason**: A folder cannot drift from the file it holds. A manifest would be a second, hand-kept copy of the order the `Next:` lines state, and hand-kept copies are where the audit found the stale data.
+- **Trade-off**: Every path under `references/` changes, so links in earlier specs and records point at files that no longer exist; a file's kind is changed by moving it.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.42 · The plan templates drop three hand-kept copies
+- **Choice**: A new spec has no Decisions table: it links its Grilling Record and keeps an `## Assumptions` section. A new spec has no Requirement Traceability table. A new `tasks.md` has no Execution Plan diagram and no `Depends on` fields: Tasks run in the order they are listed, and a Ticket's `Blocked by` is the only dependency notation. The validators stop requiring the three in new plans and still check them where an older plan has them.
+- **Reason**: Each is a copy of something another file or a script already holds; each costs words in every plan, and the trial's model failed its edits on one, left another stale and failed a gate on the third.
+- **Trade-off**: A reader opens the Grilling Record to see a spec's Decisions, and a Task cannot state a dependency other than its place in the list.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.43 · The fact-finding functions live in `phase_start.py`
+- **Choice**: The functions that find a phase's facts (`ensure_graphify`, `refresh_graph`, `standard_sources`, `feature_records`, `run`, `must_git`, `Stop` and `SKILL_DIR`) move from `prep_review.py` into `phase_start.py`, and `prep_review.py` imports them from there.
+- **Reason**: `phase_start.py` is Core and `prep_review.py` is Periphery, and the Periphery depends on the Core, never the reverse (D-prevent-overengineering.15, .20).
+- **Trade-off**: Eight definitions move, so `prep_review.py` and its tests change although their behavior does not. D-fit-smaller-models.41 says the new script "reuses functions of `prep_review.py`"; the reuse stands and the direction of the import is the other way round.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.44 · A file's kind follows from its path, and the layout checks are test support
+- **Choice**: Under a workflow skill (`spec-driven`, `grilling`, `domain-modeling`, `tdd`, `spec-review`, `code-review`), `SKILL.md` and every file in `pieces/` is a Piece, every file in `triggers/` is a Trigger file, and any other Markdown file is an error. Files under `agents/` are agent files. The checks of the word limits and the layout live in `tests/skill_layout.py` and are not installed with the skills.
+- **Reason**: The limits are this repository's own concern; a project that uses the skills has no skill tree to check.
+- **Trade-off**: The list of workflow skills and of neighboring skills is a constant in a test file, and a new skill has to be added to it.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.45 · What the phase-start block holds
+- **Choice**: `phase_start.py <specify|design|tasks|execute> [feature] [--paths PATH ...]` prints one fact per line: the repository, the skill's directory, graphify and the refreshed graph, the rule files, the binding Decisions with their current Choice, the feature's record, and the Piece to open. For `execute` it also prints the latest Spec Review and whether every Finding has a Disposition. For `specify` the author passes the paths; for the other phases they are the Areas of the feature's record.
+- **Reason**: Each line is a fact the trial's model looked up wrongly or not at all, or a fact a rule depends on: Execution Approval needs the Dispositions (`docs/adr/0001`).
+- **Trade-off**: In this repository the binding Decisions come to several thousand words in every block, because three records bind `skills/`.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.46 · The validators check what a plan has, with no version flag
+- **Choice**: `validate_spec.py`, `validate_tasks.py` and `validate_state.py` tell an older plan from a newer one by what is in it: a Decisions table, a traceability table, a diagram or a `Depends on` field is checked where it exists and not required where it does not. A report's verdict is its `**Verdict**:` line, or the `**Overall**:` line of a report written before this change; a report with neither fails.
+- **Reason**: A version line would be one more field for the model to write and get wrong, and D-fit-smaller-models.17 only needs older plans to keep passing.
+- **Trade-off**: A new plan that carries an old section by mistake has that section checked by the old rules.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.47 · omp gets the three agents with a two-line header
+- **Choice**: `render-adapters.js` writes each agent to `<omp agent folder>/agents/<name>.md` with a header of `name` and `description` and no `spawns` line, when `omp` is on PATH or the folder exists. Whether omp then offers them as agent types is confirmed by one run of omp during Execute.
+- **Reason**: omp's bundled agents show the format: an agent without a `tools` list has every tool, and one without `spawns` starts no sub-agent.
+- **Trade-off**: omp gets no tool limit beyond that, so the read-only rule in the agents' text is the only guard there (D-adopt-sdd-ideas.20).
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.48 · A rule wins over its own example
+- **Choice**: Where a file's example contradicts the rule the same file states, the rule wins and the example is fixed. This extends the order of D-fit-smaller-models.30.
+- **Reason**: Seven of the high-confidence contradictions are an example against its own rule, and the trial's model copied examples.
+- **Trade-off**: None.
+- **Binds**: feature · **Decided by**: agent
+
+### D-fit-smaller-models.49 · `tdd` stays the home of the test loop
+- **Choice**: The red, green, refactor loop for one Scenario is stated in `skills/tdd/SKILL.md` and nowhere else. The per-Task Piece calls `tdd` by name for each `test` Scenario (D-grill-in-spec-driven.26 stands).
+- **Reason**: The loop has one home, and `tdd` is also loaded on its own when the user asks about tests.
+- **Trade-off**: A Task with a `test` Scenario reads two files, the per-Task Piece and `tdd`, about 1,600 words together.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.50 · The trial runs opencode on a private server with redirected folders
+- **Choice**: The second trial installs with `CLAUDE_CONFIG_DIR`, `OPENCODE_CONFIG_DIR` and `PI_CODING_AGENT_DIR` pointing at throwaway folders and runs `opencode run --standalone` with the same variables. Its first step checks that opencode lists the skills from the throwaway folder; if it does not, the Task stops and the user is told (D-fit-smaller-models.39).
+- **Reason**: opencode's background service keeps the user's real configuration whatever the environment says; only a private server reads the variables. Whether it then reads skills from the redirected Claude folder is not yet verified.
+- **Trade-off**: The trial depends on a behavior of opencode that is checked only when the trial starts.
+- **Binds**: feature · **Decided by**: agent
 
 ## Review
 
@@ -460,11 +535,14 @@ _(no Review Decisions yet)_
 - From now on: a rule is not written in two places; prompt text is not added above a limit without editing the test; the main agent never writes the prompt of an agent that checks it; no fix is built after a failed verification before the user has decided each failed item; and the agent ends its turn after each planning phase.
 - Earlier Decisions rewritten in place, each with a `Changed` line: D-grill-in-spec-driven.11, .28 and .40; D-prevent-overengineering.19, .26 and .39; D-adopt-sdd-ideas.4, .5, .14 and .34.
 - D-grill-in-spec-driven.17 to .19 and .41 (the read rule and discovery) stand. For the author they are carried out by the phase-start script; Design rewrites them if the rule itself has to change.
+- Design added: the Pieces and Trigger files are named in `design.md`; `phase_start.py` holds the fact-finding functions; a new spec has no Decisions table and no traceability table, and a new `tasks.md` no diagram and no `Depends on`; omp gets the three agents.
+- Earlier Decisions rewritten by Design, each with a `Changed` line: D-grill-in-spec-driven.3 and .34.
 - Deferred: a Scenario that lives only in a test (a feature of its own, next), and retiring the 34 unproven Scenarios of `personal_assistant`.
 
 ## Related
 
 - Spec: `.specs/features/fit-smaller-models/spec.md`
+- Design: `.specs/features/fit-smaller-models/design.md`
 - Reviews: none yet
 - Terms, relationships and rules added or changed in `CONTEXT.md`: **Outcome**, **Main path**, **Piece** and **Trigger file** added under "Skill layout"; the Rule "Skill text stays in the Main path only when it contributes to an Outcome" added; the Rule on failed verification items added; **Lesson** removed; the Rule on the order of work now names the two scopes.
-- Other records and legacy decision sources this one builds on or changes: it changes D-grill-in-spec-driven.11, .28 and .40, D-prevent-overengineering.19, .26 and .39, and D-adopt-sdd-ideas.4, .5, .14 and .34, each rewritten in its own record. It builds on D-adopt-sdd-ideas.2, .3, .6, .7 and .14, D-prevent-overengineering.1, .2, .15, .18, .31 and .35, and `docs/adr/0001` to `0003`. Research notes used: `docs/research/small-model-trial-glm.md` and `docs/research/skill-audit.md` with `docs/research/skill-audit/`.
+- Other records and legacy decision sources this one builds on or changes: it changes D-grill-in-spec-driven.11, .28 and .40, D-prevent-overengineering.19, .26 and .39, and D-adopt-sdd-ideas.4, .5, .14 and .34, each rewritten in its own record. Design also changed D-grill-in-spec-driven.3 and .34. It builds on D-adopt-sdd-ideas.2, .3, .6, .7 and .14, D-prevent-overengineering.1, .2, .15, .18, .31 and .35, and `docs/adr/0001` to `0003`. Research notes used: `docs/research/small-model-trial-glm.md` and `docs/research/skill-audit.md` with `docs/research/skill-audit/`.

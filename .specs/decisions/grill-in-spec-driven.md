@@ -247,10 +247,11 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Changed**: 2026-11-30 by prevent-overengineering (Verifier round 3): the Reason no longer presents the escapes as the way to keep trivial branches cheap; menial branches are settled as defaults.
 
 ### D-grill-in-spec-driven.3 · No per-feature `context.md`
-- **Choice**: behavior answers become acceptance criteria with Scenarios; other answers become rows in the spec's "Decisions & Assumptions" table. Deferred Ideas become Out of Scope rows with reason `deferred`; Specific References become an optional `## References` section.
+- **Choice**: behavior answers become acceptance criteria with Scenarios; other answers are Decisions in the feature's Grilling Record, which the spec links; the spec keeps no table of them. A fact assumed without being verified is a row of the spec's `## Assumptions` section. Deferred Ideas become Out of Scope rows with reason `deferred`; Specific References become an optional `## References` section.
 - **Reason**: one file for Design and the spec-reviewer, and no `context.md`/`CONTEXT.md` clash.
 - **Trade-off**: `spec.md` grows; the separate "locked vs discretion" file is gone (the Decided-by column replaces it).
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-15 by fit-smaller-models (Design): the spec no longer repeats the record's Decisions as a table (D-fit-smaller-models.42); specs written before this keep their table.
 
 ### D-grill-in-spec-driven.4 · No ADRs
 - **Choice**: nothing in this workflow writes or names ADRs. Decisions live under `.specs/`, and every skill reads them there.
@@ -454,11 +455,12 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: project · **Decided by**: agent (listed at the shared-understanding check, not objected to); `context.md` rule: user
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F2, SR1-F7, SR1-F11; spec-review-2 SR2-F5): split out of a bundle; every `CONTEXT.md` and `CONTEXT-MAP.md` added; `context.md` listed whenever it exists.
 ### D-grill-in-spec-driven.34 · Validator changes
-- **Choice**: `validate_spec.py` renames "Assumptions & Open Questions" to "Decisions & Assumptions" and requires it at every scope (`none` allowed). It finds the Decisions and Assumptions tables by their header names and checks Choice and Rationale, and Chosen default and Rationale, naming the row on error. `validate_tasks.py` gains Ticket checks: every Task in exactly one Ticket, Blocked-by edges pointing backward. For a legacy spec-driven plan (D-grill-in-spec-driven.43) the new heading and Ticket checks are warnings, not errors. Foreign plans are not validated.
+- **Choice**: `validate_spec.py` requires an `## Assumptions` section in a spec (`none` allowed), or the older "Decisions & Assumptions" section in a spec written before D-fit-smaller-models.42. It finds the Assumptions table, and the Decisions table where an older spec has one, by their header names and checks Chosen default and Rationale, and Choice and Rationale, naming the row on error. `validate_tasks.py` gains Ticket checks: every Task in exactly one Ticket, Blocked-by edges pointing backward. For a legacy spec-driven plan (D-grill-in-spec-driven.43) the new heading and Ticket checks are warnings, not errors. Foreign plans are not validated.
 - **Reason**: the gates follow the new artifacts without breaking older plans.
 - **Trade-off**: two validators carry a legacy branch.
 - **Binds**: project · **Decided by**: agent (listed at the shared-understanding check, not objected to)
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F2, SR1-F8, SR1-F11): split out of a bundle; header-name cell check and legacy warnings added.
+- **Changed**: 2026-12-15 by fit-smaller-models (Design): a new spec has an Assumptions section and no Decisions table (D-fit-smaller-models.42).
 
 ### D-grill-in-spec-driven.35 · Installer changes
 - **Choice**: `install.sh` adds the retired skills and `setup-matt-pocock-skills` to `RETIRED_SKILLS`, installs `grilling`, and warns when `fd` is missing. For each retired name it holds a short phrase from the `SKILL.md` this repo shipped. It deletes an installed folder only when that folder is not a symlink and its `SKILL.md` contains the phrase; otherwise it prints `skipped <name>: not installed by this repo` and leaves the folder alone.

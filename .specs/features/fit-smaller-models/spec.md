@@ -94,10 +94,21 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 | [D-fit-smaller-models.38](../../decisions/fit-smaller-models.md#d-fit-smaller-models38--a-task-may-name-its-code-file-and-its-test-file) | A Task may name its code file and its test file | `validate_tasks.py` does not warn when a Task's `Where` names one code file and its test file. | The one-file rule cannot hold together with co-located tests, and it produced 17 to 22 identical warnings in each plan of `adopt-sdd-ideas`. | agent | project |
 | [D-fit-smaller-models.39](../../decisions/fit-smaller-models.md#d-fit-smaller-models39--how-the-second-trial-is-run) | How the second trial is run | The second trial installs the new skills into a throwaway config folder, never into the user's real setup, and Execute does not run `install.sh` against it (D-prevent-overengineering.31 stands). | The trial must not change the user's configuration, and a trial that silently did not run would be reported as evidence. | agent | feature |
 | [D-fit-smaller-models.40](../../decisions/fit-smaller-models.md#d-fit-smaller-models40--the-neighboring-skills-get-a-word-limit-too) | The neighboring skills get a word limit too | The 15 files of the six neighboring skills together hold at most 7,500 words after the rewrite, and the same test that enforces the Main path's limits enforces this one. | The per-file audit estimated 6,558 words left in those files; a limit makes "verbose instructions are simplified" (D-fit-smaller-models.18) checkable for the files that are not Pieces. | agent | project |
+| [D-fit-smaller-models.41](../../decisions/fit-smaller-models.md#d-fit-smaller-models41--the-core-lives-in-folders-pieces-triggers-and-two-scripts) | The Core lives in folders: `pieces/`, `triggers/`, and two scripts | Each workflow skill keeps `SKILL.md` as its entry Piece; its other Pieces live in `pieces/` and its Trigger files in `triggers/`; `skills/spec-driven/references/` goes away. | A folder cannot drift from the file it holds. | user | project |
+| [D-fit-smaller-models.42](../../decisions/fit-smaller-models.md#d-fit-smaller-models42--the-plan-templates-drop-three-hand-kept-copies) | The plan templates drop three hand-kept copies | A new spec has no Decisions table: it links its Grilling Record and keeps an `## Assumptions` section. | Each is a copy of something another file or a script already holds; each costs words in every plan, and the trial's model failed its edits … | user | project |
+| [D-fit-smaller-models.43](../../decisions/fit-smaller-models.md#d-fit-smaller-models43--the-fact-finding-functions-live-in-phase_startpy) | The fact-finding functions live in `phase_start.py` | The functions that find a phase's facts (`ensure_graphify`, `refresh_graph`, `standard_sources`, `feature_records`, `run`, `must_git`, `Stop` and `SKILL_DIR`) move from `prep_review.py` into `phase_start.py`, and `prep_review.py` imports them from there. | `phase_start.py` is Core and `prep_review.py` is Periphery, and the Periphery depends on the Core, never the reverse (D-prevent-overengineering.15, .20). | agent | project |
+| [D-fit-smaller-models.44](../../decisions/fit-smaller-models.md#d-fit-smaller-models44--a-files-kind-follows-from-its-path-and-the-layout-checks-are-test-support) | A file's kind follows from its path, and the layout checks are test support | Under a workflow skill (`spec-driven`, `grilling`, `domain-modeling`, `tdd`, `spec-review`, `code-review`), `SKILL.md` and every file in `pieces/` is a Piece, every file in `triggers/` is a Trigger file, and any other Markdown file is an error. | The limits are this repository's own concern; a project that uses the skills has no skill tree to check. | agent | project |
+| [D-fit-smaller-models.45](../../decisions/fit-smaller-models.md#d-fit-smaller-models45--what-the-phase-start-block-holds) | What the phase-start block holds | `phase_start.py <specify\|design\|tasks\|execute> [feature] [--paths PATH ...]` prints one fact per line: the repository, the skill's directory, graphify and the refreshed graph, the rule files, the binding Decisions with their current Choice, the feature's record, and the Piece to open. | Each line is a fact the trial's model looked up wrongly or not at all, or a fact a rule depends on: Execution Approval needs the … | agent | project |
+| [D-fit-smaller-models.46](../../decisions/fit-smaller-models.md#d-fit-smaller-models46--the-validators-check-what-a-plan-has-with-no-version-flag) | The validators check what a plan has, with no version flag | `validate_spec.py`, `validate_tasks.py` and `validate_state.py` tell an older plan from a newer one by what is in it: a Decisions table, a traceability table, a diagram or a `Depends on` field is checked where it exists and not required where it … | A version line would be one more field for the model to write and get wrong, and D-fit-smaller-models.17 only needs older plans to keep passing. | agent | project |
+| [D-fit-smaller-models.47](../../decisions/fit-smaller-models.md#d-fit-smaller-models47--omp-gets-the-three-agents-with-a-two-line-header) | omp gets the three agents with a two-line header | `render-adapters.js` writes each agent to `<omp agent folder>/agents/<name>.md` with a header of `name` and `description` and no `spawns` line, when `omp` is on PATH or the folder exists. | omp's bundled agents show the format: an agent without a `tools` list has every tool, and one without `spawns` starts no sub-agent. | agent | project |
+| [D-fit-smaller-models.48](../../decisions/fit-smaller-models.md#d-fit-smaller-models48--a-rule-wins-over-its-own-example) | A rule wins over its own example | Where a file's example contradicts the rule the same file states, the rule wins and the example is fixed. | Seven of the high-confidence contradictions are an example against its own rule, and the trial's model copied examples. | agent | feature |
+| [D-fit-smaller-models.49](../../decisions/fit-smaller-models.md#d-fit-smaller-models49--tdd-stays-the-home-of-the-test-loop) | `tdd` stays the home of the test loop | The red, green, refactor loop for one Scenario is stated in `skills/tdd/SKILL.md` and nowhere else. | The loop has one home, and `tdd` is also loaded on its own when the user asks about tests. | agent | project |
+| [D-fit-smaller-models.50](../../decisions/fit-smaller-models.md#d-fit-smaller-models50--the-trial-runs-opencode-on-a-private-server-with-redirected-folders) | The trial runs opencode on a private server with redirected folders | The second trial installs with `CLAUDE_CONFIG_DIR`, `OPENCODE_CONFIG_DIR` and `PI_CODING_AGENT_DIR` pointing at throwaway folders and runs `opencode run --standalone` with the same variables. | opencode's background service keeps the user's real configuration whatever the environment says; only a private server reads the variables. | agent | feature |
 
 | Assumption | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| omp reads agent files from `~/.omp/agent/agents` in a form `render-adapters.js` can write | `install.sh` renders the three agents there when Design confirms the format; otherwise omp is left to the missing-agent stop (AGENT-03) | D-fit-smaller-models.8 says "omp included when its agent format allows" | n |
+| omp offers an agent file written to its agent folder as an agent type | `install.sh` writes the three agents there (D-fit-smaller-models.47), and one run of omp during Execute confirms it; if omp does not offer them, omp is left to the missing-agent stop (AGENT-03) | Design read omp's bundled agents and found the format, but did not run omp with a custom agent | n |
+| opencode on a private server reads skills from a redirected Claude config folder | the trial's first step checks it; if it does not, the trial's Task stays open (D-fit-smaller-models.50) | the background service ignores the redirected folders | n |
 | The audits' estimate (about 19,300 words on the main paths) can be reached | the limits of D-fit-smaller-models.29 stand; a limit is corrected once, by editing the test, if the rewrite shows it cannot be met | the estimates were made per section by four agents | n |
 | Every `inspect` Scenario of the three earlier specs whose Given names a file under `skills/` or `agents/` is "about skill text" | those are the ones retired; an `inspect` Scenario about another file is checked one by one in Design | D-fit-smaller-models.11 | n |
 | OpenRouter still serves `z-ai/glm-5.3-flash` to opencode when the trial runs | if it does not, the trial's Task stays open (D-fit-smaller-models.39) | `opencode models` listed it on 2026-12-15 | n |
@@ -214,7 +225,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    ```gherkin
    Scenario: SCOPE-01.S1 a Full spec passes the spec gate
-     Given a spec.md with the line "**Scope**: Full" and the sections of the one spec template
+     Given a spec.md with the line "**Scope**: Full", an Assumptions section, no Decisions table and no Requirement Traceability table
      When validate_spec.py runs on it
      Then it exits 0 with no error
    ```
@@ -292,7 +303,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
 **Acceptance Criteria**:
 
-1. **AGENT-01**: WHEN `install.sh` runs THEN it SHALL render a Verifier agent for Claude Code and for opencode that cannot start sub-agents.
+1. **AGENT-01**: WHEN `install.sh` runs THEN it SHALL render a Verifier agent that cannot start sub-agents for Claude Code and for opencode, and SHALL render all three agents for omp.
 
    ```gherkin
    Scenario: AGENT-01.S1 the Verifier is rendered for both harnesses
@@ -301,6 +312,16 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
      Then agents/verifier.md exists in both config folders
      And the Claude Code file's disallowedTools line holds Agent
      And the opencode file holds the permissions rule that denies subagent
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: AGENT-01.S2 omp gets the three agents
+     Given an empty Claude config folder and an existing omp agent folder named by PI_CODING_AGENT_DIR
+     When install.sh runs
+     Then agents/spec-reviewer.md, agents/change-reviewer.md and agents/verifier.md exist in the omp agent folder
+     And each starts with a header that holds name and description and no spawns line
    ```
 
    **Proof**: test
@@ -552,12 +573,21 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
    ```gherkin
    Scenario: GONE-02.S1 unread fields and dead references are gone
      Given the final skill files of the workflow
-     When a reader looks for the traceability Status column, the Status lines of design.md and tasks.md, the "Test count" boxes, the Phase Execution Map, the Granularity Check, the Diagram Cross-Check, the Co-location table and the Tips sections
+     When a reader looks for the spec's Decisions table, the Requirement Traceability table, the Execution Plan diagram, the "Depends on" fields, the Status lines of design.md and tasks.md, the "Test count" boxes, the Phase Execution Map, the Granularity Check, the Diagram Cross-Check, the Co-location table and the Tips sections
      Then none of them is in any template or Piece
      And context-limits.md and code-analysis.md do not exist
    ```
 
    **Proof**: inspect
+
+   ```gherkin
+   Scenario: GONE-02.S2 a task plan without the diagram passes the tasks gate
+     Given a tasks.md with no Execution Plan section and no "Depends on" field, whose Tasks are listed under their Tickets
+     When validate_tasks.py runs on it
+     Then it exits 0 with no error
+   ```
+
+   **Proof**: test
 
 3. **RETIRE-01**: WHEN this feature is built THEN every `inspect` Scenario of `integrate-skills`, `adopt-sdd-ideas` and `prevent-overengineering` whose Given names a file under `skills/` or `agents/` SHALL carry `**Proof**: retired` and a `Changed` line.
 
@@ -771,42 +801,42 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ------ | ------- |
-| PIECE-01 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
-| PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
-| PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
-| PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
-| PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
-| TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
-| STOP-01 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
-| SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
-| CTX-01 | P1: The author gets each phase's facts from a script | Design | Pending |
-| CTX-02 | P1: The author gets each phase's facts from a script | Design | Pending |
-| AGENT-01 | P1: The agents that check the work have fixed instructions | Design | Pending |
-| AGENT-02 | P1: The agents that check the work have fixed instructions | Design | Pending |
-| AGENT-03 | P1: The agents that check the work have fixed instructions | Design | Pending |
-| AGENT-04 | P1: The agents that check the work have fixed instructions | Design | Pending |
-| GATE-01 | P1: The completion gate cannot be talked past | Design | Pending |
-| GATE-02 | P1: The completion gate cannot be talked past | Design | Pending |
-| FAIL-01 | P1: A failed verification goes to the user item by item | Design | Pending |
-| FAIL-02 | P1: A failed verification goes to the user item by item | Design | Pending |
-| REV-01 | P1: Reviews check every Outcome and can run without SonarQube | Design | Pending |
-| REV-02 | P1: Reviews check every Outcome and can run without SonarQube | Design | Pending |
-| SONAR-01 | P1: Reviews check every Outcome and can run without SonarQube | Design | Pending |
-| SONAR-02 | P1: Reviews check every Outcome and can run without SonarQube | Design | Pending |
-| GONE-01 | P1: What serves no Outcome is gone | Design | Pending |
-| GONE-02 | P1: What serves no Outcome is gone | Design | Pending |
-| RETIRE-01 | P1: What serves no Outcome is gone | Design | Pending |
-| RULE-01 | P1: The rules the audits found in conflict say one thing | Design | Pending |
-| RULE-02 | P1: The rules the audits found in conflict say one thing | Design | Pending |
-| RULE-03 | P1: The rules the audits found in conflict say one thing | Design | Pending |
-| RULE-04 | P1: The rules the audits found in conflict say one thing | Design | Pending |
-| RULE-05 | P1: The rules the audits found in conflict say one thing | Design | Pending |
-| RULE-06 | P1: The rules the audits found in conflict say one thing | Design | Pending |
-| NEIGH-01 | P1: The rules the audits found in conflict say one thing | Design | Pending |
-| TRIAL-01 | P1: The shrink is tried on the smaller model | Design | Pending |
-| DOC-01 | P1: The shrink is tried on the smaller model | Design | Pending |
-| KEEP-01 | Unchanged behavior | Design | Pending |
-| KEEP-02 | Unchanged behavior | Design | Pending |
+| PIECE-01 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
+| PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
+| PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
+| PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
+| PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
+| TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
+| STOP-01 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
+| SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
+| CTX-01 | P1: The author gets each phase's facts from a script | Design | In Design |
+| CTX-02 | P1: The author gets each phase's facts from a script | Design | In Design |
+| AGENT-01 | P1: The agents that check the work have fixed instructions | Design | In Design |
+| AGENT-02 | P1: The agents that check the work have fixed instructions | Design | In Design |
+| AGENT-03 | P1: The agents that check the work have fixed instructions | Design | In Design |
+| AGENT-04 | P1: The agents that check the work have fixed instructions | Design | In Design |
+| GATE-01 | P1: The completion gate cannot be talked past | Design | In Design |
+| GATE-02 | P1: The completion gate cannot be talked past | Design | In Design |
+| FAIL-01 | P1: A failed verification goes to the user item by item | Design | In Design |
+| FAIL-02 | P1: A failed verification goes to the user item by item | Design | In Design |
+| REV-01 | P1: Reviews check every Outcome and can run without SonarQube | Design | In Design |
+| REV-02 | P1: Reviews check every Outcome and can run without SonarQube | Design | In Design |
+| SONAR-01 | P1: Reviews check every Outcome and can run without SonarQube | Design | In Design |
+| SONAR-02 | P1: Reviews check every Outcome and can run without SonarQube | Design | In Design |
+| GONE-01 | P1: What serves no Outcome is gone | Design | In Design |
+| GONE-02 | P1: What serves no Outcome is gone | Design | In Design |
+| RETIRE-01 | P1: What serves no Outcome is gone | Design | In Design |
+| RULE-01 | P1: The rules the audits found in conflict say one thing | Design | In Design |
+| RULE-02 | P1: The rules the audits found in conflict say one thing | Design | In Design |
+| RULE-03 | P1: The rules the audits found in conflict say one thing | Design | In Design |
+| RULE-04 | P1: The rules the audits found in conflict say one thing | Design | In Design |
+| RULE-05 | P1: The rules the audits found in conflict say one thing | Design | In Design |
+| RULE-06 | P1: The rules the audits found in conflict say one thing | Design | In Design |
+| NEIGH-01 | P1: The rules the audits found in conflict say one thing | Design | In Design |
+| TRIAL-01 | P1: The shrink is tried on the smaller model | Design | In Design |
+| DOC-01 | P1: The shrink is tried on the smaller model | Design | In Design |
+| KEEP-01 | Unchanged behavior | Design | In Design |
+| KEEP-02 | Unchanged behavior | Design | In Design |
 
 **ID format:** `[CATEGORY]-[NUMBER]` (`PIECE-NN`, `TRIG-NN`, `STOP-NN`, `SCOPE-NN`, `CTX-NN`, `AGENT-NN`, `GATE-NN`, `FAIL-NN`, `REV-NN`, `SONAR-NN`, `GONE-NN`, `RETIRE-NN`, `RULE-NN`, `NEIGH-NN`, `TRIAL-NN`, `DOC-NN`, `KEEP-NN`)
 
