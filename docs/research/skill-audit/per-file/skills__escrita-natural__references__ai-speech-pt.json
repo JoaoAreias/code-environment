@@ -1,0 +1,40 @@
+{
+  "file": "skills/escrita-natural/references/ai-speech-pt.md",
+  "words": 1486,
+  "purpose": "Full catalog of chatbot-register tells (AI speech) with Portuguese examples and rewrites, loaded for a thorough de-AI edit; SKILL.md Part 2 carries the compressed version.",
+  "files_read_completely": [
+    "skills/escrita-natural/SKILL.md",
+    "skills/escrita-natural/README.md",
+    "skills/escrita-natural/references/translationese-pt.md"
+  ],
+  "verbose": [
+    {"lines": "L3", "words_now": 48, "words_after": 23, "quote": "Adapted for Portuguese from Wikipedia's \"Signs of AI writing\" (WikiProject AI Cleanup), the basis of the `humanizer` skill. The SKILL.md body groups…", "shorter": "Full catalog behind SKILL.md Part 2, adapted from Wikipedia's \"Signs of AI writing\", with more examples. Read it for a thorough de-AI edit."},
+    {"lines": "L5, L7", "words_now": 31, "words_after": 16, "quote": "Two framing notes: … The rule throughout: **rewrite, don't delete.** Cover everything the original covered. If a paragraph makes three points…", "shorter": "Rule throughout: **rewrite, don't delete.** The rewrite keeps every point the original made, without the slop."}
+  ],
+  "verbose_small_items": {"count": 2, "words_saved": 20},
+  "contradictions": [
+    {"lines": "L69", "quote": "**Emojis** decorating headings or bullets → remove (unless the channel and voice genuinely call for them).", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L122", "other_quote": "**Emojis** decorating headings/bullets → remove.",
+     "why": "Different condition for the same rule: SKILL.md always removes emojis, the reference allows an exception; an agent reading only SKILL.md removes them even in casual chat where they are the human voice.", "which_should_win": "The reference's conditional version, moved into SKILL.md L122 (consistent with SKILL.md's casual chat register at L36); then L69 here can go.", "confidence": "medium"}
+  ],
+  "covered_elsewhere": [
+    {"lines": "L113-L119", "words": 111, "quote": "A clean human writer hits several of these … **Polish ≠ AI.** … Look for **clusters**, not isolated hits.", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L145", "kind": "paraphrase", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L121-L123, L125-L129", "words": 82, "quote": "Specific, hard-to-fabricate detail … When these are present, lean toward leaving the prose alone.", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L146", "kind": "paraphrase", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L61", "words": 72, "quote": "**Em/en dash (travessão).** Drop it. The travessão is rare enough in everyday Portuguese that it reads as an AI tell…", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L123", "kind": "paraphrase", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L49-L51", "words": 59, "quote": "**Elegant variation (synonym cycling).** Portuguese *does* avoid word repetition more than English, so calibrate…", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L105", "kind": "paraphrase", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L45-L47", "words": 38, "quote": "**Rule of three.** Forcing triplets to look comprehensive. *O evento traz palestras, painéis e networking…*", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L104", "kind": "paraphrase", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L35", "words": 36, "quote": "**AI vocabulary.** High-frequency post-2023 words that cluster: *crucial, fundamental, essencial, robusto…*", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L97-L99", "kind": "identical", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L75", "words": 34, "quote": "**Collaborative artifacts.** Assistant chatter pasted as content: *Ótima pergunta!, Claro!, Com certeza!, Espero que ajude!…*", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L114-L116", "kind": "identical", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L97", "words": 32, "quote": "**Persuasive authority tropes.** *A verdadeira questão é, no fundo, na realidade, o que realmente importa…*", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L111", "kind": "identical", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L6", "words": 28, "quote": "These tells are **language-agnostic** — they show up in English and Portuguese alike.", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L86", "kind": "paraphrase", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L93", "words": 26, "quote": "**Generic positive conclusions.** *O futuro é promissor. Tempos empolgantes estão por vir…* → end on a concrete fact, or just stop.", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L115-L116", "kind": "identical", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L105", "words": 24, "quote": "**Manufactured punchlines / staccato drama.** A run of short fragments to force drama. One short sentence for emphasis is fine…", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L110", "kind": "identical", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L65", "words": 19, "quote": "**Inline-header bullet lists.** *- **Desempenho:** o desempenho melhorou...* → fold into prose…", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L121", "kind": "identical", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L67", "words": 19, "quote": "**Title case in headings.** Portuguese uses sentence case…", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L119", "kind": "identical", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L79", "words": 17, "quote": "**Sycophancy.** *Ótima pergunta!, Excelente ponto!, Você tem toda razão!* → drop the praise", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L115-L116", "kind": "identical", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L69", "words": 16, "quote": "**Emojis** decorating headings or bullets → remove…", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L122", "kind": "identical", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L63", "words": 14, "quote": "**Boldface overuse.** Mechanical bolding of phrases mid-prose. Drop it; let the sentence carry emphasis.", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L120", "kind": "identical", "single_home": "skills/escrita-natural/SKILL.md"},
+    {"lines": "L91", "words": 12, "quote": "**Excessive hedging.** *Poderia possivelmente talvez ser argumentado que...* → *É possível que...*", "other_file": "skills/escrita-natural/SKILL.md", "other_lines": "L115-L116", "kind": "identical", "single_home": "skills/escrita-natural/SKILL.md"}
+  ],
+  "no_purpose": [],
+  "totals": {"words_now": 1486, "saved_by_shortening": 60, "covered_elsewhere": 639, "no_purpose": 0, "estimated_left": 787}
+}

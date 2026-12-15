@@ -1,0 +1,393 @@
+{
+  "file": "skills/spec-driven/references/implement.md",
+  "words": 5728,
+  "purpose": "Execute-phase reference for spec-driven: the per-Task cycle (approval, plan, tdd loop, gate, adequacy review, atomic commit), the scope guardrail, the hand-off to the Verifier and its fix rounds, and pausing.",
+  "files_read_completely": [
+    "skills/spec-driven/SKILL.md",
+    "skills/spec-driven/references/sub-agents.md",
+    "skills/spec-driven/references/review.md",
+    "skills/spec-driven/references/tickets.md",
+    "skills/spec-driven/references/validate.md",
+    "skills/spec-driven/references/tasks.md",
+    "skills/spec-driven/references/standards.md",
+    "skills/spec-driven/references/coding-principles.md",
+    "skills/spec-driven/references/decisions.md",
+    "skills/spec-driven/references/memory.md",
+    "skills/tdd/SKILL.md",
+    "skills/tdd/mocking.md",
+    "skills/spec-driven/scripts/check_commit.py",
+    "skills/spec-driven/scripts/validate_scenarios.py (docstring and run())"
+  ],
+  "verbose": [
+    {
+      "lines": "L384-L455",
+      "words_now": 405,
+      "quote": "## Implementing T[X]: [Task Title] … **Status**: ✅ Complete | ❌ Blocked | ⚠️ Partial",
+      "shorter": "## Execution Template\nPer Task, output: the Task ID and title; whether its dependencies are done (or the blocker); its Tests type and Gate level. Pre-implementation: Execution Approval (spec-review-N.md, date of the go), assumptions, files to touch, success criteria. Search: new symbols, terms searched, reused symbol or none. Tests: test files, Scenario IDs proved, the red run per Scenario (command and failure, or none), touched pre-existing tests (claimed by ID, removed, or none). Green run: command and pass count, tests modified, skipped or deleted. Gate: command, result, the validate_scenarios result (or skipped: only inspect), test count. Post-gate: SPEC_DEVIATION markers, the Check A and Check C tables of step 6, Checks A-D ticked, Standards files followed, a one-line verdict. Status: Complete, Blocked or Partial.",
+      "words_after": 123
+    },
+    {
+      "lines": "L165-L181",
+      "words_now": 338,
+      "quote": "A task cannot be committed or marked done until all four checks below pass. Tests must be both **necessary** …",
+      "shorter": "Hard gate: the task is not committed or marked done until Checks A-D pass. Tests are necessary (each proves a Scenario) and sufficient (each requirement that applies is covered); the spec is the boundary.\n**Check A - Sufficient.** Output a table: criterion (Done-when, spec AC or listed edge case that applies to this task) | `file:line` + assertion expression | spec-defined outcome | Covered (Yes / No / Spec-precision gap). Every `test` Scenario of the task has its test. A row without `file:line` and the assertion expression is not covered; search the test files and show the search before calling a criterion missing. Where the spec defines a precise outcome (status code, field value, error message) the assertion targets exactly that value; where it does not, mark a Spec-precision gap with a note, never a pass.",
+      "words_after": 136
+    },
+    {
+      "lines": "L239-L296",
+      "words_now": 231,
+      "quote": "**Format ([Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)):** … **Types:** | Type | When to use |",
+      "shorter": "**Format**: Conventional Commits 1.0.0, `<type>(<scope>): <description>`, then optional body and footers. Types: feat, fix, refactor, docs, test, style, perf, build, ci, chore. Scope: the feature or module, lowercase. Description: imperative mood, lowercase first letter, no final period, completes \"If applied, this commit will …\". A breaking change adds `!` after type/scope and a `BREAKING CHANGE:` footer. Example: `fix(cart): prevent negative quantity on item decrement`.",
+      "words_after": 64
+    },
+    {
+      "lines": "L183-L197",
+      "words_now": 233,
+      "quote": "**Check B - Non-shallow litmus.** Reject each of the following shallow patterns: … **Payload/conjunction rule.**",
+      "shorter": "**Check B - Not shallow.** Reject: no assertion or a tautology; \"no error thrown\" as the only check unless not throwing is the behaviour; a call or call count asserted instead of the resulting state, unless the behaviour is a message sent outside the system (a charge, an email); happy path only when the Done-when or spec lists edge cases; an assertion that would still pass under a plausible wrong implementation. Payload rule: for every named field of an emitted event, returned object or persisted record that a criterion names, an assertion targets that field's value or state; a present `emit`/`return`/`save` call proves nothing.",
+      "words_after": 104
+    },
+    {
+      "lines": "L130-L135, L146-L147",
+      "words_now": 181,
+      "quote": "Run the gate check command from the task definition. This is MANDATORY - not \"if applicable.\" … The gate check is deterministic.",
+      "shorter": "1. Run the command for the task's Gate level from Gate Check Commands in tasks.md. Non-zero exit: stop, fix, re-run until it passes.\n2. Run `python3 <skill-dir>/scripts/validate_scenarios.py <feature> --only <this task's test Scenario IDs> --since HEAD`. Pass only `test` IDs (a Scenario without a `**Proof**:` line is `test`), never an `inspect` ID; a task with only `inspect` Scenarios skips it. It fails on a `test` Scenario without a test, drifted Scenario text, or a touched test that claims no Scenario.\n3. Confirm the test count: it drops only by tests with a `Removed test:` line.",
+      "words_after": 95
+    },
+    {
+      "lines": "L199-L205",
+      "words_now": 126,
+      "quote": "**Check C - Necessary (no tests beyond the spec).** Reverse-map every test this task wrote or touched to the one Scenario it proves.",
+      "shorter": "**Check C - Necessary.** Output a table mapping every test this task wrote or touched (`file:line` + assertion) to the one Scenario it proves, Keep or Remove. A test that proves no Scenario is removed or claimed as step 4 says. No speculative \"what if\" tests, no tests of framework or library behaviour, no assertion duplicated at another layer for the same Scenario.",
+      "words_after": 63
+    },
+    {
+      "lines": "L41",
+      "words_now": 100,
+      "quote": "Before implementing anything, **count the total tasks** in the Execution Plan of `tasks.md` and pack the phases into task-budgeted batches",
+      "shorter": "Before the first task, pack the Execution Plan's phases into batches (~7 tasks, whole phases; [sub-agents.md](sub-agents.md)). More than one batch: offer sub-agents and wait for the user's choice. One batch, or the user declines: execute inline. A batch worker skips this check.",
+      "words_after": 42
+    },
+    {
+      "lines": "L1-L7",
+      "words_now": 84,
+      "quote": "This is where code gets written. Every task follows the same cycle: plan → test first → implement → verify → commit.",
+      "shorter": "**Goal**: build one Task at a time from `tasks.md`: plan, test first (the `tdd` loop, step 4), implement, gate, commit. Execute ends when the Verifier passes; then say `/code-review` is available and stop (step 9).",
+      "words_after": 35
+    },
+    {
+      "lines": "L230-L237",
+      "words_now": 97,
+      "quote": "After the gate is green, close the task record **before** creating the commit, then commit code and status together.",
+      "shorter": "After the gate is green, mark the task complete in `tasks.md` (and update `spec.md` traceability when requirement IDs are used), then make one atomic commit with the code, its tests and those updates. Never leave the task open after its commit (resume would redo it), and never put two tasks in one commit.",
+      "words_after": 53
+    },
+    {
+      "lines": "L126",
+      "words_now": 65,
+      "quote": "The Task's single commit holds all three. Committed apart, the earlier spec and its tests would disagree and `validate_scenarios.py` would fail in between.",
+      "shorter": "The Task's single commit holds all three. The reviewed plan declared these test changes, so step 4's test-integrity rules allow them without asking; a change to another feature's spec or tests that no row declares is surfaced to the user (step 8).",
+      "words_after": 42
+    }
+  ],
+  "verbose_small_items": {
+    "count": 2,
+    "words_saved": 25
+  },
+  "contradictions": [
+    {
+      "lines": "L153, L417-L418",
+      "quote": "Verify test count: Are there at least as many test cases as before? (prevents silent deletion) … Tests skipped/deleted: None",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L95-L96, L124, L205",
+      "other_quote": "rewritten or removed as an Unclaimed Test … is removed, not repaired … A test that claims a retired Scenario is removed",
+      "why": "Steps 4, 4c and Check C require removing tests (Unclaimed, rule-breaking, retired-Scenario). L153 demands the count never drops, and the template pre-fills \"Tests modified: None / skipped/deleted: None\". A task that follows the removal rules fails its own post-gate check. L135 already states the right rule.",
+      "which_should_win": "The removal rules; replace L153 with L135's rule (the count drops only by tests with a `Removed test:` line) and drop the pre-filled None values.",
+      "confidence": "high"
+    },
+    {
+      "lines": "L362",
+      "quote": "Route the fix tasks to an implementer. Each one runs the full per-task cycle above (steps 1-7). Then re-dispatch the Verifier.",
+      "other_file": "skills/spec-driven/references/validate.md",
+      "other_lines": "L191 (and L9)",
+      "other_quote": "**Present fix plan** - Show the fix Ticket and all its fix tasks to user for approval",
+      "why": "implement.md builds Verifier fix tasks straight away; validate.md (the Verifier's checklist, also read by the orchestrator) requires the user's approval of the fix plan first, and L9 lists \"fix these gaps now?\" as a user interaction. An agent cannot do both.",
+      "which_should_win": "Owner decides. implement.md matches SKILL.md L111 and sub-agents.md L122 (no approval step); if that is the intent, delete validate.md step 8.4 and the L9 question.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L154-L159",
+      "quote": "Verify no SPEC_DEVIATION: If implementation diverged from spec/design, add a marker",
+      "other_file": "skills/spec-driven/references/coding-principles.md",
+      "other_lines": "L10-L11",
+      "other_quote": "A doubt that bears on the purpose or is hard to reverse? Stop, name it, and ask the user.",
+      "why": "implement.md lets the author diverge from the spec and record it after the gate with a code comment, with no question to the user. coding-principles.md (and change-reviewer.md L54, which raises a Finding for an unconfirmed purpose-bearing SPEC_DEVIATION) requires asking first for any purpose-bearing or hard-to-reverse departure. The heading \"Verify no SPEC_DEVIATION\" also contradicts its own body \"add a marker\".",
+      "which_should_win": "coding-principles.md: ask first for purpose-bearing or hard-to-reverse departures; the marker is only for minor ones.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L132, L143",
+      "quote": "Look up the command for the task's Gate level … | Last task in a phase | Build |",
+      "other_file": "skills/spec-driven/references/tasks.md",
+      "other_lines": "L352-L375 (T4)",
+      "other_quote": "#### T4: [Add A Feature to Y] … **Gate**: full",
+      "why": "implement.md's table says the last task of a phase runs the Build gate, and step 5.1 runs whatever the task's Gate field says. The tasks.md template gives T4, the last task of Phase 2, `Gate: full`. Following step 5.1 on that plan skips the Build gate the table requires.",
+      "which_should_win": "The table (it matches tasks.md L115); fix the template's T4 to `build`, or have step 5.1 say the last task of a phase always runs Build.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L205",
+      "quote": "Any test that proves no Scenario → remove it (or back-fill a Scenario with the user's OK).",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L96",
+      "other_quote": "is removed, not repaired and not claimed by a back-filled Scenario.",
+      "why": "Check C offers back-filling a Scenario for every test without one; L96 (and standards.md L120) forbids that for a test that breaks the test rule.",
+      "which_should_win": "L96 / standards.md L120.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L110",
+      "quote": "Minimum code to pass - save structural improvements for a refactor task",
+      "other_file": "skills/tdd/SKILL.md",
+      "other_lines": "L65",
+      "other_quote": "Wider restructuring is not part of the loop or of the Task: surface it to the user and leave it out.",
+      "why": "\"Save for a refactor task\" tells the agent to plan one; tdd and implement.md's own step 8 (L329 \"Do not edit the plan on your own\") say only to surface the idea to the user.",
+      "which_should_win": "tdd/SKILL.md L65 and step 8: surface it, add nothing to the plan.",
+      "confidence": "low"
+    },
+    {
+      "lines": "L41",
+      "quote": "If that yields **more than one batch** (> ~8 tasks), you MUST present the sub-agent offer",
+      "other_file": "skills/spec-driven/references/sub-agents.md",
+      "other_lines": "L24",
+      "other_quote": "If the final batch is a lone tail (1-2 tasks), fold it into the previous batch.",
+      "why": "The text treats \"more than one batch\" and \"> ~8 tasks\" as the same test. With sub-agents.md's packing, 9 tasks pack to 7+2, the tail folds, and the result is one batch; a single 10-task phase is also one batch. The two tests give different answers for those plans.",
+      "which_should_win": "One test only: the batch count after packing (sub-agents.md).",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L461-L480",
+      "words": 300,
+      "quote": "**One task at a time** - Focus prevents errors … **Validate the commit message** - `python3 <skill-dir>/scripts/check_commit.py",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "steps 0-9 (L13, L71, L75-L79, L232, L237, L313, L324-L334, L357-L380)",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/implement.md steps 0-9 (each tip restates a step; delete the Tips section)"
+    },
+    {
+      "lines": "L357-L374",
+      "words": 307,
+      "quote": "**When the Verifier returns FAIL: one fix Ticket for that round.** … Append **one new Ticket for the round**",
+      "other_file": "skills/spec-driven/references/tickets.md",
+      "other_lines": "L64-L87 (also validate.md L195-L203, same K3 example; review.md L94-L104)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/tickets.md section 2; keep here one sentence: add the round's fix Ticket per tickets.md section 2, run validate_tasks.py, commit the plan change alone (`docs(tasks): add fix Ticket for Verifier round <r>`), run each fix task through steps 1-7, re-dispatch; escalate after 3 rounds (~60 words kept)"
+    },
+    {
+      "lines": "L88",
+      "words": 264,
+      "quote": "The Scenario draws the line of what the test runs … Collaborators (repositories, gateways, HTTP clients, …) are passed in.",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L68-L71 (also tdd/mocking.md L3-L8)",
+      "kind": "identical",
+      "single_home": "skills/spec-driven/references/standards.md section 3; keep here a pointer plus the 'Implementation-Coupled; rewrite it' sentence (~45 words kept)"
+    },
+    {
+      "lines": "L90-L98",
+      "words": 253,
+      "quote": "**HARD CONSTRAINTS (test integrity - never violate):** - Do NOT weaken a test that proves a Scenario",
+      "other_file": "skills/spec-driven/references/coding-principles.md",
+      "other_lines": "L37-L45 (also standards.md L111-L120; SKILL.md L31)",
+      "kind": "identical",
+      "single_home": "coding-principles.md Test Integrity (read before every task, L17) and standards.md section 3 for the removal lines (~40 words kept as pointer)"
+    },
+    {
+      "lines": "L340-L353",
+      "words": 198,
+      "quote": "**Author ≠ verifier.** An author checking their own work reapplies the mental model that may have produced the gaps.",
+      "other_file": "skills/spec-driven/references/sub-agents.md",
+      "other_lines": "L88-L106 (also SKILL.md L157, validate.md L7-L18)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/sub-agents.md; keep here: dispatch a fresh Verifier with spec.md, the commit range, the test files and validate.md (~33 words kept)"
+    },
+    {
+      "lines": "L211-L222",
+      "words": 208,
+      "quote": "**Anti-patterns - known verification cheats (treat any of these as an automatic Check failure):**",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L92-L94, L128-L135, L175, L186, L205",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/implement.md Checks A-C and step 4 (every row restates one of them)"
+    },
+    {
+      "lines": "L75-L81",
+      "words": 207,
+      "quote": "**Run the `tdd` loop for every Task.** … **Red.** Write that Scenario's test … The seams are already agreed",
+      "other_file": "skills/tdd/SKILL.md",
+      "other_lines": "L8, L49-L51, L63-L65",
+      "kind": "paraphrase",
+      "single_home": "skills/tdd/SKILL.md; keep here how to load it and that it runs per `test` Scenario (~47 words kept)"
+    },
+    {
+      "lines": "L484-L493",
+      "words": 147,
+      "quote": "When work is interrupted, paused, or a session ends before the feature is complete: 1. Open `.specs/STATE.md`.",
+      "other_file": "skills/spec-driven/references/memory.md",
+      "other_lines": "L5-L9, L60-L75",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/memory.md; keep one line: on pause, replace only `## Handoff` in .specs/STATE.md as memory.md says (~22 words kept)"
+    },
+    {
+      "lines": "L29-L37",
+      "words": 131,
+      "quote": "**Batch worker context:** When this task is executed as part of a phase-batch sub-agent, the worker receives the task definitions",
+      "other_file": "skills/spec-driven/references/sub-agents.md",
+      "other_lines": "L51-L71",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/sub-agents.md (keep ~16 words: a batch worker runs every task of its batch through these steps and reports per sub-agents.md)"
+    },
+    {
+      "lines": "L315-L322",
+      "words": 102,
+      "quote": "**Optional git-level guard (git only, no agent dependency).** In a git repo the same check can run on every commit",
+      "other_file": "skills/spec-driven/scripts/check_commit.py",
+      "other_lines": "L8-L13 (SKILL.md L48 points here)",
+      "kind": "identical",
+      "single_home": "check_commit.py docstring (or setup-spec-driven, a one-time repo setup); it is not a per-task Execute step"
+    },
+    {
+      "lines": "L457",
+      "words": 88,
+      "quote": "**After the LAST task:** dispatch the Verifier sub-agent (see step 9 and [sub-agents.md](sub-agents.md)) for independent feature-level validation",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L336-L380 (validate_state also in validate.md L214, SKILL.md L49)",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/implement.md step 9; move the one new fact (Execute is done only when validate_state.py exits 0) into step 9 (~25 words kept)"
+    },
+    {
+      "lines": "L108-L116",
+      "words": 70,
+      "quote": "The test-integrity rules from step 4 still hold. The Scenarios are the spec - implementation and tests conform to them",
+      "other_file": "skills/spec-driven/references/coding-principles.md",
+      "other_lines": "L21-L35, L39, L45 (and implement.md L90-L98)",
+      "kind": "paraphrase",
+      "single_home": "coding-principles.md (keep 'minimum code that passes the task's tests and gate', ~15 words)"
+    },
+    {
+      "lines": "L334",
+      "words": 49,
+      "quote": "**Blast radius (approval ≠ remote authority):** Execution Approval authorizes local implementation and local commits only.",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L34 (also review.md L21; implement.md L380, L472)",
+      "kind": "identical",
+      "single_home": "skills/spec-driven/SKILL.md Critical Rule 6 (cross-phase); step 9 L380 already restates it where Execute ends"
+    },
+    {
+      "lines": "L15",
+      "words": 77,
+      "quote": "**Read the Decisions that bind this work.** Follow the read rule in [decisions.md](decisions.md): discovery, the `active` Grilling Records",
+      "other_file": "skills/spec-driven/references/decisions.md",
+      "other_lines": "L46-L57, L79-L100 (also tdd/SKILL.md L19-L26, SKILL.md L40)",
+      "kind": "summary",
+      "single_home": "decisions.md; keep a one-line pointer here (~32 words kept)"
+    },
+    {
+      "lines": "L209",
+      "words": 44,
+      "quote": "**Bound:** Tests prove the work; they do not expand it. Thoroughness is scoped to the feature + spec",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L167, L199-L205",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/implement.md L167 / Check C"
+    },
+    {
+      "lines": "L305-L311",
+      "words": 58,
+      "quote": "- One task = one commit - Description references what was DONE, not what was planned",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L115, L235-L237, L326-L332",
+      "kind": "identical",
+      "single_home": "skills/spec-driven/references/implement.md step 7 L235-L237 and step 8 (keep 'description says what was done', ~13 words)"
+    },
+    {
+      "lines": "L13",
+      "words": 48,
+      "quote": "**Execution Approval first.** Do not write code until the human has explicitly said to execute, after a `/spec-review`",
+      "other_file": "skills/spec-driven/references/review.md",
+      "other_lines": "L14-L19 (also SKILL.md L33, L53)",
+      "kind": "paraphrase",
+      "single_home": "review.md Execution Approval; keep 'Confirm Execution Approval ([review.md](review.md))' (~10 words kept)"
+    },
+    {
+      "lines": "L153, L161-L163",
+      "words": 38,
+      "quote": "Verify test count: Are there at least as many test cases as before? … Would senior engineer flag this as overcomplicated?",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L135 (and coding-principles.md L57)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/implement.md L135 for the count; coding-principles.md After Each Change for the senior-engineer check"
+    },
+    {
+      "lines": "L19-L23",
+      "words": 38,
+      "quote": "1. **Assumptions** - What am I assuming? Any uncertainty? 2. **Files to touch** - List ONLY files this task requires",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L59-L67 (step 3), L397-L399 (template)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/implement.md step 3 (add Assumptions to its block)"
+    },
+    {
+      "lines": "L45",
+      "words": 37,
+      "quote": "Every feature has a `tasks.md`, whatever its scope: the Tasks phase is never skipped ([tasks.md](tasks.md)).",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L68-L71 (also tasks.md L5)",
+      "kind": "paraphrase",
+      "single_home": "SKILL.md Auto-Sizing rules; L47's stop rule stays here"
+    },
+    {
+      "lines": "L71",
+      "words": 62,
+      "quote": "Before creating any new exported function, class, module or endpoint, look for an existing equivalent … `graphify update .`",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L126-L138",
+      "kind": "paraphrase",
+      "single_home": "standards.md section 4; keep the trigger and the `Searched:` commit line (~27 words kept)"
+    },
+    {
+      "lines": "L376-L380",
+      "words": 110,
+      "quote": "**When the Verifier returns PASS: say `/code-review` is available, and stop.**",
+      "other_file": "skills/spec-driven/references/review.md",
+      "other_lines": "L8 (also SKILL.md L33, validate.md L17, L212)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/implement.md step 9 (where the agent acts); the copies elsewhere can point here"
+    },
+    {
+      "lines": "L118-L126",
+      "words": 211,
+      "quote": "When the spec has a `## Changes to Earlier Specs` section, `tasks.md` holds one Task per changed earlier spec",
+      "other_file": "skills/spec-driven/references/tasks.md",
+      "other_lines": "L149",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/implement.md step 4c (tasks.md already points here)"
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L226",
+      "words": 48,
+      "quote": "*Honest caveat:* This is an inspection-based review (model judgment), complementary to - not a replacement for - the deterministic gate.",
+      "why": "States no instruction; it explains how the review relates to the gate and the sensor. No step, script or person acts on it."
+    }
+  ],
+  "totals": {
+    "words_now": 5728,
+    "saved_by_shortening": 1128,
+    "covered_elsewhere": 2341,
+    "no_purpose": 48,
+    "estimated_left": 2211
+  }
+}

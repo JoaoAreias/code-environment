@@ -1,0 +1,32 @@
+{
+  "file": "skills/spec-driven/references/code-analysis.md",
+  "words": 420,
+  "purpose": "Tells the agent which code-search tools to use (graphify, then ast-grep, ripgrep, grep) and how to fall back when one is missing.",
+  "files_read_completely": [
+    "skills/spec-driven/references/standards.md (section 4, L124-L142)",
+    "skills/spec-driven/SKILL.md (L30-L40, L95-L101, L185-L217)",
+    "skills/spec-driven/scripts/graph_queries.py (L1-L25, L208-L235)",
+    "skills/spec-driven/scripts/prep_review.py (L138-L159)",
+    "install.sh (L76-L89)"
+  ],
+  "verbose": [
+    {"lines": "L14-L68", "words_now": 151, "words_after": 27, "quote": "Check tool availability before use: … if command -v sg >/dev/null 2>&1; then # Use ast-grep for structural search elif …", "shorter": "Use `sg` (ast-grep) for structural patterns when installed, else `rg`, else `grep`. Example: `sg -p 'class $NAME { $$$ }'`; with rg, filter by file type (`-t`)."},
+    {"lines": "L72-L77", "words_now": 34, "words_after": 14, "quote": "**Best practices:** - Limit to source file extensions relevant to project - Exclude directories: `node_modules`, `vendor`, …", "shorter": "Search only the project's source directories and extensions; exclude `node_modules`, `vendor`, `dist`, `build`, `.git`."}
+  ],
+  "verbose_small_items": {"count": 0, "words_saved": 0},
+  "contradictions": [
+    {"lines": "L3, L5-L10", "quote": "Use graceful degradation for code search and structural analysis. … 4. **grep** - Standard text search (always available)", "other_file": "skills/spec-driven/references/standards.md", "other_lines": "L128", "other_quote": "If `graphify` is missing, stop and tell the user: duplicate detection has no evidence without it.", "why": "The file frames graphify as tier 1 of a fallback chain ending in always-available grep, so a reader degrades to rg/grep when graphify is absent; standards.md (and this file's own L87) says stop. The Detection block L18-L26 never checks graphify.", "which_should_win": "standards.md L128 (stop); limit graceful degradation to ast-grep vs rg vs grep or drop it.", "confidence": "medium"}
+  ],
+  "covered_elsewhere": [
+    {"lines": "L7", "words": 49, "quote": "`graphify update .` (incremental), `graphify query \"<question>\"`, `graphify explain \"<symbol>\"` … `graphify-out/` stays out of git via `.git/info/exclude`.", "other_file": "skills/spec-driven/references/standards.md", "other_lines": "L128-L130, L142", "kind": "paraphrase", "single_home": "skills/spec-driven/references/standards.md"},
+    {"lines": "L9", "words": 10, "quote": "including what the graph cannot see (string keys, config, SQL)", "other_file": "skills/spec-driven/references/standards.md", "other_lines": "L131", "kind": "paraphrase", "single_home": "skills/spec-driven/references/standards.md"},
+    {"lines": "L12", "words": 26, "quote": "graphify has no embeddings: it finds candidates by structure and names. Search by concept words and synonyms, then read the code…", "other_file": "skills/spec-driven/references/standards.md", "other_lines": "L129, L132", "kind": "paraphrase", "single_home": "skills/spec-driven/references/standards.md"},
+    {"lines": "L87", "words": 28, "quote": "If graphify is unavailable, stop and tell the user before any search-before-adding step … `uv tool install graphifyy`.", "other_file": "skills/spec-driven/references/standards.md", "other_lines": "L128", "kind": "paraphrase", "single_home": "skills/spec-driven/references/standards.md"}
+  ],
+  "no_purpose": [
+    {"lines": "L96-L104", "words": 34, "quote": "## When to Use - Finding usage patterns across codebase - Identifying code structure and organization …", "why": "No step decides whether to search based on this list; SKILL.md L217 already says when the file applies."},
+    {"lines": "L79-L83", "words": 22, "quote": "**Performance tips:** - Use specific patterns over broad searches - Limit directory depth with `--max-depth` (ripgrep/grep) - Cache results…", "why": "Generic advice; 'Cache results' has no mechanism in the skill; GNU grep has no --max-depth (only rg does)."},
+    {"lines": "L89-L94", "words": 21, "quote": "If ast-grep unavailable, display once per session: ⚠️ ast-grep not detected. Install for more precise structural code analysis.", "why": "User-facing install nag nobody acts on; install.sh never installs ast-grep, so it would fire every session; runs against SKILL.md L209 'do not narrate the machinery'."}
+  ],
+  "totals": {"words_now": 420, "saved_by_shortening": 144, "covered_elsewhere": 113, "no_purpose": 77, "estimated_left": 86}
+}

@@ -1,0 +1,57 @@
+{
+  "file": "skills/prototype/UI.md",
+  "words": 1124,
+  "purpose": "The UI branch of the prototype skill: build several structurally different variants of a page, switchable via ?variant= and a floating bar, so the user can pick a design before it is specified.",
+  "files_read_completely": ["skills/prototype/SKILL.md", "skills/prototype/LOGIC.md", "skills/prototype/agents/openai.yaml"],
+  "verbose": [
+    {"lines": "L14-L32", "words_now": 292, "words_after": 114,
+     "quote": "## Two sub-shapes: strongly prefer sub-shape A … A UI prototype is much easier to judge when it's **butting up against the rest of the app**",
+     "shorter": "## Where the variants live / **Sub-shape A (default): an existing page.** Render the variants on its route, gated by a `?variant=` URL search param; keep its data fetching, params and auth, and swap only the rendering. Something new that would naturally live inside an existing page (a dashboard section, a settings card, a step in a flow) is still A: mount the variants inside that page. A populated page exposes design problems an empty route hides. / **Sub-shape B, only when nothing existing could host it (e.g. a new top-level surface): a new page.** Create a throwaway route following the project's routing convention, with `prototype` in its path or filename, and the same `?variant=` pattern."},
+    {"lines": "L79-L89", "words_now": 124, "words_after": 78,
+     "quote": "A small fixed-position bar at the bottom-centre of the screen with three pieces: … **Left arrow**: cycles to the previous variant (wraps around).",
+     "shorter": "A small fixed bar at the bottom-centre, visually distinct from the page (e.g. a high-contrast pill): left arrow, the current variant's key plus its name if it has one (e.g. `B (Sidebar layout)`), right arrow. The arrows and the `←`/`→` keys cycle with wrap-around, except while an `<input>`, `<textarea>` or `[contenteditable]` has focus. Each switch updates `?variant=` through the framework's router (e.g. `router.replace` in Next, `navigate` in React Router) so the variant is shareable and survives a reload."}
+  ],
+  "verbose_small_items": {"count": 2, "words_saved": 25},
+  "contradictions": [
+    {"lines": "L75", "quote": "For sub-shape B (new page): the throwaway route under `/prototype/<name>` mounts the same switcher.",
+     "other_file": "skills/prototype/SKILL.md", "other_lines": "L21 (and UI.md L28)",
+     "other_quote": "obey whatever routing convention the project already uses; don't invent a new top-level structure.",
+     "why": "L75 fixes a new top-level /prototype/ path, the invented top-level structure that UI.md L28 and SKILL.md L21 forbid.",
+     "which_should_win": "SKILL.md L21 / UI.md L28; delete the path from L75", "confidence": "high"},
+    {"lines": "L92", "quote": "Put the switcher in a single shared component so both sub-shapes can reuse it. Locate it wherever shared UI lives in the project.",
+     "other_file": "skills/prototype/SKILL.md", "other_lines": "L21",
+     "other_quote": "Locate the prototype code close to where it will actually be used (next to the module or page it's prototyping for)",
+     "why": "The switcher is prototype code; SKILL.md puts it next to the page and marked as prototype, L92 puts it in the shared UI location (and adds an abstraction SKILL rule 4 forbids).",
+     "which_should_win": "SKILL.md L21", "confidence": "medium"},
+    {"lines": "L96", "quote": "Surface the URL (and the `?variant=` keys).",
+     "other_file": "skills/prototype/SKILL.md", "other_lines": "L22",
+     "other_quote": "A UI prototype starts from one command in the project's task runner: `pnpm <name>`, `python <path>`, `bun <path>`, etc.",
+     "why": "SKILL.md implies a dedicated run command per UI prototype; UI.md never asks for one and sub-shape A runs in the existing dev server, handed over as a URL. Tension more than strict conflict.",
+     "which_should_win": "UI.md; SKILL.md L22 should say a URL on the app's usual dev command", "confidence": "low"}
+  ],
+  "covered_elsewhere": [
+    {"lines": "L5", "words": 19, "quote": "If the question is about logic/state rather than what something looks like, this is the wrong branch. Use [LOGIC.md](LOGIC.md).",
+     "other_file": "skills/prototype/SKILL.md", "other_lines": "L12-L17", "kind": "summary", "single_home": "skills/prototype/SKILL.md"},
+    {"lines": "L7-L12", "words": 54, "quote": "## When this is the right shape - \"What should this page look like?\" … three vague mockups in their head.",
+     "other_file": "skills/prototype/SKILL.md", "other_lines": "L15", "kind": "paraphrase", "single_home": "skills/prototype/SKILL.md"},
+    {"lines": "L73-L75", "words": 35, "quote": "For sub-shape A (existing page): keep all the existing data fetching above the switcher; only the rendered subtree changes per variant.",
+     "other_file": "skills/prototype/UI.md", "other_lines": "L20, L28", "kind": "paraphrase", "single_home": "skills/prototype/UI.md"},
+    {"lines": "L102", "words": 64, "quote": "The full set of variants and the switcher is the primary source, so it all lands on the throwaway branch, not the bin…",
+     "other_file": "skills/prototype/SKILL.md", "other_lines": "L28-L29", "kind": "paraphrase", "single_home": "skills/prototype/SKILL.md"},
+    {"lines": "L109", "words": 42, "quote": "**Moving prototype code into production.** The variant code was written under prototype constraints … never copied from a variant.",
+     "other_file": "skills/prototype/SKILL.md", "other_lines": "L26, L32", "kind": "paraphrase", "single_home": "skills/prototype/SKILL.md"},
+    {"lines": "L108", "words": 34, "quote": "**Wiring variants to real mutations.** Read-only prototypes are fine. If a variant needs to mutate, point it at a stub",
+     "other_file": "skills/prototype/SKILL.md", "other_lines": "L23", "kind": "paraphrase", "single_home": "skills/prototype/SKILL.md"},
+    {"lines": "L106", "words": 20, "quote": "**Variants that differ only in colour or copy.** That's a tweak, not a prototype. Real variants disagree about structure.",
+     "other_file": "skills/prototype/UI.md", "other_lines": "L54", "kind": "paraphrase", "single_home": "skills/prototype/UI.md"}
+  ],
+  "no_purpose": [
+    {"lines": "L92", "words": 23, "quote": "Put the switcher in a single shared component so both sub-shapes can reuse it. Locate it wherever shared UI lives in the project.",
+     "why": "A prototype uses one sub-shape and is parked on a throwaway branch, so nothing reuses the component; imagined reuse, and the location conflicts with SKILL.md L21."},
+    {"lines": "L90", "words": 25, "quote": "Hidden in production builds: gate on `process.env.NODE_ENV !== 'production'` … so a stray prototype merge can't ship the bar to users.",
+     "why": "Guards against a merge SKILL.md L28-L29 forbids and checks; extra code for an imagined edge case (medium confidence)."},
+    {"lines": "L44", "words": 12, "quote": "This works whether the user is here to push back or not.",
+     "why": "Gives no instruction and no step reads it."}
+  ],
+  "totals": {"words_now": 1124, "saved_by_shortening": 249, "covered_elsewhere": 268, "no_purpose": 60, "estimated_left": 547}
+}

@@ -1,0 +1,33 @@
+{
+  "file": "skills/research/SKILL.md",
+  "words": 131,
+  "purpose": "Delegate a research question to a background agent that reads primary sources and writes cited findings to one Markdown file in the repo.",
+  "files_read_completely": ["skills/research/agents/openai.yaml"],
+  "verbose": [],
+  "verbose_small_items": {"count": 2, "words_saved": 10},
+  "contradictions": [
+    {
+      "lines": "L10",
+      "quote": "Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them.",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L191, L193-L198",
+      "other_quote": "When researching, designing, or making any technical decision, follow this chain in strict order. … Step 4: Web search → official docs, reputable sources, community patterns",
+      "why": "The chain claims all research. It accepts community patterns and reputable secondary sources, while this skill rejects secondary write-ups. It also sets a strict source order (codebase, project docs, Context7, web) that this skill does not state.",
+      "which_should_win": "This skill's rule for which sources count as evidence. The chain's Step 4 should say primary sources or point here. The source order is the owner's decision.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L11-L12",
+      "quote": "Write the findings to a single Markdown file, citing each claim's source. … Save it where the repo already keeps such notes",
+      "other_file": "skills/spec-driven/references/design.md",
+      "other_lines": "L38",
+      "other_quote": "research before designing. Document findings briefly in the design doc or as inline notes.",
+      "why": "For research done during Design, the two files name different outputs: a separate notes file, or a brief note inside design.md. They collide only when this skill is used inside Design step 1.6.",
+      "which_should_win": "Owner's decision. A separate cited file that the Grilling Record's Context points to (GRILLING-RECORD-FORMAT.md L102) would fit with this skill.",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [],
+  "no_purpose": [],
+  "totals": {"words_now": 131, "saved_by_shortening": 10, "covered_elsewhere": 0, "no_purpose": 0, "estimated_left": 121}
+}

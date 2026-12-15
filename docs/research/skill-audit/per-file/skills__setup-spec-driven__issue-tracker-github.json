@@ -1,0 +1,67 @@
+{
+  "file": "skills/setup-spec-driven/issue-tracker-github.md",
+  "words": 159,
+  "purpose": "Seed template that setup-spec-driven copies into docs/agents/issue-tracker.md, giving the gh commands that spec-driven's 'publish tickets' step (tickets.md section 3) runs.",
+  "files_read_completely": [
+    "skills/setup-spec-driven/SKILL.md",
+    "skills/spec-driven/references/tickets.md",
+    "skills/setup-spec-driven/issue-tracker-gitlab.md",
+    "skills/setup-spec-driven/issue-tracker-local.md"
+  ],
+  "verbose": [],
+  "verbose_small_items": {"count": 1, "words_saved": 8},
+  "contradictions": [
+    {
+      "lines": "L8, L22",
+      "quote": "**Read an issue**: `gh issue view <number> --comments`, filtering comments by `jq` and also fetching labels. / Run `gh issue view <number> --comments`.",
+      "other_file": "gh issue view --help (gh 2.105.0)",
+      "other_lines": "help text",
+      "other_quote": "When output is piped or redirected, only the comments are printed.",
+      "why": "An agent's shell is piped, so this command returns the comments without the title and body, which the Drift check in tickets.md L136 needs. jq filtering only works with --json, which L8 does not pass. L8 and L22 also give two different read commands for the same action.",
+      "which_should_win": "Use the tool's real behaviour. One read command: gh issue view <number> --json number,title,body,labels,comments",
+      "confidence": "high"
+    },
+    {
+      "lines": "L5-L14",
+      "quote": "## Conventions … **Create an issue** … **Close**: `gh issue close <number> --comment \"...\"`",
+      "other_file": "skills/spec-driven/references/tickets.md",
+      "other_lines": "L190, L194, L136",
+      "other_quote": "`docs/agents/issue-tracker.md` has the exact commands; … the tracker's native blocking or sub-issue relationship where it has one; … edit that issue in place",
+      "why": "tickets.md relies on this file for the blocking edge and the in-place edit. This file has neither command, although gh has both (gh issue create --blocked-by, gh issue edit --title/--body-file).",
+      "which_should_win": "tickets.md states the need. This file should add the two commands.",
+      "confidence": "medium"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L7",
+      "words": 17,
+      "quote": "`gh issue create --title \"...\" --body \"...\"`",
+      "other_file": "skills/spec-driven/references/tickets.md",
+      "other_lines": "L194",
+      "kind": "identical",
+      "single_home": "skills/setup-spec-driven/issue-tracker-github.md (becomes docs/agents/issue-tracker.md); the tickets.md table could defer to it"
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L16-L22",
+      "words": 29,
+      "quote": "## When a skill says \"publish to the issue tracker\" … ## When a skill says \"fetch the relevant ticket\"",
+      "why": "No skill or agent uses either phrase (rg finds them only in the three tracker templates). The only consumer, tickets.md section 3, says 'publish tickets' and reads the commands directly. These sections are left over from an upstream skill set."
+    },
+    {
+      "lines": "L10",
+      "words": 11,
+      "quote": "**Comment on an issue**: `gh issue comment <number> --body \"...\"`",
+      "why": "No step of the workflow comments on an issue. Medium confidence."
+    },
+    {
+      "lines": "L12",
+      "words": 8,
+      "quote": "**Close**: `gh issue close <number> --comment \"...\"`",
+      "why": "The workflow never closes a tracker issue; tickets.md L140 forbids closing other issues. Medium confidence."
+    }
+  ],
+  "totals": {"words_now": 159, "saved_by_shortening": 8, "covered_elsewhere": 0, "no_purpose": 48, "estimated_left": 103}
+}

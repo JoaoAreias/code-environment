@@ -1,0 +1,102 @@
+{
+  "file": "skills/setup-spec-driven/issue-tracker-local.md",
+  "words": 171,
+  "purpose": "Seed copied by setup-spec-driven to docs/agents/issue-tracker.md when a repo tracks issues as local Markdown files under .scratch/; spec-driven reads that copy before publishing Tickets.",
+  "files_read_completely": [
+    "skills/setup-spec-driven/SKILL.md",
+    "skills/setup-spec-driven/issue-tracker-github.md",
+    "skills/setup-spec-driven/issue-tracker-gitlab.md",
+    "skills/spec-driven/references/tickets.md"
+  ],
+  "verbose": [],
+  "verbose_small_items": {"count": 0, "words_saved": 0},
+  "contradictions": [
+    {
+      "lines": "L15, L19",
+      "quote": "## When a skill says \"publish to the issue tracker\" … ## When a skill says \"fetch the relevant ticket\"",
+      "other_file": "skills/spec-driven/references/tickets.md",
+      "other_lines": "L95-L97",
+      "other_quote": "Publish only when the user explicitly says \"publish tickets\" (or words that plainly mean it).",
+      "why": "The headings use different names for the same trigger. No skill or agent file uses either phrase (rg finds them only in the three seeds), so a small model reading the copied docs/agents/issue-tracker.md must work out that they mean \"publish tickets\". Nothing at all says \"fetch the relevant ticket\". The phrases look inherited from the upstream ticket flow that tickets.md L160 says this workflow replaced.",
+      "which_should_win": "tickets.md: the trigger is \"publish tickets\". Rename the heading to \"Publishing a Ticket\" here and in the GitHub and GitLab seeds.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L21",
+      "quote": "The user will normally pass the path or the issue number directly.",
+      "other_file": "skills/setup-spec-driven/issue-tracker-local.md",
+      "other_lines": "L8-L9",
+      "other_quote": "numbered from `01` … An issue's ID is its file path from the repo root",
+      "why": "Every feature numbers its issues from 01, so an issue number alone matches one file per feature and does not identify an issue. L9 makes the path the ID, and L21 then accepts a bare number.",
+      "which_should_win": "L9: the ID is the path. Drop \"or the issue number\" (or the whole section, see no_purpose).",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L7",
+      "quote": "One feature per directory: `.scratch/<feature-slug>/`",
+      "other_file": "skills/setup-spec-driven/SKILL.md",
+      "other_lines": "L44",
+      "other_quote": "issues live as files under `.scratch/<feature>/`",
+      "why": "The same directory is called <feature> in SKILL.md and <feature-slug> here and in tickets.md L196, while the Spec folder (this file L10) is <feature>. Nothing says whether the .scratch folder name must equal the .specs/features/ folder name. Probably the same value, so this is a naming difference rather than two rules.",
+      "which_should_win": "Use <feature>, the Spec folder name, in all three places.",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L8", "words": 16,
+      "quote": "Issues are one file each at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined file",
+      "other_file": "skills/spec-driven/references/tickets.md", "other_lines": "L196",
+      "kind": "identical",
+      "single_home": "skills/setup-spec-driven/issue-tracker-local.md (becomes docs/agents/issue-tracker.md, which tickets.md L190 names as holding the exact commands). Add \"in dependency order\" here and cut tickets.md's Local row to a pointer."
+    },
+    {
+      "lines": "L9", "words": 12,
+      "quote": "An issue's ID is its file path from the repo root",
+      "other_file": "skills/spec-driven/references/tickets.md", "other_lines": "L196",
+      "kind": "paraphrase",
+      "single_home": "skills/setup-spec-driven/issue-tracker-local.md"
+    },
+    {
+      "lines": "L11", "words": 19,
+      "quote": "An issue's state is recorded as a `Status:` line near the top of its file (`open` or `closed`)",
+      "other_file": "skills/spec-driven/references/tickets.md", "other_lines": "L199-L206",
+      "kind": "paraphrase",
+      "single_home": "skills/setup-spec-driven/issue-tracker-local.md; move the header template from tickets.md L199-L206 here"
+    },
+    {
+      "lines": "L12", "words": 17,
+      "quote": "A `Blocked by:` line near the top lists the IDs of the issues that block it",
+      "other_file": "skills/spec-driven/references/tickets.md", "other_lines": "L196, L205",
+      "kind": "paraphrase",
+      "single_home": "skills/setup-spec-driven/issue-tracker-local.md"
+    },
+    {
+      "lines": "L10", "words": 18,
+      "quote": "The Spec is not copied here: it stays at `.specs/features/<feature>/spec.md`, and each issue file links to it",
+      "other_file": "skills/spec-driven/references/tickets.md", "other_lines": "L158, L208",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/tickets.md (the rule applies to every tracker; the GitHub and GitLab seeds do not repeat it)"
+    },
+    {
+      "lines": "L17", "words": 11,
+      "quote": "Create a new file under `.scratch/<feature-slug>/issues/` (creating the directories if needed).",
+      "other_file": "skills/setup-spec-driven/issue-tracker-local.md", "other_lines": "L8",
+      "kind": "paraphrase",
+      "single_home": "skills/setup-spec-driven/issue-tracker-local.md L8, with \"creating the directories if needed\" appended"
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L19-L21", "words": 28,
+      "quote": "## When a skill says \"fetch the relevant ticket\" … The user will normally pass the path or the issue number directly.",
+      "why": "No skill says \"fetch the relevant ticket\" or takes a ticket from the user. Work starts from a Spec, and tasks.md is the source of truth (tickets.md L5). The drift check (tickets.md L136) reaches the issue through the Tracker path and needs no instruction to read a file."
+    },
+    {
+      "lines": "L13", "words": 17,
+      "quote": "Comments and conversation history append to the bottom of the file under a `## Comments` heading",
+      "why": "No skill writes comments to a tracker issue or reads a ## Comments section. The drift check edits the issue in place (tickets.md L136)."
+    }
+  ],
+  "totals": {"words_now": 171, "saved_by_shortening": 0, "covered_elsewhere": 29, "no_purpose": 45, "estimated_left": 97}
+}

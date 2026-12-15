@@ -1,0 +1,61 @@
+{
+  "file": "skills/spec-driven/references/memory.md",
+  "words": 716,
+  "purpose": "How to write the ## Handoff snapshot in .specs/STATE.md when work pauses, and how to resume from it by reconciling it with git and tasks.md.",
+  "files_read_completely": [
+    "skills/spec-driven/SKILL.md",
+    "skills/spec-driven/references/implement.md",
+    "skills/spec-driven/references/decisions.md"
+  ],
+  "verbose": [
+    {"lines": "L60-L75", "words_now": 130, "words_after": 52,
+     "quote": "A pause **replaces** `## Handoff` and touches nothing else. Locate the `## Handoff` header…",
+     "shorter": "## Pause — In `.specs/STATE.md`, replace only the body of `## Handoff` (up to the next `##` header or end of file) with the current snapshot. Never overwrite the whole file: an older file may hold a legacy `## Decisions` section that exists nowhere else. Then commit or stash outstanding changes as appropriate. (Step 4 is kept only so nothing is lost; the contradictions section recommends deleting it.)"},
+    {"lines": "L77-L92", "words_now": 221, "words_after": 163,
+     "quote": "1. Read the `## Handoff` section of `.specs/STATE.md`. 2. Re-run the read rule…",
+     "shorter": "1. Read `## Handoff` as a hypothesis, not as ground truth. 2. Re-run the read rule in decisions.md for the paths the work touches; a Decision may have changed since the last session. 3. Before editing anything, check the Handoff against the current branch, `git status --porcelain`, the branch's recent commits (messages and files), and the completion marks, gate evidence and commit references in `tasks.md`. 4. Where they disagree, evidence wins: a task with a green gate and its atomic commit on the branch is done (mark it complete in `tasks.md` if still open, continue from the next incomplete task); partial unverified work in the tree: keep it, re-run its gate, then finish the status-and-commit step; stale or missing Handoff: rebuild the next step from git and `tasks.md`; local changes you cannot map to the current task: stop and ask, never discard them. 5. Propose the reconciled next step to the user before writing any code."},
+    {"lines": "L3-L5, L9", "words_now": 69, "words_after": 39,
+     "quote": "The file holds one thing this skill writes: the `## Handoff` snapshot…",
+     "shorter": "**File:** `.specs/STATE.md`. It holds only the `## Handoff` snapshot that lets paused work resume. An older file may also hold a `## Decisions` section, a legacy decision source (decisions.md section 3): never add to, edit, reorder or remove it."},
+    {"lines": "L36-L46", "words_now": 40, "words_after": 23,
+     "quote": "## File shape … If the file does not yet exist, create it with the `## Handoff` header…",
+     "shorter": "If the file does not exist, create it as `# STATE` followed by an empty `## Handoff` section, with no `## Decisions` section."}
+  ],
+  "verbose_small_items": {"count": 0, "words_saved": 0},
+  "contradictions": [
+    {"lines": "L75", "quote": "4. Commit or stash outstanding changes as appropriate.",
+     "other_file": "skills/spec-driven/SKILL.md", "other_lines": "L30-L31 (also implement.md L232-L237; this file L30, L84, L89)",
+     "other_quote": "The gate must pass (tests pass) before a task is done… One atomic commit per task.",
+     "why": "At a pause the in-progress task has usually not passed its gate. Committing it makes a commit before the gate is green and splits the task across commits. Stashing hides the work: Resume (L84) checks only `git status --porcelain`, which does not show stashes, and no step runs `git stash list`, so the stashed task looks like a stale Handoff (L90) and is redone or lost. The Handoff's own Uncommitted files field (L30) and the L89 branch assume the work stays in the tree. implement.md's pause procedure (L486-L491) has no such step.",
+     "which_should_win": "Delete step 4. Leave in-progress work uncommitted in the tree and list it under Uncommitted files.",
+     "confidence": "high"},
+    {"lines": "L79-L84", "quote": "2. Re-run the read rule in [decisions.md]… 4. **Reconcile with git before editing anything:**",
+     "other_file": "skills/spec-driven/SKILL.md", "other_lines": "L118-L120",
+     "other_quote": "2. Reconcile Handoff against git… 3. Re-read the Decisions that apply with the read rule in [decisions.md]",
+     "why": "The two files order the resume steps differently: here Decisions come before reconciliation, in SKILL.md after it. The impact is low.",
+     "which_should_win": "This file, which has the full procedure. SKILL.md should keep only the pointer at L119.",
+     "confidence": "medium"}
+  ],
+  "covered_elsewhere": [
+    {"lines": "L50-L56", "words": 90, "quote": "## Read / Write Triggers … Pause work / end of session | `## Handoff` | **Replace**…",
+     "other_file": "skills/spec-driven/references/memory.md", "other_lines": "L68-L92 (also SKILL.md L184-L185)",
+     "kind": "summary", "single_home": "skills/spec-driven/references/memory.md (Pause/Resume procedures L68-L92)"},
+    {"lines": "L17", "words": 44, "quote": "Captures mid-task / in-flight state so work can resume… on resume, the Handoff is a starting hypothesis that must be reconciled…",
+     "other_file": "skills/spec-driven/references/memory.md", "other_lines": "L5, L81-L82",
+     "kind": "paraphrase", "single_home": "skills/spec-driven/references/memory.md (Resume steps L81-L82)"},
+    {"lines": "L7", "words": 31, "quote": "**Decisions do not live here.** Every Decision is written into a Grilling Record under `.specs/decisions/`…",
+     "other_file": "skills/spec-driven/SKILL.md", "other_lines": "L40 (also L79; decisions.md L5; implement.md L491)",
+     "kind": "paraphrase", "single_home": "skills/spec-driven/SKILL.md"},
+    {"lines": "L5, L60-L75", "words": 0, "quote": "Writes are always targeted at that section - never whole-file overwrites.",
+     "other_file": "skills/spec-driven/references/implement.md", "other_lines": "L484-L493",
+     "kind": "paraphrase", "single_home": "skills/spec-driven/references/memory.md (implement.md should shrink to a one-line pointer; no words leave this file)"},
+    {"lines": "L77-L92", "words": 0, "quote": "1. Read the `## Handoff` section… 2. Re-run the read rule… 4. **Reconcile with git**…",
+     "other_file": "skills/spec-driven/SKILL.md", "other_lines": "L116-L121",
+     "kind": "summary", "single_home": "skills/spec-driven/references/memory.md (SKILL.md keeps only the pointer; no words leave this file)"}
+  ],
+  "no_purpose": [
+    {"lines": "L26", "words": 7, "quote": "- **Completed**: [comma-separated task IDs or \"none\"]",
+     "why": "Resume never reads it. L81 lists the fields resume uses and leaves out Completed. Completion comes from the tasks.md marks and commits (L86, L88), and the field can drift from them. Confidence: medium."}
+  ],
+  "totals": {"words_now": 716, "saved_by_shortening": 183, "covered_elsewhere": 165, "no_purpose": 7, "estimated_left": 361}
+}

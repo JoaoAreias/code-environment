@@ -1,0 +1,225 @@
+{
+ "file": "skills/prototype/SKILL.md",
+ "words": 756,
+ "purpose": "Route a throwaway prototype to the logic or UI branch, set the rules both share, and hand the settled verdict to spec-driven's Specify without touching production code.",
+ "files_read_completely": [
+  "skills/prototype/LOGIC.md",
+  "skills/prototype/UI.md",
+  "skills/prototype/agents/openai.yaml",
+  "skills/diagnosing-bugs/SKILL.md (Phase 5, L116-L172)",
+  "skills/spec-driven/SKILL.md (L36 and searched passages)",
+  "skills/domain-modeling/GRILLING-RECORD-FORMAT.md (record template L15-L45)"
+ ],
+ "verbose": [
+  {
+   "lines": "L30",
+   "words_now": 90,
+   "words_after": 52,
+   "quote": "Start Specify with the verdict as input. Load `spec-driven` by name with your harness's skill tool (the Skill tool in Claude Code, …",
+   "shorter": "**Start Specify.** Load `spec-driven` with your harness's skill tool, or read `../spec-driven/SKILL.md` if it cannot load skills by name. Give Specify the verdict, the question and the branch name. Specify takes the verdict as given, cites the branch in its Grilling Record's Context, and writes the Scenarios the real code must satisfy."
+  },
+  {
+   "lines": "L29",
+   "words_now": 71,
+   "words_after": 37,
+   "quote": "Leave the main branch as it was. Switch back and check `git status`: the prototype files are not on the main branch, and …",
+   "shorter": "**Leave the main branch as it was.** Switch back and confirm with `git status` that neither the prototype nor any wiring edit (route, import, task-runner entry) is there; wiring edits are committed on the throwaway branch only."
+  },
+  {
+   "lines": "L21 (first two sentences)",
+   "words_now": 49,
+   "words_after": 24,
+   "quote": "Throwaway from day one, and clearly marked as such. Locate the prototype code close to where it will actually be used …",
+   "shorter": "**Throwaway and clearly marked.** Put it next to the module or page it serves, named so a casual reader sees it is a prototype."
+  },
+  {
+   "lines": "L17",
+   "words_now": 56,
+   "words_after": 35,
+   "quote": "The two branches produce very different artifacts, so getting this wrong wastes the whole prototype. If the question is genuinely ambiguous …",
+   "shorter": "If the question stays ambiguous and the user is not reachable, pick by the surrounding code (backend module → logic; page or component → UI) and state the assumption at the top of the prototype."
+  },
+  {
+   "lines": "L26 (minus the sentence listed under covered elsewhere)",
+   "words_now": 32,
+   "words_after": 13,
+   "quote": "When the question is settled, keep the prototype on a throwaway branch and hand the verdict to Specify. … When the user says …",
+   "shorter": "**When the user says the question is settled**, do these steps in order:"
+  },
+  {
+   "lines": "L32",
+   "words_now": 45,
+   "words_after": 26,
+   "quote": "Do not copy prototype code or the validated behavior onto the main branch yourself, however small the change looks. The real code …",
+   "shorter": "Never copy prototype code or its behavior onto the main branch, however small the change. The real code is written from the spec in spec-driven's Execute."
+  },
+  {
+   "lines": "L28",
+   "words_now": 53,
+   "words_after": 34,
+   "quote": "Commit the prototype to a throwaway branch. Create a branch whose name says what it is (for example `prototype/order-held-state`), commit …",
+   "shorter": "**Commit the prototype to a throwaway branch** named for what it is (e.g. `prototype/order-held-state`), with the question and verdict in the commit message. The branch is the evidence for the verdict; never merge it."
+  },
+  {
+   "lines": "L23",
+   "words_now": 45,
+   "words_after": 27,
+   "quote": "No persistence by default. State lives in memory. Persistence is the thing the prototype is _checking_, not something it should depend on.",
+   "shorter": "**No persistence by default.** State lives in memory. Only when the question is about a database, use a scratch DB or local file named \"PROTOTYPE, wipe me\"."
+  },
+  {
+   "lines": "L22 (minus the logic-demo sentence)",
+   "words_now": 31,
+   "words_after": 15,
+   "quote": "Trivial to run. A UI prototype starts from one command in the project's task runner: `pnpm <name>`, `python <path>`, `bun <path>`, etc.",
+   "shorter": "**Trivial to run.** A UI prototype starts with one command from the project's task runner."
+  }
+ ],
+ "verbose_small_items": {
+  "count": 4,
+  "words_saved": 38
+ },
+ "contradictions": [
+  {
+   "lines": "L23",
+   "quote": "No persistence by default. State lives in memory. Persistence is the thing the prototype is _checking_, not something it should depend on.",
+   "other_file": "skills/prototype/UI.md",
+   "other_lines": "L16, L20",
+   "other_quote": "real header, real sidebar, real data, real density … The existing data fetching, params, and auth all stay.",
+   "why": "Rule 3 says a prototype keeps state in memory and does not depend on persistence; the preferred UI sub-shape renders real data through the app's existing data fetching, so it reads from the real store.",
+   "which_should_win": "UI.md: reading real data is the point of sub-shape A. Narrow rule 3 to 'no writes to real storage' (UI.md L108 already stubs mutations).",
+   "confidence": "medium"
+  },
+  {
+   "lines": "L22",
+   "quote": "A UI prototype starts from one command in the project's task runner: `pnpm <name>`, `python <path>`, `bun <path>`, etc.",
+   "other_file": "skills/prototype/UI.md",
+   "other_lines": "L20, L96",
+   "other_quote": "Variants are rendered on the same route, gated by a `?variant=` URL search param. … Surface the URL (and the `?variant=` keys).",
+   "why": "Rule 2 implies a dedicated per-prototype command (`pnpm <name>`); the preferred UI shape lives on an existing route of the running app and is handed over as a URL, with no prototype-specific command. `python <path>` and `bun <path>` are also not task-runner commands.",
+   "which_should_win": "UI.md: say the UI prototype is reached at a URL from the app's usual dev command.",
+   "confidence": "medium"
+  },
+  {
+   "lines": "L21",
+   "quote": "For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure.",
+   "other_file": "skills/prototype/UI.md",
+   "other_lines": "L75",
+   "other_quote": "For sub-shape B (new page): the throwaway route under `/prototype/<name>` mounts the same switcher.",
+   "why": "UI.md L75 fixes a `/prototype/<name>` top-level path, which is a new top-level structure unless the project already has one; SKILL.md L21 and UI.md L28 forbid inventing one.",
+   "which_should_win": "SKILL.md L21 / UI.md L28: change UI.md L75 to 'the throwaway route'.",
+   "confidence": "medium"
+  },
+  {
+   "lines": "L25",
+   "quote": "After every action (logic) or on every variant switch (UI), print or render the full relevant state so the user can see what changed.",
+   "other_file": "skills/prototype/UI.md",
+   "other_lines": "L79-L82",
+   "other_quote": "Variant label: shows the current variant key and, if the variant exports a name, that name too.",
+   "why": "Rule 5 asks a UI prototype to render the full relevant state on each variant switch; UI.md's switcher shows only the variant key and name and nowhere renders state. The two give different answers to what a variant switch displays.",
+   "which_should_win": "UI.md: limit rule 5 to the logic branch (LOGIC.md L44 already says it).",
+   "confidence": "low"
+  },
+  {
+   "lines": "L28",
+   "quote": "Create a branch whose name says what it is … commit the prototype files there … It is never merged.",
+   "other_file": "skills/diagnosing-bugs/SKILL.md",
+   "other_lines": "L142-L144",
+   "other_quote": "Throwaway harnesses and prototypes are deleted, or moved to a clearly-marked debug location. … Nothing is committed.",
+   "why": "The two skills give opposite fates to a throwaway prototype: this one commits it to a branch as evidence, diagnosing-bugs deletes it and commits nothing. They apply in different flows, so an agent can follow both only by knowing which skill built the prototype.",
+   "which_should_win": "Each in its own flow; diagnosing-bugs could say 'debug harnesses' instead of 'prototypes' to remove the overlap.",
+   "confidence": "low"
+  }
+ ],
+ "covered_elsewhere": [
+  {
+   "lines": "L14",
+   "words": 33,
+   "quote": "Build a single shareable HTML file (free-play buttons plus tabbed guided walkthroughs) that pushes the state machine through cases …",
+   "other_file": "skills/prototype/LOGIC.md",
+   "other_lines": "L3-L5, L41-L46",
+   "kind": "summary",
+   "single_home": "skills/prototype/LOGIC.md"
+  },
+  {
+   "lines": "L15",
+   "words": 21,
+   "quote": "Generate several radically different UI variations on a single route, switchable via a URL search param and a floating bottom bar.",
+   "other_file": "skills/prototype/UI.md",
+   "other_lines": "L3",
+   "kind": "summary",
+   "single_home": "skills/prototype/UI.md"
+  },
+  {
+   "lines": "L21",
+   "words": 18,
+   "quote": "For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure.",
+   "other_file": "skills/prototype/UI.md",
+   "other_lines": "L28",
+   "kind": "identical",
+   "single_home": "skills/prototype/UI.md"
+  },
+  {
+   "lines": "L26",
+   "words": 13,
+   "quote": "A prototype never becomes production code, and this skill never edits production code.",
+   "other_file": "skills/prototype/SKILL.md",
+   "other_lines": "L29, L32 (also spec-driven/SKILL.md L36, LOGIC.md L67, UI.md L109)",
+   "kind": "paraphrase",
+   "single_home": "skills/prototype/SKILL.md L32"
+  },
+  {
+   "lines": "L22",
+   "words": 11,
+   "quote": "A logic demo is a single HTML file the user double-clicks.",
+   "other_file": "skills/prototype/LOGIC.md",
+   "other_lines": "L37, L66",
+   "kind": "paraphrase",
+   "single_home": "skills/prototype/LOGIC.md"
+  },
+  {
+   "lines": "L24",
+   "words": 0,
+   "quote": "No tests, no error handling beyond what makes the prototype _runnable_, no abstractions.",
+   "other_file": "skills/prototype/LOGIC.md",
+   "other_lines": "L62",
+   "kind": "paraphrase",
+   "single_home": "skills/prototype/SKILL.md (rule for both branches; LOGIC.md L62 is the copy)"
+  },
+  {
+   "lines": "L23",
+   "words": 0,
+   "quote": "No persistence by default. State lives in memory.",
+   "other_file": "skills/prototype/LOGIC.md",
+   "other_lines": "L63",
+   "kind": "paraphrase",
+   "single_home": "skills/prototype/SKILL.md (LOGIC.md L63 is the copy)"
+  },
+  {
+   "lines": "L30",
+   "words": 0,
+   "quote": "Load `spec-driven` by name with your harness's skill tool (the Skill tool in Claude Code, the `skill` tool in opencode), or read …",
+   "other_file": "skills/diagnosing-bugs/SKILL.md",
+   "other_lines": "L150",
+   "kind": "identical",
+   "single_home": "both hand-off points: each skill needs it at the moment it hands off"
+  },
+  {
+   "lines": "L32",
+   "words": 0,
+   "quote": "The real code is written in spec-driven's Execute, after a human-run `/spec-review` and Execution Approval",
+   "other_file": "skills/spec-driven/SKILL.md",
+   "other_lines": "L36",
+   "kind": "summary",
+   "single_home": "skills/spec-driven/SKILL.md (already dropped by the L32 shortening)"
+  }
+ ],
+ "no_purpose": [],
+ "totals": {
+  "words_now": 756,
+  "saved_by_shortening": 247,
+  "covered_elsewhere": 96,
+  "no_purpose": 0,
+  "estimated_left": 413
+ }
+}

@@ -1,0 +1,34 @@
+{
+  "file": "skills/setup-spec-driven/domain.md",
+  "words": 297,
+  "purpose": "Seed template that setup-spec-driven copies to docs/agents/domain.md in a target repo, telling agents which domain docs to read and how to use them.",
+  "files_read_completely": [
+    "skills/setup-spec-driven/SKILL.md",
+    "skills/spec-driven/references/decisions.md",
+    "skills/domain-modeling/SKILL.md",
+    "skills/domain-modeling/CONTEXT-FORMAT.md"
+  ],
+  "verbose": [
+    {"lines": "L13-L38", "words_now": 59, "words_after": 28, "quote": "Single-context repo (most repos): … Multi-context repo (presence of `CONTEXT-MAP.md` at the root):", "shorter": "Layout: one root `CONTEXT.md`; or, when a root `CONTEXT-MAP.md` exists, one `CONTEXT.md` per context beside its code. Grilling Records always live in the root `.specs/decisions/`, indexed by `summary.md`."},
+    {"lines": "L9", "words_now": 49, "words_after": 18, "quote": "the index of this repo's Grilling Records. Follow the read rule in the spec-driven skill's `references/decisions.md`: it says which records to open…", "shorter": "**`.specs/decisions/summary.md`**: the index of this repo's Grilling Records. Open records as the read rule in spec-driven's `references/decisions.md` says."},
+    {"lines": "L42-L44", "words_now": 65, "words_after": 36, "quote": "When your output names a domain concept (in a Ticket title, a refactor proposal, a hypothesis, a test name), use the term as defined…", "shorter": "Name domain concepts (Ticket titles, refactor proposals, hypotheses, test names) with `CONTEXT.md`'s terms, never its `_Avoid_` synonyms. A concept missing from the glossary is either invented language (reconsider) or a real gap (note it for `domain-modeling`)."}
+  ],
+  "verbose_small_items": {"count": 1, "words_saved": 13},
+  "contradictions": [
+    {"lines": "L11", "quote": "If any of these files don't exist, **proceed silently**. Don't flag their absence", "other_file": "skills/spec-driven/references/decisions.md", "other_lines": "L75", "other_quote": "When `.specs/decisions/` holds records but no `summary.md` at all, treat it the same way: warn, and decide from the headers.",
+     "why": "L11 covers every listed file, summary.md included, so a missing index next to existing records is passed over silently, while decisions.md requires a warning; L9 of the same file defers to decisions.md for a broken index, so the file is also inconsistent with itself.", "which_should_win": "skills/spec-driven/references/decisions.md", "confidence": "medium"},
+    {"lines": "L48-L50", "quote": "surface it explicitly by its ID rather than silently overriding: > _Contradicts D-event-sourced-orders.2 …, but worth reopening because…_", "other_file": "skills/spec-driven/references/decisions.md", "other_lines": "L57", "other_quote": "If your work has to contradict an active Decision, stop and surface the conflict by Decision ID.",
+     "why": "The example shows output that goes ahead and carries a note, where decisions.md says stop. It also says to surface every conflict, where improve-codebase-architecture/SKILL.md L59 surfaces only conflicts with real friction. The example was copied from the architecture skill's proposal cards.", "which_should_win": "skills/spec-driven/references/decisions.md for work; improve-codebase-architecture keeps its own rule for proposals", "confidence": "medium"}
+  ],
+  "covered_elsewhere": [
+    {"lines": "L7-L8", "words": 30, "quote": "`CONTEXT.md` at the repo root, or … `CONTEXT-MAP.md` … Read each one relevant to the topic.", "other_file": "skills/grilling/SKILL.md", "other_lines": "L16", "kind": "paraphrase", "single_home": "each consuming skill (grilling L16, tdd L18, specify L58, diagnosing-bugs L12, improve-codebase-architecture L27); skills/domain-modeling/CONTEXT-FORMAT.md L67-L73 for the single/multi inference"},
+    {"lines": "L9", "words": 49, "quote": "Follow the read rule in the spec-driven skill's `references/decisions.md`: it says which records to open…", "other_file": "skills/spec-driven/references/decisions.md", "other_lines": "L38-L100", "kind": "summary", "single_home": "skills/spec-driven/references/decisions.md"},
+    {"lines": "L11", "words": 22, "quote": "The `domain-modeling` skill (reached through spec-driven's Specify, …) creates them lazily when terms or Decisions actually get resolved.", "other_file": "skills/domain-modeling/SKILL.md", "other_lines": "L41", "kind": "paraphrase", "single_home": "skills/domain-modeling/SKILL.md"},
+    {"lines": "L13-L38", "words": 59, "quote": "Single-context repo (most repos): … Multi-context repo (presence of `CONTEXT-MAP.md` at the root):", "other_file": "skills/domain-modeling/SKILL.md", "other_lines": "L10-L39", "kind": "paraphrase", "single_home": "skills/domain-modeling/SKILL.md"},
+    {"lines": "L42", "words": 34, "quote": "use the term as defined in `CONTEXT.md`. Don't drift to synonyms the glossary explicitly avoids.", "other_file": "skills/improve-codebase-architecture/SKILL.md", "other_lines": "L57", "kind": "paraphrase", "single_home": "the consuming skills where names are chosen (improve-codebase-architecture L57, tdd L18, grilling L16), enforced by agents/spec-reviewer.md L69 and agents/change-reviewer.md L64"},
+    {"lines": "L44", "words": 31, "quote": "If the concept you need isn't in the glossary yet, that's a signal… (note it for `domain-modeling`).", "other_file": "skills/improve-codebase-architecture/SKILL.md", "other_lines": "L71", "kind": "paraphrase", "single_home": "skills/improve-codebase-architecture/SKILL.md"},
+    {"lines": "L48-L50", "words": 27, "quote": "If your output contradicts an active Decision, surface it explicitly by its ID rather than silently overriding", "other_file": "skills/spec-driven/references/decisions.md", "other_lines": "L57", "kind": "paraphrase", "single_home": "skills/spec-driven/references/decisions.md"}
+  ],
+  "no_purpose": [],
+  "totals": {"words_now": 297, "saved_by_shortening": 104, "covered_elsewhere": 252, "no_purpose": 0, "estimated_left": 45}
+}

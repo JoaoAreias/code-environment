@@ -1,0 +1,24 @@
+{
+  "file": "skills/domain-modeling/CONTEXT-FORMAT.md",
+  "words": 479,
+  "purpose": "The format of the glossary CONTEXT.md (terms, Relationships, Rules) and of CONTEXT-MAP.md, used by domain-modeling when it writes the glossary during a grill.",
+  "files_read_completely": ["skills/domain-modeling/SKILL.md", "skills/setup-spec-driven/domain.md"],
+  "verbose": [
+    {"lines": "L51-L65", "words_now": 68, "words_after": 34, "quote": "# Context Map … Ordering emits `OrderPlaced` events; Fulfillment consumes them to start picking", "shorter": "## Contexts: - [Ordering](./src/ordering/CONTEXT.md): receives and tracks customer orders - [Billing](./src/billing/CONTEXT.md): generates invoices and processes payments ## Relationships - **Ordering → Billing**: Billing invoices each **Order** that Ordering accepts"},
+    {"lines": "L39", "words_now": 48, "words_after": 20, "quote": "Only include terms specific to this project's context. General programming concepts (timeouts, error types, utility patterns) don't belong even if…", "shorter": "**Only project-specific terms.** Leave out general programming concepts (timeouts, error types, utility patterns), even when the project uses them heavily."},
+    {"lines": "L41", "words_now": 45, "words_after": 26, "quote": "Relationships and Rules follow the terms. `## Relationships` says how the terms relate: how many, and which belongs to which…", "shorter": "**Relationships and Rules come after the terms**, one line per entry. Relationships: how many, which belongs to which. Rules: invariants and lifecycles (a term's states, in order)."}
+  ],
+  "verbose_small_items": {"count": 3, "words_saved": 26},
+  "contradictions": [
+    {"lines": "L62-L64", "quote": "Ordering emits `OrderPlaced` events; Fulfillment consumes them… / Shared types for `CustomerId` and `Money`", "other_file": "skills/domain-modeling/SKILL.md", "other_lines": "L69", "other_quote": "It should be totally devoid of implementation details.", "why": "The only CONTEXT-MAP example states context relationships through event names and shared code types, which are implementation details that this file (L43) and SKILL.md L69 forbid in the glossary; the rule is written for CONTEXT.md entries, so it is a tension a copying model can carry over rather than a strict conflict.", "which_should_win": "The no-implementation-details rule; rewrite the map example in domain terms.", "confidence": "low"}
+  ],
+  "covered_elsewhere": [
+    {"lines": "L67-L71", "words": 39, "quote": "The skill infers which structure applies: If `CONTEXT-MAP.md` exists, read it… create a root `CONTEXT.md` lazily when the first term is resolved", "other_file": "skills/domain-modeling/SKILL.md", "other_lines": "L25, L41", "kind": "paraphrase", "single_home": "skills/domain-modeling/SKILL.md"},
+    {"lines": "L47", "words": 10, "quote": "**Single context (most repos):** One `CONTEXT.md` at the repo root.", "other_file": "skills/domain-modeling/SKILL.md", "other_lines": "L12-L23", "kind": "paraphrase", "single_home": "skills/domain-modeling/SKILL.md"},
+    {"lines": "L42", "words": 9, "quote": "Write an entry only when the grill settles it.", "other_file": "skills/domain-modeling/SKILL.md", "other_lines": "L67", "kind": "paraphrase", "single_home": "skills/domain-modeling/SKILL.md"},
+    {"lines": "L43", "words": 26, "quote": "No implementation details in an entry. 'An Invoice belongs to exactly one Order' is the domain; a foreign key…", "other_file": "skills/domain-modeling/SKILL.md", "other_lines": "L69", "kind": "paraphrase", "single_home": "skills/domain-modeling/CONTEXT-FORMAT.md"},
+    {"lines": "L41", "words": 6, "quote": "Relationships and Rules follow the terms.", "other_file": "skills/domain-modeling/SKILL.md", "other_lines": "L69", "kind": "paraphrase", "single_home": "skills/domain-modeling/CONTEXT-FORMAT.md"}
+  ],
+  "no_purpose": [],
+  "totals": {"words_now": 479, "saved_by_shortening": 107, "covered_elsewhere": 58, "no_purpose": 0, "estimated_left": 314}
+}

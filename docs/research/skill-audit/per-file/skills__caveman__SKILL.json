@@ -1,0 +1,223 @@
+{
+ "file": "skills/caveman/SKILL.md",
+ "words": 980,
+ "purpose": "An optional output style that compresses chat replies (lite, full, ultra and three wenyan levels) while keeping technical accuracy, injected by the caveman hooks into every session.",
+ "files_read_completely": [
+  "skills/caveman/README.md"
+ ],
+ "verbose": [
+  {
+   "lines": "L59-L64",
+   "words_now": 54,
+   "words_after": 0,
+   "quote": "Example \"Explain database connection pooling.\" - lite: \"Connection pooling reuses open connections…\"",
+   "shorter": "Delete. The React example set (L51-L57) already gives one example per level, including wenyan-lite, which this set lacks."
+  },
+  {
+   "lines": "L23",
+   "words_now": 73,
+   "words_after": 40,
+   "quote": "Never ADD word to sound caveman. Compression only style never grow output. No inserted pronoun or copula…",
+   "shorter": "Never add words to sound caveman. No inserted pronoun or copula (\"when not\", not \"when it not\"). Keep correct verb forms when they cost the same (\"sees\", not \"see\"). If caveman phrasing is not shorter than plain phrasing, use plain."
+  },
+  {
+   "lines": "L19",
+   "words_now": 88,
+   "words_after": 59,
+   "quote": "Drop: articles (a/an/the), filler (just/really/basically/actually/simply)… tokenizer split them same as full word: zero token saved…",
+   "shorter": "Drop: articles (a/an/the), filler (just/really/basically/actually/simply), pleasantries (sure/certainly/of course/happy to), hedging. Fragments OK. Short synonyms (big not extensive, fix not \"implement a solution for\"). No decorative tables/emoji. No long raw error logs unless asked; quote the shortest decisive line. Well-known acronyms OK (DB/API/HTTP). No invented abbreviations (cfg/impl/req/res/fn/auth), no causal arrows (→). Technical terms exact. Code blocks unchanged. Errors quoted exact."
+  },
+  {
+   "lines": "L46",
+   "words_now": 48,
+   "words_after": 23,
+   "quote": "| **ultra** | Strip conjunctions when cause-then-effect stay unambiguous… NO prose abbreviations (cfg/impl/req/res/fn/auth), NO arrows…",
+   "shorter": "| **ultra** | Strip conjunctions when cause and effect stay unambiguous. One word when one word is enough. State each fact once. | (abbreviation, arrow and code-symbol rules already in L19/L29, which load at every level; move `auth` into the L19 list)"
+  },
+  {
+   "lines": "L25",
+   "words_now": 79,
+   "words_after": 55,
+   "quote": "Clarity register: mix ASD-STE100 Simplified Technical English into caveman, always. One idea per sentence…",
+   "shorter": "Clarity rules (ASD-STE100), always: one idea per sentence, 20 words max. Active voice. Present tense where true. Same term for same thing every time. Instructions imperative (\"Run X\", not \"X should be run\"). Noun clusters 3 words max. Pronoun only with one clear referent, else repeat the noun. If compression and clarity conflict, clarity wins."
+  },
+  {
+   "lines": "L29",
+   "words_now": 65,
+   "words_after": 43,
+   "quote": "Preserve user's dominant language exactly reply in the language user writes, never switch regardless of example text…",
+   "shorter": "Reply in the user's language in every line, status lines included, whatever language examples or context use. Compress style, not language. Keep technical terms, code, API names, CLI commands, commit types (feat/fix/...) and exact error strings verbatim unless the user asks for translation."
+  }
+ ],
+ "verbose_small_items": {
+  "count": 2,
+  "words_saved": 18
+ },
+ "contradictions": [
+  {
+   "lines": "L19",
+   "quote": "Drop: articles (a/an/the)… Fragments OK.",
+   "other_file": "skills/caveman/SKILL.md",
+   "other_lines": "L44",
+   "other_quote": "| **lite** | No filler/hedging. Keep articles + full sentences.",
+   "why": "The Rules section sits outside the table, so hooks/caveman-config.js loadFilteredRuleset (L680-L712) keeps it at every level: lite is told to drop and keep articles, and to use fragments and full sentences, at once; wenyan inherits the English rules too.",
+   "which_should_win": "The level row; move drop-articles/fragments/short-synonyms into the full and ultra rows and keep only level-independent rules in Rules.",
+   "confidence": "high"
+  },
+  {
+   "lines": "L29",
+   "quote": "reply in the language user writes, never switch regardless of example text… Compress the style, not the language.",
+   "other_file": "skills/caveman/SKILL.md",
+   "other_lines": "L48, L66",
+   "other_quote": "Fully 文言文. / Classical chars = wenyan modes only.",
+   "why": "Wenyan levels switch the reply to classical Chinese whatever language the user writes in, the switch L29 forbids regardless.",
+   "which_should_win": "The wenyan rows (explicit opt-in); add 'except at wenyan levels' to L29.",
+   "confidence": "high"
+  },
+  {
+   "lines": "L19, L46",
+   "quote": "never invent new abbreviations (cfg/impl/req/res/fn) / NO prose abbreviations (cfg/impl/req/res/fn/auth)",
+   "other_file": "skills/caveman/SKILL.md",
+   "other_lines": "L53-L54",
+   "other_quote": "New object ref each render. / Inline obj prop, new ref, re-render.",
+   "why": "The examples use invented abbreviations ref and obj; at ultra the hook hands the model only the L54 example next to the row forbidding it. L53 also chains with '=' like the banned causal arrow.",
+   "which_should_win": "The rule; fix the examples (\"Inline object prop, new reference, re-render.\").",
+   "confidence": "high"
+  },
+  {
+   "lines": "L23",
+   "quote": "Keep correct verb form when correct form cost same \"sees\" one token, \"see\" one token, so mangle buy nothing",
+   "other_file": "skills/caveman/SKILL.md",
+   "other_lines": "L38, L61-L62, L86",
+   "other_quote": "Token expiry check use `<` / Pool reuse open DB connections. / Verify backup exist first.",
+   "why": "The examples (and the file's own voice) use the mangled verb forms L23 says to avoid; models imitate examples.",
+   "which_should_win": "L23; fix the examples to uses/reuses/exists.",
+   "confidence": "high"
+  },
+  {
+   "lines": "L90",
+   "quote": "body go to other humans, so body normal English.",
+   "other_file": "skills/caveman/SKILL.md",
+   "other_lines": "L29",
+   "other_quote": "reply in the language user writes, never switch",
+   "why": "For a Portuguese-speaking user filing an issue, L90 says English and L29 says their language; the intent is probably 'normal prose', not the English language.",
+   "which_should_win": "Neither as written; say 'normal prose' and let the project decide the issue's language.",
+   "confidence": "medium"
+  },
+  {
+   "lines": "L46",
+   "quote": "NO prose abbreviations (cfg/impl/req/res/fn/auth), NO arrows (X → Y)",
+   "other_file": "skills/caveman/README.md",
+   "other_lines": "L19, L47",
+   "other_quote": "| `ultra` | Bare fragments. Abbreviations (DB, auth, fn). Arrows for causality. / Inline obj prop → new ref → re-render.",
+   "why": "The README describes ultra as the opposite of the skill.",
+   "which_should_win": "SKILL.md (the hooks load it); fix the README row and example.",
+   "confidence": "high"
+  },
+  {
+   "lines": "L29, L31",
+   "quote": "Compress the style, not the language. / 'Drop articles' = article languages only.",
+   "other_file": "skills/escrita-natural/SKILL.md",
+   "other_lines": "L4",
+   "other_quote": "Apply whenever you write or edit Portuguese prose — … chat messages… if the deliverable is Portuguese meant to sound human, this applies",
+   "why": "In a Portuguese session at caveman full, caveman drops articles and uses fragments in chat; escrita-natural requires natural human Portuguese in chat. One reply cannot follow both.",
+   "which_should_win": "Owner decision; state precedence in one file (e.g. caveman lite only for Portuguese, or escrita-natural excludes caveman chat).",
+   "confidence": "medium"
+  }
+ ],
+ "covered_elsewhere": [
+  {
+   "lines": "L45",
+   "words": 19,
+   "quote": "No tool-call narration, no decorative tables/emoji, no long raw error-log dumps unless asked. Standard acronyms OK; no invented abbreviations",
+   "other_file": "skills/caveman/SKILL.md",
+   "other_lines": "L19, L27",
+   "kind": "identical",
+   "single_home": "skills/caveman/SKILL.md L19 (loaded at every level), tool calls at L27"
+  },
+  {
+   "lines": "L90",
+   "words": 22,
+   "quote": "\"Open a defect\" or \"file a bug\" mean the same as \"open issue\": body go to other humans, so body normal English.",
+   "other_file": "skills/caveman/SKILL.md",
+   "other_lines": "L90",
+   "kind": "paraphrase",
+   "single_home": "skills/caveman/SKILL.md L90 list (issue/PR/MR/defect/ticket/bug-report text)"
+  },
+  {
+   "lines": "L90",
+   "words": 13,
+   "quote": "\"stop caveman\" or \"normal mode\": revert. Level persist until changed or session end.",
+   "other_file": "skills/caveman/SKILL.md",
+   "other_lines": "L13-L15",
+   "kind": "paraphrase",
+   "single_home": "skills/caveman/SKILL.md L13-L15 (Persistence)"
+  },
+  {
+   "lines": "L79",
+   "words": 11,
+   "quote": "Example shows FORMAT only write warning in session language, not example's.",
+   "other_file": "skills/caveman/SKILL.md",
+   "other_lines": "L29",
+   "kind": "paraphrase",
+   "single_home": "skills/caveman/SKILL.md L29"
+  },
+  {
+   "lines": "L13",
+   "words": 8,
+   "quote": "Keep terse on long sessions no filler drift.",
+   "other_file": "skills/caveman/SKILL.md",
+   "other_lines": "L13",
+   "kind": "paraphrase",
+   "single_home": "skills/caveman/SKILL.md L13 first sentence"
+  },
+  {
+   "lines": "L25",
+   "words": 0,
+   "quote": "One idea per sentence. Sentence short, target 20 words max.",
+   "other_file": "skills/spec-driven/references/coding-principles.md",
+   "other_lines": "L66-L72",
+   "kind": "paraphrase",
+   "single_home": "Both stay: this file for chat replies, coding-principles for persisted artifacts (which caveman exempts at L90); nothing goes from here."
+  },
+  {
+   "lines": "L27",
+   "words": 0,
+   "quote": "No preamble, plan, or progress note before or between calls.",
+   "other_file": "skills/spec-driven/SKILL.md",
+   "other_lines": "L209",
+   "kind": "paraphrase",
+   "single_home": "Both stay: different scopes (tool calls in any session vs phase announcements); nothing goes from here."
+  },
+  {
+   "lines": "L42-L49, L68-L77, L51-L54",
+   "words": 0,
+   "quote": "Intensity table, Auto-Clarity triggers, React example",
+   "other_file": "skills/caveman/README.md",
+   "other_lines": "L13-L24, L36-L47",
+   "kind": "summary",
+   "single_home": "skills/caveman/SKILL.md (hook-loaded); README should link instead of restating."
+  }
+ ],
+ "no_purpose": [
+  {
+   "lines": "L48",
+   "words": 6,
+   "quote": "80-90% character reduction chars, not tokens.",
+   "why": "A statistic, not an instruction; nothing reads it; contradicts README L9-L11 (no aggregate reduction claim published)."
+  },
+  {
+   "lines": "L90",
+   "words": 2,
+   "quote": "(/caveman-compress exempt)",
+   "why": "No caveman-compress skill exists in this repo (README.md L270: only the small-rock skill installed); confidence medium."
+  }
+ ],
+ "totals": {
+  "words_now": 980,
+  "saved_by_shortening": 205,
+  "covered_elsewhere": 73,
+  "no_purpose": 8,
+  "estimated_left": 694
+ }
+}

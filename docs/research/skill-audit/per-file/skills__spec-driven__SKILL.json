@@ -1,0 +1,342 @@
+{
+  "file": "skills/spec-driven/SKILL.md",
+  "words": 3900,
+  "purpose": "Entry point of the spec-driven workflow: the phase order, the cross-phase rules every phase must follow, scope sizing, the .specs layout, and a router to the reference files.",
+  "files_read_completely": [
+    "skills/spec-driven/references/sub-agents.md",
+    "skills/spec-driven/references/review.md",
+    "skills/spec-driven/references/context-limits.md",
+    "skills/spec-driven/references/code-analysis.md",
+    "skills/spec-driven/references/memory.md",
+    "skills/spec-driven/references/coding-principles.md",
+    "skills/spec-driven/references/lessons.md",
+    "skills/spec-driven/references/standards.md",
+    "skills/spec-driven/references/decisions.md",
+    "skills/spec-driven/references/implement.md",
+    "skills/spec-driven/references/validate.md",
+    "skills/spec-driven/references/tickets.md",
+    "skills/spec-review/SKILL.md",
+    "skills/code-review/SKILL.md"
+  ],
+  "verbose": [
+    {
+      "lines": "L43-L51",
+      "words_now": 305,
+      "words_after": 114,
+      "quote": "**Deterministic gates run before human review - not from memory.** The structural gates for the spec and tasks are enforced by scripts…",
+      "shorter": "**Deterministic gates.** Run each as `python3 <skill-dir>/scripts/<name>.py`. A non-zero exit means stop and fix. Skip a script only when no code-execution tool exists; then make the same checks by reading the artifact.\n- Before presenting a spec: `validate_spec.py <spec-path-or-feature>`.\n- Before presenting tasks: `validate_tasks.py <tasks-path-or-feature>`.\n- In each task's gate, with only that task's `test` Scenario IDs in `--only`, and in the Verifier, over every Scenario: `validate_scenarios.py <feature> [--only <ids>] [--since <base>]`.\n- On each commit: `check_commit.py --message \"<msg>\"` (optional `commit-msg` hook: implement.md).\n- Before declaring a feature done, as Execute's automatic closing step: `validate_state.py <feature>`; it fails unless the Verifier's `validation.md` holds a PASS verdict, `file:line` evidence and the line `**Verifier**: independent sub-agent`."
+    },
+    {
+      "lines": "L66-L73",
+      "words_now": 181,
+      "words_after": 51,
+      "quote": "**Specify, Tasks and Execute are required at every scope** - you always need to know WHAT, see the work laid out, and DO it",
+      "shorter": "- Tasks are never left implicit or listed inline in place of `tasks.md`: the user reviews the work through that file.\n- `/spec-review` stops when `tasks.md` is missing, or when `design.md` is missing at Medium scope and above.\n- Interactive UAT runs within Execute only for user-facing features with complex behavior.\n(The other rules restate L15-L17, the table and L57; Design's Decisions go to the Grilling Record per Critical Rule 12.)"
+    },
+    {
+      "lines": "L23-L25",
+      "words_now": 145,
+      "words_after": 67,
+      "quote": "Reference files live under `references/` in this skill's own directory (where this `SKILL.md` resides). Resolve them relative to the skill directory…",
+      "shorter": "**Paths.** `<skill-dir>` is the directory that holds this `SKILL.md`; never assume a fixed install path. Load references from `<skill-dir>/references/` through the active skill, never from the workspace root, and read each one to EOF before acting on it. Run scripts as `python3 <skill-dir>/scripts/<name>.py`, never `python3 scripts/...` from the project root. Project data under `.specs/` stays relative to the project root (pass `--root` when the cwd is elsewhere)."
+    },
+    {
+      "lines": "L191-L205",
+      "words_now": 159,
+      "words_after": 93,
+      "quote": "When researching, designing, or making any technical decision, follow this chain in strict order. Never skip steps.",
+      "shorter": "When researching, designing or making a technical decision, consult these in order, moving on only when one has no answer or is unavailable:\n1. Codebase: graphify first (`graphify query`, `graph_queries.py symbols`), then rg.\n2. Project docs: README, docs/, inline comments, Grilling Records (through references/decisions.md).\n3. Context7 MCP: resolve the library ID, then query current API and patterns.\n4. Web search: official docs first.\nIf none answers, say \"I don't know\" or flag the answer as uncertain with your reasoning. Never invent an API, pattern or behavior, and never present a guess as fact."
+    },
+    {
+      "lines": "L59-L64",
+      "words_now": 183,
+      "words_after": 120,
+      "quote": "| **Medium**  | Clear feature, <10 tasks | Brief `spec.md` | **Required**: the core and the three structures (modules, components and connectors, allocation); reuse table…",
+      "shorter": "| Scope | What | Specify | Design | Tasks |\n| --- | --- | --- | --- | --- |\n| **Small** | ≤3 files, one sentence | Small template (`Scope: Small`) | Skip, unless the change holds an architectural choice | one Ticket listing every Task |\n| **Medium** | Clear feature, <10 tasks | Full template | Required ([design.md](references/design.md)) | day-sized Tickets, each cut into Tasks |\n| **Large** | Multi-component feature | Full template | Required | Tickets + dependencies |\n| **Complex** | Ambiguity, new domain | Full template | Required, with [research](references/design.md) | Tickets + phase plan |\n\nExecute is the same at every scope: implement and verify per task, then the Verifier.\n(Also resolves contradictions 1, 2 and 5: requirement IDs and the reuse table apply at every scope, and UAT moves to the user-facing rule.)"
+    },
+    {
+      "lines": "L3",
+      "words_now": 161,
+      "words_after": 99,
+      "quote": "Writes EARS acceptance criteria with Gherkin Scenarios as the test contract, searches the codebase with graphify before adding anything, applies Repo Standards plus a smell baseline…",
+      "shorter": "Feature planning and implementation in four phases: Specify (a one-question-per-turn grill into a Grilling Record and spec.md), Design (Medium scope and above), Tasks (day-sized Tickets of atomic tasks, every scope) and Execute (test-first, one Conventional Commit per task, then an independent Verifier). The human runs /spec-review and /code-review and gives Execution Approval. Use when (1) planning features, (2) implementing or fixing code, (3) validating an implementation against a spec. Triggers on \"specify feature\", \"design\", \"tasks\", \"publish tickets\", \"implement\", \"validate\", \"verify work\", \"UAT\", \"pause work\", \"resume work\". Do NOT use for pure architecture decomposition analysis or standalone technical design documents."
+    },
+    {
+      "lines": "L39",
+      "words_now": 103,
+      "words_after": 54,
+      "quote": "Never delete it, clean it up, move it or remove any file inside it, in any phase and for any reason: not as \"untracked clutter\"…",
+      "shorter": "11. **Never delete `graphify-out/`.** It is the code-graph cache that the capability search, the reviewers and `graph_queries.py` read; gitignored does not mean disposable. Never delete, move or clean it or any file in it, in any phase, for any reason (including `git clean -x`). Refresh it only with `graphify update .` ([standards.md](references/standards.md) section 4)."
+    },
+    {
+      "lines": "L98",
+      "words_now": 70,
+      "words_after": 28,
+      "quote": "An empty file signals a phase happened when it did not. … The deterministic scripts (`validate_spec.py`, … `graph_queries.py`) ship inside this skill's own `scripts/` directory.",
+      "shorter": "**Create artifacts lazily.** Write each file only when its phase produces content; never scaffold an empty one. Only a Small feature's `design.md` may be absent when planning ends."
+    },
+    {
+      "lines": "L57",
+      "words_now": 108,
+      "words_after": 74,
+      "quote": "**The complexity determines the depth of each phase, not whether the plan exists.** The scope is the user's to set.",
+      "shorter": "**Complexity sets how deep each phase goes, never whether it runs.** Propose the scope, with one line of reasoning tied to the purpose and the domain model, as the last Specify grill question before the shared-understanding check ([specify.md](references/specify.md)). The user confirms or corrects it; after that, any change of scope is put to the user as a question. Every scope gets a spec, a `tasks.md` with Tickets, a Spec Review and an Execution Approval."
+    },
+    {
+      "lines": "L41",
+      "words_now": 89,
+      "words_after": 59,
+      "quote": "Anything added to a plan or a Change (a requirement, a Scenario, a type, a parameter, a module, an abstraction, a guard…",
+      "shorter": "13. **Every addition names its need**: something the user stated, or that an existing Acceptance Criterion, Repo Standard or active Decision requires. This holds for requirements, Scenarios, types, parameters, modules, abstractions, guards, process steps and review Findings that add something. A need you only suspect is asked as a question, never added by default. Type annotations are not additions."
+    },
+    {
+      "lines": "L40",
+      "words_now": 71,
+      "words_after": 54,
+      "quote": "Every Decision is written into a Grilling Record under `.specs/decisions/` by the phase that made it…",
+      "shorter": "12. **Decisions live in Grilling Records** under `.specs/decisions/`, written by the phase that made them; a changed Decision is rewritten in place with a `Changed` line. Never write an ADR, an `AD-NNN` entry or a per-feature `context.md`; those are legacy sources, only read. Before planning, building or judging, apply the read rule in [decisions.md](references/decisions.md)."
+    }
+  ],
+  "verbose_small_items": {
+    "count": 2,
+    "words_saved": 15
+  },
+  "contradictions": [
+    {
+      "lines": "L62-L64",
+      "quote": "Medium … Brief `spec.md` … Large … Full `spec.md` + requirement IDs",
+      "other_file": "skills/spec-driven/scripts/validate_spec.py",
+      "other_lines": "L14 (also references/specify.md L174, L315)",
+      "other_quote": "ERROR  - an acceptance criterion has no requirement ID or no SHALL (not EARS-shaped)",
+      "why": "The table implies requirement IDs arrive only at Large scope and that Medium gets a lighter spec. The script fails any criterion without an ID at every scope, specify.md L174 says every criterion carries an ID, and Medium, Large and Complex share one template.",
+      "which_should_win": "validate_spec.py and specify.md: IDs at every scope; the table should name the two templates (Small, full) instead.",
+      "confidence": "high"
+    },
+    {
+      "lines": "L64, L73",
+      "quote": "Complex … Implement + [interactive UAT] / Interactive UAT is triggered within Execute only for user-facing features with complex behavior",
+      "other_file": "skills/spec-driven/references/validate.md",
+      "other_lines": "L20, L150",
+      "other_quote": "Interactive UAT (for user-facing features only) … ### 7. Interactive UAT (if user-facing feature)",
+      "why": "Three different triggers for the same step: Complex scope (table), user-facing with complex behavior (L73), any user-facing feature (validate.md). A user-facing Medium feature gets UAT under validate.md and none under the table.",
+      "which_should_win": "One condition, stated once in validate.md; the owner must pick between L73 and validate.md L150. The scope table should drop UAT.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L111, L157",
+      "quote": "Verifier gaps become fix tasks in one fix Ticket for that round … the fix→re-verify loop is bounded to 3 iterations",
+      "other_file": "skills/spec-driven/references/validate.md",
+      "other_lines": "L191",
+      "other_quote": "**Present fix plan** - Show the fix Ticket and all its fix tasks to user for approval",
+      "why": "SKILL.md (with implement.md L362, 'Route the fix tasks to an implementer') runs Verifier fix tasks without stopping, while validate.md asks the user to approve them first. Critical Rule 5 (L33) says nothing is built without an explicit go, but review.md L18-L19 lists only new features and Change Review fixes as needing Execution Approval.",
+      "which_should_win": "Needs the owner's decision; then state it once (implement.md step 9) and align validate.md and review.md.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L80",
+      "quote": "LESSONS.md          # Self-improving lessons playbook (rendered by scripts/lessons.py - do not hand-edit)",
+      "other_file": "skills/spec-driven/references/lessons.md",
+      "other_lines": "L116",
+      "other_quote": "Some harnesses cannot run Python. Only then: maintain `.specs/LESSONS.md` by hand, following the exact same rules",
+      "why": "An absolute 'do not hand-edit' against a fallback that requires hand-editing when Python is unavailable.",
+      "which_should_win": "lessons.md; the tree comment can drop the prohibition or add 'except in the no-Python fallback'.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L62-L64",
+      "quote": "Medium … the core and the three structures …; reuse table; links to its Decisions | Large … the core and the three structures (modules, components and connectors, allocation)",
+      "other_file": "skills/spec-driven/references/design.md",
+      "other_lines": "L7",
+      "other_quote": "At every scope that runs Design, `design.md` holds the core, the three structures, the reuse table and the links to its Decisions.",
+      "why": "The Large and Complex rows leave out the reuse table and the Decision links, which reads as if those scopes do not need them; design.md requires them at every scope.",
+      "which_should_win": "design.md; the table should just say 'Required' and link design.md.",
+      "confidence": "low"
+    },
+    {
+      "lines": "L118-L120",
+      "quote": "2. Reconcile Handoff against git … 3. Re-read the Decisions that apply with the read rule",
+      "other_file": "skills/spec-driven/references/memory.md",
+      "other_lines": "L79-L86",
+      "other_quote": "2. Re-run the read rule in decisions.md for the paths the work touches … 4. **Reconcile with git before editing anything:**",
+      "why": "Same resume procedure, steps in a different order (Decisions after reconciliation here, before it in memory.md). Both happen before code, so the practical impact is small.",
+      "which_should_win": "memory.md; SKILL.md should only point to it (see covered-elsewhere).",
+      "confidence": "low"
+    },
+    {
+      "lines": "L157",
+      "quote": "(3) writes `.specs/features/[feature]/validation.md` (PASS/FAIL, per-AC evidence, sensor result, diff range)",
+      "other_file": "skills/spec-driven/references/validate.md",
+      "other_lines": "L37 (and SKILL.md L94)",
+      "other_quote": "This is the only results table: exactly one row per `test` or `inspect` Scenario.",
+      "why": "Evidence is recorded per Scenario (validate_scenarios.py reads that table); 'per-AC' names the wrong unit. SKILL.md L94 itself says 'per-Scenario evidence'.",
+      "which_should_win": "validate.md: per Scenario.",
+      "confidence": "low"
+    },
+    {
+      "lines": "L191, L203",
+      "quote": "follow this chain in strict order. Never skip steps. … Never skip to Step 5 if Steps 1-4 are available",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L203",
+      "other_quote": "Never skip to Step 5 if Steps 1-4 are available",
+      "why": "'Never skip steps' and 'skip a step that is not available' cannot both hold when, for example, Context7 MCP is not installed.",
+      "which_should_win": "L203's conditional form (as in the shorter wording for L191-L205).",
+      "confidence": "low"
+    },
+    {
+      "lines": "L45",
+      "quote": "Before presenting a spec: `python3 <skill-dir>/scripts/validate_spec.py <spec-path-or-feature>` (closure gate: …",
+      "other_file": "skills/spec-driven/references/specify.md",
+      "other_lines": "L224, L242",
+      "other_quote": "Small = skip entirely. … No closure gate, no traceability table.",
+      "why": "SKILL.md calls the script the closure gate and runs it at every scope; specify.md says Small skips the closure gate entirely. The script itself has a Small section list, so it is meant to run at Small; the wording, not the behaviour, conflicts.",
+      "which_should_win": "The script: SKILL.md should not call it the closure gate, and specify.md should say Small skips only the judgment checks.",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L151-L161",
+      "words": 506,
+      "quote": "**Trigger:** count total tasks. If the feature packs into more than one task-budgeted batch (> ~8 tasks) → offer sub-agents…",
+      "other_file": "skills/spec-driven/references/sub-agents.md",
+      "other_lines": "L14-L38, L49-L60, L88-L147 (and implement.md L39-L41, L336-L374)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/sub-agents.md (implement.md L41 already makes reading it mandatory before Execute; keep L163's pointer and Critical Rule 4)"
+    },
+    {
+      "lines": "L127-L137",
+      "words": 151,
+      "quote": "Decisions - at the start of every phase, through the read rule in decisions.md…",
+      "other_file": "skills/spec-driven/references/specify.md",
+      "other_lines": "specify.md L49-L66; design.md L19-L34; implement.md L13-L17; tasks.md L49-L51; review.md L25",
+      "kind": "summary",
+      "single_home": "each phase file's own load step; the Commands table (L165-L187) already routes to them"
+    },
+    {
+      "lines": "L37",
+      "words": 82,
+      "quote": "**Tickets are published only on a go-ahead.** Create or update tracker issues only when the user explicitly says \"publish tickets\"…",
+      "other_file": "skills/spec-driven/references/tickets.md",
+      "other_lines": "L95-L152 (also review.md L108-L110)",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/tickets.md section 3 (L18 and the Commands table keep the pointer)"
+    },
+    {
+      "lines": "L38",
+      "words": 67,
+      "quote": "**Foreign plans are never edited.** A plan written outside spec-driven (a teammate's PRD, RFC or design document…",
+      "other_file": "skills/spec-driven/references/decisions.md",
+      "other_lines": "L104-L119 (also specify.md L121-L128, review.md L46)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/decisions.md section 4, which every phase reads at start"
+    },
+    {
+      "lines": "L31",
+      "words": 66,
+      "quote": "A pre-existing test without a Scenario that the task touches is claimed by a back-filled Scenario or dropped - never kept alive with a Legacy Path.",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L111-L120 (also implement.md L95-L96, coding-principles.md L44)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/standards.md section 3 (read before each task and by both reviewers)"
+    },
+    {
+      "lines": "L116-L121",
+      "words": 50,
+      "quote": "Reconcile Handoff against git (`branch`, `status --porcelain`, recent commits) and `tasks.md` - evidence wins over a stale snapshot.",
+      "other_file": "skills/spec-driven/references/memory.md",
+      "other_lines": "L77-L92",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/memory.md (the Commands table routes 'Resume work' there)"
+    },
+    {
+      "lines": "L102",
+      "words": 49,
+      "quote": "A feature folder written under older rules may hold a legacy decision file beside its spec, and a repository may hold `docs/adr/`…",
+      "other_file": "skills/spec-driven/references/decisions.md",
+      "other_lines": "L79-L100 (also memory.md L9, Critical Rule 12 L40 here)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/decisions.md section 3"
+    },
+    {
+      "lines": "L209",
+      "words": 46,
+      "quote": "**Do the work; do not narrate the machinery.** Produce the right artifact for the phase instead of announcing the phase",
+      "other_file": "skills/spec-driven/references/coding-principles.md",
+      "other_lines": "L70",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/coding-principles.md Writing Voice (L213 here already points to it)"
+    },
+    {
+      "lines": "L100",
+      "words": 40,
+      "quote": "`graphify-out/` (the code graph) sits at the repository root and usually stays out of git… It is a cache you keep: never delete it",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L39 (also standards.md L142)",
+      "kind": "paraphrase",
+      "single_home": "Critical Rule 11 (L39) in this file"
+    },
+    {
+      "lines": "L39",
+      "words": 103,
+      "quote": "**`graphify-out/` is never deleted.** `graphify-out/` is the graph cache…",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L142",
+      "kind": "paraphrase",
+      "single_home": "this file, Critical Rule 11 (deletion can happen in any phase); standards.md L142 is the copy to cut. Not counted in this file's total."
+    },
+    {
+      "lines": "L34",
+      "words": 35,
+      "quote": "Execution Approval authorizes local implementation and local commits only. `git push`, force-push, deploy, production DB changes…",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L334 (also review.md L21, implement.md L472)",
+      "kind": "identical",
+      "single_home": "this file, Critical Rule 6 (it applies outside Execute too, e.g. publishing). Not counted in this file's total."
+    },
+    {
+      "lines": "L191-L205",
+      "words": 159,
+      "quote": "Step 3: Context7 MCP → resolve library ID, then query for current API/patterns",
+      "other_file": "skills/spec-driven/references/design.md",
+      "other_lines": "L40-L46",
+      "kind": "summary",
+      "single_home": "this file (Specify and Design both use the chain); design.md L42-L46 should only point here. Not counted in this file's total."
+    },
+    {
+      "lines": "L16, L62-L64, L70, L72",
+      "words": 0,
+      "quote": "**Design** is required at Medium scope and above.",
+      "other_file": "skills/spec-driven/references/design.md",
+      "other_lines": "L5 (also tasks.md L5)",
+      "kind": "paraphrase",
+      "single_home": "this file once (L16 or the table); the extra copies inside this file are counted under verbose L66-L73. Not counted again."
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L8",
+      "words": 14,
+      "quote": "Plan and implement features with precision. Granular tasks. Clear dependencies. Right tools. Zero ceremony.",
+      "why": "A slogan with no instruction; 'Zero ceremony' is also untrue of a four-phase flow with two human-run reviews."
+    },
+    {
+      "lines": "L145-L147",
+      "words": 19,
+      "quote": "**Target:** <40k tokens total context … **Monitoring:** Display status when >40k (see context-limits.md)",
+      "why": "An agent cannot measure its own context in tokens, and nothing reads the status footer context-limits.md asks for (searched skills/ and agents/ for the footer text: no reader). Serves none of the outcomes."
+    },
+    {
+      "lines": "L211",
+      "words": 69,
+      "quote": "Mention this once per session at most, and only if it helps; skip it for an experienced user.",
+      "why": "Restates the model-tier advice of L159, which sub-agents.md L147 calls 'advisory metadata only. No gate, commit, or verification step depends on it'; telling the user about tiers serves none of the outcomes."
+    }
+  ],
+  "totals": {
+    "words_now": 3900,
+    "saved_by_shortening": 777,
+    "covered_elsewhere": 1057,
+    "no_purpose": 102,
+    "estimated_left": 1964
+  }
+}

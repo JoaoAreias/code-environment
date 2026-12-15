@@ -1,0 +1,311 @@
+{
+  "file": "skills/improve-codebase-architecture/SKILL.md",
+  "words": 1379,
+  "purpose": "A user-invoked command that scans a codebase for deepening opportunities, presents them in a temporary HTML report, grills the user on the chosen one and records the session as a Grilling Record, handing any build to spec-driven.",
+  "files_read_completely": [
+    "skills/improve-codebase-architecture/HTML-REPORT.md",
+    "skills/improve-codebase-architecture/agents/openai.yaml",
+    "skills/codebase-design/SKILL.md",
+    "skills/spec-driven/references/decisions.md",
+    "skills/grilling/SKILL.md",
+    "skills/domain-modeling/SKILL.md",
+    "skills/domain-modeling/GRILLING-RECORD-FORMAT.md",
+    "skills/grill-with-docs/SKILL.md",
+    "skills/setup-spec-driven/domain.md"
+  ],
+  "verbose": [
+    {
+      "lines": "L45-L53",
+      "words_now": 96,
+      "words_after": 27,
+      "quote": "For each candidate, render a card with: - **Files**: which files/modules are involved - **Problem**: …",
+      "shorter": "Render one card per candidate with the fields in HTML-REPORT.md: Files, Problem, Solution, Removes (stated concretely), Wins, Before/After diagram, and a strength badge (`Strong`, `Worth exploring`, `Speculative`)."
+    },
+    {
+      "lines": "L13",
+      "words_now": 94,
+      "words_after": 28,
+      "quote": "Call the Skill tool with \"codebase-design\" for the architecture vocabulary and its principles (the deletion test, …",
+      "shorter": "Call the Skill tool with \"codebase-design\" for the architecture vocabulary and principles (deletion test, interface as test surface, adapter rule). Use its terms exactly; never \"service\" or \"API\"."
+    },
+    {
+      "lines": "L22-L25",
+      "words_now": 108,
+      "words_after": 43,
+      "quote": "**Scope before you scan: YAGNI.** Deepening a module pays off by making future changes to it easier, so put extra weight …",
+      "shorter": "**Scope first.** If the user named a direction (module, subsystem, pain point), use it. Otherwise find the hot spots in recent history (`git log --oneline`) and look there first: deepening pays off where code keeps changing. If changes are scattered, widen the net."
+    },
+    {
+      "lines": "L59",
+      "words_now": 109,
+      "words_after": 45,
+      "quote": "**Decision conflicts**: if a candidate contradicts an active Decision, only surface it when the friction is real enough …",
+      "shorter": "**Decision conflicts**: surface a candidate that contradicts an active (or legacy) Decision only when the friction justifies reopening it, with the callout HTML-REPORT.md describes. Never re-suggest a candidate a Decision records as rejected unless its reason no longer holds. Only the user changes a Decision."
+    },
+    {
+      "lines": "L73",
+      "words_now": 136,
+      "words_after": 76,
+      "quote": "**User rejects the candidate?** Record the rejection as a Decision in that Grilling Record, without asking first. The Choice says …",
+      "shorter": "**User rejects the candidate?** Record it as a Decision without asking: Choice = the deepening not done and its modules; Reason = the user's reason; Trade-off = the friction that stays. If the reason will still hold at the next review (a constraint, dependency, deliberate choice), Binds is `project` and Areas name the candidate's paths, so later reviews see it. If it is only timing, Binds is `feature`, so a later review may raise it again."
+    },
+    {
+      "lines": "L14",
+      "words_now": 71,
+      "words_after": 19,
+      "quote": "The domain language in `CONTEXT.md` gives names to good seams. The project's active Decisions record choices this command should not re-litigate. …",
+      "shorter": "`CONTEXT.md` names good seams. Do not re-litigate active Decisions; step 1 finds them with the read rule in `../spec-driven/references/decisions.md`."
+    },
+    {
+      "lines": "L27",
+      "words_now": 88,
+      "words_after": 39,
+      "quote": "Read the project's domain glossary (`CONTEXT.md`) first. Then run the read rule in `../spec-driven/references/decisions.md`, completely and in order, …",
+      "shorter": "Read `CONTEXT.md` first. Then run the read rule in `../spec-driven/references/decisions.md` completely, in order, for the paths you will look at, skipping its feature test. Note every Decision that governs the area, above all one that records a rejected candidate."
+    },
+    {
+      "lines": "L43",
+      "words_now": 61,
+      "words_after": 21,
+      "quote": "The report uses **Tailwind via CDN** for layout and styling, and **Mermaid via CDN** for diagrams where a graph/flow/sequence reliably communicates …",
+      "shorter": "Use Tailwind via CDN, and draw a before/after diagram per candidate: Mermaid via CDN for graph-shaped relationships, hand-built divs/SVG otherwise (HTML-REPORT.md)."
+    },
+    {
+      "lines": "L41",
+      "words_now": 64,
+      "words_after": 27,
+      "quote": "Write a self-contained HTML file to the OS temp directory so nothing lands in the repo. Resolve the temp dir from `$TMPDIR`, …",
+      "shorter": "Write a self-contained HTML file to `${TMPDIR:-/tmp}/architecture-review-<timestamp>.html` (`%TEMP%` on Windows), never in the repo. Open it (`xdg-open`, `open` or `start`) and tell the user its absolute path."
+    },
+    {
+      "lines": "L67-L69",
+      "words_now": 71,
+      "words_after": 35,
+      "quote": "Once the user picks a candidate, call the Skill tool with \"grilling\" and grill the candidate by its rules: `grilling` decides what is asked. …",
+      "shorter": "Once the user picks a candidate, call the Skill tool with \"grilling\" (what is asked) and \"domain-modeling\" (what is written: `CONTEXT.md` and the Grilling Record, kept current as the session goes). Specific to this command:"
+    },
+    {
+      "lines": "L79",
+      "words_now": 69,
+      "words_after": 33,
+      "quote": "The session ends at shared understanding, with an `active` Grilling Record. Do not start the refactor. If the user wants the deepening built, …",
+      "shorter": "The session ends at shared understanding with an `active` Grilling Record; do not start the refactor. If the user wants it built, load `spec-driven` and start Specify from this record, which Specify continues."
+    },
+    {
+      "lines": "L37",
+      "words_now": 27,
+      "words_after": 12,
+      "quote": "Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? …",
+      "shorter": "Apply the `codebase-design` deletion test to every module you suspect is shallow."
+    }
+  ],
+  "verbose_small_items": {
+    "count": 4,
+    "words_saved": 36
+  },
+  "contradictions": [
+    {
+      "lines": "L73",
+      "quote": "When the reason will still hold the next time someone reviews this area … Binds is `project` … only about timing … its Binds is `feature`, meaning it matters only to this session",
+      "other_file": "skills/spec-driven/references/decisions.md",
+      "other_lines": "L127-L130",
+      "other_quote": "Ask one question: *if someone built the next feature without knowing this, could they break it or contradict it?* … There is no other test",
+      "why": "This file sets Binds by a second test (will the reason still hold at the next review), and redefines `feature` as 'only this session'; decisions.md says its question is the only test and `feature` means the feature that made it. A Specs: none record has no feature, so 'feature' has no defined meaning here.",
+      "which_should_win": "decisions.md's single test; L73 should say how that test applies to a rejection (or decisions.md should name the rejection case explicitly).",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L73",
+      "quote": "Record the rejection as a Decision in that Grilling Record, without asking first. … the Decision's Binds is `project`",
+      "other_file": "skills/grilling/SKILL.md",
+      "other_lines": "L69-L74",
+      "other_quote": "state in each recommendation what the recommended answer would bind … I can correct the binding in the same reply as my answer.",
+      "why": "Here the agent records the rejection and picks its Binds silently; grilling (and decisions.md L132) has the agent propose Binds so the user can correct it. Binds decides whether future reviews ever see the rejection.",
+      "which_should_win": "grilling: state the proposed Binds to the user in one line when recording the rejection.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L51",
+      "quote": "**Benefits**: explained in terms of locality and leverage, and how tests would improve",
+      "other_file": "skills/improve-codebase-architecture/HTML-REPORT.md",
+      "other_lines": "L53, L56",
+      "other_quote": "**Wins**: bullets, ≤6 words each. … No paragraphs of explanation.",
+      "why": "Same card field under two names and two forms: an explanation versus six-word bullets.",
+      "which_should_win": "HTML-REPORT.md (Wins, short bullets in glossary terms); SKILL.md should only point to it.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L52",
+      "quote": "**Before / After diagram**: side-by-side, custom-drawn, illustrating the shallowness and the deepening",
+      "other_file": "skills/improve-codebase-architecture/HTML-REPORT.md",
+      "other_lines": "L62",
+      "other_quote": "### Mermaid graph (the workhorse for dependencies / call flow)",
+      "why": "'custom-drawn' excludes Mermaid, which HTML-REPORT.md (and this file's own L43) make the main diagram tool.",
+      "which_should_win": "HTML-REPORT.md / L43: Mermaid or hand-built, whichever fits.",
+      "confidence": "low"
+    },
+    {
+      "lines": "L43",
+      "quote": "hand-built divs/SVG when you want something more editorial (mass diagrams, cross-sections, collapse animations)",
+      "other_file": "skills/improve-codebase-architecture/HTML-REPORT.md",
+      "other_lines": "L101",
+      "other_quote": "The report is otherwise static: no app code, no interactivity beyond Mermaid's own rendering.",
+      "why": "'Collapse animations' suggests motion or interaction in a report HTML-REPORT.md says is static; HTML-REPORT.md's 'Call-graph collapse' (L91-L93) is a static before/after.",
+      "which_should_win": "HTML-REPORT.md (static report).",
+      "confidence": "low"
+    },
+    {
+      "lines": "L37",
+      "quote": "would deleting it concentrate complexity, or just move it? A \"yes, concentrates\" is the signal you want.",
+      "other_file": "skills/codebase-design/SKILL.md",
+      "other_lines": "L63",
+      "other_quote": "If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.",
+      "why": "Two different outcome vocabularies for the same test: here the deepening signal is 'concentrates'; there a pass-through is shown by complexity 'vanishing'. A reader may not see 'concentrates' and 'vanishes' as the same verdict.",
+      "which_should_win": "codebase-design (the test's home); this file should only name the test.",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L13",
+      "words": 94,
+      "quote": "Call the Skill tool with \"codebase-design\" for the architecture vocabulary and its principles (the deletion test, …",
+      "other_file": "skills/codebase-design/SKILL.md",
+      "other_lines": "L12, L60-L65",
+      "kind": "summary",
+      "single_home": "skills/codebase-design/SKILL.md"
+    },
+    {
+      "lines": "L45-L53",
+      "words": 96,
+      "quote": "For each candidate, render a card with: - **Files** … - **Recommendation strength**",
+      "other_file": "skills/improve-codebase-architecture/HTML-REPORT.md",
+      "other_lines": "L44-L54",
+      "kind": "paraphrase",
+      "single_home": "skills/improve-codebase-architecture/HTML-REPORT.md"
+    },
+    {
+      "lines": "L14",
+      "words": 71,
+      "quote": "They live in Grilling Records under `.specs/decisions/`; find the ones that bind the area you look at with the read rule …",
+      "other_file": "skills/improve-codebase-architecture/SKILL.md",
+      "other_lines": "L27",
+      "kind": "paraphrase",
+      "single_home": "skills/improve-codebase-architecture/SKILL.md L27 (step 1, where the agent acts)"
+    },
+    {
+      "lines": "L59",
+      "words": 60,
+      "quote": "Mark it clearly in the card with the Decision's ID (e.g. a warning callout: _\"contradicts D-billing-rules.3, but worth reopening because…\"_) … Only the user changes a Decision",
+      "other_file": "skills/improve-codebase-architecture/HTML-REPORT.md",
+      "other_lines": "L54 (callout); also skills/setup-spec-driven/domain.md L46-L50 and skills/spec-driven/references/decisions.md L57, L100",
+      "kind": "paraphrase",
+      "single_home": "HTML-REPORT.md for the callout shape; decisions.md for 'only the user changes a Decision' and legacy naming"
+    },
+    {
+      "lines": "L43",
+      "words": 61,
+      "quote": "The report uses **Tailwind via CDN** for layout and styling, and **Mermaid via CDN** for diagrams …",
+      "other_file": "skills/improve-codebase-architecture/HTML-REPORT.md",
+      "other_lines": "L3, L58-L93",
+      "kind": "paraphrase",
+      "single_home": "skills/improve-codebase-architecture/HTML-REPORT.md"
+    },
+    {
+      "lines": "L67-L69",
+      "words": 35,
+      "quote": "`grilling` decides what is asked. … it decides what is written and how, and keeps `CONTEXT.md` and the session's Grilling Record current",
+      "other_file": "skills/domain-modeling/SKILL.md",
+      "other_lines": "L47, L65-L83 (also grilling/SKILL.md L22)",
+      "kind": "summary",
+      "single_home": "skills/domain-modeling/SKILL.md"
+    },
+    {
+      "lines": "L57",
+      "words": 31,
+      "quote": "**Use CONTEXT.md vocabulary for the domain, and the `/codebase-design` vocabulary for the architecture.** If `CONTEXT.md` defines \"Order,\" …",
+      "other_file": "skills/improve-codebase-architecture/HTML-REPORT.md",
+      "other_lines": "L107-L113 (also this file L13, setup-spec-driven/domain.md L40-L42)",
+      "kind": "paraphrase",
+      "single_home": "skills/improve-codebase-architecture/HTML-REPORT.md (where the report text is written)"
+    },
+    {
+      "lines": "L37",
+      "words": 27,
+      "quote": "Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it?",
+      "other_file": "skills/codebase-design/SKILL.md",
+      "other_lines": "L63",
+      "kind": "paraphrase",
+      "single_home": "skills/codebase-design/SKILL.md"
+    },
+    {
+      "lines": "L79",
+      "words": 25,
+      "quote": "Specify continues the same record instead of starting a new one, sets its Specs from `none` to the feature's name, and writes the Scenarios",
+      "other_file": "skills/spec-driven/references/specify.md",
+      "other_lines": "L132-L135 (also domain-modeling/SKILL.md L83)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/specify.md"
+    },
+    {
+      "lines": "L75",
+      "words": 23,
+      "quote": "**Want to explore alternative interfaces for the deepened module?** Call the Skill tool with \"codebase-design\" and use its design-it-twice …",
+      "other_file": "skills/codebase-design/SKILL.md",
+      "other_lines": "L114",
+      "kind": "paraphrase",
+      "single_home": "skills/codebase-design/SKILL.md (already loaded at the start)"
+    },
+    {
+      "lines": "L16",
+      "words": 22,
+      "quote": "This command proposes and grills. It does not refactor. A deepening the user decides to do is built through spec-driven (step 4).",
+      "other_file": "skills/improve-codebase-architecture/SKILL.md",
+      "other_lines": "L79",
+      "kind": "summary",
+      "single_home": "skills/improve-codebase-architecture/SKILL.md L79"
+    },
+    {
+      "lines": "L74",
+      "words": 21,
+      "quote": "**A decision of this session changes an earlier Decision?** Change it in the record that holds it, as `domain-modeling` says.",
+      "other_file": "skills/domain-modeling/SKILL.md",
+      "other_lines": "L81 (also GRILLING-RECORD-FORMAT.md L117-L132)",
+      "kind": "paraphrase",
+      "single_home": "skills/domain-modeling/GRILLING-RECORD-FORMAT.md"
+    },
+    {
+      "lines": "L72",
+      "words": 16,
+      "quote": "**The record names no feature.** Its header and its row in `.specs/decisions/summary.md` say `Specs: none`.",
+      "other_file": "skills/domain-modeling/SKILL.md",
+      "other_lines": "L83 (also GRILLING-RECORD-FORMAT.md L158)",
+      "kind": "paraphrase",
+      "single_home": "skills/domain-modeling/SKILL.md"
+    },
+    {
+      "lines": "L55",
+      "words": 15,
+      "quote": "End the report with a **Top recommendation** section: which candidate you'd tackle first and why.",
+      "other_file": "skills/improve-codebase-architecture/HTML-REPORT.md",
+      "other_lines": "L103-L105",
+      "kind": "paraphrase",
+      "single_home": "skills/improve-codebase-architecture/HTML-REPORT.md"
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L69",
+      "words": 12,
+      "quote": "The grilling loop is a grilling session. … Its steps are not restated here.",
+      "why": "Meta statements that give no instruction; the reader acts on the next sentences alone."
+    }
+  ],
+  "totals": {
+    "words_now": 1379,
+    "saved_by_shortening": 625,
+    "covered_elsewhere": 597,
+    "no_purpose": 12,
+    "estimated_left": 657
+  }
+}

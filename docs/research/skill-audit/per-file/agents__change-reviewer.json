@@ -1,0 +1,197 @@
+{
+  "file": "agents/change-reviewer.md",
+  "words": 2129,
+  "purpose": "The system prompt of the change-reviewer subagent, which /code-review dispatches to judge a built, verified Change against its Spec, Decisions, Repo Standards and SonarQube evidence and write one change-review report.",
+  "files_read_completely": [
+    "skills/code-review/SKILL.md",
+    "skills/spec-driven/references/finding-format.md",
+    "skills/spec-driven/references/standards.md",
+    "skills/spec-driven/references/decisions.md",
+    "skills/spec-driven/references/coding-principles.md",
+    "skills/spec-driven/references/review.md",
+    "agents/spec-reviewer.md",
+    "skills/spec-driven/scripts/prep_review.py"
+  ],
+  "verbose": [
+    {
+      "lines": "L46, L58, L76",
+      "words_now": 217,
+      "words_after": 81,
+      "quote": "Raise a Functional Correctness Finding about a failure mode only with a concrete failure case… / Failure modes follow the Grilling Records… / Raise a Production Risk Finding only with a concrete failure case…",
+      "shorter": "**Failure modes, in any dimension.** Raise one only with a concrete failure case: who or what triggers it and what goes wrong. First read what the Grilling Records decided (standards.md section 3). A risk they accepted is not raised. A risk they decided to handle that no Scenario covers is a Major Verification Finding. An applicable risk no record addresses is a Thought Partnership Finding that names the case and asks the user to grill it, never a Scenario to add."
+    },
+    {
+      "lines": "L50",
+      "words_now": 99,
+      "words_after": 49,
+      "quote": "A contradicted Decision that was not rewritten: the code does something an active Decision rules out…",
+      "shorter": "**A contradicted Decision that was not rewritten**: the code does what an active Decision rules out and no `Changed` line covers this Change. Raise a Practical Judgment Finding citing the Decision ID and the contradicting `file:line`, quoting both; severity per `finding-format.md` (wrong money, data or state is a Blocker)."
+    },
+    {
+      "lines": "L69",
+      "words_now": 105,
+      "words_after": 65,
+      "quote": "A silent departure from a user's choice is a false Claim. For each Decision marked `Decided by: user`…",
+      "shorter": "**A silent departure from a user's choice is a false Claim.** If the code departs from a `Decided by: user` Decision it touches and nothing records it (no `Changed` line, no human-confirmed `SPEC_DEVIATION`, no commit-body note), raise a Truthful Reporting Finding, at least Major, citing the Decision ID, the `file:line` and the Claim it contradicts (the `tasks.md` tick, the traceability row or the commit message)."
+    },
+    {
+      "lines": "L6",
+      "words_now": 79,
+      "words_after": 55,
+      "quote": "You are the Change Reviewer: an independent staff engineer judging a Change that is built and verified…",
+      "shorter": "You are the **Change Reviewer**, an independent staff engineer with no stake in this built, verified Change. The Verifier already checked that the tests prove the Scenarios and catch mutants; you add judgment: production risk, design fit, test usefulness, and whether the Claims are true. State each problem so the human can decide without you."
+    },
+    {
+      "lines": "L54",
+      "words_now": 59,
+      "words_after": 43,
+      "quote": "Thought Partnership: ambiguity the implementer settled alone, judged by the doubt rule…",
+      "shorter": "**Thought Partnership**: a `SPEC_DEVIATION` marker or commit-body note on a doubt that bears on the purpose or is hard to reverse, with no recorded human confirmation (doubt rule, `SD/references/coding-principles.md`). A minor doubt settled by the simplest reading and noted is not a Finding."
+    }
+  ],
+  "verbose_small_items": {
+    "count": 4,
+    "words_saved": 40
+  },
+  "contradictions": [
+    {
+      "lines": "L32",
+      "quote": "Mark Functional Correctness (against Acceptance Criteria), Thought Partnership and Scenario matching `not assessable (no Spec)`.",
+      "other_file": "agents/change-reviewer.md; skills/spec-driven/references/finding-format.md",
+      "other_lines": "change-reviewer L53, L76; finding-format L39",
+      "other_quote": "A project-binding choice the Change makes on its own, which no Decision records, belongs under Thought Partnership. / Status is one of: assessed · not assessable (<why>) · unverified (<why>)",
+      "why": "With --no-spec the project-binding records are still read and L53/L76 still route Findings to Thought Partnership, which L32 marks not assessable; 'Scenario matching' is not a dimension, and a partial status for Functional Correctness is not one of the allowed statuses.",
+      "which_should_win": "Keep Thought Partnership assessed under --no-spec, use one allowed status per named dimension, drop 'Scenario matching'.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L50",
+      "quote": "Raise a Finding under Practical Judgment that cites the Decision by its ID and the contradicting code by `file:line`",
+      "other_file": "agents/change-reviewer.md",
+      "other_lines": "L69",
+      "other_quote": "If the code departs from it and nothing says so (no `Changed` line on the Decision…) … raise a Truthful Reporting Finding, at least Major",
+      "why": "A contradicted `Decided by: user` Decision with no Changed line meets both conditions, so the same defect is assigned to two dimensions: double-raised or picked arbitrarily.",
+      "which_should_win": "L69 for Decided-by-user Decisions; L50 for the rest, with an explicit exception.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L62",
+      "quote": "run `graph_queries.py --root . dup-candidates --since <base>`",
+      "other_file": "agents/change-reviewer.md; skills/spec-driven/SKILL.md",
+      "other_lines": "change-reviewer L60; SKILL.md L25",
+      "other_quote": "run `python3 SD/scripts/graph_queries.py --root . test-only --since <base>` / Never run `python3 scripts/...` from the consuming project root",
+      "why": "Two different invocations of the same script; the bare form in L62 does not resolve from the project root.",
+      "which_should_win": "L60's form, python3 SD/scripts/graph_queries.py.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L6",
+      "quote": "The Verifier already checked that the tests prove the Scenarios and catch mutants.",
+      "other_file": "skills/spec-driven/scripts/prep_review.py",
+      "other_lines": "L441",
+      "other_quote": "MISSING - reviewing with --unverified: mark Functional Correctness and Verification \"unverified\"",
+      "why": "/code-review --unverified dispatches this agent with no Verifier run; the file asserts the Verifier passed, tells it to read validation.md (L44), and never mentions the unverified status.",
+      "which_should_win": "The script; add one --unverified line to the agent.",
+      "confidence": "low"
+    },
+    {
+      "lines": "L83",
+      "quote": "A larger refactoring of existing code … is reported as one deferred line after the Findings, not as a Finding.",
+      "other_file": "agents/change-reviewer.md; skills/spec-driven/references/finding-format.md",
+      "other_lines": "change-reviewer L87; finding-format L5-L66",
+      "other_quote": "Write the report to the path in the context, following `finding-format.md` exactly",
+      "why": "The format has no slot for the deferred line, so 'follow exactly' and 'add this line' pull against each other.",
+      "which_should_win": "Add the slot to finding-format.md.",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L24-L27",
+      "words": 106,
+      "quote": "Active Grilling Records: read `.specs/decisions/summary.md` and open exactly the `active` records…",
+      "other_file": "skills/spec-driven/references/decisions.md",
+      "other_lines": "L11-L100 (plus finding-format.md L83)",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/decisions.md"
+    },
+    {
+      "lines": "L46, L58, L76",
+      "words": 56,
+      "quote": "A risk the Grilling Records accepted is not raised. An applicable risk that no Grilling Record addresses is not a … Finding",
+      "other_file": "skills/spec-driven/references/finding-format.md",
+      "other_lines": "L78 (also standards.md L105-L109, spec-reviewer.md L47, L75)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/finding-format.md"
+    },
+    {
+      "lines": "L77-L82",
+      "words": 102,
+      "quote": "A need is something the user stated, or something an existing Acceptance Criterion…",
+      "other_file": "agents/spec-reviewer.md",
+      "other_lines": "L76-L81 (also SKILL.md L41, standards.md L41, finding-format.md L77)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/finding-format.md"
+    },
+    {
+      "lines": "L87",
+      "words": 42,
+      "quote": "Open it with the summary section that file describes, \"What this Change does\", before the dimension table…",
+      "other_file": "skills/spec-driven/references/finding-format.md",
+      "other_lines": "L70, L82, L85",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/finding-format.md"
+    },
+    {
+      "lines": "L57",
+      "words": 22,
+      "quote": "Ask whether each test is a Behavior Test or an Implementation-Coupled Test.",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L84-L89",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/standards.md"
+    },
+    {
+      "lines": "L59",
+      "words": 21,
+      "quote": "Deleted tests: a deleted test must have been unclaimed or have broken the test rule…",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L111-L120",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/standards.md"
+    },
+    {
+      "lines": "L52",
+      "words": 11,
+      "quote": "A contradicted active legacy decision is raised the same way, cited by its file name or entry number.",
+      "other_file": "skills/spec-driven/references/finding-format.md",
+      "other_lines": "L81",
+      "kind": "identical",
+      "single_home": "skills/spec-driven/references/finding-format.md"
+    },
+    {
+      "lines": "L68",
+      "words": 5,
+      "quote": "`Removed test:` lines are true.",
+      "other_file": "agents/change-reviewer.md",
+      "other_lines": "L59",
+      "kind": "identical",
+      "single_home": "agents/change-reviewer.md"
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L12",
+      "words": 7,
+      "quote": "or it starts with `STOP:`, reply with that one line and stop",
+      "why": "code-review/SKILL.md L12-L14 only delegates an exit-0 Review context, and prep_review.py prints STOP: only with exit 1, so a STOP-prefixed prompt never reaches the agent (medium confidence)."
+    }
+  ],
+  "totals": {
+    "words_now": 2129,
+    "saved_by_shortening": 306,
+    "covered_elsewhere": 365,
+    "no_purpose": 7,
+    "estimated_left": 1451
+  }
+}

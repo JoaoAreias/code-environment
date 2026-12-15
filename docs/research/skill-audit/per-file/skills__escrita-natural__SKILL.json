@@ -1,0 +1,261 @@
+{
+  "file": "skills/escrita-natural/SKILL.md",
+  "words": 2473,
+  "purpose": "Make any Portuguese prose the agent writes, edits or translates sound like a native Brazilian wrote it, free of translationese and chatbot register.",
+  "files_read_completely": [
+    "skills/escrita-natural/references/translationese-pt.md",
+    "skills/escrita-natural/references/ai-speech-pt.md",
+    "skills/escrita-natural/README.md",
+    "skills/caveman/SKILL.md",
+    "skills/spec-driven/references/coding-principles.md (Writing Voice section L55-L74 only)"
+  ],
+  "verbose": [
+    {
+      "lines": "L16-L27",
+      "words_now": 166,
+      "words_after": 97,
+      "quote": "The single most important idea here, from the Interpretive Theory of Translation (ESIT). When you write Portuguese, do not translate…",
+      "shorter": "## The core move: deverbalize, then reformulate. Do not translate a sentence you already formed in English. 1. **Deverbalize:** keep only the meaning, the intent and the effect you want on the reader; let the source wording go. 2. **Reformulate from zero:** write what a Brazilian, writing from scratch for this audience, would say. Aim for equivalence of effect, not of words, and never drift from the meaning. Test any doubtful sentence: read it aloud (sounds like film dubbing → rewrite), and ask whether a native with no English in front of them would write it unprompted."
+    },
+    {
+      "lines": "L123",
+      "words_now": 63,
+      "words_after": 27,
+      "quote": "Travessão / em dash (—): drop it. It's rare enough in everyday Portuguese that it reads as an AI tell…",
+      "shorter": "**Travessão (—):** replace each with a comma, period, colon or parentheses (in that order of preference), or restructure. Exception: dialogue in fiction (*— Vamos? — perguntou ela.*)."
+    },
+    {
+      "lines": "L35",
+      "words_now": 77,
+      "words_after": 46,
+      "quote": "Polished but energetic, the register of mainstream Brazilian tech journalism (think TecMundo/Voxel)…",
+      "shorter": "Polished and energetic, like mainstream Brazilian tech journalism (TecMundo/Voxel): clean medium-length sentences, vivid word choice (*começa quente*, *uma enxurrada de novidades*), light reader address, the odd rhetorical aside (*Quem diria, não?*), English tech/game terms as-is, a point of view. No text-message syntax (*tava, te salva, modinha*)."
+    },
+    {
+      "lines": "L14",
+      "words_now": 51,
+      "words_after": 22,
+      "quote": "For an LLM, both are the default pull. The model reasons in an English-dominant space (→ translationese)…",
+      "shorter": "Both are an LLM's default pull. The method below prevents translationese; the audit at the end catches what is left of either."
+    },
+    {
+      "lines": "L86",
+      "words_now": 29,
+      "words_after": 3,
+      "quote": "These are language-agnostic chatbot habits, rendered for Portuguese. The fuller catalog (adapted from Wikipedia's…",
+      "shorter": "Fuller catalog: `references/ai-speech-pt.md`."
+    },
+    {
+      "lines": "L40",
+      "words_now": 60,
+      "words_after": 36,
+      "quote": "Voiceless is its own tell. Removing AI-isms is only half the job; flat, opinion-free, even-cadence prose…",
+      "shorter": "**Voiceless is its own tell.** In content and opinion pieces, let a real perspective and varied rhythm show. In academic, technical, legal or reference text, neutral and plain is correct: no fake opinions or first person."
+    },
+    {
+      "lines": "L145",
+      "words_now": 54,
+      "words_after": 30,
+      "quote": "Isolated patterns aren't proof. Polish ≠ AI: many people write clean, edited prose. One No entanto…",
+      "shorter": "**Isolated patterns aren't proof.** Polished prose, mixed casual-formal register, one *No entanto*, one formal word, a salutation or a single short emphatic sentence is not a tell. Look for clusters."
+    },
+    {
+      "lines": "L46",
+      "words_now": 51,
+      "words_after": 29,
+      "quote": "The five recurring tells. Feel them, don't just match them — each has a why…",
+      "shorter": "The five recurring tells. Generalize from each tell's *why*, not only its examples. Full tables and the false-cognate dictionary: `references/translationese-pt.md`; read it for depth or a thorough edit."
+    },
+    {
+      "lines": "L141",
+      "words_now": 52,
+      "words_after": 30,
+      "quote": "Keep consagrated loanwords in tech and professional contexts. deploy, commit, branch…",
+      "shorter": "**Keep established tech loanwords** (*deploy, commit, branch, merge, build, pipeline, design, feature, bug, review, deadline*); *implantação* or *ramo* is unnatural. Context decides: Git *push* stays *push*, a door is **empurrar**."
+    },
+    {
+      "lines": "L31",
+      "words_now": 35,
+      "words_after": 15,
+      "quote": "Translationese and AI speech both pull toward stiff, over-correct, statistically-average prose. Resist in two directions at once…",
+      "shorter": "Write in the register the context calls for, without sanding it down to something voiceless."
+    },
+    {
+      "lines": "L74",
+      "words_now": 67,
+      "words_after": 50,
+      "quote": "Calqued connectors — a density problem, not banned words. Além disso, No entanto… are legitimate; the tell is…",
+      "shorter": "**Connector density, not banned words:** *Além disso, No entanto, Por outro lado, Em suma, Vale ressaltar que* are fine; opening paragraph after paragraph with them is the tell. Cut most, vary the rest, let coordination carry the logic. Literal idioms: *no final do dia*, *em uma base diária* → **diariamente**."
+    },
+    {
+      "lines": "L139",
+      "words_now": 16,
+      "words_after": 0,
+      "quote": "Naturalness is the target, not slang density, not hypercorrection, and not paranoia about every stylistic choice.",
+      "shorter": "(delete: the bullets below state each of these)"
+    }
+  ],
+  "verbose_small_items": {
+    "count": 4,
+    "words_saved": 42
+  },
+  "contradictions": [
+    {
+      "lines": "L35",
+      "quote": "Blog / content / tech writing | Polished but energetic… real flair in word choice… Have a point of view",
+      "other_file": "skills/escrita-natural/SKILL.md",
+      "other_lines": "L40, L143",
+      "other_quote": "for academic, technical, legal, or reference text, neutral and plain is the correct human voice / For technical specs, legal text, code, API docs… a closer rendering is the right call",
+      "why": "'Tech writing' sits in the flair-and-opinion row while 'technical text' must be neutral and plain; a model writing Portuguese docs or a technical report gets two opposite registers. The row means tech journalism, but the label does not say so.",
+      "which_should_win": "L40/L143 for technical documentation; rename the L35 row 'Blog / content / tech journalism'",
+      "confidence": "high"
+    },
+    {
+      "lines": "L156",
+      "quote": "Chegou o novo recurso de colaboração. Agora dá pra trabalhar junto… Testa lá.",
+      "other_file": "skills/escrita-natural/SKILL.md",
+      "other_lines": "L35",
+      "other_quote": "write it as engaging journalism, not as loose spoken text (avoid tava, te salva, modinha and other text-message syntax)",
+      "why": "The only worked example is a feature-launch announcement (content) written in the spoken, text-message register L35 forbids for content; small models copy worked examples.",
+      "which_should_win": "L35; name the channel in the example (e.g. a Slack announcement) or rewrite the After in the journalism register",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L77",
+      "quote": "keep passive only when the agent is genuinely unknown",
+      "other_file": "skills/escrita-natural/references/translationese-pt.md",
+      "other_lines": "L111",
+      "other_quote": "Keep the agentless passive only when the agent is genuinely unknown or irrelevant (o prédio foi construído em 1950)",
+      "why": "Different condition for the same rule; the SKILL version would rewrite natural passives whose agent is irrelevant, including the reference's own example.",
+      "which_should_win": "The reference: 'unknown or irrelevant'",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L33-L38 (L35)",
+      "quote": "Clean, medium-length sentences with real flair in word choice… Have a point of view",
+      "other_file": "skills/spec-driven/references/coding-principles.md",
+      "other_lines": "L69, L72",
+      "other_quote": "One idea per sentence; short sentences. / Writing in Portuguese: keep sentences short… Plain and direct beats formal.",
+      "why": "The description covers 'reports', so a Portuguese spec, Grilling Record or validation report falls under both files; escrita-natural has no engineering-artifact row and its nearest row ('tech writing') asks for medium-length sentences, flair and opinion, against coding-principles' short, plain, decided sentences.",
+      "which_should_win": "coding-principles for workflow artifacts; add a line in the register table saying so",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L4, L110",
+      "quote": "Apply whenever you write or edit Portuguese prose — … chat messages / a run of short fragments to manufacture drama… a stack of them is engineered",
+      "other_file": "skills/caveman/SKILL.md",
+      "other_lines": "L13, L19, L31",
+      "other_quote": "Default style for this whole session, every response / Drop: articles… Fragments OK. / 'Drop articles' = article languages only",
+      "why": "With caveman on and the user writing in Portuguese, every reply is Portuguese prose; caveman wants fragments, escrita-natural's native-writer test and staccato rule reject them, and neither says which wins. 'Chat messages' may mean only drafts for the user.",
+      "which_should_win": "escrita-natural for deliverables, caveman for the agent's own replies; clarify 'chat messages' in L4",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L9-L12",
+      "words": 82,
+      "quote": "Translationese — the text reads as translated… AI speech — the text reads as written by a chatbot…",
+      "other_file": "skills/escrita-natural/SKILL.md",
+      "other_lines": "L4",
+      "kind": "paraphrase",
+      "single_home": "skills/escrita-natural/SKILL.md L4 (description, always loaded)"
+    },
+    {
+      "lines": "L132-L133",
+      "words": 28,
+      "quote": "\"Would a Brazilian write this unprompted?\" (translationese) and \"Does this sound like a person or like a chatbot?\"… re-read aloud once more",
+      "other_file": "skills/escrita-natural/SKILL.md",
+      "other_lines": "L23-L25",
+      "kind": "paraphrase",
+      "single_home": "skills/escrita-natural/SKILL.md L23-L25; the audit points to them"
+    },
+    {
+      "lines": "L64-L67",
+      "words": 40,
+      "quote": "Eu finalmente realizei… / Foi dito que… / Ele levantou a sua mão. / Eu acho que eu vou sair.",
+      "other_file": "skills/escrita-natural/references/translationese-pt.md",
+      "other_lines": "L54, L56, L59, L60 (also SKILL L73, L75-L77)",
+      "kind": "identical",
+      "single_home": "Rules: SKILL quick sweep L72-L80; examples: references/translationese-pt.md; keep one example at L64"
+    },
+    {
+      "lines": "L79",
+      "words": 9,
+      "quote": "English title-case in headings → Portuguese sentence case.",
+      "other_file": "skills/escrita-natural/SKILL.md",
+      "other_lines": "L119 (also references/ai-speech-pt.md L67)",
+      "kind": "identical",
+      "single_home": "skills/escrita-natural/SKILL.md L119"
+    },
+    {
+      "lines": "L35",
+      "words": 5,
+      "quote": "English tech/game terms kept as-is",
+      "other_file": "skills/escrita-natural/SKILL.md",
+      "other_lines": "L141",
+      "kind": "paraphrase",
+      "single_home": "skills/escrita-natural/SKILL.md L141"
+    },
+    {
+      "lines": "L73",
+      "words": 0,
+      "quote": "False cognates… realizar → perceber/notar… Full list in the reference.",
+      "other_file": "skills/escrita-natural/references/translationese-pt.md",
+      "other_lines": "L76-L89",
+      "kind": "summary",
+      "single_home": "skills/escrita-natural/SKILL.md for the common traps; reference keeps the full dictionary"
+    },
+    {
+      "lines": "L74-L78",
+      "words": 0,
+      "quote": "Dropped subjects… Possessives… Passive… Gerundismo",
+      "other_file": "skills/escrita-natural/references/translationese-pt.md",
+      "other_lines": "L111-L116",
+      "kind": "paraphrase",
+      "single_home": "skills/escrita-natural/SKILL.md; cut the reference's restatement"
+    },
+    {
+      "lines": "L88-L123",
+      "words": 0,
+      "quote": "A. Inflar importância… G. Formatação delatora",
+      "other_file": "skills/escrita-natural/references/ai-speech-pt.md",
+      "other_lines": "L13-L69, L75-L107",
+      "kind": "paraphrase",
+      "single_home": "skills/escrita-natural/SKILL.md; reference keeps only extra patterns"
+    },
+    {
+      "lines": "L145-L146",
+      "words": 0,
+      "quote": "Isolated patterns aren't proof… Preserve the human signals…",
+      "other_file": "skills/escrita-natural/references/ai-speech-pt.md",
+      "other_lines": "L113-L129",
+      "kind": "summary",
+      "single_home": "skills/escrita-natural/SKILL.md"
+    },
+    {
+      "lines": "L148-L158",
+      "words": 0,
+      "quote": "Nós estamos extremamente empolgados… → Chegou o novo recurso…",
+      "other_file": "skills/escrita-natural/README.md",
+      "other_lines": "L45-L55",
+      "kind": "identical",
+      "single_home": "skills/escrita-natural/SKILL.md for the agent; README copy is for humans"
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L129",
+      "words": 4,
+      "quote": "adapted from the humanizer",
+      "why": "Credit only; no humanizer skill exists in the repo or ~/.claude/skills, and credits already live in README.md L59."
+    }
+  ],
+  "totals": {
+    "words_now": 2473,
+    "saved_by_shortening": 378,
+    "covered_elsewhere": 164,
+    "no_purpose": 4,
+    "estimated_left": 1927
+  }
+}

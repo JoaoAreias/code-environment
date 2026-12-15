@@ -1,0 +1,406 @@
+{
+  "file": "skills/spec-driven/references/specify.md",
+  "words": 6236,
+  "purpose": "Tells the agent how to run the Specify phase: what to read before the grill, the spec-specific grill rules, how answers become EARS criteria with Scenarios, the closure gate, and the spec.md templates.",
+  "files_read_completely": [
+    "skills/grilling/SKILL.md",
+    "skills/domain-modeling/SKILL.md",
+    "skills/domain-modeling/GRILLING-RECORD-FORMAT.md",
+    "skills/spec-driven/SKILL.md",
+    "skills/spec-driven/references/decisions.md",
+    "skills/spec-driven/references/standards.md",
+    "skills/spec-driven/references/lessons.md",
+    "skills/spec-driven/references/tasks.md",
+    "agents/spec-reviewer.md",
+    "skills/spec-driven/scripts/validate_spec.py"
+  ],
+  "verbose": [
+    {
+      "lines": "L240-L311",
+      "words_now": 390,
+      "words_after": 60,
+      "quote": "## Template: `.specs/features/[feature]/spec.md` (Small scope) … Small changes still get a spec on disk so both reviewers can read it",
+      "shorter": "## Small scope: use the template below with `**Scope**: Small`. Leave out the Source plan line, Goals, Out of Scope, the Assumptions table and Open questions line, User Stories (list criteria under `## Acceptance Criteria`), Edge Cases, Requirement Traceability, Success Criteria and References. Add `## Steps`: `1. [Step] → files: [list] → verify: [Scenario IDs / gate] → commit: [message]`."
+    },
+    {
+      "lines": "L406-L454",
+      "words_now": 129,
+      "words_after": 25,
+      "quote": "### P2: [Story Title] … [Only when the grill settled a P2 (should have) story. Leave the story out otherwise.]",
+      "shorter": "[P2 (should have) and P3 (nice to have) stories, only when the grill settled one, have the same shape as P1, with `**Why P2**`/`**Why P3**`.]"
+    },
+    {
+      "lines": "L140-L149",
+      "words_now": 191,
+      "words_after": 88,
+      "quote": "When the user confirms shared understanding, finish the record as `domain-modeling` and its `GRILLING-RECORD-FORMAT.md` say, including its row in `.specs/decisions/summary.md`, **before** writing `spec.md`.",
+      "shorter": "When the user confirms shared understanding, finish the record and its `summary.md` row as `domain-modeling` says, then write `spec.md` from the template below: the `**Grilling Record**:` line links the record (it marks the plan native); every Decision gets a Decisions & Assumptions row whose ID links `D-<slug>.k`; behavior answers also become criteria with Scenarios; unverified facts go in the Assumptions table with the chosen default; deferred ideas are Out of Scope rows (reason `deferred`); references go in `## References`. The feature folder gets only `spec.md` from this phase."
+    },
+    {
+      "lines": "L7-L12",
+      "words_now": 120,
+      "words_after": 31,
+      "quote": "Two sibling skills own the rules Specify runs on, so they are stated once: … This file does not restate or extend those rules.",
+      "shorter": "The `grilling` skill owns the interview rules and `domain-modeling` owns what is written (`CONTEXT.md`, the Grilling Record, `summary.md`); read them there. This file adds only what is specific to a spec."
+    },
+    {
+      "lines": "L213-L215",
+      "words_now": 148,
+      "words_after": 61,
+      "quote": "**An earlier `inspect` Scenario** is retired and restated as a Scenario of this feature, never rewritten in place. Its proof is a PASS row…",
+      "shorter": "- **An earlier `inspect` Scenario** is never rewritten in place: its row says `retired`, and the new behavior becomes a Scenario of this feature, which this feature's Verifier proves.\n- **A retired Scenario** returns only through a later feature's row that holds its text, followed by a `Changed` line.\n- **A legacy plan** follows the same rules as a native spec."
+    },
+    {
+      "lines": "L68-L72",
+      "words_now": 139,
+      "words_after": 53,
+      "quote": "**1.6 Look for a record to continue.** A feature has one Grilling Record, and Specify never starts a second one for the same work.",
+      "shorter": "**1.6 Look for a record to continue.** A feature has one Grilling Record. List `.specs/decisions/`: resume a `draft` record whose `Specs` names this feature (its answers are given; ask the next unanswered branch); else continue a `Specs: none` record this feature grows out of (below); else create the record at the first answer."
+    },
+    {
+      "lines": "L74-L79",
+      "words_now": 140,
+      "words_after": 67,
+      "quote": "**Your first message.** What you found decides how you open: 1. If `fd` is missing, the message asks the user to install `fd`…",
+      "shorter": "**Your first message.** If `fd` is missing, it asks only for `fd`. Otherwise it first names, by path, outside material that bears on the feature and any broken-index warning. Then, if 1.3 found a Redundant Feature, its one question is what the user needs beyond that capability (named by path); otherwise it ends with the first grill question, or the next unanswered branch of a resumed draft."
+    },
+    {
+      "lines": "L236",
+      "words_now": 106,
+      "words_after": 44,
+      "quote": "**Deterministic backing (run before you present the spec).** The structural half of this gate is enforced by a script so it cannot drift…",
+      "shorter": "**Run `python3 <skill-dir>/scripts/validate_spec.py <spec-path-or-feature>` before presenting the spec**; a non-zero exit means fix first. It checks structure only (sections, IDs, SHALL, Scenarios, filled Decision and Assumption rows); the judgment calls stay yours. Without a code tool, run the same checks by reading the spec."
+    },
+    {
+      "lines": "L66",
+      "words_now": 93,
+      "words_after": 34,
+      "quote": "**1.5 Load the two sibling skills.** Load `grilling` and `domain-modeling` by name with your harness's skill tool (the Skill tool in Claude Code…",
+      "shorter": "**1.5 Load `grilling` and `domain-modeling`** by name with your harness's skill tool. If that fails, read `<skill-dir>/../grilling/SKILL.md`, `<skill-dir>/../domain-modeling/SKILL.md` and its `GRILLING-RECORD-FORMAT.md`. If neither works, stop and tell the user to install both beside spec-driven."
+    },
+    {
+      "lines": "L155, L166",
+      "words_now": 83,
+      "words_after": 27,
+      "quote": "Each criterion resolves to exactly one pattern, which keeps it unambiguous and directly testable. … **Why patterns beat one shape:**",
+      "shorter": "Write every acceptance criterion in one **EARS** pattern, the one that fits. Failure states, state transitions and optional behavior get criteria of their own (Unwanted-behavior, State-driven, Optional-feature)."
+    },
+    {
+      "lines": "L222-L224, L234",
+      "words_now": 94,
+      "words_after": 40,
+      "quote": "The spec is not presentable for confirmation until every item is resolved or assumption-logged - this is the guarantee that no requirement leaves…",
+      "shorter": "Before presenting the spec, resolve every item below or log it as an assumption. Large/Complex: full gate; Medium: resolve obvious ambiguities, log the rest; Small: skip. Fix inline. The gate clarifies this feature's existing requirements and never adds new ones."
+    },
+    {
+      "lines": "L193",
+      "words_now": 108,
+      "words_after": 55,
+      "quote": "**Proof type.** Each Scenario's fence is followed by a `**Proof**:` line. `test` means a Behavior Test proves it; it is the default…",
+      "shorter": "**Proof type.** A `**Proof**:` line follows each Scenario's fence. `test` (the default when absent): a Behavior Test proves it. `inspect`: only for a change no test could exercise (prompt, infrastructure, configuration); the Verifier reads the final files. `retired`: withdrawn by a later feature (3.6); needs no proof, and a test still claiming it fails `validate_scenarios.py`."
+    },
+    {
+      "lines": "L232",
+      "words_now": 80,
+      "words_after": 28,
+      "quote": "4. **Requirement-set checks.** Run the two checks defined in \"Requirement-Set Checks\" above over all the criteria of the spec. Resolve a conflict…",
+      "shorter": "4. **Requirement-set checks.** Run the two checks in \"Requirement-Set Checks\" above, as written there; ask the user which criterion to change when the choice bears on the purpose."
+    },
+    {
+      "lines": "L101",
+      "words_now": 90,
+      "words_after": 46,
+      "quote": "**What to build here, how to build in Design.** Raise only the ideas for improvement that change what is built…",
+      "shorter": "**What to build here, how to build in Design.** Raise only ideas for improvement that change what is built: dropping a requirement that does not serve the purpose, a cheaper source or approach, or an existing capability. Leave design patterns, libraries and code structure to Design."
+    },
+    {
+      "lines": "L170",
+      "words_now": 88,
+      "words_after": 50,
+      "quote": "**Unchanged behavior.** A behavior that already works, and that the grill settled this feature must keep, is written under the optional…",
+      "shorter": "**Unchanged Behavior.** When the grill settled that an existing behavior must be kept, write it under `## Unchanged Behavior` as \"WHEN [condition] THE system SHALL CONTINUE TO [behavior]\", with ID, Scenarios and proof type like any criterion. A behavior you only suspect is at risk is a grill question first."
+    },
+    {
+      "lines": "L110",
+      "words_now": 80,
+      "words_after": 46,
+      "quote": "**Keep the feature's boundary fixed.** The grill clarifies the feature the user asked for; it does not add capabilities.",
+      "shorter": "**Keep the feature's boundary fixed.** The grill adds no capabilities. Note an idea that belongs to another feature as deferred (an Out of Scope row, reason `deferred`) and return to the current branch. Products or behaviors the user points at (\"like X\") go into `## References`."
+    },
+    {
+      "lines": "L83-L86",
+      "words_now": 78,
+      "words_after": 49,
+      "quote": "Run the interview by the `grilling` rules. They are not restated here. The grill is the same for every feature, because the scope is set only at its end.",
+      "shorter": "Run the interview by the `grilling` rules; the grill is the same at every scope, because the scope is set at its end. A recommendation states what it binds by the Binds test in decisions.md section 5. Active Decisions from 1.2 are facts: look them up, do not ask."
+    },
+    {
+      "lines": "L5",
+      "words_now": 75,
+      "words_after": 47,
+      "quote": "Specify is the grill. … There is no pace menu and no separate discussion step, and Specify never writes a per-feature `context.md`",
+      "shorter": "Specify is the grill: interview the user one question per turn until you share one understanding of the feature, write the Grilling Record as you go, then write `spec.md`. Never write a per-feature `context.md`; every answer becomes an acceptance criterion or a `## Decisions & Assumptions` row."
+    }
+  ],
+  "verbose_small_items": {
+    "count": 6,
+    "words_saved": 48
+  },
+  "contradictions": [
+    {
+      "lines": "L240-L311",
+      "quote": "Template: `.specs/features/[feature]/spec.md` (Small scope) … (no `## Out of Scope`, no Assumptions table, no `**Source plan**:` line)",
+      "other_file": "skills/spec-driven/references/specify.md",
+      "other_lines": "L98, L110, L128, L147, L228",
+      "other_quote": "Deferred ideas become rows of the spec's Out of Scope table … Facts you assumed … go into the Assumptions table … The native `spec.md` carries a `**Source plan**:` line",
+      "why": "The rules send 'what is explicitly out', deferred ideas, unverified facts, logged assumptions and the foreign-plan link to sections that the Small template does not have; a Small spec cannot follow both.",
+      "which_should_win": "The rules: give the Small template Out of Scope, the Assumptions table and the Source plan line (or merge the two templates).",
+      "confidence": "high"
+    },
+    {
+      "lines": "L224, L242",
+      "quote": "Small = skip entirely. … No closure gate, no traceability table.",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L45, L51",
+      "other_quote": "Before presenting a spec: `python3 <skill-dir>/scripts/validate_spec.py <spec-path-or-feature>` (closure gate: … A non-zero exit means STOP and fix",
+      "why": "specify.md calls validate_spec.py 'the structural half of this gate' (L236) and skips the gate at Small, while SKILL.md and specify.md's own Tip (L554: 'Present the spec only after the closure gate passes and validate_spec.py exits clean') require it for every spec; the script has a Small section list, so it expects to run. Check 3 (agent choices marked Decided by: agent) is also required at every scope by grilling L62-L63.",
+      "which_should_win": "Run validate_spec.py and checks 3 and 4 at every scope; only the judgment depth of checks 1-2 should vary with scope.",
+      "confidence": "high"
+    },
+    {
+      "lines": "L226, L228",
+      "quote": "otherwise pick the reading yourself and log it as an explicit assumption … recorded as an **assumption** (chosen default + rationale) in the spec's Decisions & Assumptions section",
+      "other_file": "skills/spec-driven/references/specify.md",
+      "other_lines": "L230, L147",
+      "other_quote": "every default you chose for a branch that was never asked, is a Decision with `Decided by: agent` … Facts you assumed without being able to verify them go into the Assumptions table",
+      "why": "A choice the agent makes (a reading of an ambiguous criterion, an unresolved decision) goes to the Assumptions table under checks 1-2, but to a Decision with Decided by: agent under check 3; L147 keeps the Assumptions table for unverified facts only.",
+      "which_should_win": "L230 and L147: agent-made choices are Decisions (Decided by: agent); the Assumptions table holds only unverified facts.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L49",
+      "quote": "If no store exists yet or no code tool is available, skip silently.",
+      "other_file": "skills/spec-driven/references/lessons.md",
+      "other_lines": "L94, L114-L116",
+      "other_quote": "Loading is **mandatory**, not optional. … Some harnesses cannot run Python. Only then: maintain `.specs/LESSONS.md` by hand … State once in chat that you are in the no-script fallback",
+      "why": "Without a code tool, specify.md says skip silently; lessons.md says loading is mandatory, use the hand-kept LESSONS.md and say so in chat.",
+      "which_should_win": "lessons.md, reduced: without a code tool, read the confirmed lessons in `.specs/LESSONS.md` if it exists.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L174, L190, L240-L311",
+      "quote": "Every Acceptance Criterion carries its own requirement ID and at least one Gherkin **Scenario**",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L61-L64",
+      "other_quote": "Minimal `spec.md` (`Scope: Small`) … Brief `spec.md` … Full `spec.md` + requirement IDs … Full `spec.md`",
+      "why": "SKILL.md implies four spec depths and requirement IDs only from Large up; specify.md has two templates and requires an ID on every criterion at every scope, and validate_spec.py errors on a criterion without one.",
+      "which_should_win": "specify.md (and the script); SKILL.md's Specify column should say 'Small template' / 'full template'.",
+      "confidence": "high"
+    },
+    {
+      "lines": "L151",
+      "quote": "Group the criteria into user stories: **P1 = MVP** (must ship), **P2** (should have), **P3** (nice to have).",
+      "other_file": "skills/spec-driven/references/specify.md",
+      "other_lines": "L271-L282",
+      "other_quote": "## Acceptance Criteria\n\n1. **[FEAT]-01**: WHEN [event] THEN the system SHALL [behavior]",
+      "why": "The rule is unconditional, but the Small template has no user stories, and validate_spec.py's Small section list has `Acceptance Criteria` instead of `User Stories`.",
+      "which_should_win": "The template: scope L151 to Medium and above.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L308-L310",
+      "quote": "## Steps\n\n1. [Step] → files: [list] → verify: [Scenario IDs / gate] → commit: [message]",
+      "other_file": "skills/spec-driven/references/specify.md",
+      "other_lines": "L101",
+      "other_quote": "Do not raise design patterns, libraries or code structure: they are how it is built, and Design raises them",
+      "why": "The Small template makes Specify list files to touch and commit messages (how to build) before the grill has settled anything about building, while L101 keeps how-to-build out of Specify; tasks.md (L5) then rewrites the same steps as Tasks. validate_spec.py requires `## Steps` at Small.",
+      "which_should_win": "L101: drop `## Steps` from the Small template and from REQUIRED_SECTIONS_SMALL in validate_spec.py; tasks.md is the only plan of work.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L517",
+      "quote": "**Status values:** Pending → In Design → In Tasks → Implementing → Verified",
+      "other_file": "skills/spec-driven/references/validate.md",
+      "other_lines": "L356-L361",
+      "other_quote": "| [FEAT]-01   | Implementing    | ✅ Verified  |\n| [FEAT]-02   | Implementing    | ❌ Needs Fix |",
+      "why": "validate.md writes a status ('Needs Fix') that is not in specify.md's list; no step in design.md or tasks.md ever sets 'In Design' or 'In Tasks' (only implement.md L234 and validate.md update the table).",
+      "which_should_win": "Neither as written: list only the values some step writes (Pending, Implementing, Verified, Needs Fix).",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L103",
+      "quote": "**After \"decide the rest\".** Write nothing to `spec.md` until the user replies to the list of defaults. The scope question and the shared-understanding check still follow.",
+      "other_file": "skills/grilling/SKILL.md",
+      "other_lines": "L63",
+      "other_quote": "when I answer with \"decide the rest\", stop asking. In your next turn, list every branch you have not asked yet, each with the one default",
+      "why": "grilling hands every unasked branch to the agent as a default; specify.md still asks the scope question, which is an unasked branch at that point. grilling names Specify's Redundant-Feature exception (L18) but not this one.",
+      "which_should_win": "specify.md (SKILL.md L57 makes scope the user's to set); grilling should name the exception.",
+      "confidence": "low"
+    },
+    {
+      "lines": "L503-L513",
+      "quote": "| [FEAT]-05      | Edge case   | -      | Pending |",
+      "other_file": "skills/spec-driven/scripts/validate_spec.py",
+      "other_lines": "L260-L263",
+      "other_quote": "for ac in parsed[\"acs\"]:\n            if ac[\"id\"] not in listed:\n                errors.append(f\"{ac['id']} is missing from Requirement Traceability\")",
+      "why": "The template's Unchanged Behavior criterion [FEAT]-06 has no traceability row; parse_spec reads Unchanged Behavior criteria, so a spec copied from the template fails the script.",
+      "which_should_win": "The script: add the [FEAT]-06 row to the template.",
+      "confidence": "high"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L546-L554",
+      "words": 223,
+      "quote": "**EARS is code** - If you can't write a criterion as a test, rewrite it … **Present after the gate passes**",
+      "other_file": "skills/spec-driven/references/specify.md",
+      "other_lines": "(L93, L110, L119, L168, L174, L220-L236); skills/grilling/SKILL.md L46-L66; skills/spec-driven/SKILL.md L33",
+      "kind": "summary",
+      "single_home": "The step each tip summarises (the gate, step 3, step 3.5, step 2); Execution Approval stays in SKILL.md Critical Rule 5 and review.md"
+    },
+    {
+      "lines": "L53-L57",
+      "words": 203,
+      "quote": "**Check `fd` first.** If `fd` is not on PATH, your first message asks the user to install `fd` and says why.",
+      "other_file": "skills/spec-driven/references/decisions.md",
+      "other_lines": "L11-L100",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/decisions.md (L51 already says to follow it top to bottom)"
+    },
+    {
+      "lines": "L105-L108",
+      "words": 84,
+      "quote": "The record is what survives a compaction, a crash or a pause, so it is never written from memory at the end.",
+      "other_file": "skills/domain-modeling/SKILL.md",
+      "other_lines": "L71-L83; skills/domain-modeling/GRILLING-RECORD-FORMAT.md L11, L39-L40, L106-L113",
+      "kind": "paraphrase",
+      "single_home": "skills/domain-modeling/GRILLING-RECORD-FORMAT.md; keep one line here: write the record as you go, its Specs header names the feature"
+    },
+    {
+      "lines": "L192",
+      "words": 66,
+      "quote": "Where a risk applies to the feature (partial failure, rollback, retries, concurrency, external-dependency failure), read the Grilling Record first.",
+      "other_file": "skills/spec-driven/references/specify.md",
+      "other_lines": "L112-L115; skills/spec-driven/references/standards.md L105-L109",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/specify.md L112-L115 (the private risk check, where the author acts on it)"
+    },
+    {
+      "lines": "L49",
+      "words": 35,
+      "quote": "Run `python3 <skill-dir>/scripts/lessons.py list --status confirmed` (optionally `--scope [area]` or `--query [term]`…",
+      "other_file": "skills/spec-driven/references/lessons.md",
+      "other_lines": "L92-L110; skills/spec-driven/SKILL.md L129; skills/spec-driven/references/design.md L28",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/lessons.md (READ section); keep one line here pointing to it"
+    },
+    {
+      "lines": "L208",
+      "words": 35,
+      "quote": "In the earlier spec, a retired Scenario keeps its Given/When/Then text and its proof line becomes `**Proof**: retired`.",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L122-L123",
+      "kind": "identical",
+      "single_home": "skills/spec-driven/references/implement.md step 4c (Execute applies the rows; Specify writes only rows, L218)"
+    },
+    {
+      "lines": "L191",
+      "words": 33,
+      "quote": "Concrete values, one observable outcome through the public interface, behavior a caller cares about. A Scenario that says *how*",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L96, L101-L103",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/standards.md section 3 (read at Specify per SKILL.md L130, and by the Spec Reviewer)"
+    },
+    {
+      "lines": "L119",
+      "words": 28,
+      "quote": "**Shared-understanding check.** Close with the `grilling` shared-understanding check, right after the scope question.",
+      "other_file": "skills/grilling/SKILL.md",
+      "other_lines": "L76-L78; skills/domain-modeling/GRILLING-RECORD-FORMAT.md L61-L62; skills/spec-driven/references/specify.md L93",
+      "kind": "paraphrase",
+      "single_home": "skills/grilling/SKILL.md (order already in L93 here)"
+    },
+    {
+      "lines": "L127",
+      "words": 20,
+      "quote": "**Never edit the foreign plan.** It stays unchanged, byte for byte. If it looks wrong, say so to the user; its author changes it.",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L38; skills/spec-driven/references/decisions.md L116; skills/spec-driven/references/specify.md L216",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/SKILL.md Critical Rule 10"
+    },
+    {
+      "lines": "L174",
+      "words": 18,
+      "quote": "each test written later proves exactly one Scenario and copies its ID and text verbatim ([standards.md](standards.md) section 3)",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L52; skills/spec-driven/SKILL.md L29",
+      "kind": "identical",
+      "single_home": "skills/spec-driven/references/standards.md section 3"
+    },
+    {
+      "lines": "L194",
+      "words": 17,
+      "quote": "`validate_spec.py` rejects a criterion without an ID or without a Scenario, and a Scenario without Given/When/Then.",
+      "other_file": "skills/spec-driven/references/specify.md",
+      "other_lines": "L168, L236",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/specify.md L236 (one statement of what validate_spec.py checks)"
+    },
+    {
+      "lines": "L93",
+      "words": 48,
+      "quote": "**The scope**, as the last question before the shared-understanding check. Propose Small, Medium, Large or Complex with one line of reasoning",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L57",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/specify.md (where the scope question is asked); SKILL.md should only point here"
+    },
+    {
+      "lines": "L32-L39",
+      "words": 220,
+      "quote": "Two checks read the acceptance criteria together, as a set, because every criterion can be sound alone while the set is not.",
+      "other_file": "agents/spec-reviewer.md",
+      "other_lines": "L56",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/specify.md (spec-reviewer.md already points here)"
+    },
+    {
+      "lines": "L196-L218",
+      "words": 521,
+      "quote": "A Scenario changes only in the Spec that owns it.",
+      "other_file": "agents/spec-reviewer.md",
+      "other_lines": "L49-L55; skills/spec-driven/references/tasks.md L149; skills/spec-driven/references/implement.md L118-L126",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/specify.md for the row rules; implement.md for applying them"
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L523-L530",
+      "words": 52,
+      "quote": "## Success Criteria … How we know the feature is successful: - [ ] [Measurable outcome - e.g., \"User can complete X in < 2 minutes\"]",
+      "why": "No file or script reads or ticks this section (rg 'Success Criteria' finds nothing outside specify.md); a measurable outcome that matters is an acceptance criterion with a Scenario, which the Verifier does check."
+    },
+    {
+      "lines": "L338-L343",
+      "words": 32,
+      "quote": "## Goals … - [ ] [Primary goal with measurable outcome]",
+      "why": "No reader (rg '## Goals' finds nothing else); goals that bind behavior are criteria, and the purpose already lives in the Problem Statement."
+    },
+    {
+      "lines": "L519",
+      "words": 10,
+      "quote": "**Coverage:** X total, Y mapped to tasks, Z unmapped ⚠️",
+      "why": "Written at Specify, before tasks.md exists, so 'mapped to tasks' cannot be known; no step updates it and no script reads it (validate_tasks.py checks Scenario assignment itself)."
+    }
+  ],
+  "totals": {
+    "words_now": 6236,
+    "saved_by_shortening": 1429,
+    "covered_elsewhere": 762,
+    "no_purpose": 94,
+    "estimated_left": 3951
+  }
+}

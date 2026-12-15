@@ -1,0 +1,115 @@
+{
+  "file": "skills/tdd/tests.md",
+  "words": 464,
+  "purpose": "Worked TypeScript/Jest examples of good and bad tests, linked from tdd/SKILL.md L43, so the tdd loop writes Behavior Tests rather than implementation-coupled or tautological ones.",
+  "files_read_completely": [
+    "skills/tdd/SKILL.md",
+    "skills/tdd/mocking.md",
+    "skills/spec-driven/references/standards.md (section 3, L50-L122)",
+    "skills/spec-driven/scripts/validate_scenarios.py (docstring)",
+    "skills/spec-driven/scripts/scenarios_lib.py (L40-L80)",
+    "skills/spec-driven/references/specify.md (step 3.5, L172-L195)"
+  ],
+  "verbose": [],
+  "verbose_small_items": {"count": 0, "words_saved": 0},
+  "contradictions": [
+    {
+      "lines": "L8-L21, L69-L74, L87-L90",
+      "quote": "// GOOD: runs the real checkout… test(\"user can checkout with valid cart\", async () => { (no Scenario comment in any GOOD test)",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L52 (also validate_scenarios.py L5-L6, L27-L28; tdd/SKILL.md L39)",
+      "other_quote": "Every test proves exactly one Scenario and carries the Scenario's ID and its Given/When/Then text, copied verbatim from the Spec",
+      "why": "Examples labelled GOOD omit the required Scenario ID and Given/When/Then comment. scenarios_lib.py L56 detects JS/TS test() calls, so a copy of them in a Change fails validate_scenarios.py --since as an Unclaimed Test.",
+      "which_should_win": "standards.md: add a Scenario comment to at least the first GOOD example",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L30",
+      "quote": "One logical assertion per test",
+      "other_file": "skills/tdd/SKILL.md",
+      "other_lines": "L39 (also specify.md L180-L184)",
+      "other_quote": "asserts the outcome that Scenario's Then steps name",
+      "why": "A test proves one Scenario and asserts every Then/And step; specify.md's canonical Scenario has two outcomes (declined, and no charge created), which needs two assertions or, under this rule, two tests for one Scenario (which the validator warns about).",
+      "which_should_win": "tdd/SKILL.md L39: one Scenario per test, asserting every Then step",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L34",
+      "quote": "**Implementation-detail tests**: Coupled to internal structure.",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L82, L91 (also tdd/SKILL.md L57, implement.md L88)",
+      "other_quote": "Red flags for Implementation-Coupled Tests:",
+      "why": "Two names for one defined term; every other file uses Implementation-Coupled.",
+      "which_should_win": "standards.md: Implementation-Coupled tests",
+      "confidence": "high"
+    },
+    {
+      "lines": "L59",
+      "quote": "Verifying through external means instead of interface",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L95",
+      "other_quote": "Verifies through a side door (a raw DB query, a log line) when the public interface can show the outcome.",
+      "why": "This file drops the condition and makes the rule absolute; when the interface cannot show the outcome, standards allows the outside check and this file forbids it.",
+      "which_should_win": "standards.md (keep the condition)",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L52-L59",
+      "words": 68,
+      "quote": "Red flags: - Faking the behaviour the Scenario names instead of running it - Asserting a call on a fake…",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L91-L97 (also tdd/SKILL.md L57; this file's own comments L37, L44, L62)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/standards.md"
+    },
+    {
+      "lines": "L5",
+      "words": 27,
+      "quote": "Run the behaviour the Scenario names for real, and fake only what lies outside it. [mocking.md](mocking.md) says what a test fakes and how.",
+      "other_file": "skills/tdd/SKILL.md",
+      "other_lines": "L57 (also tdd/mocking.md L3-L6)",
+      "kind": "identical",
+      "single_home": "skills/tdd/mocking.md"
+    },
+    {
+      "lines": "L24-L29",
+      "words": 21,
+      "quote": "Characteristics: - Tests behavior users/callers care about - Uses public API only - Survives internal refactors - Describes WHAT, not HOW",
+      "other_file": "skills/tdd/SKILL.md",
+      "other_lines": "L37 (also standards.md L84, L103)",
+      "kind": "paraphrase",
+      "single_home": "skills/tdd/SKILL.md"
+    },
+    {
+      "lines": "L77",
+      "words": 13,
+      "quote": "Expected value restates the implementation, so the test passes by construction.",
+      "other_file": "skills/tdd/SKILL.md",
+      "other_lines": "L58",
+      "kind": "paraphrase",
+      "single_home": "skills/tdd/SKILL.md"
+    },
+    {
+      "lines": "L16-L21",
+      "words": 45,
+      "quote": "the charge sent to the payment gateway is the behaviour, so the test asserts what the fake received",
+      "other_file": "skills/tdd/mocking.md",
+      "other_lines": "L85",
+      "kind": "paraphrase",
+      "single_home": "skills/tdd/tests.md"
+    },
+    {
+      "lines": "L61-L75",
+      "words": 64,
+      "quote": "// BAD: Bypasses interface to verify … db.query(\"SELECT * FROM users…",
+      "other_file": "skills/tdd/SKILL.md",
+      "other_lines": "L57 (also standards.md L95)",
+      "kind": "summary",
+      "single_home": "skills/tdd/tests.md"
+    }
+  ],
+  "no_purpose": [],
+  "totals": {"words_now": 464, "saved_by_shortening": 0, "covered_elsewhere": 129, "no_purpose": 0, "estimated_left": 335}
+}

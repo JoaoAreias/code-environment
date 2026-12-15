@@ -1,0 +1,180 @@
+{
+  "file": "skills/tdd/mocking.md",
+  "words": 1054,
+  "purpose": "It tells the tdd loop what a Scenario's test runs for real, what it fakes and how the fake gets in (typed parameter, structural Protocol, library test double, or framework patch), and what the test asserts.",
+  "files_read_completely": [
+    "skills/tdd/SKILL.md",
+    "skills/tdd/tests.md",
+    "skills/codebase-design/SKILL.md",
+    "skills/codebase-design/DEEPENING.md",
+    "skills/spec-driven/references/standards.md",
+    "skills/spec-driven/references/design.md",
+    "skills/spec-driven/references/implement.md"
+  ],
+  "verbose": [
+    {
+      "lines": "L10",
+      "words_now": 118,
+      "words_after": 68,
+      "quote": "Example: `GenerateInvoices` reads contracts through a `ContractRepository` and charges each invoice through `MakePayment`, which is also core functionality.",
+      "shorter": "Example: `GenerateInvoices` reads contracts through `ContractRepository` and charges each invoice through `MakePayment`, also core. Scenario \"one invoice per active contract\": real `GenerateInvoices`, fake `ContractRepository` and fake `MakePayment`, so nobody is paid. Scenario \"each invoice is charged\": real `GenerateInvoices` and `MakePayment`; fake `ContractRepository` and payment gateway. Scenario \"a cancelled contract is not invoiced\", where the SQL in `ContractRepository` picks the active contracts: real `ContractRepository` against a local stand-in database."
+    },
+    {
+      "lines": "L5",
+      "words_now": 74,
+      "words_after": 44,
+      "quote": "Everything the Scenario's behaviour includes runs for real. When the Scenario describes a flow across several pieces of functionality, all of them run for real.",
+      "shorter": "Everything the Scenario's behaviour includes runs for real. When that includes a database query, the real repository runs against a local stand-in database (in-memory SQLite, PGLite or similar), so only the server is replaced; otherwise the repository is outside the line and is faked."
+    },
+    {
+      "lines": "L7",
+      "words_now": 95,
+      "words_after": 75,
+      "quote": "**Collaborators** are objects the project or a third party provides with behaviour of their own: repositories and databases, gateways and HTTP clients…",
+      "shorter": "**Collaborators** have behaviour of their own: repositories, databases, gateways, HTTP clients, and core functionality the Scenario is not about, such as `MakePayment`. They are passed in as typed dependencies. Fake one the project owns, or a third-party client whose library ships no test double, through a small structural `Protocol`. A third-party client whose library ships a test double (such as `httpx.MockTransport`) is passed in real with that double; write no `Protocol` or fake for it."
+    },
+    {
+      "lines": "L3",
+      "words_now": 59,
+      "words_after": 41,
+      "quote": "Every test proves the behaviour one Scenario names. That behaviour is usually in the Core, and it may be periphery code…",
+      "shorter": "Every test proves the behaviour one Scenario names, usually in the Core. Periphery code (such as downloading rates from an outside API) gets a test only when a Scenario names it. The Scenario draws the line of what is under test."
+    }
+  ],
+  "verbose_small_items": {
+    "count": 3,
+    "words_saved": 28
+  },
+  "contradictions": [
+    {
+      "lines": "L10",
+      "quote": "its test runs `GenerateInvoices` and `MakePayment` for real and fakes only the database and the payment gateway",
+      "other_file": "skills/tdd/mocking.md",
+      "other_lines": "L5",
+      "other_quote": "When it does not, the repository lies outside the line and is faked.",
+      "why": "L5 and L10's first Scenario fake the repository when the query is not the behaviour. The second Scenario says the database is faked. A reader can take that to mean an in-memory database stand-in, which L5 reserves for Scenarios that include the query.",
+      "which_should_win": "L5: write 'fakes only `ContractRepository` and the payment gateway' in L10.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L14",
+      "quote": "A function receives each dependency it really uses as a typed parameter: a repository, an HTTP client, a payment gateway, other core functionality.",
+      "other_file": "skills/codebase-design/SKILL.md",
+      "other_lines": "L62, L95",
+      "other_quote": "A deep module can be internally composed of small, swappable parts; they just aren't part of the interface.",
+      "why": "Read literally, L14 makes every core function that a function calls into a parameter, which puts its internal parts on its interface. codebase-design keeps internal parts off the interface and asks for fewer params. design.md L96 leaves helper functions to Execute. L7 limits the rule to core functionality the Scenario is not about, and L14 drops that limit.",
+      "which_should_win": "codebase-design. Narrow L14 to the collaborators of L7.",
+      "confidence": "low"
+    },
+    {
+      "lines": "L27",
+      "quote": "A function never takes a parameter that exists only for tests, such as `sleep=`, `clock=`, `transport=` or `now=`.",
+      "other_file": "skills/codebase-design/DEEPENING.md",
+      "other_lines": "L19",
+      "other_quote": "The deep module owns the logic; the transport is injected as an **adapter**. Tests use an in-memory adapter.",
+      "why": "DEEPENING tells the reader to inject a transport so tests can swap it, and mocking.md names `transport=` as a forbidden test hook. They likely mean different things (a port with an adapter, versus an httpx transport keyword), but a reader gets opposite instructions about 'transport'.",
+      "which_should_win": "mocking.md. Change DEEPENING's wording to a port with a production and an in-memory adapter.",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L7",
+      "words": 42,
+      "quote": "Only periphery code holds a third-party client. A core module never takes one: it reaches the outside system through a small structural `Protocol`…",
+      "other_file": "skills/codebase-design/DEEPENING.md",
+      "other_lines": "L25 (also standards.md L68, implement.md L88, design.md L102)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/design.md"
+    },
+    {
+      "lines": "L43",
+      "words": 28,
+      "quote": "Design allows such a `Protocol` in exactly two cases: toward an outside system or volatile periphery, and for a dependency a Scenario's test must fake…",
+      "other_file": "skills/spec-driven/references/design.md",
+      "other_lines": "L102",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/design.md"
+    },
+    {
+      "lines": "L39",
+      "words": 32,
+      "quote": "When behaviour depends on the time, a sleep, randomness or an environment variable, the code reads it directly and the test patches it…",
+      "other_file": "skills/tdd/mocking.md",
+      "other_lines": "L8",
+      "kind": "paraphrase",
+      "single_home": "skills/tdd/mocking.md"
+    },
+    {
+      "lines": "L85",
+      "words": 25,
+      "quote": "In the charging Scenario above, the test runs the real `MakePayment` and asserts the charges the fake gateway received, because sending them is the behaviour.",
+      "other_file": "skills/tdd/mocking.md",
+      "other_lines": "L10",
+      "kind": "paraphrase",
+      "single_home": "skills/tdd/mocking.md"
+    },
+    {
+      "lines": "L43",
+      "words": 23,
+      "quote": "Such fakes are for collaborators the project owns, such as `ContractRepository` and `MakePayment`, and for third-party clients whose library ships no test double.",
+      "other_file": "skills/tdd/mocking.md",
+      "other_lines": "L7",
+      "kind": "paraphrase",
+      "single_home": "skills/tdd/mocking.md"
+    },
+    {
+      "lines": "L39",
+      "words": 16,
+      "quote": "`httpx` ships `MockTransport` as its own test double, so no `Protocol` or fake client is written.",
+      "other_file": "skills/tdd/mocking.md",
+      "other_lines": "L7",
+      "kind": "paraphrase",
+      "single_home": "skills/tdd/mocking.md"
+    },
+    {
+      "lines": "L3-L8",
+      "words": 0,
+      "quote": "Every test proves the behaviour one Scenario names… Everything outside it is replaced by a simple fake.",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L68 (also implement.md L88)",
+      "kind": "summary",
+      "single_home": "skills/tdd/mocking.md"
+    },
+    {
+      "lines": "L84-L86",
+      "words": 0,
+      "quote": "It asserts what a fake received only when that is the behaviour: a message sent outside the system…",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L70-L71 (also implement.md L88, L186, L193; spec-driven/SKILL.md L31; coding-principles.md L44; tdd/tests.md L55)",
+      "kind": "paraphrase",
+      "single_home": "skills/tdd/mocking.md"
+    },
+    {
+      "lines": "L14-L25",
+      "words": 0,
+      "quote": "A function receives each dependency it really uses as a typed parameter… It never builds that dependency inside itself.",
+      "other_file": "skills/codebase-design/SKILL.md",
+      "other_lines": "L71-L80",
+      "kind": "paraphrase",
+      "single_home": "skills/tdd/mocking.md"
+    },
+    {
+      "lines": "L3",
+      "words": 0,
+      "quote": "Periphery code that no Scenario names gets no test of its own.",
+      "other_file": "skills/spec-driven/references/tasks.md",
+      "other_lines": "L119",
+      "kind": "identical",
+      "single_home": "skills/tdd/mocking.md"
+    }
+  ],
+  "no_purpose": [],
+  "totals": {
+    "words_now": 1054,
+    "saved_by_shortening": 146,
+    "covered_elsewhere": 166,
+    "no_purpose": 0,
+    "estimated_left": 742
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "file": "skills/spec-driven/references/coding-principles.md",
+  "words": 642,
+  "purpose": "Behavioural rules for the implementer (doubts, simplicity, surgical edits, test integrity) read at Design and before each task, plus a Writing Voice section for every prose artifact the skill produces.",
+  "files_read_completely": [
+    "skills/spec-driven/SKILL.md",
+    "skills/spec-driven/references/implement.md",
+    "skills/spec-driven/references/standards.md",
+    "skills/spec-driven/references/validate.md",
+    "skills/spec-driven/references/design.md",
+    "skills/spec-driven/references/sub-agents.md",
+    "agents/change-reviewer.md"
+  ],
+  "verbose": [
+    {
+      "lines": "L40-L43",
+      "words_now": 54,
+      "words_after": 27,
+      "quote": "NEVER weaken a test that proves a Scenario to make it pass … NEVER rewrite a task's Scenario-proving tests afterward",
+      "shorter": "- NEVER weaken, delete, skip or rewrite a Scenario-proving test to make the suite or the implementation pass; NEVER bypass any failing test with the framework's skip/disable/pending mechanism"
+    }
+  ],
+  "verbose_small_items": {"count": 4, "words_saved": 41},
+  "contradictions": [
+    {
+      "lines": "L62",
+      "quote": "## Writing Voice (specs, Grilling Records, reports, commits, summaries)",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L131",
+      "other_quote": "coding-principles.md - at Design (its Simplicity section, before the first design choice) and before each task",
+      "why": "The section claims to govern specs and Grilling Records, but Specify never loads this file, Design reads only the Simplicity section, and the Verifier's inputs (sub-agents.md L94-L98) exclude it. The rule cannot be followed for most artifacts it names.",
+      "which_should_win": "Move the writing rules to SKILL.md Output Behavior (always loaded), which already summarises them at L213.",
+      "confidence": "high"
+    },
+    {
+      "lines": "L66",
+      "quote": "Validation reports and chat summaries open with PASS/FAIL and the one thing that matters",
+      "other_file": "skills/spec-driven/references/validate.md",
+      "other_lines": "L243-L253, L365-L367",
+      "other_quote": "# [Feature] Validation … **Date** … ## Task Completion … ## Summary **Overall**: ✅ Ready | ⚠️ Issues | ❌ Not Ready",
+      "why": "The validation report template opens with metadata and a task table and puts the overall verdict last; following it breaks L66.",
+      "which_should_win": "Decide one: add a verdict line at the top of the validate.md template, or drop 'Validation reports' from L66.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L67",
+      "quote": "A Decision in a Grilling Record states what you chose: \"we will\", not \"we might\"",
+      "other_file": "skills/domain-modeling/GRILLING-RECORD-FORMAT.md",
+      "other_lines": "L67",
+      "other_quote": "**Choice**: <what was chosen, stated as a fact: \"exports use a comma delimiter\">",
+      "why": "Two prescribed phrasings for the same field: future-tense 'we will' versus a present-tense fact.",
+      "which_should_win": "GRILLING-RECORD-FORMAT.md, which owns the record format.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L44",
+      "quote": "A test without a Scenario that your change touches is claimed by a back-filled Scenario or dropped.",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L113-L116",
+      "other_quote": "be claimed by a Scenario back-filled into the Spec … or be rewritten or removed as an Unclaimed Test",
+      "why": "This file allows only claim-or-drop; standards.md and implement.md L95 also allow rewriting, and implement.md requires the user to confirm a back-filled Scenario, which L44 omits.",
+      "which_should_win": "standards.md section 3 as the single statement; the others point to it.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L3",
+      "quote": "Behavioral bias, not checklist.",
+      "other_file": "skills/spec-driven/references/validate.md",
+      "other_lines": "L130-L148",
+      "other_quote": "For each changed file, verify against coding-principles.md: | Check | Pass? | … ❌ Any \"No\"? → Fix before marking complete.",
+      "why": "validate.md uses this file as a pass/fail checklist; this file says it is not one.",
+      "which_should_win": "validate.md; drop the slogan.",
+      "confidence": "low"
+    },
+    {
+      "lines": "L72",
+      "quote": "Writing in Portuguese: keep sentences short",
+      "other_file": "skills/escrita-natural/SKILL.md",
+      "other_lines": "L35",
+      "other_quote": "Blog / content / tech writing | … Clean, medium-length sentences with real flair in word choice",
+      "why": "escrita-natural applies to any Portuguese prose including reports and asks for medium-length sentences in tech writing; this file asks for short ones. escrita-natural L40 calls plain right for technical text, so the clash is mild.",
+      "which_should_win": "escrita-natural, which owns Portuguese style; L72 could point to it.",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L37-L45",
+      "words": 168,
+      "quote": "Scenarios are the spec - implementation and tests conform to the Scenarios in `spec.md` … STOP and confirm with the user before changing it",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L90-L98, L108-L109",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/implement.md"
+    },
+    {
+      "lines": "L47-L51",
+      "words": 28,
+      "quote": "Transform vague tasks into verifiable goals … Every changed line must trace directly to user's request",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L17-L21, L59-L67, L324-L332",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/implement.md"
+    },
+    {
+      "lines": "L26",
+      "words": 20,
+      "quote": "Search before you add: reuse an existing equivalent before writing a new function, class or module",
+      "other_file": "skills/spec-driven/references/standards.md",
+      "other_lines": "L124-L138",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/standards.md"
+    },
+    {
+      "lines": "L55-L58",
+      "words": 17,
+      "quote": "Ask: \"Would senior engineer call this overcomplicated?\" If yes → simplify before proceeding.",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L161-L163",
+      "kind": "identical",
+      "single_home": "skills/spec-driven/references/implement.md"
+    },
+    {
+      "lines": "L70",
+      "words": 17,
+      "quote": "Do not announce the phase. Produce the artifact; do not narrate \"I will now run Specify.\"",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L209",
+      "kind": "identical",
+      "single_home": "skills/spec-driven/SKILL.md"
+    },
+    {
+      "lines": "L3",
+      "words": 10,
+      "quote": "Read at Design (the Simplicity section) and before every implementation.",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L131",
+      "kind": "identical",
+      "single_home": "skills/spec-driven/SKILL.md"
+    },
+    {
+      "lines": "L35",
+      "words": 8,
+      "quote": "Don't remove pre-existing dead code unless asked",
+      "other_file": "skills/spec-driven/references/coding-principles.md",
+      "other_lines": "L33",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/coding-principles.md"
+    },
+    {
+      "lines": "L9",
+      "words": 3,
+      "quote": "State assumptions explicitly.",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L17-L19",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/implement.md"
+    },
+    {
+      "lines": "L21-L24",
+      "words": 27,
+      "quote": "No features beyond what was asked … No error handling for impossible scenarios",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L41",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/coding-principles.md"
+    },
+    {
+      "lines": "L10-L11",
+      "words": 52,
+      "quote": "A doubt that bears on the purpose or is hard to reverse? Stop, name it, and ask the user.",
+      "other_file": "skills/grilling/SKILL.md",
+      "other_lines": "L29-L33",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/coding-principles.md"
+    },
+    {
+      "lines": "L66-L69",
+      "words": 119,
+      "quote": "Lead with the verdict … Decisions are definitive … Cut filler and mechanical hedging.",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L213",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/SKILL.md"
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L64",
+      "words": 17,
+      "quote": "The artifacts this skill produces should read like a decided engineer wrote them, not like generated boilerplate.",
+      "why": "Framing only; the bullets after it carry every instruction."
+    },
+    {
+      "lines": "L3",
+      "words": 4,
+      "quote": "Behavioral bias, not checklist.",
+      "why": "A slogan with no action; validate.md uses the file as a checklist anyway."
+    }
+  ],
+  "totals": {"words_now": 642, "saved_by_shortening": 68, "covered_elsewhere": 271, "no_purpose": 21, "estimated_left": 309}
+}

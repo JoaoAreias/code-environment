@@ -1,0 +1,98 @@
+{
+  "file": "skills/escrita-natural/README.md",
+  "words": 629,
+  "purpose": "Human-facing README of the standalone upstream repo JoaoAreias/escrita-natural (description, install, example, credits); no agent loads it, since the harness reads SKILL.md and SKILL.md points only to references/*.md.",
+  "files_read_completely": [
+    "skills/escrita-natural/SKILL.md",
+    "README.md (L1-L32, L225-L270)",
+    "install.sh (skills section, by grep)",
+    "skills/escrita-natural/LICENSE (header)",
+    "skills/escrita-natural/references/ai-speech-pt.md (L1-L3)",
+    "skills/escrita-natural/references/translationese-pt.md (L1-L12)"
+  ],
+  "verbose": [
+    {
+      "lines": "L3-L15",
+      "words_now": 179,
+      "words_after": 95,
+      "quote": "Texto gerado por IA em português costuma soar artificial de dois jeitos. Ou parece traduzido do inglês…",
+      "shorter": "Skill para o Claude escrever português como um brasileiro escreveria, sem cara de tradução nem de IA. **Cara de tradução**: o sotaque de traduzir palavra por palavra em vez de reescrever pelo sentido. Falso cognato (*realizar* por *perceber*), passiva demais, pronome e possessivo sobrando (*ele levantou a sua mão*), conector calcado, vocabulário sem graça. Raramente errado, só estrangeiro. **Cara de IA**: o registro de chatbot. Importância inflada, gerúndio pra fingir profundidade, \"Ótima pergunta!\", \"o futuro é promissor\", tudo em trio. Pode estar em português perfeito e ainda assim entregar que não foi gente que escreveu."
+    },
+    {
+      "lines": "L19-L21",
+      "words_now": 100,
+      "words_after": 67,
+      "quote": "A ideia central vem da teoria interpretativa da tradução: em vez de verter o inglês direto, você descarta a forma…",
+      "shorter": "A skill segue a teoria interpretativa da tradução: em vez de verter o inglês, guarda só o sentido e reescreve do zero, como um brasileiro escreveria pra aquele público, buscando o mesmo efeito no leitor. Trata cara de tradução e cara de IA separadamente e fecha com uma revisão: \"um brasileiro escreveria isso espontaneamente?\" e \"isso soa como pessoa ou como chatbot?\", e corrige o que sobrou."
+    }
+  ],
+  "verbose_small_items": {"count": 0, "words_saved": 0},
+  "contradictions": [
+    {
+      "lines": "L37-L43",
+      "quote": "Clone o repositório ou baixe e descompacte o ZIP: … git clone https://github.com/JoaoAreias/escrita-natural.git … Copie essa pasta pro diretório de skills do Claude",
+      "other_file": "README.md",
+      "other_lines": "L7-L11, L25-L26 (and install.sh L54-L61)",
+      "other_quote": "git pull / ./install.sh … copies every `skills/<name>/` folder that has a `SKILL.md` into `~/.claude/skills/<name>/`",
+      "why": "Two different install procedures and sources for the same skill. install.sh deletes and replaces ~/.claude/skills/escrita-natural/ from this repo's copy on every run, so a manual copy from the upstream clone is overwritten, and this repo's forkable copy may diverge from upstream.",
+      "which_should_win": "Root README.md / install.sh; delete L35-L43 here.",
+      "confidence": "high"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L45-L55",
+      "words": 78,
+      "quote": "Antes (traduzido e com cara de IA): > Nós estamos extremamente empolgados em anunciar…",
+      "other_file": "skills/escrita-natural/SKILL.md",
+      "other_lines": "L148-L158",
+      "kind": "identical",
+      "single_home": "skills/escrita-natural/SKILL.md"
+    },
+    {
+      "lines": "L35-L43",
+      "words": 70,
+      "quote": "Clone o repositório ou baixe e descompacte o ZIP … Copie essa pasta pro diretório de skills do Claude",
+      "other_file": "README.md",
+      "other_lines": "L7-L26",
+      "kind": "paraphrase",
+      "single_home": "README.md"
+    },
+    {
+      "lines": "L29-L33",
+      "words": 66,
+      "quote": "Vale pra quase qualquer texto em português que uma pessoa vai ler: post, artigo, email…",
+      "other_file": "skills/escrita-natural/SKILL.md",
+      "other_lines": "L4, L143",
+      "kind": "paraphrase",
+      "single_home": "skills/escrita-natural/SKILL.md"
+    },
+    {
+      "lines": "L23-L27",
+      "words": 63,
+      "quote": "`SKILL.md`: o método, os cinco sinais de texto traduzido, os sete grupos de cara de IA…",
+      "other_file": "skills/escrita-natural/SKILL.md",
+      "other_lines": "L46, L86 (and references/translationese-pt.md L1-L3, references/ai-speech-pt.md L1-L3)",
+      "kind": "summary",
+      "single_home": "skills/escrita-natural/SKILL.md"
+    },
+    {
+      "lines": "L57-L59",
+      "words": 49,
+      "quote": "A parte de cara de IA é adaptada do guia \"Signs of AI writing\" da Wikipédia (projeto WikiProject AI Cleanup) e da skill humanizer.",
+      "other_file": "skills/escrita-natural/references/ai-speech-pt.md",
+      "other_lines": "L3 (and SKILL.md L86, L129, L44-L70)",
+      "kind": "paraphrase",
+      "single_home": "skills/escrita-natural/references/ai-speech-pt.md"
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L65-L67",
+      "words": 12,
+      "quote": "*Este README foi gerado por IA (Claude), usando a própria skill.*",
+      "why": "A note on how the README was made; not an instruction, helps no reader write Portuguese, and nothing reads it."
+    }
+  ],
+  "totals": {"words_now": 629, "saved_by_shortening": 117, "covered_elsewhere": 326, "no_purpose": 12, "estimated_left": 174}
+}

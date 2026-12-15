@@ -1,0 +1,35 @@
+{
+  "file": "skills/resolving-merge-conflicts/SKILL.md",
+  "words": 133,
+  "purpose": "A five-step procedure for finishing an in-progress git merge or rebase that has conflicts.",
+  "files_read_completely": ["skills/resolving-merge-conflicts/agents/openai.yaml"],
+  "verbose": [],
+  "verbose_small_items": {"count": 2, "words_saved": 14},
+  "contradictions": [
+    {"lines": "L14", "quote": "Stage everything and commit.",
+     "other_file": "skills/spec-driven/references/implement.md", "other_lines": "L315-L319 (and skills/spec-driven/scripts/check_commit.py L36-L37)",
+     "other_quote": "the same check can run on every commit by wiring it as a `commit-msg` hook, so a malformed message is rejected regardless of who … drives the commit",
+     "why": "Finishing a conflicted merge runs git commit, which runs the commit-msg hook. git's default 'Merge branch ...' header fails check_commit.py's HEADER_RE and type list, so the hook rejects the commit L14 requires. This file gives no message rule. It only applies when the optional hook is installed.",
+     "which_should_win": "check_commit.py should accept git-generated 'Merge ...' headers. Otherwise this file has to name a message format.",
+     "confidence": "medium"},
+    {"lines": "L10", "quote": "Where incompatible, pick the one matching the merge's stated goal and note the trade-off. … Always resolve; never `--abort`.",
+     "other_file": "skills/spec-driven/references/decisions.md", "other_lines": "L57",
+     "other_quote": "If your work has to contradict an active Decision, stop and surface the conflict by Decision ID. Never work around it silently. Only the user changes a Decision.",
+     "why": "When one side of an incompatible hunk carries out an active Decision, L10 has the agent choose and keep going, while decisions.md has it stop and leave the choice to the user. An agent can stop without aborting, so the clash is only that L10 hands the choice to the agent.",
+     "which_should_win": "decisions.md. L10 should say to ask the user, and leave the merge in progress, when the stated goal does not settle the choice or one side follows an active Decision.",
+     "confidence": "low"},
+    {"lines": "L10, L12", "quote": "note the trade-off / Fix anything the merge broke.",
+     "other_file": "README.md", "other_lines": "L251",
+     "other_quote": "They started as copies and have been changed to fit this workflow: Decisions go into Grilling Records, and every route to building code leads to spec-driven.",
+     "why": "The README says this skill was adapted to the workflow, but the file has no link to Grilling Records or spec-driven. It does not say where the trade-off note goes, and it has the agent fix broken code directly. This is a README claim, not a skill instruction.",
+     "which_should_win": "The README should leave this skill out of that sentence, unless the owner wants the trade-off recorded somewhere such as the merge commit body.",
+     "confidence": "low"}
+  ],
+  "covered_elsewhere": [
+    {"lines": "L12", "words": 20, "quote": "Discover the project's **automated checks** and run them, typically typecheck, then tests, then format.",
+     "other_file": "skills/spec-driven/references/tasks.md", "other_lines": "L75",
+     "kind": "paraphrase", "single_home": "skills/resolving-merge-conflicts/SKILL.md"}
+  ],
+  "no_purpose": [],
+  "totals": {"words_now": 133, "saved_by_shortening": 14, "covered_elsewhere": 0, "no_purpose": 0, "estimated_left": 119}
+}

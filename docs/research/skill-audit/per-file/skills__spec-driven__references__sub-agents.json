@@ -1,0 +1,302 @@
+{
+  "file": "skills/spec-driven/references/sub-agents.md",
+  "words": 1824,
+  "purpose": "How Execute packs phases into batch sub-agents, what the Verifier sub-agent receives and returns, and which model tier each role gets.",
+  "files_read_completely": [
+    "skills/spec-driven/SKILL.md",
+    "skills/spec-driven/references/implement.md",
+    "skills/spec-driven/references/validate.md",
+    "skills/spec-driven/references/tasks.md",
+    "skills/spec-driven/references/coding-principles.md",
+    "skills/spec-driven/references/standards.md",
+    "skills/spec-driven/references/context-limits.md"
+  ],
+  "verbose": [
+    {
+      "lines": "L16-L30",
+      "words_now": 191,
+      "words_after": 70,
+      "quote": "**Batching algorithm (task budget ≈ 7 tasks/worker, phase-aligned):** The benchmarked sweet spot is ~7 tasks of context per worker…",
+      "shorter": "**Packing (budget ~7 tasks per worker):** 1. Count total tasks `T`; if `T ≤ ~8`, execute inline. 2. Otherwise walk phases in order, adding whole phases to the current batch; once it holds ~7 tasks and phases remain, start a new batch. 3. Never split a phase across workers. 4. Fold a final batch of 1-2 tasks into the previous one. Example: phases `[5,5,5,5]` → `{P1+P2, P3+P4}` = 2 workers."
+    },
+    {
+      "lines": "L73-L82",
+      "words_now": 143,
+      "words_after": 64,
+      "quote": "**The orchestrating agent's role during Execute:** 1. Count total tasks and pack phases into task-budgeted batches (~7 tasks each)…",
+      "shorter": "**Orchestrator:** 1. Pack the batches; if more than one, offer sub-agents and wait for the answer. 2. Dispatch the next batch (or run it inline). 3. Update `tasks.md` from the summary. 4. If every task is complete, dispatch the next batch. If a task failed, the worker has stopped and reported it: fix and re-run, or escalate to the user, before the next batch."
+    },
+    {
+      "lines": "L58-L71",
+      "words_now": 134,
+      "words_after": 67,
+      "quote": "Executes ALL tasks in its assigned batch **in order** - finishing every task in one phase before starting the next phase…",
+      "shorter": "**What a batch worker does:** runs every task of its batch in order, phase by phase, each through the [implement.md](implement.md) cycle (implement → gate → atomic commit). It never spawns sub-agents. When done it returns only this summary, no raw logs or full test output: (keep the summary block of L62-L67)."
+    },
+    {
+      "lines": "L7-L12",
+      "words_now": 76,
+      "words_after": 20,
+      "quote": "**Two layers - keep them distinct:** - **Phase** = one Ticket, the semantic / dependency unit… Conflating the two (one worker per phase)…",
+      "shorter": "**Phase** = one Ticket from [tasks.md](tasks.md); never split. **Batch** = one or more consecutive whole phases given to one worker."
+    },
+    {
+      "lines": "L40-L49",
+      "words_now": 75,
+      "words_after": 22,
+      "quote": "**Execution model - one worker per task-budgeted batch, sequential:** ``` Phases 1+2 (7 tasks) ------→ Batch Worker 1…",
+      "shorter": "**Execution:** one worker per batch. Batches run one after another; the next starts only when the previous summary shows every task complete."
+    },
+    {
+      "lines": "L142-L147",
+      "words_now": 81,
+      "words_after": 37,
+      "quote": "**Rules of thumb:** - When unsure, size up, not down. An under-powered worker on ambiguous logic produces gaps…",
+      "shorter": "- When unsure, choose the higher tier. - Never give the Verifier the cheapest tier. - Set the tier per batch, from its phases; a feature may mix tiers. No gate or step depends on the tier."
+    },
+    {
+      "lines": "L130",
+      "words_now": 59,
+      "words_after": 17,
+      "quote": "**Applies only if the harness can assign a model per sub-agent.** If it cannot, ignore this section and run everything…",
+      "shorter": "**Only if the harness can set a model per sub-agent;** otherwise run everything on the default model."
+    },
+    {
+      "lines": "L34-L36",
+      "words_now": 59,
+      "words_after": 36,
+      "quote": "**Offer-then-confirm (never auto-spawn):** > \"This feature has [T] tasks across [N] phases. I can pack them into [K] sub-agents…",
+      "shorter": "**Offer, then wait (never auto-spawn):** tell the user the task count, phase count and worker count (~7 tasks each, whole phases, run in order, each returning a compact summary), and ask whether to proceed that way."
+    }
+  ],
+  "verbose_small_items": {
+    "count": 0,
+    "words_saved": 0
+  },
+  "contradictions": [
+    {
+      "lines": "L101",
+      "quote": "runs `validate_scenarios.py <feature> --since <base>`, then re-derives coverage evidence-or-zero",
+      "other_file": "skills/spec-driven/references/validate.md",
+      "other_lines": "L55 (and skills/spec-driven/scripts/validate_scenarios.py L26-L27, L92-L99)",
+      "other_quote": "After the table is written to `validation.md`, run the mechanics on all Scenarios: `python3 <skill-dir>/scripts/validate_scenarios.py <feature> --since <diff base>`.",
+      "why": "Opposite order. The script proves each inspect Scenario from its PASS row in validation.md and errors when the row is missing, so running it first fails every inspect Scenario.",
+      "which_should_win": "validate.md: write the table, then run the script.",
+      "confidence": "high"
+    },
+    {
+      "lines": "L110-L112",
+      "quote": "**Scenario-anchored check**: [N/N Scenarios matched spec outcome | M spec-precision gaps flagged]",
+      "other_file": "skills/spec-driven/references/validate.md",
+      "other_lines": "L229",
+      "other_quote": "**Spec-anchored check**: [N/N ACs matched spec outcome | M spec-precision gaps flagged]",
+      "why": "Two formats for the same chat block: a different label, and a different count (Scenarios here, ACs there).",
+      "which_should_win": "One copy, in validate.md, counting Scenarios (validate.md L37 checks one row per Scenario).",
+      "confidence": "high"
+    },
+    {
+      "lines": "L22",
+      "quote": "When the batch's running task count reaches ~7 **and** phases remain, close the batch and start the next.",
+      "other_file": "skills/spec-driven/references/sub-agents.md",
+      "other_lines": "L28-L29",
+      "other_quote": "Phases `[8,2,2,8]` → `{P1=8, P2+P3=4, P4=8}` = **3 workers**",
+      "why": "Under L22, P2+P3 holds 4 tasks, below 7, so P4 joins the batch: {8, 12}, 2 workers. In L28, P1+P2 holds 6, so L22 adds P3. No single rule reproduces all three examples.",
+      "which_should_win": "The algorithm at L22; fix or drop the examples.",
+      "confidence": "high"
+    },
+    {
+      "lines": "L14",
+      "quote": "If the feature packs into **more than one batch** (> ~8 tasks), offer the user phase-batch sub-agents",
+      "other_file": "skills/spec-driven/references/sub-agents.md",
+      "other_lines": "L22",
+      "other_quote": "When the batch's running task count reaches ~7 **and** phases remain, close the batch",
+      "why": "The algorithm packs 12 tasks in phases [6,6] into one batch (6 is below 7, and nothing remains after the second phase), so it runs inline although the parenthesis says more than ~8 tasks means more than one batch.",
+      "which_should_win": "A decision for the owner: trigger on the task count or on the batch count.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L32, L84",
+      "quote": "If a single phase alone exceeds ~1.5× the budget (~10+ tasks), that is a Tasks-authoring smell - split its Ticket into two Tickets",
+      "other_file": "skills/spec-driven/references/tasks.md",
+      "other_lines": "L161-L162",
+      "other_quote": "Only leave a phase over-sized when its tasks are one tight dependency chain that genuinely cannot be split. That is a legitimate (if fat) single-worker phase, not a smell.",
+      "why": "This file says an oversized phase is always a smell and must be split; tasks.md allows an exception and says it is not a smell.",
+      "which_should_win": "tasks.md: that is where the Ticket is cut.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L106 (with L104)",
+      "quote": "Does **NOT** write, modify, or fix any code or tests - the real working tree is never mutated",
+      "other_file": "skills/spec-driven/references/lessons.md",
+      "other_lines": "L29 (and validate.md L218, L356-L361, L397; SKILL.md L157)",
+      "other_quote": "It is the final action of the Verifier step in validate.md… Do it immediately after `validation.md` is written",
+      "why": "The Verifier writes validation.md (L104 here), records lessons through lessons.py (writes .specs/lessons.json), and in validate.md also updates statuses in spec.md, so it does change the working tree. This file lists no lessons step, but SKILL.md L157 lists it as the Verifier's step 5.",
+      "which_should_win": "A decision for the owner: whether the Verifier writes only validation.md and lessons, and who updates the statuses in spec.md.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L94-L98",
+      "quote": "**What the Verifier receives:** - `spec.md`… - The git diff surface… - The test files in scope - `references/validate.md`",
+      "other_file": "skills/spec-driven/references/validate.md",
+      "other_lines": "L28-L33, L76-L80",
+      "other_quote": "Run the Build-level gate check from the **Gate Check Commands** section in tasks.md. This is NOT optional.",
+      "why": "The payload leaves out tasks.md, which the Verifier's checklist needs for steps 1, 4 and 5; a small model may read the list as complete. implement.md L347-L351 leaves it out too.",
+      "which_should_win": "validate.md: add tasks.md to the payload.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L60",
+      "quote": "following the `implement.md` cycle for each task (implement → gate → atomic commit)",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L5",
+      "other_quote": "Every task follows the same cycle: plan → test first → implement → verify → commit.",
+      "why": "The worker's summary of the cycle leaves out \"test first\"; a worker that follows the arrow list skips the red step.",
+      "which_should_win": "implement.md: point to the cycle without summarizing it.",
+      "confidence": "low"
+    },
+    {
+      "lines": "L139, L145",
+      "quote": "The Verifier is never the cheapest tier; a weak Verifier defeats the author ≠ verifier gate.",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L211",
+      "other_quote": "Lightweight steps (feature-level checks, validation, mechanical tasks) do not need top-tier reasoning",
+      "why": "SKILL.md calls validation (the Verifier's work) a lightweight step, while this file treats it as adversarial work that is never on the cheapest tier. Not strictly incompatible, but the two guide a reader in opposite directions.",
+      "which_should_win": "This file; drop \"validation\" from SKILL.md L211.",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L100-L106",
+      "words": 296,
+      "quote": "**What the Verifier does (full process in `validate.md`):** 1. **Scenario-anchored coverage check** - runs `validate_scenarios.py`…",
+      "other_file": "skills/spec-driven/references/validate.md",
+      "other_lines": "L9-L18, L35-L67, L94-L126, L207-L214",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/validate.md"
+    },
+    {
+      "lines": "L90-L92",
+      "words": 115,
+      "quote": "**Always-on, never prompted - one per feature completion.** The Verifier is a separate role from the batch worker…",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L336-L340",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/implement.md"
+    },
+    {
+      "lines": "L108-L120",
+      "words": 65,
+      "quote": "**What the Verifier reports back (compact chat format):** ## Validation: [feature name] - [PASS ✅ | FAIL ❌]…",
+      "other_file": "skills/spec-driven/references/validate.md",
+      "other_lines": "L222-L237",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/validate.md"
+    },
+    {
+      "lines": "L32",
+      "words": 53,
+      "quote": "**Coarse-phase caveat:** Because the cut lands only on phase boundaries, very coarse phases limit how finely you can pack…",
+      "other_file": "skills/spec-driven/references/tasks.md",
+      "other_lines": "L159-L164",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/tasks.md"
+    },
+    {
+      "lines": "L84",
+      "words": 25,
+      "quote": "If a *single* phase alone would blow the budget, that phase is too coarse - split it during Tasks",
+      "other_file": "skills/spec-driven/references/tasks.md",
+      "other_lines": "L159-L162",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/tasks.md"
+    },
+    {
+      "lines": "L14",
+      "words": 46,
+      "quote": "**Trigger:** Count total tasks across all phases. If the feature packs into **more than one batch** (> ~8 tasks), offer…",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L41",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/implement.md"
+    },
+    {
+      "lines": "L94-L98",
+      "words": 42,
+      "quote": "**What the Verifier receives:** - `spec.md` for the feature (Scenarios = source of truth)…",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L347-L351",
+      "kind": "identical",
+      "single_home": "skills/spec-driven/references/implement.md"
+    },
+    {
+      "lines": "L122",
+      "words": 39,
+      "quote": "**Failure handling:** The orchestrator routes the ranked gaps to an implementer as fix tasks… maximum of **3 iterations**.",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L357-L374",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/implement.md"
+    },
+    {
+      "lines": "L38",
+      "words": 17,
+      "quote": "The user must explicitly accept. If they decline (or if the feature fits one batch), execute inline.",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L41",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/implement.md"
+    },
+    {
+      "lines": "L73-L80",
+      "words": 92,
+      "quote": "**The orchestrating agent's role during Execute:** 1. Count total tasks and pack phases…",
+      "other_file": "skills/spec-driven/references/tasks.md",
+      "other_lines": "L410-L416",
+      "kind": "identical",
+      "single_home": "skills/spec-driven/references/sub-agents.md"
+    },
+    {
+      "lines": "L53-L67",
+      "words": 117,
+      "quote": "**What a batch worker receives:** - The task definitions for **every** phase in its batch…",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L29-L37",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/sub-agents.md"
+    },
+    {
+      "lines": "L124",
+      "words": 91,
+      "quote": "**When no sub-agent can be started:** the agent that wrote the code never verifies it…",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L161 (and validate.md L18)",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/sub-agents.md"
+    },
+    {
+      "lines": "L128-L147",
+      "words": 258,
+      "quote": "**Model Tier per Role** … Judge the tier by the work in front of the role, not by the role's title",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L159, L211",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/sub-agents.md"
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L136, L140",
+      "words": 24,
+      "quote": "Design phase | High ambiguity, hard-to-reverse structural decisions | High-reasoning / Specify / Tasks authoring | Structured but judgment-heavy | Mid-to-high",
+      "why": "The section applies only to choosing a model per sub-agent (L130); no step runs Design, Specify or Tasks as a sub-agent (no dispatch in design.md, specify.md or tasks.md), so nothing acts on these rows."
+    }
+  ],
+  "totals": {
+    "words_now": 1824,
+    "saved_by_shortening": 485,
+    "covered_elsewhere": 698,
+    "no_purpose": 24,
+    "estimated_left": 617
+  }
+}

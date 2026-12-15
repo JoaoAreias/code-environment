@@ -1,0 +1,79 @@
+{
+  "file": "skills/setup-spec-driven/issue-tracker-gitlab.md",
+  "words": 223,
+  "purpose": "Seed template that setup-spec-driven copies to docs/agents/issue-tracker.md on GitLab repos, giving the glab commands that 'publish tickets' (spec-driven references/tickets.md) uses.",
+  "files_read_completely": [
+    "skills/setup-spec-driven/SKILL.md",
+    "skills/setup-spec-driven/issue-tracker-github.md",
+    "skills/setup-spec-driven/issue-tracker-local.md",
+    "skills/spec-driven/references/tickets.md"
+  ],
+  "verbose": [],
+  "verbose_small_items": {"count": 2, "words_saved": 11},
+  "contradictions": [
+    {
+      "lines": "L5-L13",
+      "quote": "**Apply / remove labels**: `glab issue update <number> --label \"...\"` (the only update usage given)",
+      "other_file": "skills/spec-driven/references/tickets.md",
+      "other_lines": "L190, L195, L136",
+      "other_quote": "`docs/agents/issue-tracker.md` has the exact commands … a native relationship where there is one … edit that issue in place",
+      "why": "tickets.md says the exact commands are in the file generated from this seed, but the seed has no command for editing an issue's title or description (needed for a drift update) and none for a native blocking link, so the agent must improvise glab calls.",
+      "which_should_win": "tickets.md's need: add `glab issue update <number> --title \"...\" --description \"...\"` here, and say that GitLab blocking edges go in the `## Blocked by` section (or give the link command).",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L9",
+      "quote": "**List issues**: `glab issue list -F json` with appropriate `--label` filters.",
+      "other_file": "skills/spec-driven/references/tickets.md",
+      "other_lines": "L138, L160",
+      "other_quote": "first look on the tracker for an issue with that Ticket's title … Apply a label only when the user names one.",
+      "why": "The workflow only lists issues to find one by title after a create timed out, and its issues carry no labels, so a label filter cannot find them.",
+      "which_should_win": "tickets.md: change L9 to a title search such as `glab issue list --search \"<title>\" -F json`.",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L7",
+      "words": 0,
+      "quote": "`glab issue create --title \"...\" --description \"...\"`",
+      "other_file": "skills/spec-driven/references/tickets.md",
+      "other_lines": "L195",
+      "kind": "identical",
+      "single_home": "skills/setup-spec-driven/issue-tracker-gitlab.md"
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L13",
+      "words": 38,
+      "quote": "**Merge requests**: GitLab calls PRs \"merge requests\". Use `glab mr create`, `glab mr view`, `glab mr note`, etc.…",
+      "why": "The file is about issues. No skill opens a PR or MR (implement.md L380), and the only PR reader, agents/change-reviewer.md L15/L32, hardcodes `gh pr view` and never reads docs/agents/issue-tracker.md. Confidence: high."
+    },
+    {
+      "lines": "L12",
+      "words": 29,
+      "quote": "**Close**: `glab issue close <number>`. `glab issue close` does not accept a closing comment, so post the explanation first…",
+      "why": "No skill closes tracker issues. tickets.md L140 forbids closing other issues, and L136 forbids close-and-reopen. Useful only if the user asks for an ad-hoc close. Confidence: medium."
+    },
+    {
+      "lines": "L10",
+      "words": 15,
+      "quote": "**Comment on an issue**: `glab issue note <number> --message \"...\"`. GitLab calls comments \"notes\".",
+      "why": "No skill comments on tracker issues (searched skills/ and agents/); only the unused L12 depends on it. Confidence: medium."
+    },
+    {
+      "lines": "L17-L23",
+      "words": 29,
+      "quote": "## When a skill says \"publish to the issue tracker\" … Create a GitLab issue. … ## When a skill says \"fetch the relevant ticket\"",
+      "why": "No file in skills/ or agents/ uses either trigger phrase; the workflow says 'publish tickets' (tickets.md L97). The content also repeats L7 and L8 word for word. Confidence: high."
+    },
+    {
+      "lines": "L7",
+      "words": 7,
+      "quote": "Pass `--description -` to open an editor.",
+      "why": "An agent cannot drive an interactive editor. The body comes from the tickets.md template through a heredoc, which the same line already covers. Confidence: high."
+    }
+  ],
+  "totals": {"words_now": 223, "saved_by_shortening": 11, "covered_elsewhere": 0, "no_purpose": 118, "estimated_left": 94}
+}

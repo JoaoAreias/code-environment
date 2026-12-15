@@ -1,0 +1,42 @@
+{
+  "file": "skills/caveman/README.md",
+  "words": 269,
+  "purpose": "Human-facing overview of the caveman skill (what it does, its levels, how to invoke it, an example); no agent or hook loads it.",
+  "files_read_completely": ["skills/caveman/SKILL.md", "README.md"],
+  "verbose": [],
+  "verbose_small_items": {"count": 1, "words_saved": 11},
+  "contradictions": [
+    {"lines": "L19", "quote": "`ultra` | Bare fragments. Abbreviations (DB, auth, fn). Arrows for causality.",
+     "other_file": "skills/caveman/SKILL.md", "other_lines": "L46", "other_quote": "NO prose abbreviations (cfg/impl/req/res/fn/auth), NO arrows (X → Y) measured zero token saving under tokenizer",
+     "why": "The README's ultra level allows auth, fn and arrows. SKILL.md forbids those exact items at ultra and, in L19, at every level.",
+     "which_should_win": "skills/caveman/SKILL.md: it is the text the hooks inject, and it records the reason.", "confidence": "high"},
+    {"lines": "L47", "quote": "Caveman (ultra): > Inline obj prop → new ref → re-render. `useMemo`.",
+     "other_file": "skills/caveman/SKILL.md", "other_lines": "L54", "other_quote": "ultra: \"Inline obj prop, new ref, re-render. `useMemo`.\"",
+     "why": "Same example in both files, and only the README's version uses the arrows that SKILL.md bans.",
+     "which_should_win": "skills/caveman/SKILL.md", "confidence": "high"},
+    {"lines": "L52", "quote": "[Caveman README](../../README.md): repo overview, install, benchmarks",
+     "other_file": "README.md", "other_lines": "L1-L5", "other_quote": "# code-environment … Personal Claude Code skills, agents and hooks",
+     "why": "The relative link resolves to this repo's own README, not the upstream caveman README, and that README has no benchmarks. The link carried over from the upstream layout.",
+     "which_should_win": "Fix the link: point it to https://github.com/JuliusBrussee/caveman, or delete it.", "confidence": "high"},
+    {"lines": "L9-L10", "quote": "no aggregate reduction or quality-equivalence claim is published",
+     "other_file": "hooks/caveman-stats.js", "other_lines": "L77-L81", "other_quote": "Mean per-task savings from benchmarks/results/*.json (avg_savings: 65 … const COMPRESSION = { 'full': 0.65 };",
+     "why": "The README says no reduction figure is claimed. The shipped stats hook applies a fixed 65% savings figure to full mode and shows it as 'Savings est. from benchmarks/'. The benchmarks/ folder is not in this repo.",
+     "which_should_win": "Owner decision: keep the estimate and drop the README sentence, or drop the estimate.", "confidence": "medium"}
+  ],
+  "covered_elsewhere": [
+    {"lines": "L3", "words": 8, "quote": "Talk like smart caveman. Same brain, fewer tokens.", "other_file": "skills/caveman/SKILL.md", "other_lines": "L9",
+     "kind": "paraphrase", "single_home": "skills/caveman/SKILL.md"},
+    {"lines": "L7-L11", "words": 44, "quote": "Compress model responses to caveman-style prose by dropping articles, filler, pleasantries, and hedging…", "other_file": "skills/caveman/SKILL.md", "other_lines": "L13, L19-L21, L90",
+     "kind": "summary", "single_home": "skills/caveman/SKILL.md"},
+    {"lines": "L13-L22", "words": 69, "quote": "Six intensity levels: … `lite` | Drop filler/hedging. Sentences stay full…", "other_file": "skills/caveman/SKILL.md", "other_lines": "L40-L49",
+     "kind": "summary", "single_home": "skills/caveman/SKILL.md"},
+    {"lines": "L24", "words": 30, "quote": "Auto-clarity rule: caveman drops to normal prose for security warnings, irreversible-action confirmations…", "other_file": "skills/caveman/SKILL.md", "other_lines": "L68-L77",
+     "kind": "summary", "single_home": "skills/caveman/SKILL.md"},
+    {"lines": "L28-L34", "words": 29, "quote": "/caveman # full mode (default) … stop caveman # back to normal prose", "other_file": "skills/caveman/SKILL.md", "other_lines": "L13, L15",
+     "kind": "summary", "single_home": "skills/caveman/SKILL.md"},
+    {"lines": "L38-L47", "words": 61, "quote": "Question: \"Why does my React component re-render?\" … Caveman (full): > New object ref each render…", "other_file": "skills/caveman/SKILL.md", "other_lines": "L51-L54",
+     "kind": "identical", "single_home": "skills/caveman/SKILL.md"}
+  ],
+  "no_purpose": [],
+  "totals": {"words_now": 269, "saved_by_shortening": 11, "covered_elsewhere": 241, "no_purpose": 0, "estimated_left": 28}
+}

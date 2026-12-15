@@ -1,0 +1,254 @@
+{
+  "file": "skills/spec-driven/references/tickets.md",
+  "words": 2880,
+  "purpose": "Rules for slicing a Spec into day-sized Tickets, adding one fix Ticket per Verifier round or Change Review, and publishing Tickets to the issue tracker safely on an explicit \"publish tickets\".",
+  "files_read_completely": [
+    "skills/spec-driven/SKILL.md",
+    "skills/spec-driven/references/tasks.md",
+    "skills/spec-driven/references/implement.md",
+    "skills/spec-driven/references/validate.md",
+    "skills/spec-driven/references/review.md",
+    "skills/spec-driven/references/decisions.md",
+    "skills/spec-driven/scripts/validate_tasks.py",
+    "skills/setup-spec-driven/SKILL.md",
+    "skills/setup-spec-driven/issue-tracker-github.md",
+    "skills/setup-spec-driven/issue-tracker-gitlab.md",
+    "skills/setup-spec-driven/issue-tracker-local.md",
+    "skills/spec-review/SKILL.md"
+  ],
+  "verbose": [
+    {
+      "lines": "L64-L87",
+      "words_now": 298,
+      "words_after": 142,
+      "quote": "Work found after the plan was built never goes back into a finished Ticket…",
+      "shorter": "## 2. Fix Tickets\nFix tasks never go into a finished Ticket; a shipped Ticket is never reopened. Each Verifier round or Change Review that yields fix tasks adds one fix Ticket, appended to `## Tickets` with the next free `K` number and titled after the round (`Fix Verifier round 1`, `Fix CR1`). Existing Tickets keep their numbers, Task lists and Tracker IDs.\n```markdown\n### K4: Fix CR1\n**Delivers**: fixes for CR1-F1 (null total) and CR1-F2 (wrong rounding)\n**Covers**: CSV-02.S1, CSV-04.S2\n**Blocked by**: K2\n**Tasks**: T9, T10\n```\n- **Blocked by**: the earlier Tickets it repairs. **Covers**: the Scenarios it repairs. **Tasks**: every fix task of the round.\n- Append each fix task to the Task Breakdown in the usual shape, with a `**Fixes**` field (`CR1-F1`, or the Verifier gap).\n- Add a phase for the fix Ticket to the Execution Plan."
+    },
+    {
+      "lines": "L154-L161",
+      "words_now": 197,
+      "words_after": 46,
+      "quote": "Every issue is a published copy of one Ticket: It links to its Spec…",
+      "shorter": "### What an issue says\nUse the body below. Apply no label unless the user names one, and never a label or status that invites an agent to pick the issue up. Keep file paths and code out of the body, apart from the Spec link."
+    },
+    {
+      "lines": "L188-L197",
+      "words_now": 205,
+      "words_after": 65,
+      "quote": "The Tickets are the same on every tracker. Only the command and the shape of the blocking edges change…",
+      "shorter": "### The shape per tracker\nTake the create command from `docs/agents/issue-tracker.md`. The Tracker ID is what the tracker returns: `#41` on GitHub or GitLab, the file's path from the repository root for local markdown (one file per Ticket, numbered from `01` in listing order). Record blocking edges with the tracker's native blocking link where it has one, otherwise in the body's `## Blocked by` section."
+    },
+    {
+      "lines": "L116-L128",
+      "words_now": 203,
+      "words_after": 80,
+      "quote": "Create one issue per unpublished Ticket, in the order the Tickets are listed (blockers first), one at a time…",
+      "shorter": "### Rule 2: dependency order, ID written back after each issue\nFor each unpublished Ticket, in listing order, one at a time: create the issue, then at once add `**Tracker**: <issue ID>` under the Ticket's `**Tasks**` line in `tasks.md` and save, then move on. Each issue cites its blockers' real IDs. When the run ends, successfully or not, commit `tasks.md` (and a local tracker's issue files) in one local commit, e.g. `docs(tasks): record tracker IDs for [feature]`. Do not push."
+    },
+    {
+      "lines": "L130-L140",
+      "words_now": 226,
+      "words_after": 105,
+      "quote": "A Ticket that already has a Tracker ID is skipped. Never create a second issue for it…",
+      "shorter": "### Rule 3: a published Ticket is never created again\nSkip every Ticket that already has a Tracker ID and leave its line as it is. For each published Ticket, compare its text with its issue and list any drift to the user, Ticket by Ticket; edit an issue in place only on the user's go-ahead, never close and reopen it. If a create call ends without a clear answer, search the tracker for an issue with that Ticket's title: if found, write its ID back and continue; if not, treat it as a failure (Rule 4). Touch no issue this workflow did not create."
+    },
+    {
+      "lines": "L142-L152",
+      "words_now": 190,
+      "words_after": 81,
+      "quote": "When the tracker rejects a call or the command fails: 1. Stop. Create no further issue in this run…",
+      "shorter": "### Rule 4: stop at the first failure\nWhen the tracker rejects a call or a command fails, stop: create no further issue, do not skip the failed Ticket, do not retry in a loop. Keep the Tracker IDs written and the issues created. Report each published Ticket with its issue ID and each unpublished one, naming the Ticket that failed and the tracker's error. The next \"publish tickets\" resumes at the first unpublished Ticket, because Rule 3 skips the rest."
+    },
+    {
+      "lines": "L101-L108",
+      "words_now": 178,
+      "words_after": 74,
+      "quote": "Before creating anything, check the feature folder .specs/features/[feature]/: 1. At least one Spec Review exists…",
+      "shorter": "### Rule 1: a Spec Review with every Disposition comes first\nRead the latest `spec-review-<n>.md` (highest `<n>`) in `.specs/features/[feature]/`. Refuse, creating no issue, when none exists (the human must run `/spec-review [feature]`; you never run it), or when any Finding's `**Disposition**` line is `(pending)`, `_(pending)_`, empty or missing (list each such Finding by ID). Say why in one or two sentences and stop. Never publish part of the Tickets, and never record Dispositions yourself."
+    },
+    {
+      "lines": "L91-L99",
+      "words_now": 149,
+      "words_after": 61,
+      "quote": "Publishing creates one issue on the team's tracker for each Ticket. It writes outside the repository…",
+      "shorter": "## 3. Publishing Tickets\nPublishing creates one tracker issue per Ticket, where the product team sees it. Publish only when the user explicitly says \"publish tickets\" or words that plainly mean it: never on your own initiative, never as a step of a phase or a review, and never offer it. Publishing and Execution Approval are independent: neither authorizes the other."
+    },
+    {
+      "lines": "L110-L114",
+      "words_now": 125,
+      "words_after": 52,
+      "quote": "Find the tracker. Read docs/agents/issue-tracker.md. The setup-spec-driven skill writes it…",
+      "shorter": "### Before the first issue\nRead `docs/agents/issue-tracker.md` for the tracker and its commands; if it is missing, stop and ask the user to run `/setup-spec-driven`, never guess. Run `python3 <skill-dir>/scripts/validate_tasks.py [feature]` and do not publish if it fails. Tell the user which unpublished Tickets (no `**Tracker**` line) you are about to create."
+    },
+    {
+      "lines": "L33-L37",
+      "words_now": 137,
+      "words_after": 84,
+      "quote": "A wide refactor is the one exception to vertical slicing. It is one mechanical change…",
+      "shorter": "A **wide refactor** (one mechanical change, such as renaming a column, that breaks call sites across the codebase) cannot land as a green vertical slice. Sequence it as **expand-contract** Tickets:\n1. **Expand**: one Ticket adds the new form beside the old one.\n2. **Migrate**: call sites move in batches sized by blast radius (per package or directory), one Ticket each, blocked by Expand; the old form keeps the build green.\n3. **Contract**: a last Ticket, blocked by every migrate Ticket, deletes the old form."
+    },
+    {
+      "lines": "L25",
+      "words_now": 39,
+      "words_after": 19,
+      "quote": "Demoable on its own. When a Ticket is finished, someone can see or verify what it delivers…",
+      "shorter": "- **Demoable on its own.** If you cannot say what a demo of the finished Ticket would show, re-slice."
+    }
+  ],
+  "verbose_small_items": {
+    "count": 1,
+    "words_saved": 7
+  },
+  "contradictions": [
+    {
+      "lines": "L39",
+      "quote": "keep the same sequence but let the migrate Tickets share an integration branch… Green is promised only at that Ticket",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L133 (also SKILL.md L30)",
+      "other_quote": "Non-zero exit code = STOP. Fix the failure. Re-run. Do not proceed until it passes. / The gate must pass (tests pass) before a task is done",
+      "why": "tickets.md plans migrate Tickets whose Tasks cannot pass their gate, but every Task must pass its gate before it is committed and done. An agent following both either commits red Tasks or stops on the first migrate Task.",
+      "which_should_win": "implement.md / SKILL.md (the gate rule). Drop the non-green variant, or let the user decide a named gate exception for integration-branch Tickets.",
+      "confidence": "high"
+    },
+    {
+      "lines": "L23",
+      "quote": "A Ticket that needs more than about ten Tasks is too big.",
+      "other_file": "skills/spec-driven/references/tasks.md",
+      "other_lines": "L161-L162",
+      "other_quote": "Only leave a phase over-sized when its tasks are one tight dependency chain that genuinely cannot be split. That is a legitimate (if fat) single-worker phase",
+      "why": "A phase is one Ticket (tasks.md L157), so tasks.md allows a Ticket of more than ~10 Tasks that tickets.md calls too big without exception.",
+      "which_should_win": "One rule in one place; the user decides whether the tight-chain exception stays.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L43",
+      "quote": "The markup is fixed, because `validate_tasks.py` parses it",
+      "other_file": "skills/spec-driven/scripts/validate_tasks.py",
+      "other_lines": "parse_tickets() (also tasks.md L185)",
+      "other_quote": "reads only the `**Tasks**` and `**Blocked by**` fields",
+      "why": "The script parses only the `### K<n>:` heading, `Tasks` and `Blocked by`; `Delivers`, `Covers` and `Tracker` are not parsed, so the stated reason does not hold for most of the block.",
+      "which_should_win": "tasks.md L185 (accurate). Say which fields the script reads, or drop the reason.",
+      "confidence": "high"
+    },
+    {
+      "lines": "L29",
+      "quote": "A Small feature is less than a day of work: it gets exactly one Ticket, `K1`, that lists every Task.",
+      "other_file": "skills/spec-driven/references/tickets.md",
+      "other_lines": "L66-L71",
+      "other_quote": "Each round that produces fix tasks adds one fix Ticket for that round",
+      "why": "After a failed Verifier round or a Change Review, a Small feature has K1 plus a fix Ticket, so 'exactly one Ticket' no longer holds; a literal reader may put fix tasks into K1, which section 2 forbids.",
+      "which_should_win": "Section 2; L29 should say 'one Ticket at planning'.",
+      "confidence": "medium"
+    },
+    {
+      "lines": "L50",
+      "quote": "**Covers**: <acceptance criterion IDs> · <Scenario IDs>",
+      "other_file": "skills/spec-driven/references/tickets.md",
+      "other_lines": "L76, L83",
+      "other_quote": "**Covers**: CSV-02.S1, CSV-04.S2 / **Covers** names the Scenarios it repairs.",
+      "why": "The same field holds criterion IDs and Scenario IDs on a normal Ticket but only Scenario IDs on a fix Ticket, while tasks.md L263 says fix Tickets have 'the same four fields'. No script reads Covers, so the cost is only confusion.",
+      "which_should_win": "Either is fine; state once that a fix Ticket's Covers lists Scenarios only.",
+      "confidence": "low"
+    },
+    {
+      "lines": "L186",
+      "quote": "The issue title is the Ticket's title, prefixed with its ID (`K2: Export orders as CSV`).",
+      "other_file": "skills/spec-driven/references/tickets.md",
+      "other_lines": "L202",
+      "other_quote": "# <NN>: <Ticket title>",
+      "why": "For a local-markdown issue the heading is prefixed with the file number NN, not the Ticket ID K<n>.",
+      "which_should_win": "L186; prefix the local heading with K<n> too, or say the local file differs.",
+      "confidence": "low"
+    },
+    {
+      "lines": "L136",
+      "quote": "Update an existing issue only when the user gives a go-ahead for it, and then edit that issue in place",
+      "other_file": "skills/spec-driven/SKILL.md",
+      "other_lines": "L37",
+      "other_quote": "Create or update tracker issues only when the user explicitly says \"publish tickets\"",
+      "why": "SKILL.md ties updates to the words 'publish tickets'; tickets.md ties them to a separate go-ahead after drift is listed. A go-ahead given outside a 'publish tickets' run is allowed by one and forbidden by the other.",
+      "which_should_win": "tickets.md (the detailed procedure); SKILL.md should say 'update only on a go-ahead'.",
+      "confidence": "low"
+    }
+  ],
+  "covered_elsewhere": [
+    {
+      "lines": "L23-L24, L27-L29",
+      "words": 190,
+      "quote": "About one day each… Vertical, not horizontal… Blocked-by edges… Complete cover… Every scope gets Tickets.",
+      "other_file": "skills/spec-driven/references/tasks.md",
+      "other_lines": "L130-L140, L161",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/tasks.md (step 2.1, where the Tasks phase slices; move the unique parts of section 1 there too: L19, L25-L26 prefactoring and demo test, L31-L39 expand-contract)"
+    },
+    {
+      "lines": "L41-L60",
+      "words": 153,
+      "quote": "The markup is fixed, because `validate_tasks.py` parses it… ### K1: <title: the deliverable, in the user's terms>",
+      "other_file": "skills/spec-driven/references/tasks.md",
+      "other_lines": "L239-L264",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/tasks.md (the template and its field-rules comment, which the agent fills in)"
+    },
+    {
+      "lines": "L5",
+      "words": 31,
+      "quote": "A **Ticket** is a slice of a Spec's planned work sized to about one day, demoable on its own.",
+      "other_file": "skills/spec-driven/references/tasks.md",
+      "other_lines": "L9 (also CONTEXT.md L15-L16)",
+      "kind": "identical",
+      "single_home": "skills/spec-driven/references/tasks.md"
+    },
+    {
+      "lines": "L199-L208",
+      "words": 53,
+      "quote": "A local-markdown issue file starts like this… Status: open / Blocked by: … The Spec itself is never copied",
+      "other_file": "skills/setup-spec-driven/issue-tracker-local.md",
+      "other_lines": "L8-L12",
+      "kind": "paraphrase",
+      "single_home": "skills/setup-spec-driven/issue-tracker-local.md (becomes docs/agents/issue-tracker.md, which publishing must read first, L112)"
+    },
+    {
+      "lines": "L212-L220",
+      "words": 131,
+      "quote": "Tickets first, Tasks second… Stop at the first tracker failure",
+      "other_file": "skills/spec-driven/references/tickets.md",
+      "other_lines": "L19-L152",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/tickets.md (the sections themselves; drop the Tips)"
+    },
+    {
+      "lines": "L64-L87",
+      "words": 294,
+      "quote": "Work found after the plan was built never goes back into a finished Ticket.",
+      "other_file": "skills/spec-driven/references/implement.md",
+      "other_lines": "L357-L374 (also validate.md L195-L203, review.md L94-L104, tasks.md L197, L263)",
+      "kind": "paraphrase",
+      "single_home": "skills/spec-driven/references/tickets.md section 2 (every other place already links here; they should shrink to the link). Not removable from this file."
+    },
+    {
+      "lines": "L95-L108",
+      "words": 265,
+      "quote": "Publish only when the user explicitly says \"publish tickets\"… Rule 1: a Spec Review with every Disposition comes first",
+      "other_file": "skills/spec-driven/references/review.md",
+      "other_lines": "L108-L110 (also SKILL.md L37, tasks.md L195, implement.md L380)",
+      "kind": "summary",
+      "single_home": "skills/spec-driven/references/tickets.md section 3 (review.md L108-L110 is a full restatement that could be one link). Not removable from this file."
+    }
+  ],
+  "no_purpose": [
+    {
+      "lines": "L7-L11",
+      "words": 44,
+      "quote": "This file has three parts: 1. [Slicing](#1-slicing-a-spec-into-tickets)…",
+      "why": "A table of contents for a 220-line file whose numbered headings already carry the same names; callers cite 'section 2' and 'section 3', which the headings answer. No step reads it. Medium confidence."
+    }
+  ],
+  "totals": {
+    "words_now": 2880,
+    "saved_by_shortening": 1145,
+    "covered_elsewhere": 558,
+    "no_purpose": 44,
+    "estimated_left": 1133
+  }
+}
