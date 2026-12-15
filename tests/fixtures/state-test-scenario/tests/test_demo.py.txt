@@ -1,0 +1,12 @@
+import unittest
+
+
+class Export(unittest.TestCase):
+
+    def test_export_starts_with_the_header(self):
+        """
+        Scenario: DEMO-01.S1 export starts with the header
+          Given a table with the columns id and name
+          When the demo export runs
+          Then its first line is "id,name"
+        """

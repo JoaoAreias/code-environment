@@ -914,7 +914,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | AGENT-02 | P1: The agents that check the work have fixed instructions | T10 | In Tasks |
 | AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | In Tasks |
 | AGENT-04 | P1: The agents that check the work have fixed instructions | T15 | In Tasks |
-| GATE-01 | P1: The completion gate cannot be talked past | T5 | In Tasks |
+| GATE-01 | P1: The completion gate cannot be talked past | T5 | Implementing |
 | GATE-02 | P1: The completion gate cannot be talked past | T6 | In Tasks |
 | FAIL-01 | P1: A failed verification goes to the user item by item | T15 | In Tasks |
 | FAIL-02 | P1: A failed verification goes to the user item by item | T27 | In Tasks |
@@ -937,7 +937,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | ORDER-01 | P1: The rules the audits found in conflict say one thing | T21 | In Tasks |
 | TRIAL-01 | P1: The shrink is tried on the smaller model | T45, T43 | In Tasks |
 | DOC-01 | P1: The shrink is tried on the smaller model | T42 | In Tasks |
-| KEEP-01 | Unchanged behavior | T5 | In Tasks |
+| KEEP-01 | Unchanged behavior | T5 | Implementing |
 | KEEP-02 | Unchanged behavior | T7, T9 | In Tasks |
 
 **ID format:** `[CATEGORY]-[NUMBER]` (`PIECE-NN`, `TRIG-NN`, `STOP-NN`, `SCOPE-NN`, `CTX-NN`, `DISC-NN`, `AGENT-NN`, `GATE-NN`, `FAIL-NN`, `REV-NN`, `SONAR-NN`, `GONE-NN`, `RETIRE-NN`, `RULE-NN`, `NEIGH-NN`, `ORDER-NN`, `TRIAL-NN`, `DOC-NN`, `KEEP-NN`)
