@@ -144,12 +144,6 @@ _Avoid_: dependency (alone), helper
 Part of the language itself, such as the clock, sleeping, randomness or environment variables. Code reads it directly, never as a parameter, and a test mocks it with the test framework.
 _Avoid_: test hook, injected clock
 
-## Learning
-
-**Lesson**:
-A one-sentence, project-local rule distilled from a grounded signal (a verification failure or a Finding's Disposition), trusted only once it recurs across distinct features. Author Lessons teach whoever plans and builds; Reviewer Lessons teach the reviewers what not to raise again.
-_Avoid_: rule, learning, memory, tip
-
 ## Roles
 
 **Verifier**:
@@ -164,6 +158,24 @@ _Avoid_: spec validator, planner
 The independent judge that runs after the Verifier and assesses a Change the way a staff engineer would: judgment, production risk, design fit, and whether the Claims about it hold.
 _Avoid_: reviewer (alone), code-review skill, critic, auditor
 
+## Skill layout
+
+**Outcome**:
+One of the eleven results the workflow exists to produce: no bugs, low coupling, a Change that respects the design, reuse of libraries, frameworks and existing code, useful tests, simplicity, honesty about what was done, true edge cases, minimal change, a Change that is what the user asked for, and a readable trail. A part of the skills is essential only when it contributes to one.
+_Avoid_: goal, rubric, quality attribute
+
+**Main path**:
+The skill text an agent reads on a normal run of the workflow, from the first grill question to the Change Review, with nothing unusual happening.
+_Avoid_: core flow, happy path, default path
+
+**Piece**:
+One file of the Main path, holding the instructions for one moment of use, such as writing the Spec or working one Task. It ends by naming the next Piece and never points sideways to another file.
+_Avoid_: reference, chunk, module, step file
+
+**Trigger file**:
+A skill file outside the Main path, opened only when its named trigger occurs, such as "publish tickets" or a teammate's plan as input.
+_Avoid_: extension, appendix, optional reference
+
 ## Relationships
 
 - A **Spec** has many **Tickets**; a **Ticket** has many **Tasks**, and each **Task** belongs to exactly one **Ticket** and is finished by exactly one commit.
@@ -175,4 +187,6 @@ _Avoid_: reviewer (alone), code-review skill, critic, auditor
 - Nothing is added to a **Spec** or a **Change** without a **Need**.
 - A test fakes only what lies outside its **Scenario**'s behaviour, never the behaviour itself.
 - A **Scenario** changes only in the **Spec** that owns it: a later feature rewrites it there or retires it, and a retired **Scenario** keeps its text.
-- Work goes Specify, Design (Medium scope and above), Tasks, **Spec Review**, **Execution Approval**, Execute, **Verifier**, **Change Review**, in that order; nothing is built before **Execution Approval**.
+- After a failed verification, nothing is fixed until the user has decided each failed item: fix the **Change**, or change the **Spec**.
+- Skill text stays in the **Main path** only when it contributes to an **Outcome**; what does not moves to a **Trigger file**, and is deleted only by a **Decision**.
+- Work goes Specify, Design (for a Full feature, or a Small change with an architectural choice), Tasks, **Spec Review**, **Execution Approval**, Execute, **Verifier**, **Change Review**, in that order; nothing is built before **Execution Approval**.

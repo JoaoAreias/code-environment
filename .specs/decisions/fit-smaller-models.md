@@ -1,0 +1,470 @@
+# fit-smaller-models · Shrinking and simplifying the skills so a smaller model can follow them
+
+- **Date**: 2026-12-11 to 2026-12-15
+- **Started from**: spec-driven Specify (`/spec-driven`), Claude Code, branch `fix/simplify-skill-for-smaller-agents`
+- **Specs**: `fit-smaller-models`
+- **Binds**: project
+- **Areas**: `skills/`, `agents/`, `install.sh`, `render-adapters.js`, `README.md`, `CONTEXT.md`, `tests/`
+- **Status**: active
+
+## Context
+
+**Purpose**: The skills are small and simple enough for a smaller model to follow, and what serves the eleven Outcomes stays protected.
+
+The user works with Claude at home and with a smaller model at work: GLM 5.3 Flash through OpenRouter, on opencode. They said the spec-driven workflow does not work as reliably there. On 2026-12-11 one full run of the workflow by that model was recorded, and the user asked to plan how to fix the skills so that the agent follows the plan.
+
+What the repository and the trial showed at the start:
+
+- The trial report is `docs/research/small-model-trial-glm.md`. GLM built a correct Change (46 tests pass, every validator exits 0) and made 13 mistakes against the workflow's rules on the way.
+- The mistakes that nobody caught were all breaches of rules that exist only as prose: a false "graphify is not installed" claim, an improvised reviewer prompt, an `## Unchanged Behavior` criterion nobody asked for, design and tasks written without a stop, a Verifier that waived 34 `--all` errors, 6 injected faults where the standard tier says 1 to 3, three tests written before any code, and stale Status fields (report, section "Mistakes").
+- The mistakes that were caught were caught by something that executes or by an independent agent: a Task's gate, `validate_tasks.py`, the Spec Reviewer.
+- The workflow's text is 56,224 words across `skills/spec-driven/`, `skills/grilling/`, `skills/domain-modeling/`, `skills/tdd/`, the two review skills and `agents/` (`wc -w`, 2026-12-12). The largest files are `specify.md` (6,236 words), `implement.md` (5,728), `tasks.md` (5,056), `SKILL.md` (3,900) and `validate.md` (3,865).
+- In the trial, GLM's main agent read 12 skill files, about 33,000 words. It never read `decisions.md` or `standards.md`, although `specify.md:51` and `specify.md:62` tell it to follow them, nor `tickets.md` or `sub-agents.md`. The false graphify claim and the skipped graph search both come from rules in `standards.md` section 4.
+- `prep_review.py:138` (`ensure_graphify`) already checks for graphify with a script, for the reviews only. Specify has no such check.
+- `skills/spec-review/SKILL.md:13` and `skills/code-review/SKILL.md:14` name a sub-agent type and do not say what to do when the harness lacks it. `install.sh:3` assumes omp reads the Claude agent files; in the trial omp offered no `spec-reviewer` agent.
+- The search for an existing capability (`graph_queries.py symbols --match graphify,harness,agent,render,stop,gate,phase,verifier,status,traceab,order,depend,preflight,doctor,check`, then `rg`) found the validators and `prep_review.py` and nothing that addresses smaller models. This is not a Redundant Feature.
+
+What the audit showed (`docs/research/skill-audit.md`, 2026-12-12, with section tables under `docs/research/skill-audit/`):
+
+- Of 56,224 words, about 7,900 can stay as they are, about 23,700 can be said in far fewer words, about 14,700 are not needed on a normal run, about 6,300 are rules a script could check, and about 3,500 serve nothing. The estimate after treatment is about 19,300 words on the main paths and about 5,000 behind triggers.
+- In the trial every pass-or-fail check ran, and every skipped or faked step was prose. The model read the reference named for the phase it was entering and never a side reference.
+- The 13 Critical Rules are restated in at least 286 places.
+- `prep_review.py` computes for the reviewers what the author is told to work out by reading.
+- `validate_state.py` passes a report with a GAP row and "Overall: Not Ready", and one with no sensor (`docs/research/skill-audit/validate-state-cases/`).
+- The Verifier has no agent file and no script-built brief; the author writes its prompt.
+- The reviewers' nine dimensions are not the nine outcomes of D-fit-smaller-models.3: five outcomes have a dimension; low coupling, reuse of libraries and frameworks, and minimal change are barely checked or not at all; Communication and Thought Partnership map to no outcome.
+- This repository's three feature specs hold 220 Scenarios, 163 of them `inspect` Scenarios about what the skill files say.
+- The Lessons store holds 25 candidates and no confirmed Lesson.
+
+What the second audit showed (51 independent Opus sub-agents, one per file, 2026-12-15; reports under `docs/research/skill-audit/per-file/`):
+
+- Across 51 files and 75,476 words: 14,015 words can be saved by shortening, 19,573 state something another place also states, and 1,469 serve no purpose.
+- 231 contradictions were claimed, 61 with high confidence: 17 between a file and a script, 50 inside one file, 164 between two files. A sample of the high-confidence claims was read against the cited lines and held.
+- The 28 workflow files carry 148 of the contradictions; the six skills that hand their result to the workflow carry 58; the four unrelated skills carry 25.
+
+Forces and constraints: the skills must work in Claude Code and opencode, and in omp where that is cheap. All three active records bind `skills/`: `grill-in-spec-driven`, `adopt-sdd-ideas` and `prevent-overengineering`. Two of their Decisions were broken in the trial as written: D-adopt-sdd-ideas.14 (`--all` fails on any break) and D-prevent-overengineering.1 (nothing is added without a Need). The legacy sources `docs/adr/0001` to `0003` apply as well.
+
+Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, written 2026-12-11), and the saved sessions of that trial under `~/Documents/sdd-trials/2026-12-11-glm-5.3-flash-omp/`, which stay outside this repository because it is public.
+
+## Session path
+
+### Q1 · What must be true for a smaller model once this feature is done?
+- **Options**: (a) The result is protected: a deviation that can make the Spec or the Change wrong is prevented or caught before the user relies on it, and a rule whose breach changes nothing is deleted, not enforced. (b) Every rule is followed: the smaller model performs each step the skills prescribe, bookkeeping and step order included, the way Claude does. (c) The workflow shrinks to fit: rules and text are cut until a smaller model follows what is left, accepting that some protections go.
+- **Recommended**: (a), binds feature. The deviations that matter are the ones that hid a risk from the user; stale Status fields and the fault count changed nothing, so enforcing them would add machinery with no Need.
+- **Answer**: none of them as written. "It's between (b) and (c): we want to have most of it protected, but the skill has definitely grown to something way too large to be handled by these models; we have to shrink and simplify it, focusing on maintaining what's essential." → D-fit-smaller-models.1
+
+### Q2 · What happens, by default, to a part of the workflow that is not essential?
+- **Options**: (a) It moves out of the main path: it stays in the repo, in a file the model opens only when a named trigger occurs, such as "publish tickets" or a teammate's plan as input; the files every run reads keep one line for the trigger and nothing else; a part is deleted only when a later question of this grill settles that for it. (b) It is deleted: it leaves the skills, and getting it back means planning it again; a part is kept as an on-demand file only when a later question settles that for it.
+- **Recommended**: (a), binds project. A smaller model reads the same amount on a normal run under both options, and (a) leaves every earlier Decision standing and is undone with one edit. Its cost is that the repo's total text stays about as large, and each moved part depends on a one-line trigger that the model can still miss.
+- **Answer**: (a). → D-fit-smaller-models.2
+
+### Q3 · Which protections are essential, so that they stay in the main path?
+- **Options**: (a) Ten protections: the grill; reading the Decisions that already bind; search before adding; the Need rule; Scenarios as the contract with one test per `test` Scenario; Design for the Core at Medium scope and above; atomic Tasks with a gate; Execution Approval after a human-run Spec Review; the independent Verifier with `validate_state.py`; the human-run Change Review. Everything else moves out: Tickets, the Lessons layer, pause and resume, foreign and legacy plans with the Kiro and OpenSpec interop, changes to earlier Specs, Execute with batch workers and the model tiers, the extras of Complex scope, property-based tests and the mocking details, contests and ESCALATE. (b) Those ten plus Tickets and Lessons, because both run on every feature today. (c) A smaller set: the ten without search before adding, Design for the Core and the Change Review.
+- **Recommended**: (a), binds project. Each of the ten is an ADR, a rule whose breach hid a risk in the trial, or a step that produced the correct result; Tickets and Lessons only added overhead in the trial. The cost is at work, where the product team follows Tickets, so their trigger has to fire reliably.
+- **Answer**: none of them. The user set a different test for what is essential: "The main goal of the spec driven workflow is to score well on those rubrics that the verifier scores the model in. We want software that is free of bugs, minimizes coupling, respects the design, uses the libraries and frameworks instead of re-implementing everything from scratch, tests that are actually useful, favours simplicity, is honest about what it is doing, thinks of true edge cases, changes only what's needed; these are things that I want to maintain. I want my coding agents to act like a staff engineer would. So we should audit the skills for things that contribute to that. Also one option we always have is to decompose the skill and load it incrementally as we are using it." → D-fit-smaller-models.3, D-fit-smaller-models.4
+- **Agent's reading, to be corrected by the user if wrong**: "the rubrics that the verifier scores" are the nine dimensions the Spec Reviewer and the Change Reviewer judge (`skills/spec-driven/references/finding-format.md:25`), not the Verifier's Scenario check. Loading the skill incrementally is noted as an option and is not yet decided.
+
+### Q4 · Your nine outcomes describe the software that gets built. Is anything outside them essential too?
+- **Options**: (a) Add one outcome, "the Change is what you actually asked for": the grill and the Decisions stay essential, and the trail (the complete Session path of a Grilling Record, commit bodies, the Communication dimension) stays only where a later step or a person reads it. (b) Add both: that outcome, and "leaves a readable trail". (c) Add neither: only the nine count, and the grill shrinks to what serves them.
+- **Recommended**: (a), binds project. The purpose of the previous feature was software "more adherent to what I actually want", and the grill is the only step that finds that out. The trail costs a lot for what it returns: the record format is 2,171 words and nothing checks it.
+- **Answer**: (b). "We need the readable trail to be referenced in the future and in case of compactions." → D-fit-smaller-models.5
+
+### Q5 · How is the main path cut into files?
+- **Options**: (a) One file per phase, as today, but shrunk: the main path stays at six files, estimated at 1,300 to 2,800 words each after the cuts, and the layout does not change. (b) Pieces by moment of use: each phase file is cut where the moments differ (what to do before the first question, how to write the spec with its template, the per-Task cycle, the close of Execute), which makes about 15 pieces, none above about 1,100 words; each piece ends by naming the next one, the per-Task piece is opened again at every Task, and a piece never points sideways to another file.
+- **Recommended**: (b), binds project. It answers a need the trial showed: the per-Task rules were read once and lost by the time most Tasks ran. The cost is more files to keep in step, and every hand-off line is a place where the model can stop following.
+- **Answer**: (b). → D-fit-smaller-models.6
+
+### Q6 · Who gives the author the facts a phase needs?
+- **Options**: (a) The model looks them up, as today; the pieces tell it what to check, in fewer words. (b) A script prints them at the start of each phase: whether graphify is installed and the graph is fresh, the project's rule files, the current choice of each Decision that binds the area, the confirmed Lessons, the skill's own path, and which piece to open next; it reports and does not block. (c) The same script also guards the hand-offs: it refuses to print a phase's block when the previous phase's gate has not passed.
+- **Recommended**: (b), binds project. It removes the three lookups GLM got wrong (graphify, the skill's path, the read rule) and replaces about 1,400 words of instructions in the planning files alone. No need for (c) can be named from the trial: GLM ran every gate and waited for Execution Approval without being forced to. The cost of (b) is a new script mode to build and test, and the model can still skip running it.
+- **Answer**: (b). → D-fit-smaller-models.7
+
+### Q7 · Where do the three independent agents get their fixed instructions?
+- **Options**: (a) From a named agent type, with a stop: the Verifier gets an agent file like the reviewers', `install.sh` renders all three per harness (omp included if its format allows), and when the harness does not have the agent type the skill stops and tells the user. (b) From the script: it prints the agent's whole instructions followed by the context, and the main agent passes that text unchanged to any sub-agent the harness offers; it works on every harness, and the reviewers' tool limits (D-adopt-sdd-ideas.7) would no longer apply. (c) Both: a named agent type where the harness has one, and the script-printed instructions where it does not. Under every option the script of D-fit-smaller-models.7 also builds the Verifier's context.
+- **Recommended**: (a), binds project. It extends the mechanism the reviewers already use, keeps their tool limits, and gives a smaller model one simple rule: no agent, stop. The cost is that a review or a verification cannot run on a harness until its agents are rendered there. Option (c) removes that cost but adds a choice between two paths, which is what GLM got wrong.
+- **Answer**: (a). → D-fit-smaller-models.8
+
+### Q8 · Who enforces the cross-feature check?
+- **Options**: (a) The completion gate runs it: `validate_state.py` runs the Scenario check for the feature and for every feature, and fails when either fails; in `personal_assistant` no feature can complete until its 34 unproven Scenarios are retired. (b) The Verifier, as today: the gate checks only the report, and the rule stays a sentence in the Verifier's brief. (c) The gate runs it, but breaks in other features only warn, which changes D-adopt-sdd-ideas.14.
+- **Recommended**: (a), binds project. It makes the rule already decided in D-adopt-sdd-ideas.14 true by running it; the trial showed the prose version being waived. The cost is the one-time cleanup in any repository that carries old breakage, starting with `personal_assistant`.
+- **Answer**: (a). → D-fit-smaller-models.9
+- **Said by the agent before the question, as a default**: `validate_state.py` passes a report that says "Overall: Not Ready"; this feature fixes that. → D-fit-smaller-models.10
+
+### Q9 · What happens to the 163 Scenarios that pin the skills' text?
+- **Options**: (a) Row by row, as D-adopt-sdd-ideas.2 and .4 say: this feature's spec lists each affected Scenario as retired and restates every surviving rule as a Scenario of its own, which could mean 163 rows and a hundred or more restated Scenarios. (b) Retired in bulk: one row per earlier feature retires all of its `inspect` Scenarios about skill text, a Task marks each one `retired`, and this feature writes its own Scenarios about structure and behavior, not about sentences; this needs an exception to D-adopt-sdd-ideas.4 for this feature. (c) Left as they are: the earlier specs keep Scenarios that are no longer true.
+- **Recommended**: (b), binds feature. It is the only option that does not carry the growth mechanism into the new files. The cost is that no Scenario pins an individual rule's wording any more: a rule could be lost in the rewrite, and only the audit tables and the Spec Review would catch it.
+- **Answer**: (b). → D-fit-smaller-models.11
+
+### Q10 · After the shrink, what keeps the skills from growing back?
+- **Options**: (a) A test enforces a word budget: a unit test fails when a main-path piece is above its limit, or when the main path as a whole is above its budget; raising a limit takes a visible edit to the test. (b) The Spec Reviewer checks it: under Simplicity, a plan that adds prompt text has to name what it removes or why the text must grow; no script. (c) Nothing: the skills are shrunk once, and later features are trusted to keep them short.
+- **Recommended**: (a), binds project. In the trial every check a script ran held, and every rule left to a reader's judgment was at risk; (b) is a rule of the second kind. The cost is that someone has to pick the numbers, and text can dodge the budget by moving behind a trigger unless the trigger files get a limit as well.
+- **Answer**: (a). → D-fit-smaller-models.12
+
+### Q11 · Do the reviewers get checks for the three outcomes that have almost none?
+- **Options**: (a) Fill the three gaps and keep the nine dimensions: use of libraries and frameworks, low coupling and minimal change each get a check under an existing dimension (for example, the minimal-change check compares the files a Change touched with the files its Tasks named); the report format and the dimension names stay, so old reports stay valid. (b) Replace the nine dimensions with the eleven outcomes: the reviewers judge exactly that list; the report format, both agent files and D-prevent-overengineering.30 change. (c) Leave the reviewers' checks alone: this feature only shrinks, and the three gaps stay.
+- **Recommended**: (a), binds project. The user stated these outcomes, so each new check has a Need, and (a) is the smallest change that gives every outcome a check. The cost is that two lists remain, the outcomes and the dimensions, and they have to be kept mapped to each other.
+- **Answer**: (a). → D-fit-smaller-models.13
+
+### Q12 · What happens to the three kinds of text the audit marked as serving nothing?
+- **Options**: The three kinds are fields that are written and never read (the traceability table's Status column, the `Status: Draft` lines in `design.md` and `tasks.md`, the "Test count" boxes, and four sections of the `tasks.md` template: the Phase Execution Map, the Granularity Check, the Diagram Cross-Check and the Co-location table), dead reference text (`context-limits.md`, `code-analysis.md`, the Tips sections), and history written as instruction ("no pace menu", "never write an ADR"). (a) Delete all three; the two Tips bullets that hold a rule found nowhere else move into the step they belong to. (b) Delete the dead text and the history, but keep the fields and have a script fill them from the commits and the Verifier's report. (c) Delete nothing: they move behind triggers like every other non-essential part.
+- **Recommended**: (a), binds project. Nothing reads these fields today, so computing them would build a script for output with no reader; the trail the user wants is the Grilling Record and the commit history, and neither depends on them. The cost is that a plan file no longer shows its own status: progress is read from the ticked Task boxes and the Verifier's report.
+- **Answer**: (a). → D-fit-smaller-models.14
+
+### Q13 · Where does the agent end its turn during planning?
+- **Options**: (a) After each planning phase: it presents the spec and stops, presents the design and stops, then presents the tasks and stops; each stop is also where the next piece is opened. (b) Only where it owes the user a question: after the spec it goes on to Design and stops at the Core question, then runs through to the end of Tasks and stops once, before `/spec-review`. (c) Nowhere: it plans straight through, as GLM did, and the Spec Review is the checkpoint.
+- **Recommended**: (a), binds project. A fixed stop is a rule a smaller model can follow, while (b) asks it to judge whether it owes a question, and GLM got that judgment wrong. The stop after the spec also shows the user the Scenarios, which the grill never does, before a design is built on them. The cost is two more replies from the user per feature.
+- **Answer**: (a). → D-fit-smaller-models.15
+
+### Q14 · What part does a second trial play in this feature?
+- **Options**: (a) Evidence, as the last Task: the same request is replayed with GLM 5.3 Flash on opencode, in a fresh clone, with the new skills installed into a throwaway config folder; a report says which of the first trial's mistakes came back; the feature can complete whatever the result, and what came back is put to the user like review Findings. (b) A gate: the same run, but the feature is not done while a targeted mistake comes back; each one becomes a fix Task and the trial runs again, up to three rounds. (c) Not part of this feature: it ships on its tests and the Verifier's reading, and the user asks for a trial when they want one.
+- **Recommended**: (a), binds feature. The trial is the only evidence that speaks to the purpose, so it belongs in the feature. As a gate, one noisy run could start the kind of fix loop the last feature's Verifier rounds turned into. The cost is that the feature can be called done while a targeted mistake still comes back.
+- **Answer**: (a). → D-fit-smaller-models.16
+
+### Glossary (2026-12-15)
+- The terms this grill settled were written to `CONTEXT.md` under a new heading, "Skill layout": **Outcome** (D-fit-smaller-models.3, .5), **Main path** and **Trigger file** (D-fit-smaller-models.2), and **Piece** (D-fit-smaller-models.6), with one Rule: skill text stays in the Main path only when it contributes to an Outcome.
+
+### Q15 · Should plans and reports written before this change keep passing the gates?
+- **Options**: (a) Handle it: the gates read both shapes; an old report's verdict is taken from its `Overall:` line, an old plan that still has the deleted fields and sections passes, and only plans written after the change must have the new shape. (b) Accept the risk: only the new shape passes, and a feature verified before the change fails the completion gate until someone edits its report by hand or verifies it again.
+- **Recommended**: (a), binds project. A gate that rejects every earlier feature on install day would block work that has nothing to do with this change. The cost is that the gate carries two ways of reading a verdict for as long as old reports exist.
+- **Answer**: (a). The user added a requirement of their own in the same reply: "One thing you are not asking me but I want it covered. I want the current skills to be audited for verbose instructions that could be simplified, and useless instructions that do not serve any purpose and can be removed." → D-fit-smaller-models.17, D-fit-smaller-models.18
+
+### Q16 · How far does the audit have to go?
+- **Options**: (a) As it stands: the 28 files are rewritten from the existing section verdicts, and the other ten skills are left alone. (b) Add the six workflow skills (`diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `grill-with-docs`, `prototype`, `setup-spec-driven`): they get the same audit and join this feature's rewrite; the four unrelated skills stay out. (c) Go down to single instructions first: a second pass over the 28 files lists every verbose or useless instruction, quoted, with its shorter wording or "remove", for the user to rule on before the spec is written. (d) Both (b) and (c).
+- **Recommended**: (b), binds feature. The same smaller model loads those six skills in the same workflow. Option (c) was not recommended: the files are rewritten into pieces anyway, so a list of several hundred quoted sentences would be read once and thrown away.
+- **Answer**: none of them. "I want a loop to run across all files, with an independent subagent; each sub-agent should write a report on what's too verbose, what contradicts other skills and what's already covered by other skills. Afterwards you will evaluate the reports and grill me on those." → D-fit-smaller-models.19
+
+### Second audit (2026-12-15)
+- 51 independent Opus sub-agents audited one file each (D-fit-smaller-models.19). The agent evaluated the reports: 231 claimed contradictions (17 against a script, 50 inside one file, 164 between two files), 14,015 words that can be shortened, 19,573 covered elsewhere, 1,469 with no purpose. A sample of eight high-confidence claims was read against the cited lines and held. The agent said it would fix every contradiction that has one right side (the script, a glossary term, an active Decision) without asking, and put six real choices to the user.
+
+### Q17 · Which files does this feature rewrite?
+- **Options**: (a) All 51. (b) The 28 workflow files plus the 15 files of the six neighboring skills (`diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `grill-with-docs`, `prototype`, `setup-spec-driven`); in the four unrelated skills (`caveman`, `escrita-natural`, `research`, `resolving-merge-conflicts`) only the confirmed contradictions are fixed. (c) Only the 28 workflow files; the other 23 keep their reports for a later feature.
+- **Recommended**: (b), binds feature. The same smaller model loads the six neighboring skills in the same flow, and they carry 58 contradictions, some of which block the workflow itself. The four unrelated skills serve other purposes. The cost over (c) is about 11,500 more words to rewrite.
+- **Answer**: (b). → D-fit-smaller-models.20
+
+### Q18 · How many scopes does the workflow keep?
+- **Options**: (a) Two, Small and Full: Design runs for Full, and for Small only when the change holds an architectural choice; one spec template for both, whose optional sections appear only when they have content, and the same closure gate; research and the walkthrough stay as trigger files, opened by their own conditions and not by a scope; this changes D-prevent-overengineering.19 and .39, which name four sizes. (b) Four, as today, with the contradictions fixed: the table in `SKILL.md` is corrected to what the files do, both templates stay, and the Small template gains the missing sections. (c) None: every feature gets a spec, a design and tasks, and the scope question disappears.
+- **Recommended**: (a), binds project. It keeps the one fork that changes what happens and removes three labels a smaller model has to interpret; merging the two templates removes about 800 words and five of the reported contradictions. The cost is that "Large" and "Complex" are lost as a signal of how deep to go.
+- **Answer**: (a). → D-fit-smaller-models.21
+
+### Q19 · Who may change a Decision the agent made?
+- **Options**: (a) The agent, in the open: Design may change one, and so may the handling of an accepted Finding; the agent rewrites the Decision in place with a `Changed` line and names the change in its summary to the user; a Decision the user made changes only when the user says so. (b) Only the user: every change to any Decision is a question first, including a change to one of the agent's defaults.
+- **Recommended**: (a), binds project. These Decisions are the ones judged not worth a question when they were made, so asking before each change would bring back the questions the grill was told to skip. The cost is that a default the user saw at the shared-understanding check can change later without a question, visible in the `Changed` line and the summary.
+- **Answer**: (a). → D-fit-smaller-models.22
+
+### Q20 · What does the agent do after the Verifier fails a feature?
+- **Options**: (a) It stops and shows the user: it presents the gaps and the fix Ticket it proposes and ends its turn, and builds the fixes only when the user says so. (b) It fixes and re-verifies without asking, for up to three rounds, and comes to the user only after the third failed round. (c) It decides by the kind of fix: a fix that only touches code or tests runs at once, and a fix that has to change the Spec waits for the user.
+- **Recommended**: (a), binds project. A failed verification means the code and the plan disagree, and which of the two is wrong is the user's call; a fixed stop is also the simplest rule for a smaller model. The cost is one more reply per failed round, even when the fix is a single line.
+- **Answer**: (a), with a change. "I like (a) but I don't want it asking on every deviation; there should be a way of writing which items failed validation, and then after the full Verifier run it should grill me on each of the items so I can make a decision." → D-fit-smaller-models.23
+
+### Q21 · What independently checks low coupling, design fit, reuse, simplicity and minimal change?
+- **Options**: (a) The Change Review, with or without SonarQube: when SonarQube is not connected the review still runs and its report says the Sonar evidence is missing; the Verifier's "Code Quality" tick table is removed. (b) The Change Review, with SonarQube still required; the tick table is removed too, so on a harness without SonarQube nothing independent checks the five outcomes. (c) The Verifier as well: its table stays and every row has to cite `file:line` evidence, which makes the Verifier a second reviewer on every feature.
+- **Recommended**: (a), binds project. The user named these outcomes as the goal, and a check that cannot start protects nothing; unverified ticks are the kind of false statement the audit found most often. The cost is that a review without SonarQube is weaker on duplicated code and security hotspots, and it reverses the earlier rule that SonarQube is required evidence.
+- **Answer**: (a), with a change. "Let's do it like that; when SonarQube isn't connected it should ask me what I want to do. I can then tell it to run without SonarQube, or fix the Sonar not running issue." → D-fit-smaller-models.24
+
+### Q22 · What happens to the Lessons layer?
+- **Options**: (a) It stays, behind triggers, with one set of rules: the phase-start script prints the confirmed Lessons, writing moves to a trigger file the main agent opens after a review with accepted Findings or after the failed verification items are decided, and the Verifier writes no Lessons. (b) It becomes read-only: confirmed Lessons are still printed, no agent writes new ones, and the user adds one by hand. (c) It is deleted: the reference, the script and the loading step go, and the existing stores are left as files nothing reads.
+- **Recommended**: first (a), binds project, as the default of D-fit-smaller-models.2 and because two Lessons were confirmed and applied in another repository.
+- **Answer (first round)**: "I'm thinking (c). I don't like the lessons that it has been recording, and I think the specs + graphify should be enough with a much richer and complete context. I'm not sure on that decision, so I want to hear your opinion before making it."
+- **The agent's opinion, after reading the 40 recorded Lessons**: delete it. 2 of 40 were ever confirmed, so 38 were written and never read; what recurs belongs in the skill (a general rule) or in a Decision (a project rule); at least five of this repository's 25 only say to keep restated rules in step, which one home per rule makes moot; nothing checks a Lesson (two pairs are the same sentence twice, and the script accepts any source); and a confirmed Lesson enters every later plan without the user having decided it. The one real loss is the Reviewer Lesson that stops a rejected Finding from being raised again; a rejected Finding whose reason is a rule for the future is recorded as a Decision under `## Review` instead.
+- **Recommended (second round)**: (c), binds project. The cost is that a mistake repeated across features is no longer caught by any mechanism; the user has to notice it and ask for a rule.
+- **Answer**: (c). → D-fit-smaller-models.25
+
+### Q23 · What happens to the repro when a diagnosis hands off to Specify?
+- **Options**: (a) It is written down, not kept as a file: the hand-off puts the exact command and the minimal failing input into the Grilling Record's Context and removes the repro file from the working tree; Specify turns it into a Scenario and Execute writes that Scenario's test, red first. (b) It is committed, as its own commit before Specify starts; the test suite is then red on the branch until the fix lands, and the validators see a test that claims no Scenario. (c) It stays uncommitted, and `prep_review.py` gets an exception for repro files.
+- **Recommended**: (a), binds project. It needs no new rule in any script and matches how the workflow already proves a fix, by a Scenario's test. The cost is that Execute writes the failing test again instead of reusing the file.
+- **Answer**: none settled yet. "Leaning towards (b), but also: if we can write a test that gets red and we are reproducing an error, that itself is a scenario. The red test is a real expectation that we are violating, so we should write down that scenario. Test scenarios shouldn't need a spec to survive; they should be able to exist on their own." The glossary defines a Scenario as an example of an Acceptance Criterion, identified within its Spec, so the agent asked the question again with options that say where such a Scenario lives.
+
+### Q23 · Where does a Scenario live when no Spec holds it? (second round)
+- **Options**: (a) In the test, until the fix's Spec exists: the diagnosis commits the red test with its Given/When/Then written in it, Specify then puts that same Scenario into the bug fix's Spec and gives it its ID, and the Spec owns it from then on; the glossary, `docs/adr/0002` and the validators stay as they are. (b) In the test, for good: a test that carries a complete Given/When/Then is a Scenario in its own right, with or without a Spec, and the validators protect it like any other; this changes `docs/adr/0002` and the glossary, and any test can then be protected by writing Given/When/Then into it. (c) In a Scenario file outside any feature, for example under `.specs/scenarios/`, read by the validators; a new kind of artifact and a feature in its own right.
+- **Recommended**: (a) for this feature, binds project. It commits the repro and writes the violated expectation down as a Scenario when it is found; the other two change what the contract is, which is hard to reverse and not needed to shrink the skills, and would be recorded as a deferred idea and planned separately.
+- **Answer**: (b). "We could also add a comment describing the production issue that generated the test, but if we had a production issue we do have a given/when (the scenario we are evaluating) and a then (the expectation we had and we are violating). The rule in docs/adr/0002 was to prevent tests that only assert their own test, or assert a simple configuration, which are useless, but they should not prevent us from creating a real test that catches a real bug that slipped through before."
+- **Note by the agent**: `docs/adr/0002` gives its reason as Legacy Paths kept alive by Implementation-Coupled Tests. The rule against a test that only asserts a configuration value or its own mock is a separate one (D-prevent-overengineering.18 and .35), and it would still apply to a test whose Scenario lives only in the test.
+
+### Q24 · When is the Scenario that lives only in a test built?
+- **Options**: (a) As its own feature, right after this one: this feature records the user's decision and reasoning as a deferred idea; until the new feature is built, `diagnosing-bugs` commits the red test with its Given/When/Then and a comment naming the production issue, and Specify copies that Scenario into the fix's Spec, which today's validators accept. (b) In this feature: the glossary, the rule of `docs/adr/0002` and three validators change here too, and the grill gains four questions (how such a Scenario is identified, who may change or retire it, how a bug fix's Spec refers to it, and what keeps an agent from protecting any test by writing Given/When/Then into it).
+- **Recommended**: (a), binds feature. This feature is meant to shrink the skills, and its second trial is meant to show whether the shrink helped; a change to the test contract in the same run would make that trial unreadable. The cost is that, until the next feature, a bug's Scenario is protected only once a Spec has adopted it.
+- **Answer**: (a). → D-fit-smaller-models.26. Deferred idea, for a feature of its own: a test that carries a complete Given/When/Then is a Scenario in its own right, with or without a Spec.
+
+### Q25 · What scope does this feature get?
+- **Options**: (a) Large, under today's four names, which becomes Full once this feature lands; Design runs, covering the Core and the three structures. (b) Complex, which adds a research step in Design and an interactive walkthrough during Execute. (c) Medium: Design is briefer, and the task list is meant to stay under about ten Tasks.
+- **Recommended**: (a), binds feature. The feature rewrites 43 skill and agent files into pieces, changes four scripts, adds a Verifier agent and a phase-start script mode, and ends with a trial; the research is already done in the trial report and both audits, so Complex would add steps with nothing left to find out.
+- **Answer**: (a). → D-fit-smaller-models.27
+
+### Shared-understanding check
+- The agent stated the purpose (the skills are small and simple enough for a smaller model to follow, and what serves the eleven Outcomes stays protected) and the Core (the Main path, cut into Pieces, and the script that hands each phase its facts), and listed the user's Decisions in 22 lines.
+- Defaults the agent listed for branches never asked: the word limits (D-fit-smaller-models.29); the order that settles a contradiction with one right side (.30); one home per rule (.31); the completion gate reading the report's own verdict (.10); Tickets staying in every plan, and the list of Trigger files (.32); the Verifier writing only its report, with the fault count as a number (.33); a decision on a failed item being "fix the Change" or "change the Spec", recorded in the Grilling Record (.34); templates showing only required sections (.35); the installer's path token (.36); missing graphify stopping the phase (.37); a Task naming its code file and its test file without a warning (.38); and how the second trial runs (.39). The Core is recorded as .28.
+- Deferred ideas the agent listed: a Scenario that lives only in a test, as a feature of its own right after this one; and retiring the 34 unproven Scenarios in `personal_assistant`, in that repository.
+- The user corrected none of the defaults and confirmed: "Yes".
+- While writing the spec the agent settled one more default, the word limit for the neighboring skills (D-fit-smaller-models.40).
+
+## Decisions
+
+### D-fit-smaller-models.1 · The skills shrink, and what is essential stays protected
+- **Choice**: The skills are shrunk and simplified until a smaller model can handle them, and what is essential in the workflow stays protected. Most of today's protections are kept; size and complexity are what goes.
+- **Reason**: In the trial a smaller model read about 33,000 words of skill text and still never opened two files it was told to follow. The user judged that the skill has grown too large for these models and wants most of its protections kept.
+- **Trade-off**: Protections that exist only as long prose are cut back, and every later addition has to fit a budget.
+- **Binds**: feature · **Decided by**: user
+
+### D-fit-smaller-models.2 · A part that is not essential moves out of the main path
+- **Choice**: A part of the workflow that is not essential stays in the repository, in a file the model opens only when a named trigger occurs. The files every run reads keep one line for the trigger and nothing else about it. A part is deleted only when a Decision of this record says so for that part.
+- **Reason**: A smaller model reads the same amount on a normal run whether a part is moved or deleted, and moving leaves every earlier Decision standing and is undone with one edit.
+- **Trade-off**: The repository's total text stays large, and each moved part depends on a one-line trigger that the model can still miss.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.3 · A part is essential when it contributes to the outcomes a staff engineer delivers
+- **Choice**: A part of the skills is essential when it contributes to one of these outcomes: software free of bugs; minimal coupling; a Change that respects the design; reuse of libraries, frameworks and existing code instead of re-implementation; tests that are actually useful; simplicity; honesty about what was done; true edge cases thought through; and a Change that touches only what is needed. A part that contributes to none of them is not essential.
+- **Reason**: The user stated the goal of the workflow as these outcomes, delivered the way a staff engineer would. A test for "essential" that is tied to them can be applied to any section of any file.
+- **Trade-off**: Parts that serve only the process, such as status bookkeeping, lose their place, and deciding whether a part contributes is still a judgment.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.4 · The skills are audited against those outcomes before the Spec is written
+- **Choice**: Every section of the workflow's skills and agents is audited against the outcomes of D-fit-smaller-models.3, and the audit is written down as `docs/research/skill-audit.md`. The Spec's cuts and moves are taken from it.
+- **Reason**: The cuts need evidence section by section, and the user asked for the audit before anything is planned.
+- **Trade-off**: Planning took longer and produced a large research note, which has to stay out of the skills' reading path.
+- **Binds**: feature · **Decided by**: user
+
+### D-fit-smaller-models.5 · Two more outcomes are essential: what the user asked for, and a readable trail
+- **Choice**: Besides the nine outcomes of D-fit-smaller-models.3, a part of the skills is essential when it contributes to one of these two: the Change is what the user actually asked for (the grill, the Decisions, the reviewers' Thought Partnership dimension); and the work leaves a readable trail that can be referenced later and that survives a context compaction (the Grilling Record with its Session path, commit bodies, the Communication dimension).
+- **Reason**: The nine outcomes describe the software that gets built. The user also needs the Change to be what was asked for, and needs a trail that can be referenced later and that survives a context compaction.
+- **Trade-off**: The Grilling Record and its complete Session path stay in the Main path, which keeps words the first recommendation would have cut.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.6 · The main path is cut into pieces by moment of use
+- **Choice**: Each phase's instructions are cut into pieces where the moments of use differ, so that the model opens a piece when it reaches that moment. No piece is above about 1,100 words. Each piece ends by naming the next one, the per-Task piece is opened again at every Task, a template sits in the piece that writes its artifact, and a piece never points sideways to another file: it carries the sentences its step needs.
+- **Reason**: In the trial the per-Task rules were read once and half lost 75 tool calls later, templates were read long before they were used, and a pointer to another file was never followed while the file named for the next phase always was.
+- **Trade-off**: There are more files to keep in step, and every hand-off line is a place where the model can stop following.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.7 · A script prints the facts the author needs at the start of each phase
+- **Choice**: At the start of each phase the author runs one script command that prints a short block: whether graphify is installed and the graph is fresh, the project's rule files, the current choice of each Decision that binds the area, the skill's own path, and which piece to open next. The script reports and does not block a phase.
+- **Reason**: Every script was obeyed in the trial, and the three lookups the model got wrong (graphify, the skill's path, the read rule) are ones `prep_review.py` already performs for the reviewers.
+- **Trade-off**: A new script mode has to be built and tested, and the model can still skip running it, because nothing makes a phase wait for it.
+- **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-15 by fit-smaller-models (Q22): the block no longer prints confirmed Lessons, because the Lessons layer is deleted (D-fit-smaller-models.25).
+
+### D-fit-smaller-models.8 · The Verifier becomes a named agent, and a missing agent type stops the skill
+- **Choice**: The Verifier gets an agent file under `agents/`, like the Spec Reviewer and the Change Reviewer, and `install.sh` renders all three for each harness, omp included when its agent format allows. A script builds the Verifier's context, so the author no longer writes the Verifier's prompt. When the harness does not offer the agent type a skill names, the skill stops and tells the user; the main agent never writes a substitute prompt.
+- **Reason**: The Verifier was the only independent agent whose prompt was written by the agent it checks, and a harness without the reviewer agent led the model to improvise one. A named agent also keeps the tool limits of D-adopt-sdd-ideas.7.
+- **Trade-off**: A review or a verification cannot run on a harness until its agents are rendered there.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.9 · The completion gate runs the Scenario checks itself
+- **Choice**: `validate_state.py` runs the Scenario check for the feature and the cross-feature check for every feature, and fails when either fails. D-adopt-sdd-ideas.14 (`--all` fails on any break) then holds whatever the Verifier's report says.
+- **Reason**: D-adopt-sdd-ideas.14 was a sentence in the Verifier's instructions, and the trial's Verifier waived it. Run by the gate, the rule holds whatever the report says.
+- **Trade-off**: A repository that carries old breakage cannot complete any feature until that breakage is retired; `personal_assistant` has 34 such Scenarios.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.10 · The completion gate reads the report's own verdict
+- **Choice**: `validate_state.py` takes the verdict from one verdict line of the Verifier's report and fails a report whose verdict is not PASS, including one that says "Not Ready" beside a passing sensor line and one with no sensor result.
+- **Reason**: The gate's stated job is to reject a report that is not a pass, and it accepted one that says "Overall: Not Ready".
+- **Trade-off**: None for new reports. Old reports need a second way of reading the verdict (D-fit-smaller-models.17).
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.11 · The earlier `inspect` Scenarios about skill text are retired in bulk
+- **Choice**: This feature's `## Changes to Earlier Specs` section has one row per earlier feature (`integrate-skills`, `adopt-sdd-ideas`, `prevent-overengineering`) that retires all of that feature's `inspect` Scenarios about what a skill or agent file says. A Task marks each of them `**Proof**: retired` with a `Changed` line. This feature does not restate them one by one: its own Scenarios state structure and behavior (a piece's word limit, one home per essential rule, what a script prints), not sentences. This is an exception to the one-row-per-Scenario form of D-adopt-sdd-ideas.4, for this feature.
+- **Reason**: Listing and restating 163 Scenarios one by one would rebuild, around the new files, the sentence-by-sentence contract that made the text grow.
+- **Trade-off**: No Scenario pins an individual rule's wording any more. A rule lost in the rewrite is caught only by the audit tables and the Spec Review.
+- **Binds**: feature · **Decided by**: user
+
+### D-fit-smaller-models.12 · A test enforces a word budget on the skills
+- **Choice**: A unit test under `tests/` fails when a main-path piece is above its word limit, or when the main path as a whole is above its budget. A limit is raised only by editing the test.
+- **Reason**: Checks a script ran held in the trial, and rules left to a reader's judgment did not. Without a guard the text grows back one reasonable sentence at a time, as it did over four features.
+- **Trade-off**: Someone has to pick the numbers, and a limit can still be raised by editing the test.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.13 · The reviewers gain checks for libraries and frameworks, coupling and minimal change
+- **Choice**: Both reviewers keep their nine dimensions and their report format. Three outcomes that had almost no check get one under an existing dimension: use of libraries and frameworks instead of re-implementation, low coupling, and a Change that touches only what is needed.
+- **Reason**: The user named these outcomes as what the workflow is for, and the audit found them checked by one bullet, by half a line, or not at all.
+- **Trade-off**: Two lists remain, the outcomes and the dimensions, and they have to be kept mapped to each other. The reviewers' prompts gain a little text while everything else shrinks.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.14 · Unread fields, dead reference text and history-as-instruction are deleted
+- **Choice**: Three kinds of text are deleted from the skills and their templates. Fields that are written and never read: the traceability table's Status column, the `Status` lines of `design.md` and `tasks.md`, the "Test count" boxes, and the Phase Execution Map, Granularity Check, Diagram Cross-Check and Co-location table of the `tasks.md` template. Dead reference text: `context-limits.md`, `code-analysis.md` and the Tips sections, whose two bullets that hold a rule found nowhere else move into the step they belong to. History written as instruction: sentences that forbid what only an older version of the skill did.
+- **Reason**: Nothing reads these fields. They were stale or false in the trial and in five of this repository's six finished plans, and a pre-written template field is where the model's false statements came from.
+- **Trade-off**: A plan file no longer shows its own status. Progress is read from the ticked Task boxes and the Verifier's report.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.15 · The agent ends its turn after each planning phase
+- **Choice**: During planning the agent presents the spec and ends its turn, presents the design and ends its turn, and presents the tasks and ends its turn. It opens the next phase's piece only after the user replies. The user's agreement at each stop stays provisional (`docs/adr/0001`).
+- **Reason**: A fixed stop is a rule a smaller model can follow, the stop is where the next Piece is opened, and the user sees the Scenarios, which the grill never shows, before a design is built on them.
+- **Trade-off**: The user gives two more replies per feature.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.16 · A second trial is the feature's last Task, as evidence and not as a gate
+- **Choice**: The last Task of this feature replays the first trial's request with GLM 5.3 Flash on opencode, in a fresh clone of the same project, with the new skills installed into a throwaway config folder. It writes a report that says which of the first trial's mistakes came back. The feature can complete whatever the report says; what came back is put to the user for a decision, like review Findings.
+- **Reason**: Only a run by the smaller model speaks to the purpose of this feature. As a gate, one noisy run could start the kind of fix loop the Verifier rounds of `adopt-sdd-ideas` turned into.
+- **Trade-off**: The feature can be called done while a targeted mistake still comes back. Each run costs about a dollar and 15 to 20 minutes.
+- **Binds**: feature · **Decided by**: user
+
+### D-fit-smaller-models.17 · Plans and reports written before this change keep passing the gates
+- **Choice**: The gates read both shapes. The completion gate takes an old report's verdict from its `Overall:` line, and a plan that still has the fields and sections D-fit-smaller-models.14 deletes passes its validator. Only plans and reports written after this change must have the new shape.
+- **Reason**: A gate that rejects every earlier feature on the day the new skills are installed would block work that has nothing to do with this change, including features in flight at work.
+- **Trade-off**: The gate carries two ways of reading a verdict for as long as old reports exist.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.18 · Verbose instructions are simplified and useless ones are removed
+- **Choice**: The current skills are audited for verbose instructions that can be said more simply and for instructions that serve no purpose, and this feature simplifies the first and removes the second.
+- **Reason**: The user asked for it. The first audit judged whole sections and left the six neighboring skills unread.
+- **Trade-off**: The rewrite is larger than the workflow's own 28 files.
+- **Binds**: feature · **Decided by**: user
+
+### D-fit-smaller-models.19 · Every skill file is audited by its own independent sub-agent
+- **Choice**: Each Markdown file under `skills/` and `agents/` (51 files) is audited by one independent sub-agent, which writes a report on what in the file is too verbose, what contradicts other skills, and what other skills already cover. The reports are kept under `docs/research/skill-audit/per-file/`. The agent then evaluates the reports and grills the user on what they found, before the Spec is written.
+- **Reason**: The user wanted each file judged alone, by an agent that had not seen the first audit, with contradictions and overlap between skills reported.
+- **Trade-off**: It took 51 agents and about 5.8 million tokens. 170 of the 231 claimed contradictions are of medium or low confidence and were not checked one by one.
+- **Binds**: feature · **Decided by**: user
+
+### D-fit-smaller-models.20 · The rewrite covers the workflow and the six skills that hand their result to it
+- **Choice**: This feature rewrites the 28 workflow files (`skills/spec-driven/`, `skills/grilling/`, `skills/domain-modeling/`, `skills/tdd/`, `skills/spec-review/`, `skills/code-review/`, `agents/`) and the 15 files of `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `grill-with-docs`, `prototype` and `setup-spec-driven`. In `caveman`, `escrita-natural`, `research` and `resolving-merge-conflicts` it fixes only the confirmed contradictions.
+- **Reason**: The same smaller model loads the six neighboring skills in the same flow, and they carry 58 contradictions, some of which block the workflow itself.
+- **Trade-off**: About 11,500 more words are rewritten, and the four unrelated skills keep their verbose text.
+- **Binds**: feature · **Decided by**: user
+
+### D-fit-smaller-models.21 · Two scopes, Small and Full, and one spec template
+- **Choice**: The workflow has two scopes. For a Full feature Design runs; for a Small one it runs only when the change holds an architectural choice. Both use one spec template, whose optional sections appear only when they have content, and the same closure gate. Research and the interactive walkthrough are trigger files opened by their own conditions, not by a scope. D-prevent-overengineering.19 and .39, which name four sizes, are rewritten to name these two.
+- **Reason**: After the cuts, whether Design runs is the only difference a script or a step can tell apart. Four labels and two templates had produced five of the reported contradictions.
+- **Trade-off**: "Large" and "Complex" are lost as a signal of how deep to go. Depth follows only from what the grill finds.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.22 · The agent may change a Decision it made, in the open
+- **Choice**: A Decision marked `Decided by: agent` may be changed by the agent, in Design or while applying an accepted Finding. The agent rewrites it in place with a `Changed` line and names the change in its summary to the user. A Decision marked `Decided by: user` changes only when the user says so. Every file states this one rule.
+- **Reason**: These Decisions were judged not worth a question when they were made. The files gave two answers, and in the trial an accepted Finding changed one with no rewrite and a report that nothing had changed.
+- **Trade-off**: A default the user saw at the shared-understanding check can change later without a question. It is visible only in the `Changed` line and in the summary.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.23 · Failed verification items are written down, then grilled one by one
+- **Choice**: The Verifier always finishes its whole run and writes every item that failed into its report. Nothing is fixed and nothing is asked while it runs. After the run, the agent grills the user on the failed items, one item per turn, and the user decides each one. Only then are the fixes the user chose planned as one fix Ticket and built. There are no automatic fix rounds.
+- **Reason**: A failed verification means the code and the plan disagree, and which of the two is wrong is the user's call. The user does not want to be asked while the Verifier runs, and wants every failed item written down first.
+- **Trade-off**: Even a one-line fix waits for the user's decision.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.24 · Without SonarQube the Change Review asks the user, and may run without it
+- **Choice**: When SonarQube is not connected, `/code-review` asks the user what to do. The user either fixes the connection and runs it again, or tells it to run without SonarQube; then the review runs and its report says the Sonar evidence is missing. The Change Review is the independent check of low coupling, design fit, reuse, simplicity and minimal change. The Verifier's "Code Quality" tick table is removed: the Verifier proves Scenarios.
+- **Reason**: The Change Review is the only real check of five Outcomes, and it could not start without SonarQube. The user wants to choose each time between fixing the connection and going without it.
+- **Trade-off**: A review without SonarQube is weaker on duplicated code and security hotspots. When no Change Review runs, nothing independent checks those five Outcomes, because the Verifier's tick table is gone.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.25 · The Lessons layer is deleted
+- **Choice**: The Lessons layer is removed from the workflow: `lessons.md`, `lessons.py`, and every step that loads or writes a Lesson in the skills, the agents and the scripts. Existing `lessons.json` and `LESSONS.md` files are left where they are, unread. The general rule one confirmed Lesson held (every clause of a criterion gets a Then step in some Scenario) moves into the piece that writes Scenarios. When the user rejects a Finding for a reason that is a rule for the future, that rule is recorded as a Decision under the record's `## Review` section, which the reviewers read.
+- **Reason**: 2 of the 40 Lessons recorded in two repositories were ever confirmed, what recurs belongs in the skill or in a Decision, nothing checks a Lesson, and the user finds the Specs, the Grilling Records and the code graph a richer and more complete context.
+- **Trade-off**: A mistake repeated across features is caught by no mechanism. The user has to notice it and ask for a rule.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.26 · A diagnosis commits its red test as a Scenario, and Specify adopts it
+- **Choice**: When `diagnosing-bugs` hands off to Specify, it commits the repro as its own commit: a red test that carries the Given/When/Then of the violated expectation and a comment naming the production issue it came from. Specify copies that Scenario into the bug fix's Spec and gives it its ID; the fix's Task then adds the ID to the test and makes it pass. The skill no longer says to leave the repro uncommitted or that the repro going green is how Execute knows the bug is gone. A Scenario that lives only in a test, with no Spec, is not built here: it is a deferred idea for a feature of its own.
+- **Reason**: A reproduced bug is a real expectation being violated, so it is written down as a Scenario when it is found. Leaving the repro uncommitted blocked the Spec Review the skill itself asks for.
+- **Trade-off**: The branch's test suite is red until the fix lands, and between the diagnosis and the Spec the Scenario has no ID and no validator knows it.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.27 · This feature is Large scope
+- **Choice**: `fit-smaller-models` is planned at Large scope, confirmed by the user as the last question of the grill. Under D-fit-smaller-models.21 that is a Full feature.
+- **Reason**: 43 files, four scripts, a new agent, a new script mode and a trial are far more than ten Tasks, and the research is already written down in the trial report and both audits.
+- **Trade-off**: None beyond the Design phase a Large feature requires.
+- **Binds**: feature · **Decided by**: user
+
+### D-fit-smaller-models.28 · The Core is the Main path as Pieces, with the phase-start script
+- **Choice**: The Core of this feature is the Main path cut into Pieces, together with the script that prints each phase's facts. Everything else is Periphery: the Trigger files, the repairs to the completion gate, the Verifier agent, the reviewers' new checks, the removal of the Lessons layer, the rewrite of the neighboring skills, the contradiction fixes and the second trial.
+- **Reason**: It is the part a smaller model reads and runs on every feature, which is what the purpose is about.
+- **Trade-off**: The gate repairs and the Verifier agent get Periphery treatment in Design although they protect the result.
+- **Binds**: feature · **Decided by**: agent
+
+### D-fit-smaller-models.29 · The word limits
+- **Choice**: A Piece or a Trigger file holds at most 1,100 words, an agent file at most 1,600 words, and the whole Main path (the Pieces and the agent files together) at most 20,000 words.
+- **Reason**: The first audit estimated about 19,300 words on the main paths after treatment, and no piece above about 1,100.
+- **Trade-off**: The numbers come from estimates and may need one correction after the rewrite, made by editing the test.
+- **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-15 by fit-smaller-models (closure gate of the spec): an agent file got its own limit of 1,600 words. A harness loads an agent's instructions in one piece, so they cannot be cut by moment of use, and the audit estimated 1,400 to 1,550 words for each after treatment.
+
+### D-fit-smaller-models.30 · How a contradiction with one right side is settled
+- **Choice**: A reported contradiction that has one right side is fixed without a question, by this order: what the script does, then an active Decision, then the glossary, then the more specific file. Where a script contradicts a Decision, the script changes.
+- **Reason**: Most of the 231 reported contradictions have one right side, and an order avoids a question for each of them.
+- **Trade-off**: A contradiction settled by this order is not put to the user, and the medium- and low-confidence ones are judged by the agent during the rewrite.
+- **Binds**: feature · **Decided by**: agent
+
+### D-fit-smaller-models.31 · One home per rule
+- **Choice**: Each rule is written once, in the Piece of the step that applies it. `SKILL.md` keeps only the rules that hold across every phase.
+- **Reason**: 19,573 words state something another place also states, the 13 Critical Rules are restated in at least 286 places, and the trial's model gave the repetition as its reason for skipping a file.
+- **Trade-off**: A reader of one Piece no longer sees the rules that belong to another.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.32 · Tickets stay in every plan; the Trigger files
+- **Choice**: Every plan keeps its Ticket block (D-grill-in-spec-driven.23, .24 and .39 stand). These parts become Trigger files: slicing a plan into several Tickets and publishing them; pause and resume; a teammate's plan as input, with the Kiro and OpenSpec interop; changes to earlier Specs; batch workers, for more than eight Tasks; research; the interactive walkthrough, when the user asks for it; a test that needs a fake; and a touched pre-existing test.
+- **Reason**: It is the default of D-fit-smaller-models.2, and the one-Ticket block is a fixed structure the trial's model filled in correctly.
+- **Trade-off**: Each of these parts is reached only when the model notices its one-line trigger.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.33 · The Verifier writes only its report
+- **Choice**: The Verifier writes its report and nothing else: no status field, no plan file. Its script-built context states the number of faults to inject as a number: three, the top of the standard tier.
+- **Reason**: Two files told the Verifier to write nothing else while others gave it Lessons and status fields to write, and in the trial the author's prompt chose the faults and their count.
+- **Trade-off**: None.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.34 · What a decision on a failed verification item is
+- **Choice**: For each failed item the user decides one of two things: fix the Change, or change the Spec (rewrite or retire the Scenario). Either way the Verifier runs again. The decisions are recorded in the Grilling Record's Session path, like a review grill. Deciding an item does not authorize building: the fix Ticket is built on the user's go-ahead, as fixes after a review are. The bound of three fix rounds goes, because no round runs without the user.
+- **Reason**: Both outcomes lead to a verification that can pass with no special case in the gate, and `docs/adr/0001` already says that only an explicit go-ahead authorizes building.
+- **Trade-off**: A gap cannot be accepted and left: it is fixed, or the Spec is changed to say what is true.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.35 · Templates show only required sections
+- **Choice**: A template shows only the sections every plan must have. An optional section is one line that says when to add it.
+- **Reason**: A model completing a template fills what the template shows, which is how an unrequested `## Unchanged Behavior` criterion appeared in the trial.
+- **Trade-off**: An author who needs an optional section has less to copy from.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.36 · Skill files use the installer's path token
+- **Choice**: Every skill file names the skill's directory with the `{{SPEC_DRIVEN_DIR}}` token that `render-adapters.js` already replaces at install time, instead of `<skill-dir>`.
+- **Reason**: The token exists and only four files use it; the trial's model guessed the path and needed three extra calls.
+- **Trade-off**: Read uninstalled, in this repository, the files show a token and not a path.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.37 · Missing graphify stops the phase
+- **Choice**: When graphify is not installed, the phase-start block says so and tells the model to stop and ask the user to install it.
+- **Reason**: That is the existing rule, which sat in a file the trial's model never opened, so the model claimed graphify was missing and carried on.
+- **Trade-off**: None.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.38 · A Task may name its code file and its test file
+- **Choice**: `validate_tasks.py` does not warn when a Task's `Where` names one code file and its test file.
+- **Reason**: The one-file rule cannot hold together with co-located tests, and it produced 17 to 22 identical warnings in each plan of `adopt-sdd-ideas`.
+- **Trade-off**: The warning still fires for a Task that names more than a code file and its test, which catches less than before.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.39 · How the second trial is run
+- **Choice**: The second trial installs the new skills into a throwaway config folder, never into the user's real setup, and Execute does not run `install.sh` against it (D-prevent-overengineering.31 stands). If the trial cannot run, its Task stays open and the user is told.
+- **Reason**: The trial must not change the user's configuration, and a trial that silently did not run would be reported as evidence.
+- **Trade-off**: The feature cannot complete while OpenRouter or opencode is unavailable.
+- **Binds**: feature · **Decided by**: agent
+
+### D-fit-smaller-models.40 · The neighboring skills get a word limit too
+- **Choice**: The 15 files of the six neighboring skills together hold at most 7,500 words after the rewrite, and the same test that enforces the Main path's limits enforces this one.
+- **Reason**: The per-file audit estimated 6,558 words left in those files; a limit makes "verbose instructions are simplified" (D-fit-smaller-models.18) checkable for the files that are not Pieces.
+- **Trade-off**: The number comes from an estimate, and one long skill can use up the room of the others.
+- **Binds**: project · **Decided by**: agent
+
+## Design
+
+_(no Design Decisions yet)_
+
+## Review
+
+_(no Review Decisions yet)_
+
+## Consequences
+
+- The 28 workflow files and the 15 files of the six neighboring skills are rewritten: the Main path becomes Pieces of at most 1,100 words, what a normal run does not need becomes Trigger files, each rule gets one home, and the reported contradictions are fixed.
+- The scripts change: a phase-start mode prints each phase's facts; `validate_state.py` reads the report's own verdict and runs the Scenario checks for the feature and for every feature; `validate_spec.py` and `validate_tasks.py` accept the shorter templates and the two scopes, and still pass plans written before this change; `lessons.py` is deleted.
+- `agents/` gains a Verifier, and `install.sh` and `render-adapters.js` render all three agents for each harness.
+- A new test enforces the word limits.
+- The two spec templates become one, the four scopes become Small and Full, and the Lessons layer, the unread fields, the dead reference text and the Verifier's tick table are gone.
+- The `inspect` Scenarios about skill text in `integrate-skills`, `adopt-sdd-ideas` and `prevent-overengineering` are marked retired.
+- From now on: a rule is not written in two places; prompt text is not added above a limit without editing the test; the main agent never writes the prompt of an agent that checks it; no fix is built after a failed verification before the user has decided each failed item; and the agent ends its turn after each planning phase.
+- Earlier Decisions rewritten in place, each with a `Changed` line: D-grill-in-spec-driven.11, .28 and .40; D-prevent-overengineering.19, .26 and .39; D-adopt-sdd-ideas.4, .5, .14 and .34.
+- D-grill-in-spec-driven.17 to .19 and .41 (the read rule and discovery) stand. For the author they are carried out by the phase-start script; Design rewrites them if the rule itself has to change.
+- Deferred: a Scenario that lives only in a test (a feature of its own, next), and retiring the 34 unproven Scenarios of `personal_assistant`.
+
+## Related
+
+- Spec: `.specs/features/fit-smaller-models/spec.md`
+- Reviews: none yet
+- Terms, relationships and rules added or changed in `CONTEXT.md`: **Outcome**, **Main path**, **Piece** and **Trigger file** added under "Skill layout"; the Rule "Skill text stays in the Main path only when it contributes to an Outcome" added; the Rule on failed verification items added; **Lesson** removed; the Rule on the order of work now names the two scopes.
+- Other records and legacy decision sources this one builds on or changes: it changes D-grill-in-spec-driven.11, .28 and .40, D-prevent-overengineering.19, .26 and .39, and D-adopt-sdd-ideas.4, .5, .14 and .34, each rewritten in its own record. It builds on D-adopt-sdd-ideas.2, .3, .6, .7 and .14, D-prevent-overengineering.1, .2, .15, .18, .31 and .35, and `docs/adr/0001` to `0003`. Research notes used: `docs/research/small-model-trial-glm.md` and `docs/research/skill-audit.md` with `docs/research/skill-audit/`.

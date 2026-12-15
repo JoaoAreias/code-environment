@@ -296,11 +296,13 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F11): "knowingly supersede" became "knowingly change", since Decisions are rewritten in place.
 
 ### D-grill-in-spec-driven.11 · Write timing
-- **Choice**: before the first question, Specify loads confirmed lessons, reads `summary.md` rows for the touched Areas and `CONTEXT.md`, runs discovery, runs the graphify capability search and discovers Repo Standards, raising any Redundant Feature first. The Grilling Record is created after the first answer with header `Status: draft` and gets each answer appended immediately; `CONTEXT.md` updates inline. A session that finds a `draft` record for its feature resumes from that record's Session path. At shared understanding the agent finishes Decisions and Consequences, sets `Status: active`, adds the `summary.md` row, writes `spec.md`, runs `validate_spec.py` and presents. Consumers ignore `draft` records.
+- **Choice**: before the first question, Specify runs the phase-start script, which prints the facts the phase needs (whether graphify is installed, the rule files, the binding Decisions; D-fit-smaller-models.7), reads `CONTEXT.md`, runs discovery and runs the graphify capability search, raising any Redundant Feature first. No Lessons are loaded. The Grilling Record is created after the first answer with header `Status: draft` and gets each answer appended immediately; `CONTEXT.md` updates inline. A session that finds a `draft` record for its feature resumes from that record's Session path. At shared understanding the agent finishes Decisions and Consequences, sets `Status: active`, adds the `summary.md` row, writes `spec.md`, runs `validate_spec.py` and presents. Consumers ignore `draft` records.
 - **Reason**: an incremental record survives compaction, crashes and pauses; criteria depend on the whole tree, so the spec waits.
 - **Trade-off**: a half-written record exists while the grill runs.
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F5): `draft` status, resume rule, and consumers ignoring drafts added.
+- **Changed**: 2026-12-15 by fit-smaller-models (grill Q6, Q22): the facts Specify looked up by reading are printed by a script, and the step that loaded confirmed lessons is gone with the Lessons layer (D-fit-smaller-models.25).
+
 ### D-grill-in-spec-driven.12 · No migration; legacy paths are pointed to
 - **Choice**: existing `docs/adr/` files and `STATE.md ## Decisions` entries stay where they are and are never written again. `summary.md` carries a line for each that exists, saying it is a legacy decision source consumers must also check.
 - **Reason**: the user chose to leave old records alone.
@@ -409,11 +411,12 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: feature · **Decided by**: user
 
 ### D-grill-in-spec-driven.28 · Design at Medium scope and above
-- **Choice**: Design is required for Medium, Large and Complex. `design.md` holds the core, the three structures (modules, components and connectors, allocation), the reuse table and links to its Decisions (D-prevent-overengineering.14, .15); the approach question is asked only when real alternatives exist, at every scope (D-prevent-overengineering.43). Small skips Design when there is no architectural choice.
+- **Choice**: Design is required for a Full feature. `design.md` holds the core, the three structures (modules, components and connectors, allocation), the reuse table and links to its Decisions (D-prevent-overengineering.14, .15); the approach question is asked only when real alternatives exist, at every scope (D-prevent-overengineering.43). A Small change skips Design when it holds no architectural choice.
 - **Reason**: the user corrected the default at the shared-understanding check.
 - **Trade-off**: more planning for Medium features.
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-30 by prevent-overengineering (full audit): `design.md` holds the core and the three structures, and the approach question needs real alternatives at every scope.
+- **Changed**: 2026-12-15 by fit-smaller-models (grill Q18): the four scopes became two, Small and Full (D-fit-smaller-models.21). "Medium, Large and Complex" became "Full".
 
 ### D-grill-in-spec-driven.29 · The sweep closes the grill (no longer applies)
 - **Choice**: this Decision no longer applies. The implicit-requirement dimensions are a private risk check (D-prevent-overengineering.5): the agent asks about a dimension only when it can name a concrete case, "handle it" becomes a criterion and "accept the risk" becomes a Decision, and the spec carries no sweep table and no `N/A` rows.
@@ -491,10 +494,11 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: project · **Decided by**: agent
 
 ### D-grill-in-spec-driven.40 · `prep_review.py` gates the mandatory plan files
-- **Choice**: `prep_review.py spec` stops with `STOP` when `tasks.md` is missing at any scope, or when `design.md` is missing at Medium scope and above.
+- **Choice**: `prep_review.py spec` stops with `STOP` when `tasks.md` is missing at any scope, or when `design.md` is missing for a Full feature. A plan written before the two scopes existed counts as Full when its scope is Medium, Large or Complex (D-fit-smaller-models.17).
 - **Reason**: makes D-grill-in-spec-driven.24 and D-grill-in-spec-driven.28 deterministic at the one point every plan passes through before review.
 - **Trade-off**: a Small feature with a trivial `tasks.md` still needs the file.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-15 by fit-smaller-models (grill Q18, Q15): the four scopes became two (D-fit-smaller-models.21), and older plans keep passing.
 
 ### D-grill-in-spec-driven.41 · One home for the read rule and discovery
 - **Choice**: the read rule (D-grill-in-spec-driven.17), discovery (D-grill-in-spec-driven.18) and the legacy-path check live in one new file, `skills/spec-driven/references/decisions.md`. spec-driven's phases link to it; both reviewer agents read it through `{{SPEC_DRIVEN_DIR}}`; `tdd`, `diagnosing-bugs`, `improve-codebase-architecture` and `domain-modeling` point to it as `../spec-driven/references/decisions.md`. domain-modeling keeps only the formats it owns (D-grill-in-spec-driven.14).

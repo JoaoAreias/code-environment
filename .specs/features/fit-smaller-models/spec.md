@@ -1,0 +1,815 @@
+# Fit Smaller Models Specification
+
+**Scope**: Large
+
+**Grilling Record**: [`.specs/decisions/fit-smaller-models.md`](../../decisions/fit-smaller-models.md)
+
+## Problem Statement
+
+The workflow's skills have grown to 56,224 words in 28 files, and a smaller model cannot follow them: in a recorded run, GLM 5.3 Flash read about 33,000 words, never opened two files it was told to follow, and broke 13 rules that exist only as prose. The purpose is that the skills are small and simple enough for a smaller model to follow, while what serves the eleven **Outcomes** stays protected. The core is the **Main path**, cut into **Pieces**, together with the script that hands each phase its facts.
+
+## Existing Capabilities
+
+- `graph_queries.py symbols --match graphify,harness,agent,render,stop,gate,phase,verifier,status,traceab,order,depend,preflight,doctor,check` and `rg` over `skills/` and `agents/` found the validators, `prep_review.py` and `render-adapters.js`, and nothing that addresses smaller models. This is not a Redundant Feature.
+- `skills/spec-driven/scripts/prep_review.py` already computes, for the reviewers, most of what the phase-start script must print for the author: `ensure_graphify` (L138), `refresh_graph` (L153), `standard_sources` (L162), `feature_records` (L191), the skill directory (L233) and the `Stop` exit. This feature reuses them.
+- `render-adapters.js` already renders one agent source per harness with tool limits and replaces `{{SPEC_DRIVEN_DIR}}` in installed files (L26). The Verifier agent and the path token reuse both.
+- `skills/spec-driven/scripts/validate_scenarios.py` already has the per-feature and `--all` checks that the completion gate will call.
+- Research notes this spec uses: `docs/research/small-model-trial-glm.md`, and `docs/research/skill-audit.md` with the tables and per-file reports under `docs/research/skill-audit/`.
+
+## Standards
+
+- `README.md` documents the workflow and has to stay true to it.
+- `CONTEXT.md` is the domain model; criteria and file names use its terms (**Main path**, **Piece**, **Trigger file**, **Outcome**).
+- D-grill-in-spec-driven.38: deterministic behavior is proven by stdlib `unittest` tests under `tests/`, one test per Scenario with its ID and text in the docstring, against throwaway fixture repositories. Fixture specs are Markdown files under `tests/fixtures/`, and sample tests there carry a `.txt` suffix (`tests/fixtures.py`).
+- D-prevent-overengineering.1 and .2: every addition names its Need.
+- D-prevent-overengineering.18 and .40: one test per `test` Scenario, and none without one.
+- D-prevent-overengineering.31: Execute does not run `install.sh` against the user's real configuration.
+- D-adopt-sdd-ideas.2 to .4: a Scenario changes only in the spec that owns it, through a `## Changes to Earlier Specs` row.
+- D-adopt-sdd-ideas.7, .29 and .30: the tool limits of rendered agents.
+- `docs/adr/0001` (only Execution Approval authorizes building), `0002` (Scenarios are the contract), `0003` (one source, generated per-harness adapters).
+- Commits follow Conventional Commits (`check_commit.py`).
+- Otherwise none found - Smell Baseline as well.
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+| --- | --- |
+| A Scenario that lives only in a test, with no Spec | deferred: a feature of its own, right after this one (D-fit-smaller-models.26) |
+| Retiring the 34 unproven Scenarios of `personal_assistant` | deferred: a small feature in that repository |
+| Rewriting `caveman`, `escrita-natural`, `research` and `resolving-merge-conflicts` | excluded: only their confirmed contradictions are fixed (D-fit-smaller-models.20) |
+| Replacing the reviewers' nine dimensions with the eleven Outcomes | excluded: the dimensions stay (D-fit-smaller-models.13) |
+| A script that refuses to start a phase when the previous gate failed | excluded: the phase-start script reports and does not block (D-fit-smaller-models.7) |
+| Fix rounds that run without the user | excluded (D-fit-smaller-models.23) |
+| The second trial as a gate | excluded: it is evidence (D-fit-smaller-models.16) |
+| The `openai.yaml` files under `skills/*/agents/` and the `hooks/` folder | excluded: neither was audited |
+| Checking whether opencode still honors the `permission.skill` entries `render-adapters.js` writes | deferred: noticed during `adopt-sdd-ideas`, unrelated to this feature |
+
+---
+
+## Decisions & Assumptions
+
+Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity is resolved or recorded here - nothing is left silently unclear. Decided by `user` is locked; `agent` may be revisited in Design or review.
+
+| ID | Decision | Choice | Rationale | Decided by | Binds |
+| --- | --- | --- | --- | --- | --- |
+| [D-fit-smaller-models.1](../../decisions/fit-smaller-models.md#d-fit-smaller-models1--the-skills-shrink-and-what-is-essential-stays-protected) | The skills shrink, and what is essential stays protected | The skills are shrunk and simplified until a smaller model can handle them, and what is essential in the workflow stays protected. | In the trial a smaller model read about 33,000 words of skill text and still never opened two files it was told to follow. | user | feature |
+| [D-fit-smaller-models.2](../../decisions/fit-smaller-models.md#d-fit-smaller-models2--a-part-that-is-not-essential-moves-out-of-the-main-path) | A part that is not essential moves out of the main path | A part of the workflow that is not essential stays in the repository, in a file the model opens only when a named trigger occurs. | A smaller model reads the same amount on a normal run whether a part is moved or deleted, and moving leaves every earlier Decision standing and … | user | project |
+| [D-fit-smaller-models.3](../../decisions/fit-smaller-models.md#d-fit-smaller-models3--a-part-is-essential-when-it-contributes-to-the-outcomes-a-staff-engineer-delivers) | A part is essential when it contributes to the outcomes a staff engineer delivers | A part of the skills is essential when it contributes to one of these outcomes: software free of bugs; minimal coupling; a Change that respects the design; reuse of libraries, frameworks and existing code instead of re-implementation; tests that are … | The user stated the goal of the workflow as these outcomes, delivered the way a staff engineer would. | user | project |
+| [D-fit-smaller-models.4](../../decisions/fit-smaller-models.md#d-fit-smaller-models4--the-skills-are-audited-against-those-outcomes-before-the-spec-is-written) | The skills are audited against those outcomes before the Spec is written | Every section of the workflow's skills and agents is audited against the outcomes of D-fit-smaller-models.3, and the audit is written down as `docs/research/skill-audit.md`. | The cuts need evidence section by section, and the user asked for the audit before anything is planned. | user | feature |
+| [D-fit-smaller-models.5](../../decisions/fit-smaller-models.md#d-fit-smaller-models5--two-more-outcomes-are-essential-what-the-user-asked-for-and-a-readable-trail) | Two more outcomes are essential: what the user asked for, and a readable trail | Besides the nine outcomes of D-fit-smaller-models.3, a part of the skills is essential when it contributes to one of these two: the Change is what the user actually asked for (the grill, the Decisions, the reviewers' Thought Partnership dimension); and … | The nine outcomes describe the software that gets built. | user | project |
+| [D-fit-smaller-models.6](../../decisions/fit-smaller-models.md#d-fit-smaller-models6--the-main-path-is-cut-into-pieces-by-moment-of-use) | The main path is cut into pieces by moment of use | Each phase's instructions are cut into pieces where the moments of use differ, so that the model opens a piece when it reaches that moment. | In the trial the per-Task rules were read once and half lost 75 tool calls later, templates were read long before they were used, and a … | user | project |
+| [D-fit-smaller-models.7](../../decisions/fit-smaller-models.md#d-fit-smaller-models7--a-script-prints-the-facts-the-author-needs-at-the-start-of-each-phase) | A script prints the facts the author needs at the start of each phase | At the start of each phase the author runs one script command that prints a short block: whether graphify is installed and the graph is fresh, the project's rule files, the current choice of each Decision that binds the area, … | Every script was obeyed in the trial, and the three lookups the model got wrong (graphify, the skill's path, the read rule) are ones `prep_review.py` already … | user | project |
+| [D-fit-smaller-models.8](../../decisions/fit-smaller-models.md#d-fit-smaller-models8--the-verifier-becomes-a-named-agent-and-a-missing-agent-type-stops-the-skill) | The Verifier becomes a named agent, and a missing agent type stops the skill | The Verifier gets an agent file under `agents/`, like the Spec Reviewer and the Change Reviewer, and `install.sh` renders all three for each harness, omp included when its agent format allows. | The Verifier was the only independent agent whose prompt was written by the agent it checks, and a harness without the reviewer agent led the model … | user | project |
+| [D-fit-smaller-models.9](../../decisions/fit-smaller-models.md#d-fit-smaller-models9--the-completion-gate-runs-the-scenario-checks-itself) | The completion gate runs the Scenario checks itself | `validate_state.py` runs the Scenario check for the feature and the cross-feature check for every feature, and fails when either fails. | D-adopt-sdd-ideas.14 was a sentence in the Verifier's instructions, and the trial's Verifier waived it. | user | project |
+| [D-fit-smaller-models.10](../../decisions/fit-smaller-models.md#d-fit-smaller-models10--the-completion-gate-reads-the-reports-own-verdict) | The completion gate reads the report's own verdict | `validate_state.py` takes the verdict from one verdict line of the Verifier's report and fails a report whose verdict is not PASS, including one that says "Not Ready" beside a passing sensor line and one with no sensor result. | The gate's stated job is to reject a report that is not a pass, and it accepted one that says "Overall: Not Ready". | agent | project |
+| [D-fit-smaller-models.11](../../decisions/fit-smaller-models.md#d-fit-smaller-models11--the-earlier-inspect-scenarios-about-skill-text-are-retired-in-bulk) | The earlier `inspect` Scenarios about skill text are retired in bulk | This feature's `## Changes to Earlier Specs` section has one row per earlier feature (`integrate-skills`, `adopt-sdd-ideas`, `prevent-overengineering`) that retires all of that feature's `inspect` Scenarios about what a skill or agent file says. | Listing and restating 163 Scenarios one by one would rebuild, around the new files, the sentence-by-sentence contract that made the text grow. | user | feature |
+| [D-fit-smaller-models.12](../../decisions/fit-smaller-models.md#d-fit-smaller-models12--a-test-enforces-a-word-budget-on-the-skills) | A test enforces a word budget on the skills | A unit test under `tests/` fails when a main-path piece is above its word limit, or when the main path as a whole is above its budget. | Checks a script ran held in the trial, and rules left to a reader's judgment did not. | user | project |
+| [D-fit-smaller-models.13](../../decisions/fit-smaller-models.md#d-fit-smaller-models13--the-reviewers-gain-checks-for-libraries-and-frameworks-coupling-and-minimal-change) | The reviewers gain checks for libraries and frameworks, coupling and minimal change | Both reviewers keep their nine dimensions and their report format. | The user named these outcomes as what the workflow is for, and the audit found them checked by one bullet, by half a line, or not … | user | project |
+| [D-fit-smaller-models.14](../../decisions/fit-smaller-models.md#d-fit-smaller-models14--unread-fields-dead-reference-text-and-history-as-instruction-are-deleted) | Unread fields, dead reference text and history-as-instruction are deleted | Three kinds of text are deleted from the skills and their templates. | Nothing reads these fields. | user | project |
+| [D-fit-smaller-models.15](../../decisions/fit-smaller-models.md#d-fit-smaller-models15--the-agent-ends-its-turn-after-each-planning-phase) | The agent ends its turn after each planning phase | During planning the agent presents the spec and ends its turn, presents the design and ends its turn, and presents the tasks and ends its turn. | A fixed stop is a rule a smaller model can follow, the stop is where the next Piece is opened, and the user sees the Scenarios, … | user | project |
+| [D-fit-smaller-models.16](../../decisions/fit-smaller-models.md#d-fit-smaller-models16--a-second-trial-is-the-features-last-task-as-evidence-and-not-as-a-gate) | A second trial is the feature's last Task, as evidence and not as a gate | The last Task of this feature replays the first trial's request with GLM 5.3 Flash on opencode, in a fresh clone of the same project, with the new skills installed into a throwaway config folder. | Only a run by the smaller model speaks to the purpose of this feature. | user | feature |
+| [D-fit-smaller-models.17](../../decisions/fit-smaller-models.md#d-fit-smaller-models17--plans-and-reports-written-before-this-change-keep-passing-the-gates) | Plans and reports written before this change keep passing the gates | The gates read both shapes. | A gate that rejects every earlier feature on the day the new skills are installed would block work that has nothing to do with this change, … | user | project |
+| [D-fit-smaller-models.18](../../decisions/fit-smaller-models.md#d-fit-smaller-models18--verbose-instructions-are-simplified-and-useless-ones-are-removed) | Verbose instructions are simplified and useless ones are removed | The current skills are audited for verbose instructions that can be said more simply and for instructions that serve no purpose, and this feature simplifies the first and removes the second. | The user asked for it. | user | feature |
+| [D-fit-smaller-models.19](../../decisions/fit-smaller-models.md#d-fit-smaller-models19--every-skill-file-is-audited-by-its-own-independent-sub-agent) | Every skill file is audited by its own independent sub-agent | Each Markdown file under `skills/` and `agents/` (51 files) is audited by one independent sub-agent, which writes a report on what in the file is too verbose, what contradicts other skills, and what other skills already cover. | The user wanted each file judged alone, by an agent that had not seen the first audit, with contradictions and overlap between skills reported. | user | feature |
+| [D-fit-smaller-models.20](../../decisions/fit-smaller-models.md#d-fit-smaller-models20--the-rewrite-covers-the-workflow-and-the-six-skills-that-hand-their-result-to-it) | The rewrite covers the workflow and the six skills that hand their result to it | This feature rewrites the 28 workflow files (`skills/spec-driven/`, `skills/grilling/`, `skills/domain-modeling/`, `skills/tdd/`, `skills/spec-review/`, `skills/code-review/`, `agents/`) and the 15 files of `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `grill-with-docs`, `prototype` and `setup-spec-driven`. | The same smaller model loads the six neighboring skills in the same flow, and they carry 58 contradictions, some of which block the workflow itself. | user | feature |
+| [D-fit-smaller-models.21](../../decisions/fit-smaller-models.md#d-fit-smaller-models21--two-scopes-small-and-full-and-one-spec-template) | Two scopes, Small and Full, and one spec template | The workflow has two scopes. | After the cuts, whether Design runs is the only difference a script or a step can tell apart. | user | project |
+| [D-fit-smaller-models.22](../../decisions/fit-smaller-models.md#d-fit-smaller-models22--the-agent-may-change-a-decision-it-made-in-the-open) | The agent may change a Decision it made, in the open | A Decision marked `Decided by: agent` may be changed by the agent, in Design or while applying an accepted Finding. | These Decisions were judged not worth a question when they were made. | user | project |
+| [D-fit-smaller-models.23](../../decisions/fit-smaller-models.md#d-fit-smaller-models23--failed-verification-items-are-written-down-then-grilled-one-by-one) | Failed verification items are written down, then grilled one by one | The Verifier always finishes its whole run and writes every item that failed into its report. | A failed verification means the code and the plan disagree, and which of the two is wrong is the user's call. | user | project |
+| [D-fit-smaller-models.24](../../decisions/fit-smaller-models.md#d-fit-smaller-models24--without-sonarqube-the-change-review-asks-the-user-and-may-run-without-it) | Without SonarQube the Change Review asks the user, and may run without it | When SonarQube is not connected, `/code-review` asks the user what to do. | The Change Review is the only real check of five Outcomes, and it could not start without SonarQube. | user | project |
+| [D-fit-smaller-models.25](../../decisions/fit-smaller-models.md#d-fit-smaller-models25--the-lessons-layer-is-deleted) | The Lessons layer is deleted | The Lessons layer is removed from the workflow: `lessons.md`, `lessons.py`, and every step that loads or writes a Lesson in the skills, the agents and the scripts. | 2 of the 40 Lessons recorded in two repositories were ever confirmed, what recurs belongs in the skill or in a Decision, nothing checks a Lesson, … | user | project |
+| [D-fit-smaller-models.26](../../decisions/fit-smaller-models.md#d-fit-smaller-models26--a-diagnosis-commits-its-red-test-as-a-scenario-and-specify-adopts-it) | A diagnosis commits its red test as a Scenario, and Specify adopts it | When `diagnosing-bugs` hands off to Specify, it commits the repro as its own commit: a red test that carries the Given/When/Then of the violated expectation and a comment naming the production issue it came from. | A reproduced bug is a real expectation being violated, so it is written down as a Scenario when it is found. | user | project |
+| [D-fit-smaller-models.27](../../decisions/fit-smaller-models.md#d-fit-smaller-models27--this-feature-is-large-scope) | This feature is Large scope | `fit-smaller-models` is planned at Large scope, confirmed by the user as the last question of the grill. | 43 files, four scripts, a new agent, a new script mode and a trial are far more than ten Tasks, and the research is already written … | user | feature |
+| [D-fit-smaller-models.28](../../decisions/fit-smaller-models.md#d-fit-smaller-models28--the-core-is-the-main-path-as-pieces-with-the-phase-start-script) | The Core is the Main path as Pieces, with the phase-start script | The Core of this feature is the Main path cut into Pieces, together with the script that prints each phase's facts. | It is the part a smaller model reads and runs on every feature, which is what the purpose is about. | agent | feature |
+| [D-fit-smaller-models.29](../../decisions/fit-smaller-models.md#d-fit-smaller-models29--the-word-limits) | The word limits | A Piece or a Trigger file holds at most 1,100 words, an agent file at most 1,600 words, and the whole Main path (the Pieces and the agent files together) at most 20,000 words. | The first audit estimated about 19,300 words on the main paths after treatment, and no piece above about 1,100. | agent | project |
+| [D-fit-smaller-models.30](../../decisions/fit-smaller-models.md#d-fit-smaller-models30--how-a-contradiction-with-one-right-side-is-settled) | How a contradiction with one right side is settled | A reported contradiction that has one right side is fixed without a question, by this order: what the script does, then an active Decision, then the glossary, then the more specific file. | Most of the 231 reported contradictions have one right side, and an order avoids a question for each of them. | agent | feature |
+| [D-fit-smaller-models.31](../../decisions/fit-smaller-models.md#d-fit-smaller-models31--one-home-per-rule) | One home per rule | Each rule is written once, in the Piece of the step that applies it. | 19,573 words state something another place also states, the 13 Critical Rules are restated in at least 286 places, and the trial's model gave the repetition … | agent | project |
+| [D-fit-smaller-models.32](../../decisions/fit-smaller-models.md#d-fit-smaller-models32--tickets-stay-in-every-plan-the-trigger-files) | Tickets stay in every plan; the Trigger files | Every plan keeps its Ticket block (D-grill-in-spec-driven.23, .24 and .39 stand). | It is the default of D-fit-smaller-models.2, and the one-Ticket block is a fixed structure the trial's model filled in correctly. | agent | project |
+| [D-fit-smaller-models.33](../../decisions/fit-smaller-models.md#d-fit-smaller-models33--the-verifier-writes-only-its-report) | The Verifier writes only its report | The Verifier writes its report and nothing else: no status field, no plan file. | Two files told the Verifier to write nothing else while others gave it Lessons and status fields to write, and in the trial the author's prompt … | agent | project |
+| [D-fit-smaller-models.34](../../decisions/fit-smaller-models.md#d-fit-smaller-models34--what-a-decision-on-a-failed-verification-item-is) | What a decision on a failed verification item is | For each failed item the user decides one of two things: fix the Change, or change the Spec (rewrite or retire the Scenario). | Both outcomes lead to a verification that can pass with no special case in the gate, and `docs/adr/0001` already says that only an explicit go-ahead authorizes … | agent | project |
+| [D-fit-smaller-models.35](../../decisions/fit-smaller-models.md#d-fit-smaller-models35--templates-show-only-required-sections) | Templates show only required sections | A template shows only the sections every plan must have. | A model completing a template fills what the template shows, which is how an unrequested `## Unchanged Behavior` criterion appeared in the trial. | agent | project |
+| [D-fit-smaller-models.36](../../decisions/fit-smaller-models.md#d-fit-smaller-models36--skill-files-use-the-installers-path-token) | Skill files use the installer's path token | Every skill file names the skill's directory with the `{{SPEC_DRIVEN_DIR}}` token that `render-adapters.js` already replaces at install time, instead of `<skill-dir>`. | The token exists and only four files use it; the trial's model guessed the path and needed three extra calls. | agent | project |
+| [D-fit-smaller-models.37](../../decisions/fit-smaller-models.md#d-fit-smaller-models37--missing-graphify-stops-the-phase) | Missing graphify stops the phase | When graphify is not installed, the phase-start block says so and tells the model to stop and ask the user to install it. | That is the existing rule, which sat in a file the trial's model never opened, so the model claimed graphify was missing and carried on. | agent | project |
+| [D-fit-smaller-models.38](../../decisions/fit-smaller-models.md#d-fit-smaller-models38--a-task-may-name-its-code-file-and-its-test-file) | A Task may name its code file and its test file | `validate_tasks.py` does not warn when a Task's `Where` names one code file and its test file. | The one-file rule cannot hold together with co-located tests, and it produced 17 to 22 identical warnings in each plan of `adopt-sdd-ideas`. | agent | project |
+| [D-fit-smaller-models.39](../../decisions/fit-smaller-models.md#d-fit-smaller-models39--how-the-second-trial-is-run) | How the second trial is run | The second trial installs the new skills into a throwaway config folder, never into the user's real setup, and Execute does not run `install.sh` against it (D-prevent-overengineering.31 stands). | The trial must not change the user's configuration, and a trial that silently did not run would be reported as evidence. | agent | feature |
+| [D-fit-smaller-models.40](../../decisions/fit-smaller-models.md#d-fit-smaller-models40--the-neighboring-skills-get-a-word-limit-too) | The neighboring skills get a word limit too | The 15 files of the six neighboring skills together hold at most 7,500 words after the rewrite, and the same test that enforces the Main path's limits enforces this one. | The per-file audit estimated 6,558 words left in those files; a limit makes "verbose instructions are simplified" (D-fit-smaller-models.18) checkable for the files that are not Pieces. | agent | project |
+
+| Assumption | Chosen default | Rationale | Confirmed? |
+| --- | --- | --- | --- |
+| omp reads agent files from `~/.omp/agent/agents` in a form `render-adapters.js` can write | `install.sh` renders the three agents there when Design confirms the format; otherwise omp is left to the missing-agent stop (AGENT-03) | D-fit-smaller-models.8 says "omp included when its agent format allows" | n |
+| The audits' estimate (about 19,300 words on the main paths) can be reached | the limits of D-fit-smaller-models.29 stand; a limit is corrected once, by editing the test, if the rewrite shows it cannot be met | the estimates were made per section by four agents | n |
+| Every `inspect` Scenario of the three earlier specs whose Given names a file under `skills/` or `agents/` is "about skill text" | those are the ones retired; an `inspect` Scenario about another file is checked one by one in Design | D-fit-smaller-models.11 | n |
+| OpenRouter still serves `z-ai/glm-5.3-flash` to opencode when the trial runs | if it does not, the trial's Task stays open (D-fit-smaller-models.39) | `opencode models` listed it on 2026-12-15 | n |
+
+**Open questions:** none - all resolved or logged above.
+
+---
+
+## User Stories
+
+### P1: A smaller model reads the Main path one Piece at a time ⭐ MVP
+
+**User Story**: As the user working with a smaller model, I want the workflow's instructions to reach the model in small pieces at the moment each is needed, so that it follows them instead of losing them.
+
+**Why P1**: This is the core (D-fit-smaller-models.28).
+
+**Acceptance Criteria**:
+
+1. **PIECE-01**: The Pieces and the Trigger files SHALL each hold at most 1,100 words, an agent file SHALL hold at most 1,600 words, and the Pieces and agent files together SHALL hold at most 20,000 words.
+
+   ```gherkin
+   Scenario: PIECE-01.S1 the repository's skills fit the limits
+     Given the skill and agent files of this repository
+     When the word-budget test counts the words of every Piece, every Trigger file and every agent file
+     Then no Piece and no Trigger file holds more than 1,100 words
+     And no file under agents/ holds more than 1,600 words
+     And the Pieces and the agent files together hold at most 20,000 words
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: PIECE-01.S2 a Piece above its limit fails the check
+     Given a skills tree in which one Piece holds 1,101 words
+     When the word-budget check runs on that tree
+     Then it fails and names that file with its word count
+   ```
+
+   **Proof**: test
+
+2. **PIECE-02**: The last line of each Piece SHALL be a `Next:` line that names what follows (a Piece, or the end of the turn), and a Piece SHALL link no Markdown file under `skills/` or `agents/` other than a Piece named on its `Next:` line and Trigger files.
+
+   ```gherkin
+   Scenario: PIECE-02.S1 every Piece hands off and never points sideways
+     Given the skill and agent files of this repository
+     When the layout test reads every Piece
+     Then the last non-empty line of each Piece starts with "Next:"
+     And every link from a Piece to a Markdown file under skills/ or agents/ points to a Piece named on its "Next:" line or to a Trigger file
+   ```
+
+   **Proof**: test
+
+3. **PIECE-03**: WHEN Execute starts a Task THEN the Main path SHALL have the agent open the per-Task Piece again.
+
+   ```gherkin
+   Scenario: PIECE-03.S1 the per-Task rules are re-read at every Task
+     Given the final Pieces of Execute
+     When a reader follows them from the start of Execute through two Tasks
+     Then the instructions for working one Task are in one Piece
+     And the step that starts each Task tells the agent to open that Piece again
+   ```
+
+   **Proof**: inspect
+
+4. **PIECE-04**: Each template SHALL sit in the Piece that writes its artifact, and SHALL show only the sections every plan must have, with one line for each optional section saying when to add it.
+
+   ```gherkin
+   Scenario: PIECE-04.S1 templates are where they are used and show no filled optional section
+     Given the final Pieces that write spec.md, design.md and tasks.md
+     When a reader looks at each template
+     Then each template is in the Piece whose step writes that file
+     And Unchanged Behavior, Changes to Earlier Specs, Edge Cases, Goals, Success Criteria and References each appear as one line that says when to add the section
+   ```
+
+   **Proof**: inspect
+
+5. **PIECE-05**: The workflow SHALL state each of its rules in full in exactly one file, and `SKILL.md` SHALL state only rules that apply in every phase.
+
+   ```gherkin
+   Scenario: PIECE-05.S1 five rules that used to be repeated have one home each
+     Given the final skill and agent files of the workflow
+     When the Verifier searches them for the Need rule, search before adding, Execution Approval, "only the human runs a review" and the rule on what a test fakes
+     Then each of the five is stated in full in exactly one file
+     And every other mention of one of them is at most one line that names the rule
+   ```
+
+   **Proof**: inspect
+
+6. **TRIG-01**: The parts a normal run does not need SHALL be Trigger files, and the Main path SHALL name each one in a single line that states its trigger.
+
+   ```gherkin
+   Scenario: TRIG-01.S1 nine parts are behind triggers
+     Given the final skill files of the workflow
+     When a reader looks for slicing and publishing Tickets, pause and resume, a teammate's plan as input, changes to earlier Specs, batch workers, research, the interactive walkthrough, faking in a test and a touched pre-existing test
+     Then each of the nine is in a Trigger file
+     And the Main path mentions each of them in one line that says when to open it
+   ```
+
+   **Proof**: inspect
+
+7. **STOP-01**: WHEN the agent finishes the spec, the design or the tasks THEN the Main path SHALL have it present the artifact and end its turn.
+
+   ```gherkin
+   Scenario: STOP-01.S1 each planning phase ends the turn
+     Given the final Pieces that close Specify, Design and Tasks
+     When a reader reaches the end of each of the three
+     Then each tells the agent to present the artifact and end its turn
+     And none tells the agent to start the next phase before the user replies
+   ```
+
+   **Proof**: inspect
+
+8. **SCOPE-01**: The workflow SHALL have two scopes, Small and Full, and one spec template for both.
+
+   ```gherkin
+   Scenario: SCOPE-01.S1 a Full spec passes the spec gate
+     Given a spec.md with the line "**Scope**: Full" and the sections of the one spec template
+     When validate_spec.py runs on it
+     Then it exits 0 with no error
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: SCOPE-01.S2 a Full plan without a design is stopped before review
+     Given a fixture repository with a Full-scope spec and a tasks.md for feature demo and no design.md
+     When prep_review.py spec demo runs
+     Then it stops and its message names design.md
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: SCOPE-01.S3 the skills name two scopes and one template
+     Given the final skill and agent files of the workflow
+     When a reader looks for the scopes and the spec templates
+     Then the only scopes named are Small and Full
+     And there is one spec template
+   ```
+
+   **Proof**: inspect
+
+**Independent Test**: Run the word-budget and layout tests on the repository, then read Specify's Pieces from the first to the stop after the spec.
+
+---
+
+### P1: The author gets each phase's facts from a script ⭐ MVP
+
+**User Story**: As the user, I want the agent to be handed the facts a phase needs by a script, so that it cannot get them wrong or skip looking them up.
+
+**Why P1**: It is the second half of the core, and the trial's false graphify claim, wrong skill path and skipped read rule were all lookups.
+
+**Acceptance Criteria**:
+
+1. **CTX-01**: WHEN the author runs the phase-start command for a phase and the paths the work touches THEN the script SHALL print whether graphify is installed and the graph was refreshed, the project's rule files, the current Choice of every Decision that binds those paths, the skill's directory, and the Piece to open.
+
+   ```gherkin
+   Scenario: CTX-01.S1 the block holds the phase's facts
+     Given a fixture repository with graphify installed, an AGENTS.md, an active Grilling Record that binds the project with Areas "src/" and holds D-demo.1 with the Choice "money is stored as integer cents", and another active record with Areas "docs/" that holds D-other.1
+     When the phase-start command runs for the phase specify and the path src/billing/
+     Then the output says graphify is installed and the graph was refreshed
+     And it names AGENTS.md as a rule file
+     And it holds D-demo.1 with its Choice
+     And it does not hold D-other.1
+     And it names the skill's directory and the first Piece of Specify
+   ```
+
+   **Proof**: test
+
+2. **CTX-02**: IF graphify is not installed THEN the phase-start command SHALL print a line that starts with `STOP: graphify is not installed`, tell the agent to ask the user to install it, and exit with a non-zero code.
+
+   ```gherkin
+   Scenario: CTX-02.S1 missing graphify stops the phase
+     Given a fixture repository and a PATH on which graphify is not found
+     When the phase-start command runs for the phase specify
+     Then its output holds a line that starts with "STOP: graphify is not installed"
+     And the output tells the agent to ask the user to install it
+     And the exit code is not 0
+   ```
+
+   **Proof**: test
+
+**Independent Test**: Run the phase-start command in this repository for Specify and for Execute and read the two blocks.
+
+---
+
+### P1: The agents that check the work have fixed instructions ⭐ MVP
+
+**User Story**: As the user, I want the Verifier and both reviewers to get their instructions from a fixed source, so that the agent being checked never writes its checker's prompt.
+
+**Why P1**: In the trial the checked agent wrote both the reviewer's and the Verifier's prompt (D-fit-smaller-models.8).
+
+**Acceptance Criteria**:
+
+1. **AGENT-01**: WHEN `install.sh` runs THEN it SHALL render a Verifier agent for Claude Code and for opencode that cannot start sub-agents.
+
+   ```gherkin
+   Scenario: AGENT-01.S1 the Verifier is rendered for both harnesses
+     Given an empty Claude config folder and an existing OPENCODE_CONFIG_DIR
+     When install.sh runs
+     Then agents/verifier.md exists in both config folders
+     And the Claude Code file's disallowedTools line holds Agent
+     And the opencode file holds the permissions rule that denies subagent
+   ```
+
+   **Proof**: test
+
+2. **AGENT-02**: WHEN the main agent prepares a verification THEN a script SHALL print the Verifier's context: the feature, its plan files, its Grilling Record, the diff base, and the number of faults to inject.
+
+   ```gherkin
+   Scenario: AGENT-02.S1 the Verifier's context comes from the script
+     Given a fixture repository with a feature demo whose Tasks are all committed
+     When the verification-context command runs for demo
+     Then the output names demo's spec.md and tasks.md and its Grilling Record
+     And it names the commit the Change is diffed against
+     And it holds the line "Faults to inject: 3"
+   ```
+
+   **Proof**: test
+
+3. **AGENT-03**: IF the harness offers no agent of the type a skill names THEN that skill SHALL tell the agent to stop and tell the user.
+
+   ```gherkin
+   Scenario: AGENT-03.S1 a missing agent type stops the skill
+     Given the final spec-review and code-review skills and the Piece that closes Execute
+     When a reader looks in each for what to do when the named agent type does not exist
+     Then each says to stop and tell the user
+     And none allows another agent type or a prompt written by the main agent
+   ```
+
+   **Proof**: inspect
+
+4. **AGENT-04**: The Verifier's instructions SHALL have it write its report and no other file, and SHALL hold no code-quality tick table.
+
+   ```gherkin
+   Scenario: AGENT-04.S1 the Verifier proves Scenarios and writes one file
+     Given the final agents/verifier.md
+     When a reader looks for what the Verifier writes and what it judges
+     Then the only file it is told to write is the feature's validation.md
+     And it holds no table of code-quality checks to tick
+   ```
+
+   **Proof**: inspect
+
+**Independent Test**: Run `install.sh` against a throwaway config folder and read the rendered `verifier.md`; run the verification-context command for a finished feature.
+
+---
+
+### P1: The completion gate cannot be talked past ⭐ MVP
+
+**User Story**: As the user, I want the completion gate to decide from what it checks itself, so that a report that says the wrong thing cannot pass a feature.
+
+**Why P1**: The gate passed a report that says "Not Ready", and the trial's Verifier waived 34 cross-feature errors.
+
+**Acceptance Criteria**:
+
+1. **GATE-01**: IF the Verifier's report does not state a pass on its verdict line THEN `validate_state.py` SHALL fail the feature.
+
+   ```gherkin
+   Scenario: GATE-01.S1 "Not Ready" beside a passing sensor line fails
+     Given a feature whose validation.md has a GAP row, the line "**Overall**: ❌ Not Ready" and a sensor result line that says PASS
+     When validate_state.py runs for that feature
+     Then it exits with a non-zero code
+     And its output says the report's verdict is not a pass
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: GATE-01.S2 a report with no sensor result fails
+     Given a feature with a test Scenario, whose validation.md states a pass on its verdict line and has no sensor result line
+     When validate_state.py runs for that feature
+     Then it exits with a non-zero code
+     And its output says the sensor result is missing
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: GATE-01.S3 a complete passing report passes
+     Given a feature whose validation.md has the line "**Verdict**: PASS", a sensor result line, the independent-Verifier line and file:line evidence, and whose test Scenarios all have their tests
+     When validate_state.py runs for that feature
+     Then it exits 0
+   ```
+
+   **Proof**: test
+
+2. **GATE-02**: WHEN `validate_state.py` checks a feature THEN it SHALL run the Scenario check for that feature and for every feature, and fail when either fails.
+
+   ```gherkin
+   Scenario: GATE-02.S1 another feature's unproven Scenario fails the gate
+     Given a fixture repository with features alpha and beta, where alpha's report is a complete pass and beta has a test Scenario BETA-01.S1 with no test
+     When validate_state.py runs for alpha
+     Then it exits with a non-zero code
+     And its output names BETA-01.S1 of feature beta
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: GATE-02.S2 the feature's own unproven Scenario fails the gate
+     Given a fixture repository with feature alpha, whose report says PASS and whose test Scenario ALPHA-01.S1 has no test
+     When validate_state.py runs for alpha
+     Then it exits with a non-zero code
+     And its output names ALPHA-01.S1
+   ```
+
+   **Proof**: test
+
+**Independent Test**: Run `validate_state.py` on the three report cases under `docs/research/skill-audit/validate-state-cases/`.
+
+---
+
+### P1: A failed verification goes to the user item by item ⭐ MVP
+
+**User Story**: As the user, I want every item that failed verification written down and then put to me one at a time, so that I decide whether the code or the plan is wrong before anything is fixed.
+
+**Why P1**: D-fit-smaller-models.23.
+
+**Acceptance Criteria**:
+
+1. **FAIL-01**: The Verifier's report template SHALL have one section that lists every failed item with its evidence.
+
+   ```gherkin
+   Scenario: FAIL-01.S1 the report has one place for failed items
+     Given the final report template in agents/verifier.md
+     When a reader looks for where failed items go
+     Then one section lists them, each with the Scenario or check that failed and its file:line evidence
+     And the Verifier is told to finish its whole run before writing that section
+   ```
+
+   **Proof**: inspect
+
+2. **FAIL-02**: WHEN a verification fails THEN the Main path SHALL have the agent put the failed items to the user one per turn, record each decision in the Grilling Record, and plan a fix Ticket only after the last decision.
+
+   ```gherkin
+   Scenario: FAIL-02.S1 no fix is planned before the user has decided every item
+     Given the final Piece that follows verification
+     When a reader follows it for a report with three failed items
+     Then the agent asks about one item per turn, with the options "fix the Change" and "change the Spec"
+     And each decision is written into the Grilling Record's Session path
+     And the fix Ticket is planned after the third decision and built only on the user's go-ahead
+     And no instruction lets a fix round run without the user
+   ```
+
+   **Proof**: inspect
+
+**Independent Test**: Read the Piece that follows verification against a report with failed items.
+
+---
+
+### P1: Reviews check every Outcome and can run without SonarQube ⭐ MVP
+
+**User Story**: As the user, I want the reviewers to check the outcomes I named, and I want to choose what happens when SonarQube is not connected.
+
+**Why P1**: D-fit-smaller-models.13 and .24.
+
+**Acceptance Criteria**:
+
+1. **REV-01**: The instructions of both reviewers SHALL check use of libraries and frameworks, low coupling, and minimal change, each under one of the nine dimensions.
+
+   ```gherkin
+   Scenario: REV-01.S1 three Outcomes get a check
+     Given the final agents/spec-reviewer.md and agents/change-reviewer.md
+     When a reader looks in each for checks of library and framework use, coupling, and minimal change
+     Then each file has a check for each of the three, under one of the nine dimensions
+     And the dimension table still has nine rows
+   ```
+
+   **Proof**: inspect
+
+2. **REV-02**: WHEN review prep runs for a Change THEN the Review context SHALL list the files the Change touched that no Task's `Where` names.
+
+   ```gherkin
+   Scenario: REV-02.S1 files outside every Task are listed for the reviewer
+     Given a fixture repository where feature demo's Tasks name src/a.py and tests/test_a.py, and the commits since the base changed src/a.py and src/b.py
+     When prep_review.py change demo runs
+     Then the Review context names src/b.py as changed outside every Task
+     And it does not name src/a.py there
+   ```
+
+   **Proof**: test
+
+3. **SONAR-01**: IF SonarQube is not connected WHEN the user runs `/code-review` THEN the skill SHALL have the agent ask the user whether to fix the connection or to run without SonarQube.
+
+   ```gherkin
+   Scenario: SONAR-01.S1 the user chooses what happens without SonarQube
+     Given the final code-review skill
+     When a reader follows it with no SonarQube tool available
+     Then the agent asks the user to choose between fixing the connection and running without SonarQube
+     And the review starts without SonarQube only after the user chooses that
+   ```
+
+   **Proof**: inspect
+
+4. **SONAR-02**: WHEN the user chooses to run without SonarQube THEN the Review context SHALL say that the Sonar evidence is missing.
+
+   ```gherkin
+   Scenario: SONAR-02.S1 the context says the Sonar evidence is missing
+     Given a fixture repository with a verified feature demo
+     When prep_review.py change demo --no-sonar runs
+     Then the Review context holds a line that says the SonarQube evidence is missing by the user's choice
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: SONAR-02.S2 the Change Reviewer reports the gap instead of stopping
+     Given the final agents/change-reviewer.md
+     When a reader follows it for a context that says the SonarQube evidence is missing
+     Then the reviewer is told to review without SonarQube and to say so in its report
+     And it is told to stop only when no SonarQube tool is available and the context does not carry that line
+   ```
+
+   **Proof**: inspect
+
+**Independent Test**: Run `prep_review.py change` with and without `--no-sonar` on a finished feature and compare the two contexts.
+
+---
+
+### P1: What serves no Outcome is gone ⭐ MVP
+
+**User Story**: As the user, I want the parts of the skills that serve nothing to be removed, so that the model does not spend reading or effort on them.
+
+**Why P1**: D-fit-smaller-models.11, .14 and .25.
+
+**Acceptance Criteria**:
+
+1. **GONE-01**: The workflow's skills, agents and scripts SHALL hold no step that loads or writes a Lesson.
+
+   ```gherkin
+   Scenario: GONE-01.S1 no file of the workflow mentions Lessons
+     Given the skill, agent and script files of this repository
+     When the layout test searches the workflow's skills, the agents and skills/spec-driven/scripts
+     Then lessons.py and lessons.md do not exist
+     And no file there holds the word "lesson" in any letter case
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: GONE-01.S2 the one general rule is kept where Scenarios are written
+     Given the final Piece that writes Scenarios
+     When a reader looks for the rule on the clauses of a criterion
+     Then it says every clause of a criterion gets a Then step in some Scenario
+   ```
+
+   **Proof**: inspect
+
+2. **GONE-02**: The templates and the Pieces SHALL hold no field or section that nothing reads, and the two dead reference files SHALL not exist.
+
+   ```gherkin
+   Scenario: GONE-02.S1 unread fields and dead references are gone
+     Given the final skill files of the workflow
+     When a reader looks for the traceability Status column, the Status lines of design.md and tasks.md, the "Test count" boxes, the Phase Execution Map, the Granularity Check, the Diagram Cross-Check, the Co-location table and the Tips sections
+     Then none of them is in any template or Piece
+     And context-limits.md and code-analysis.md do not exist
+   ```
+
+   **Proof**: inspect
+
+3. **RETIRE-01**: WHEN this feature is built THEN every `inspect` Scenario of `integrate-skills`, `adopt-sdd-ideas` and `prevent-overengineering` whose Given names a file under `skills/` or `agents/` SHALL carry `**Proof**: retired` and a `Changed` line.
+
+   ```gherkin
+   Scenario: RETIRE-01.S1 the earlier text-pinning Scenarios are retired
+     Given the three earlier specs after this feature's Tasks
+     When the Verifier reads every Scenario in them whose Given names a file under skills/ or agents/ and whose proof was inspect
+     Then each carries "**Proof**: retired" followed by a Changed line that names fit-smaller-models
+     And validate_spec.py reports no error on any of the three specs
+   ```
+
+   **Proof**: inspect
+
+**Independent Test**: Run the layout test, then run `validate_spec.py` on the three earlier specs.
+
+---
+
+### P1: The rules the audits found in conflict say one thing ⭐ MVP
+
+**User Story**: As the user, I want each rule the audits found written two ways to say one thing, so that the model is never left to pick.
+
+**Why P1**: D-fit-smaller-models.18, .20, .22, .26, .30, .36, .38 and .40.
+
+**Acceptance Criteria**:
+
+1. **RULE-01**: The skills SHALL state one rule on changing a Decision: the agent may change a Decision it made, with a `Changed` line and a mention in its summary, and a Decision the user made changes only when the user says so.
+
+   ```gherkin
+   Scenario: RULE-01.S1 one rule on who changes a Decision
+     Given the final skill and agent files of the workflow
+     When the Verifier searches them for who may change a Decision
+     Then one file states that the agent may change a Decision marked "Decided by: agent", with a Changed line and a mention in its summary
+     And it states that a Decision marked "Decided by: user" changes only when the user says so
+     And no file says that only the user changes any Decision
+   ```
+
+   **Proof**: inspect
+
+2. **RULE-02**: WHEN a diagnosis hands off to Specify THEN `diagnosing-bugs` SHALL have the agent commit the repro as a red test that carries its Given/When/Then and a comment naming the production issue.
+
+   ```gherkin
+   Scenario: RULE-02.S1 the repro is committed as a Scenario
+     Given the final skills/diagnosing-bugs/SKILL.md
+     When a reader follows the hand-off to Specify
+     Then the agent commits the red test in a commit of its own, with the Given/When/Then of the violated expectation and a comment naming the production issue
+     And nothing tells the agent to leave the repro uncommitted
+     And Specify is told to copy that Scenario into the fix's Spec
+   ```
+
+   **Proof**: inspect
+
+3. **RULE-03**: The 43 rewritten files SHALL hold none of the contradictions the per-file audit rated high confidence.
+
+   ```gherkin
+   Scenario: RULE-03.S1 the high-confidence contradictions are settled
+     Given design.md's list of the contradictions the per-file audit rated high confidence in the 43 rewritten files, each with the side that wins
+     When the Verifier reads the final files at the rule each row names
+     Then in every row the losing statement is gone or says what the winning side says
+   ```
+
+   **Proof**: inspect
+
+4. **RULE-04**: The Change SHALL fix the high-confidence contradictions in `caveman`, `escrita-natural`, `research` and `resolving-merge-conflicts`, and SHALL change nothing else in those four skills.
+
+   ```gherkin
+   Scenario: RULE-04.S1 the unrelated skills change only where they contradicted
+     Given design.md's list of the high-confidence contradictions in the four unrelated skills
+     When the Verifier reads the diff of those skills' files
+     Then every row's losing statement is gone or says what the winning side says
+     And every changed passage belongs to a row of that list
+   ```
+
+   **Proof**: inspect
+
+5. **RULE-05**: The workflow's skill files SHALL name the skill's directory with the `{{SPEC_DRIVEN_DIR}}` token.
+
+   ```gherkin
+   Scenario: RULE-05.S1 no file asks the model to resolve the skill's path
+     Given the skill and agent files of this repository
+     When the layout test searches the workflow's skills and the agents
+     Then no file holds the text "<skill-dir>"
+   ```
+
+   **Proof**: test
+
+6. **RULE-06**: WHEN a Task's `Where` names one code file and its test file THEN `validate_tasks.py` SHALL give no warning for that Task.
+
+   ```gherkin
+   Scenario: RULE-06.S1 a code file with its test file is not a smell
+     Given a tasks.md in which Task T1's Where names src/a.py and tests/test_a.py
+     When validate_tasks.py runs on it
+     Then it gives no warning about T1's Where
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: RULE-06.S2 two code files still warn
+     Given a tasks.md in which Task T1's Where names src/a.py and src/b.py
+     When validate_tasks.py runs on it
+     Then it warns that T1's Where names more than one code file
+   ```
+
+   **Proof**: test
+
+7. **NEIGH-01**: The 15 files of `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `grill-with-docs`, `prototype` and `setup-spec-driven` SHALL together hold at most 7,500 words.
+
+   ```gherkin
+   Scenario: NEIGH-01.S1 the neighboring skills fit their limit
+     Given the skill files of this repository
+     When the word-budget test counts the words of the six neighboring skills' Markdown files
+     Then together they hold at most 7,500 words
+   ```
+
+   **Proof**: test
+
+**Independent Test**: Run the word-budget and layout tests, and read the hand-off section of `diagnosing-bugs`.
+
+---
+
+### P1: The shrink is tried on the smaller model ⭐ MVP
+
+**User Story**: As the user, I want the rewritten skills run once by GLM 5.3 Flash on opencode, so that I see which of the first trial's mistakes came back.
+
+**Why P1**: D-fit-smaller-models.16.
+
+**Acceptance Criteria**:
+
+1. **TRIAL-01**: WHEN the other Tasks are done THEN the first trial's request SHALL be run again with GLM 5.3 Flash on opencode, and a report SHALL say for each mistake of the first trial whether it came back.
+
+   ```gherkin
+   Scenario: TRIAL-01.S1 the second trial is reported mistake by mistake
+     Given docs/research/small-model-trial-2.md
+     When a reader looks at how the run was made and what it found
+     Then it says the run used GLM 5.3 Flash on opencode, a fresh clone of the same project and a throwaway config folder
+     And it has one row for each of the 13 mistakes of the first trial, saying "came back" or "did not come back" with evidence
+     And it names the folder where the run's sessions are saved
+   ```
+
+   **Proof**: inspect
+
+2. **DOC-01**: The README SHALL describe the workflow as this feature leaves it.
+
+   ```gherkin
+   Scenario: DOC-01.S1 the README matches the skills
+     Given the final README.md
+     When a reader compares it with the final skills and scripts
+     Then it names two scopes, Small and Full
+     And it describes Pieces, Trigger files, the phase-start command and the Verifier agent
+     And it does not describe a Lessons layer
+   ```
+
+   **Proof**: inspect
+
+**Independent Test**: Read the second trial's report beside the first.
+
+---
+
+## Unchanged Behavior
+
+The grill settled that plans and reports written before this change must keep passing the gates (D-fit-smaller-models.17).
+
+1. **KEEP-01**: WHEN `validate_state.py` checks a feature whose report was written before this change and says `**Overall**: ✅ Ready` THE system SHALL CONTINUE TO pass it.
+
+   ```gherkin
+   Scenario: KEEP-01.S1 an old passing report still passes
+     Given a feature whose validation.md has no "**Verdict**:" line, says "**Overall**: ✅ Ready", has a sensor result line, the independent-Verifier line and file:line evidence, and whose test Scenarios all have their tests
+     When validate_state.py runs for that feature
+     Then it exits 0
+   ```
+
+   **Proof**: test
+
+2. **KEEP-02**: WHEN `validate_spec.py` or `validate_tasks.py` checks a plan written before this change THE system SHALL CONTINUE TO pass it.
+
+   ```gherkin
+   Scenario: KEEP-02.S1 an old spec still passes the spec gate
+     Given a spec.md with the line "**Scope**: Large" and a Requirement Traceability table that has a Status column
+     When validate_spec.py runs on it
+     Then it exits 0 with no error
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: KEEP-02.S2 an old task plan still passes the tasks gate
+     Given a tasks.md with a "**Status**: Draft" line, a Phase Execution Map and the three check tables of the old template
+     When validate_tasks.py runs on it
+     Then it exits 0 with no error
+   ```
+
+   **Proof**: test
+
+---
+
+## Changes to Earlier Specs
+
+Each row retires a named group of Scenarios, which is the exception D-fit-smaller-models.11 makes to the one-row-per-Scenario form.
+
+| ID | New text or `retired` | Reason |
+| --- | --- | --- |
+| `integrate-skills`: every `inspect` Scenario whose Given names a file under `skills/` or `agents/` | `retired` | The files are rewritten into Pieces and Trigger files, so a Scenario that pins what one of the old files says is no longer true as written; this feature states structure and behavior instead (D-fit-smaller-models.11) |
+| `adopt-sdd-ideas`: every `inspect` Scenario whose Given names a file under `skills/` or `agents/` | `retired` | The same reason |
+| `prevent-overengineering`: every `inspect` Scenario whose Given names a file under `skills/` or `agents/` | `retired` | The same reason |
+
+---
+
+## Requirement Traceability
+
+Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and validation.
+
+| Requirement ID | Story | Phase | Status |
+| -------------- | ----- | ------ | ------- |
+| PIECE-01 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
+| PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
+| PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
+| PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
+| PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
+| TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
+| STOP-01 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
+| SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | Design | Pending |
+| CTX-01 | P1: The author gets each phase's facts from a script | Design | Pending |
+| CTX-02 | P1: The author gets each phase's facts from a script | Design | Pending |
+| AGENT-01 | P1: The agents that check the work have fixed instructions | Design | Pending |
+| AGENT-02 | P1: The agents that check the work have fixed instructions | Design | Pending |
+| AGENT-03 | P1: The agents that check the work have fixed instructions | Design | Pending |
+| AGENT-04 | P1: The agents that check the work have fixed instructions | Design | Pending |
+| GATE-01 | P1: The completion gate cannot be talked past | Design | Pending |
+| GATE-02 | P1: The completion gate cannot be talked past | Design | Pending |
+| FAIL-01 | P1: A failed verification goes to the user item by item | Design | Pending |
+| FAIL-02 | P1: A failed verification goes to the user item by item | Design | Pending |
+| REV-01 | P1: Reviews check every Outcome and can run without SonarQube | Design | Pending |
+| REV-02 | P1: Reviews check every Outcome and can run without SonarQube | Design | Pending |
+| SONAR-01 | P1: Reviews check every Outcome and can run without SonarQube | Design | Pending |
+| SONAR-02 | P1: Reviews check every Outcome and can run without SonarQube | Design | Pending |
+| GONE-01 | P1: What serves no Outcome is gone | Design | Pending |
+| GONE-02 | P1: What serves no Outcome is gone | Design | Pending |
+| RETIRE-01 | P1: What serves no Outcome is gone | Design | Pending |
+| RULE-01 | P1: The rules the audits found in conflict say one thing | Design | Pending |
+| RULE-02 | P1: The rules the audits found in conflict say one thing | Design | Pending |
+| RULE-03 | P1: The rules the audits found in conflict say one thing | Design | Pending |
+| RULE-04 | P1: The rules the audits found in conflict say one thing | Design | Pending |
+| RULE-05 | P1: The rules the audits found in conflict say one thing | Design | Pending |
+| RULE-06 | P1: The rules the audits found in conflict say one thing | Design | Pending |
+| NEIGH-01 | P1: The rules the audits found in conflict say one thing | Design | Pending |
+| TRIAL-01 | P1: The shrink is tried on the smaller model | Design | Pending |
+| DOC-01 | P1: The shrink is tried on the smaller model | Design | Pending |
+| KEEP-01 | Unchanged behavior | Design | Pending |
+| KEEP-02 | Unchanged behavior | Design | Pending |
+
+**ID format:** `[CATEGORY]-[NUMBER]` (`PIECE-NN`, `TRIG-NN`, `STOP-NN`, `SCOPE-NN`, `CTX-NN`, `AGENT-NN`, `GATE-NN`, `FAIL-NN`, `REV-NN`, `SONAR-NN`, `GONE-NN`, `RETIRE-NN`, `RULE-NN`, `NEIGH-NN`, `TRIAL-NN`, `DOC-NN`, `KEEP-NN`)
+
+**Status values:** Pending → In Design → In Tasks → Implementing → Verified
+
+**Coverage:** 36 total, 0 mapped to tasks, 36 unmapped ⚠️ (mapped in Tasks)

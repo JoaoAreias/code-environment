@@ -388,11 +388,12 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Changed**: 2026-11-30 by prevent-overengineering (Verifier round 6 follow-up): wording only, the Reason says "the behaviour one Scenario names" instead of "one core behaviour".
 
 ### D-prevent-overengineering.19 · The user sets the scope
-- **Choice**: the agent proposes a scope (Small, Medium, Large, Complex) with one line of reasoning tied to the purpose and the domain model, as the last question before the shared-understanding check, and the user confirms or corrects it. The grill's order is: the Redundant Feature question when one exists, then the purpose, then the domain and other questions, then the scope. After the user confirms or corrects the scope, the agent never changes it on its own, up or down; every change is put to the user as a question.
+- **Choice**: the agent proposes a scope (Small or Full) with one line of reasoning tied to the purpose and the domain model, as the last question before the shared-understanding check, and the user confirms or corrects it. The grill's order is: the Redundant Feature question when one exists, then the purpose, then the domain and other questions, then the scope. After the user confirms or corrects the scope, the agent never changes it on its own, up or down; every change is put to the user as a question.
 - **Reason**: scope decides how much process the feature gets, and in the other session the agent's own early "Large" label switched on the full process. With the sweep gone, nothing inside the grill uses the scope, so it can be sized once the domain is modeled.
 - **Trade-off**: the user sees no scope until the end of the grill, and a feature that turns out smaller than planned keeps its heavier process until the user agrees to lower it.
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F5): the scope is proposed at the end of the grill instead of at its start, after the Redundant Feature question, the purpose and the domain questions.
+- **Changed**: 2026-12-15 by fit-smaller-models (grill Q18): the four scopes became two, Small and Full (D-fit-smaller-models.21). The user still sets the scope, as the last question of the grill.
 
 ### D-prevent-overengineering.20 · Coupling is stated for the core, in words
 - **Choice**: Design states, for each connector that touches the core, the kinds of coupling it creates (operational, development, semantic, functional) and the direction of dependency: the periphery depends on the core, never the reverse. An abstraction is added in exactly two cases: where the core would otherwise depend on an outside system or on volatile periphery, and where a Scenario's test must fake a dependency (D-prevent-overengineering.18). In both cases it is a small structural `Protocol` that lists only the methods the caller uses, satisfied by the real class and the fake without inheritance. Nowhere else. The Simplicity dimension raises Findings for incidental coupling (parts that must change together for no good reason) and for abstractions that decouple parts that never change separately and that no test fakes. No coupling metric is computed.
@@ -437,11 +438,12 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Changed**: 2026-11-30 by prevent-overengineering (full audit): the P2 and P3 story slots follow the same rule.
 
 ### D-prevent-overengineering.26 · The closure gate stays, with a narrower ambiguity rule
-- **Choice**: the Requirement Closure Gate in `specify.md` stays tiered by scope. Its first check asks the user about an ambiguous criterion only when the ambiguity bears on the purpose; otherwise the agent picks the reading and logs it as an assumption.
+- **Choice**: the Requirement Closure Gate stays, and it is the same for both scopes. Its first check asks the user about an ambiguous criterion only when the ambiguity bears on the purpose; otherwise the agent picks the reading and logs it as an assumption.
 - **Reason**: the gate only clarifies existing criteria and logs assumptions, so it was not a source of overengineering, but asking about every ambiguity contradicted the grill's filter (D-prevent-overengineering.6).
-- **Trade-off**: Large and Complex specs still pay for the full gate, and an ambiguity judged minor is settled by the agent.
+- **Trade-off**: every spec pays for the gate, a Small one included, and an ambiguity judged minor is settled by the agent.
 - **Binds**: project · **Decided by**: agent
 - **Changed**: 2026-11-29 by prevent-overengineering (spec-review-2 SR2-F3): records the narrowed ambiguity rule that spec-review-1 SR1-F3 introduced (SPC-07).
+- **Changed**: 2026-12-15 by fit-smaller-models (grill Q18): with two scopes and one spec template the gate is no longer tiered (D-fit-smaller-models.21).
 
 ### D-prevent-overengineering.27 · Type-adding smells are judged only in the core
 - **Choice**: the Smell Baseline's Data Clumps and Primitive Obsession, whose fixes add a type, are judged only in the core named by the spec (D-prevent-overengineering.15, .24). In the periphery they are not raised, and when no spec names a core (a `--no-spec` Change Review) they are not raised at all. Repeated Switches is fixed first by one shared lookup table; polymorphism, which adds types, is offered only in the core.
@@ -527,11 +529,12 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Changed**: 2026-11-30 by prevent-overengineering (Verifier round 4 follow-up): the library's test double applies to periphery code; a core module reaches an outside system through a `Protocol` its tests fake, as D-prevent-overengineering.20 says. "Other core services" became "other core functionality" (D-prevent-overengineering.41).
 
 ### D-prevent-overengineering.39 · "The scope" means the size
-- **Choice**: "the scope", as a noun on its own, means the Small, Medium, Large or Complex size of a feature. What a feature includes and excludes is its boundary; `specify.md`'s "Keep the scope fixed" becomes "Keep the feature's boundary fixed". Established phrases keep their everyday meaning: "in scope", "out of scope", the spec section "Out of Scope", "scope creep" and "Scope Guardrail".
+- **Choice**: "the scope", as a noun on its own, means the size of a feature, Small or Full. What a feature includes and excludes is its boundary; `specify.md`'s "Keep the scope fixed" becomes "Keep the feature's boundary fixed". Established phrases keep their everyday meaning: "in scope", "out of scope", the spec section "Out of Scope", "scope creep" and "Scope Guardrail".
 - **Reason**: the bare word "scope" meant two things in `specify.md`; the established phrases are standard English that nobody misreads, and renaming them would be churn.
 - **Trade-off**: "scope" still appears in boundary phrases, so a reader has to tell "the scope" apart from "in scope".
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-29 by prevent-overengineering (spec-review-3 SR3-F2): narrowed from every use of "scope" in the skills to the bare noun; now decided by the user.
+- **Changed**: 2026-12-15 by fit-smaller-models (grill Q18): the four sizes became two (D-fit-smaller-models.21).
 
 ### D-prevent-overengineering.40 · The Scenarios set the tests
 - **Choice**: a feature gets one test per `test` Scenario and no test without a Scenario. The Test Coverage Matrix in `tasks.md` keeps only the mechanics for each layer: the test type, where the tests live and the command that runs them. The depth targets by code layer are deleted from `tasks.md`, `implement.md` and `validate.md`: "all branches", error and failure paths for every route, standalone repository tests, and the statement that the default may exceed the repository's depth.
