@@ -911,7 +911,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | CTX-03 | P1: The author gets each phase's facts from a script | T44 | Implementing |
 | DISC-01 | P1: The author gets each phase's facts from a script | T19 | In Tasks |
 | AGENT-01 | P1: The agents that check the work have fixed instructions | T15, T16 | In Tasks |
-| AGENT-02 | P1: The agents that check the work have fixed instructions | T10 | In Tasks |
+| AGENT-02 | P1: The agents that check the work have fixed instructions | T10 | Implementing |
 | AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | In Tasks |
 | AGENT-04 | P1: The agents that check the work have fixed instructions | T15 | In Tasks |
 | GATE-01 | P1: The completion gate cannot be talked past | T5 | Implementing |

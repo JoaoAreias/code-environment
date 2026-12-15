@@ -13,6 +13,7 @@ Usage:
   python3 <skill-dir>/scripts/prep_review.py spec   [feature | path] [--root DIR]
   python3 <skill-dir>/scripts/prep_review.py change [feature] [--root DIR]
           [--base REF] [--no-spec] [--unverified]
+  python3 <skill-dir>/scripts/prep_review.py verify feature [--root DIR] [--base REF] [--critical]
 
 spec:   requires tasks.md at every scope and design.md at Full (or the older Medium, Large or Complex);
         commits the plan (.specs/features/<feature>/ plus .specs/decisions/,
@@ -25,7 +26,10 @@ spec:   requires tasks.md at every scope and design.md at Full (or the older Med
         .specs/reviews/<slug of the path>/spec-review-<n>.md.
 change: requires a clean tree, a non-empty Change, a Spec (unless --no-spec), and
         a PASS validation.md (unless --unverified). A FAIL verdict always stops.
-Both:   refresh the graphify graph (graphify-out/ is kept out of git through
+verify: prints the Verifier's context: the feature, its plan files and record, the
+        diff base, the commands to run, the report path and the number of faults to
+        inject, 3, or 5 with --critical (D-fit-smaller-models.53).
+spec, change: refresh the graphify graph (graphify-out/ is kept out of git through
         .git/info/exclude) and pick the next run number for the report file.
 
 Exit codes: 0 ready, 1 precondition failed (message says what to do), 2 usage error.
@@ -397,14 +401,48 @@ def prep_change(args, root):
     return "\n".join(out)
 
 
+def prep_verify(args, root):
+    """The Verifier's context, so the author never writes the Verifier's prompt (D-fit-smaller-models.8)."""
+    feature = pick_feature(root, args.feature)
+    fdir = os.path.join(features_dir(root), feature)
+    rel = os.path.relpath(fdir, root)
+    present = [f for f in ("spec.md", "design.md", "tasks.md") if os.path.isfile(os.path.join(fdir, f))]
+    if "spec.md" not in present:
+        raise Stop(f"{rel}/spec.md does not exist; there is nothing to verify against")
+    records = feature_records(root, feature)
+    base_sha, base_label = resolve_base(root, args.base)
+    script = os.path.join(SKILL_DIR, "scripts")
+    out = []
+    header(out, "Verification", root)
+    out += [
+        f"- Feature: `{feature}`",
+        f"- Plan files: {', '.join('`' + rel + '/' + f + '`' for f in present)}",
+        "- Grilling Records: " + (", ".join(f"`{r}`" for r in records)
+                                  or "none named for this feature in `.specs/decisions/summary.md`"),
+        f"- Base: `{base_sha[:12]}` ({base_label}) · Head: `{must_git(root, 'rev-parse', '--short=12', 'HEAD')}`",
+        f"- Diff: `git diff {base_sha[:12]}...HEAD`",
+        f"- Report: write `{rel}/validation.md` and no other file",
+        "",
+        "### Commands",
+        "",
+        "- The gate commands in the `## Gate Check Commands` section of `tasks.md`",
+        f"- `python3 {script}/validate_scenarios.py {feature} --root {root}`",
+        f"- `python3 {script}/validate_state.py {feature} --root {root}`, after the report is written",
+        "",
+        f"Faults to inject: {5 if args.critical else 3}",
+    ]
+    return "\n".join(out)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="prep_review.py", description="Preconditions and context for a review run.")
-    p.add_argument("mode", choices=["spec", "change"])
+    p.add_argument("mode", choices=["spec", "change", "verify"])
     p.add_argument("feature", nargs="?", default=None)
     p.add_argument("--root", default=".")
     p.add_argument("--base", default=None)
     p.add_argument("--no-spec", action="store_true")
     p.add_argument("--unverified", action="store_true")
+    p.add_argument("--critical", action="store_true")
     args = p.parse_args(argv)
     root = os.path.abspath(args.root)
     rc, top, _ = git(root, "rev-parse", "--show-toplevel")
@@ -414,7 +452,7 @@ def main(argv=None):
     root = top.strip()
     try:
         ensure_graphify(root)
-        text = prep_spec(args, root) if args.mode == "spec" else prep_change(args, root)
+        text = {"spec": prep_spec, "change": prep_change, "verify": prep_verify}[args.mode](args, root)
     except Stop as e:
         print(f"STOP: {e}")
         return 1

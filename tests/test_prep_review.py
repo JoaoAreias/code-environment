@@ -297,5 +297,40 @@ class OpenSpecBaselines(unittest.TestCase):
         self.assertRegex(out, r"(?m)^- New capability `otp`: no current spec$")
 
 
+class VerifierContext(unittest.TestCase):
+
+    def test_the_verifiers_context_comes_from_the_script(self):
+        """
+        Scenario: AGENT-02.S1 the Verifier's context comes from the script
+          Given a fixture repository with a feature demo whose Tasks are all committed
+          When the verification-context command runs for demo
+          Then the output names demo's spec.md and tasks.md and its Grilling Record
+          And it names the commit the Change is diffed against
+          And it holds the line "Faults to inject: 3"
+        """
+        repo = fixtures.build_repo(self, *READY, "records")
+        base = git(repo, "rev-parse", "HEAD").strip()
+        code, out = fixtures.run_script(repo, "prep_review.py", "verify", "demo")
+        self.assertEqual(code, 0, out)
+        self.assertIn("`.specs/features/demo/spec.md`", out)
+        self.assertIn("`.specs/features/demo/tasks.md`", out)
+        self.assertRegex(out, r"(?m)^- Grilling Records: `\.specs/decisions/demo\.md`$")
+        self.assertRegex(out, rf"(?m)^- Base: `{base[:12]}`")
+        self.assertRegex(out, r"(?m)^Faults to inject: 3$")
+
+    def test_a_critical_feature_gets_five_faults(self):
+        """
+        Scenario: AGENT-02.S2 a critical feature gets five faults
+          Given a fixture repository with a feature demo whose Tasks are all committed
+          When the verification-context command runs for demo with --critical
+          Then the output holds the line "Faults to inject: 5"
+        """
+        repo = fixtures.build_repo(self, *READY, "records")
+        code, out = fixtures.run_script(repo, "prep_review.py", "verify", "demo", "--critical")
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, r"(?m)^Faults to inject: 5$")
+        self.assertNotRegex(out, r"(?m)^Faults to inject: 3$")
+
+
 if __name__ == "__main__":
     unittest.main()
