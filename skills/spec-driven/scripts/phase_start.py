@@ -254,6 +254,16 @@ def legacy_sources(root):
     return [f if f.startswith("`") else f"`{f}`" for f in found]
 
 
+def review_line(root, feature):
+    """For execute: no Spec Review yet, or the latest one with its pending Findings, or every Finding decided."""
+    review = latest(os.path.join(features_dir(root), feature), "spec-review")
+    if not review:
+        return f"- Spec Review: none yet for `{feature}`"
+    total, pending = disposition_status(review)
+    state = f"pending: {', '.join(pending)}" if pending else "every Finding has a Disposition"
+    return f"- Spec Review: `{os.path.relpath(review, root)}` · {total} Finding(s) · {state}"
+
+
 def phase_block(root, phase, feature, paths):
     graph = refresh_graph(root)
     standards, lint = standard_sources(root)
@@ -277,6 +287,8 @@ def phase_block(root, phase, feature, paths):
     if feature and os.path.isfile(os.path.join(features_dir(root), feature, "context.md")):
         legacy.append(f"`.specs/features/{feature}/context.md`")
     lines += [f"- Legacy decision source: {src}" for src in legacy] or ["- Legacy decision sources: none"]
+    if phase == "execute" and feature:
+        lines.append(review_line(root, feature))
     lines.append(f"- Open next: `{SKILL_DIR}/{FIRST_PIECE[phase]}`")
     return lines
 

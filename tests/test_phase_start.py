@@ -66,5 +66,44 @@ class MissingGraphify(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0, out)
 
 
+
+class SpecReviewLine(unittest.TestCase):
+
+    def execute(self, *cases):
+        repo = fixtures.build_repo(self, "phase-start", "base", *cases)
+        code, out = fixtures.run_script(repo, "phase_start.py", "execute", "demo")
+        self.assertEqual(code, 0, out)
+        return [line for line in out.splitlines() if line.startswith("- Spec Review:")]
+
+    def test_no_spec_review_yet(self):
+        """
+        Scenario: CTX-03.S1 no Spec Review yet
+          Given a fixture repository with a feature demo that has a spec.md and a tasks.md and no spec-review file
+          When the phase-start command runs for the phase execute and the feature demo
+          Then the block says that demo has no Spec Review yet
+        """
+        self.assertEqual(self.execute(), ["- Spec Review: none yet for `demo`"])
+
+    def test_a_finding_without_a_disposition(self):
+        """
+        Scenario: CTX-03.S2 a Finding without a Disposition
+          Given a fixture repository where demo's latest spec-review file has Finding SR1-F2 with the Disposition "_(pending)_"
+          When the phase-start command runs for the phase execute and the feature demo
+          Then the block names that review file and SR1-F2 as pending
+        """
+        self.assertEqual(self.execute("review-pending"),
+                         ["- Spec Review: `.specs/features/demo/spec-review-1.md` · 2 Finding(s) · pending: SR1-F2"])
+
+    def test_every_finding_decided(self):
+        """
+        Scenario: CTX-03.S3 every Finding decided
+          Given a fixture repository where every Finding of demo's latest spec-review file has the Disposition accept or reject
+          When the phase-start command runs for the phase execute and the feature demo
+          Then the block names that review file and says every Finding has a Disposition
+        """
+        self.assertEqual(self.execute("review-decided"),
+                         ["- Spec Review: `.specs/features/demo/spec-review-1.md` · 2 Finding(s) · every Finding has a Disposition"])
+
+
 if __name__ == "__main__":
     unittest.main()
