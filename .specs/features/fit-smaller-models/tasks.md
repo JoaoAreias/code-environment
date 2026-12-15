@@ -190,8 +190,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] PIECE-01.S2 holds, each proven by one test that carries its ID and text
-- [ ] Gate check passes: full, with `--only PIECE-01.S2`
+- [x] PIECE-01.S2 holds, each proven by one test that carries its ID and text
+- [x] Gate check passes: full, with `--only PIECE-01.S2`
 
 **Tests**: integration
 **Scenarios**: PIECE-01.S2

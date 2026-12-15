@@ -898,7 +898,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ------ | ------- |
-| PIECE-01 | P1: A smaller model reads the Main path one Piece at a time | T1, T23, T31 | In Tasks |
+| PIECE-01 | P1: A smaller model reads the Main path one Piece at a time | T1, T23, T31 | Implementing |
 | PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | T31 | In Tasks |
 | PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | T26 | In Tasks |
 | PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | T20, T21 | In Tasks |
