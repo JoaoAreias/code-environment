@@ -14,7 +14,7 @@ Usage:
   python3 <skill-dir>/scripts/prep_review.py change [feature] [--root DIR]
           [--base REF] [--no-spec] [--unverified]
 
-spec:   requires tasks.md at every scope and design.md at Medium, Large or Complex;
+spec:   requires tasks.md at every scope and design.md at Full (or the older Medium, Large or Complex);
         commits the plan (.specs/features/<feature>/ plus .specs/decisions/,
         .specs/STATE.md, the lessons store, CONTEXT-MAP.md and every CONTEXT.md)
         so a reviewer's stray edit can always be undone, refusing when other
@@ -190,7 +190,7 @@ def feature_target(root, feature):
     scope = spec_scope(spec_text) or "unknown"
     if not os.path.isfile(os.path.join(fdir, "tasks.md")):
         raise Stop(f"{rel}/tasks.md does not exist; every feature needs Tasks and Tickets before a Spec Review. Run the Tasks phase first")
-    if scope in ("Medium", "Large", "Complex") and not os.path.isfile(os.path.join(fdir, "design.md")):
+    if scope in ("Full", "Medium", "Large", "Complex") and not os.path.isfile(os.path.join(fdir, "design.md")):
         raise Stop(f"{rel}/design.md does not exist; a {scope} feature needs a Design before a Spec Review. Run the Design phase first")
     present = [f for f in ("spec.md", "design.md", "tasks.md") if os.path.isfile(os.path.join(fdir, f))]
     intro = [f"- Feature: `{feature}` · scope: {scope}",

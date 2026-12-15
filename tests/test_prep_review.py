@@ -152,6 +152,18 @@ class MandatoryPlanFiles(unittest.TestCase):
         self.assertNotRegex(out, r"(?m)^STOP")
         self.assertIn("## Review context (Spec Review)", out)
 
+    def test_a_full_plan_without_a_design_is_stopped(self):
+        """
+        Scenario: SCOPE-01.S2 a Full plan without a design is stopped before review
+          Given a fixture repository with a Full-scope spec and a tasks.md for feature demo and no design.md
+          When prep_review.py spec demo runs
+          Then it stops and its message names design.md
+        """
+        repo = fixtures.build_repo(self, "base", "spec-full-new")
+        code, out = prep(repo, "demo")
+        self.assertEqual(code, 1, out)
+        self.assertRegex(out, r"\ASTOP: .*design\.md")
+
 
 class ForeignPlans(unittest.TestCase):
 
