@@ -45,8 +45,9 @@ import re
 import subprocess
 import sys
 
-from phase_start import (SKILL_DIR, Stop, disposition_status, ensure_graphify, feature_records, features_dir,
-                         latest, must_git, refresh_graph, run, standard_sources)
+from phase_start import (SKILL_DIR, Stop, binding_decisions, disposition_status, ensure_graphify, feature_areas,
+                         feature_records, features_dir, latest, legacy_sources, must_git, refresh_graph, run,
+                         standard_sources, unreadable_records)
 from scenarios_lib import git, spec_is_native, spec_scope
 from validate_tasks import FILE_HINT_RE, parse_tasks
 
@@ -188,6 +189,25 @@ def snapshot(root, plan, name):
     return f"- Reviewed commit: `{must_git(root, 'rev-parse', '--short', 'HEAD')}` ({snap})"
 
 
+def plan_paths(root, feature):
+    """The paths a feature's plan touches: the Areas of its Grilling Records and the files and folders its Tasks name."""
+    path = os.path.join(features_dir(root), feature, "tasks.md")
+    tasks = parse_tasks(open(path, encoding="utf-8").read().splitlines()) if os.path.isfile(path) else {}
+    named = [p for t in tasks.values() for p in FILE_HINT_RE.findall(t["where"]) + FOLDER_HINT_RE.findall(t["where"])]
+    return list(dict.fromkeys(feature_areas(root, feature) + named))
+
+
+def decision_lines(root, paths):
+    """One line per Decision that binds `paths`, and the legacy decision sources that exist (D-fit-smaller-models.51)."""
+    if paths:
+        lines = [f"- Binding Decision: {did} · {title} (`{rel}`)" for did, title, rel in binding_decisions(root, paths)]
+        lines = lines or ["- Binding Decisions: none for the paths under review"]
+    else:
+        lines = ["- Binding Decisions: no paths under review to match against Areas; read `.specs/decisions/summary.md`"]
+    lines += [f"- Unreadable Grilling Record: `{rel}` (no Status or Areas line)" for rel in unreadable_records(root)]
+    return lines + [f"- Legacy decision source: {src}" for src in legacy_sources(root)]
+
+
 def feature_target(root, feature):
     """Return (name, report dir, intro lines, decision lines, structural check lines) for a feature's plan."""
     fdir = os.path.join(features_dir(root), feature)
@@ -210,6 +230,7 @@ def feature_target(root, feature):
         decisions.append(f"- Legacy decision source: `{rel}/context.md`")
     if not spec_is_native(spec_text):
         decisions.append("- Decisions log: `.specs/STATE.md`" if os.path.isfile(os.path.join(root, ".specs", "STATE.md")) else "- Decisions log: none")
+    decisions += decision_lines(root, plan_paths(root, feature))
     checks = []
     for script in ("validate_spec.py", "validate_tasks.py"):
         rc, text = script_summary(root, os.path.join(HERE, script), feature, "--root", root)
@@ -265,7 +286,7 @@ def foreign_target(root, rel):
                          else f"- New capability `{cap}`: no current spec")
     checks = ["Skipped: the plan is foreign (not written by spec-driven), so `validate_spec.py` and `validate_tasks.py`, "
               "which check spec-driven's own file format, do not apply."]
-    return slug, os.path.join(root, ".specs", "reviews", slug), intro, [], checks
+    return slug, os.path.join(root, ".specs", "reviews", slug), intro, decision_lines(root, files), checks
 
 
 def prep_spec(args, root):
@@ -387,6 +408,7 @@ def prep_change(args, root):
         f"- Base: `{base_sha[:12]}` ({base_label}) · Head: `{head[:12]}` · {stat}",
         f"- Diff: `git diff {base_sha[:12]}...HEAD`",
         f"- Verifier: {verifier}",
+        *decision_lines(root, changed),
     ]
     if args.no_sonar:
         out.append("- SonarQube: the evidence is missing by the user's choice; review without it and say so in the report")
@@ -444,6 +466,7 @@ def prep_verify(args, root):
         f"- Base: `{base_sha[:12]}` ({base_label}) · Head: `{must_git(root, 'rev-parse', '--short=12', 'HEAD')}`",
         f"- Diff: `git diff {base_sha[:12]}...HEAD`",
         f"- Report: write `{rel}/validation.md` and no other file",
+        *decision_lines(root, plan_paths(root, feature)),
         "",
         "### Commands",
         "",

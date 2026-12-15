@@ -377,5 +377,26 @@ class WithoutSonar(unittest.TestCase):
         self.assertRegex(out, r"(?m)^- SonarQube: the evidence is missing by the user's choice")
 
 
+class BindingDecisions(unittest.TestCase):
+
+    def test_the_reviewer_is_handed_the_binding_decisions(self):
+        """
+        Scenario: REV-03.S1 the reviewer is handed the binding Decisions
+          Given a fixture repository with a feature demo whose plan touches src/, a file docs/adr/0001-postgres.md, an active Grilling Record that binds the project with Areas "src/" and holds D-rules.1 titled "Money is stored as integer cents", and another active record with Areas "docs/" that holds D-other.1
+          When prep_review.py spec demo runs
+          Then the Review context holds one line with D-rules.1 and its title
+          And it does not hold D-other.1
+          And it names docs/adr/ as a legacy decision source
+        """
+        repo = fixtures.build_repo(self, *READY, "review-decisions")
+        code, out = prep(repo, "demo")
+        self.assertEqual(code, 0, out)
+        rules = [line for line in out.splitlines() if "D-rules.1" in line]
+        self.assertEqual(len(rules), 1, out)
+        self.assertIn("Money is stored as integer cents", rules[0])
+        self.assertNotIn("D-other.1", out)
+        self.assertRegex(out, r"(?m)^- Legacy decision source: `docs/adr/`$")
+
+
 if __name__ == "__main__":
     unittest.main()
