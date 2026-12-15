@@ -1,7 +1,7 @@
 # Fit Smaller Models Design
 
 **Spec**: `.specs/features/fit-smaller-models/spec.md`
-**Grilling Record**: `.specs/decisions/fit-smaller-models.md` (Design section: D-fit-smaller-models.41 to D-fit-smaller-models.51)
+**Grilling Record**: `.specs/decisions/fit-smaller-models.md` (Design section: D-fit-smaller-models.41 to D-fit-smaller-models.51; Review section: D-fit-smaller-models.52 to D-fit-smaller-models.56)
 **Status**: Draft
 
 ---
@@ -20,27 +20,27 @@ One file per moment of use. A Piece is at most 1,100 words, ends with a `Next:` 
 
 | Piece | Opened when | Holds | Target words | `Next:` |
 | --- | --- | --- | ---: | --- |
-| `skills/spec-driven/SKILL.md` | the skill is loaded | what the workflow is, the rules that hold in every phase, the phase-start command | 900 | run the phase-start command; it names the Piece to open |
-| `skills/spec-driven/pieces/specify-1-start.md` | Specify starts | what to do before the first question; the order of the grill; the private risk check; the scope question | 1,000 | end the turn with a question; at shared understanding open `specify-2-write.md` |
+| `skills/spec-driven/SKILL.md` | the skill is loaded | what the workflow is, the rules that hold in every phase (the Need rule, honest disagreement, the writing rules), the phase-start command | 900 | run the phase-start command; it names the Piece to open |
+| `skills/spec-driven/pieces/specify-1-start.md` | Specify starts | what to do before the first question, with the two discovery listings and the search for an existing capability stated in full; the order of the grill; the private risk check; the scope question | 1,000 | end the turn with a question; at shared understanding open `specify-2-write.md` |
 | `skills/spec-driven/pieces/specify-2-write.md` | the user confirms shared understanding | closing the record; EARS criteria; Scenarios and proof types; the one spec template | 1,050 | `specify-3-gate.md` |
 | `skills/spec-driven/pieces/specify-3-gate.md` | the spec is written | the closure gate; `validate_spec.py`; presenting the spec | 400 | end the turn; after the user replies run the phase-start command for `design`, or for `tasks` when the feature is Small with no architectural choice |
-| `skills/spec-driven/pieces/design-1-core.md` | Design starts | the Core question; the approach question; concerns with a concrete case | 700 | `design-2-write.md` |
+| `skills/spec-driven/pieces/design-1-core.md` | Design starts | the simplicity rules; the Core question; the approach question; concerns with a concrete case | 700 | `design-2-write.md` |
 | `skills/spec-driven/pieces/design-2-write.md` | the Core is confirmed | the three structures; coupling; the reuse table; recording Decisions; the design template; presenting it | 1,050 | end the turn; after the user replies run the phase-start command for `tasks` |
 | `skills/spec-driven/pieces/tasks-1-plan.md` | Tasks starts | Tickets and Tasks; the order check; the coverage matrix; the gate commands | 850 | `tasks-2-write.md` |
 | `skills/spec-driven/pieces/tasks-2-write.md` | the Tasks are settled | the tasks template; `validate_tasks.py`; presenting it; that `/spec-review` is the user's to run | 600 | end the turn |
-| `skills/spec-driven/pieces/review-1-dispositions.md` | a reviewer returns | the Findings table; Dispositions; grilling a Finding; applying accepted Findings; who may change a Decision; Execution Approval | 900 | end the turn |
+| `skills/spec-driven/pieces/review-1-dispositions.md` | a reviewer returns | the Findings table; Dispositions; grilling a Finding; applying accepted Findings; a rejection whose reason is a rule for the future; Execution Approval | 900 | end the turn |
 | `skills/spec-driven/pieces/execute-1-start.md` | the user says to execute | checking Execution Approval from the phase-start block; `validate_tasks.py`; the trigger for batch workers | 300 | `execute-2-task.md` |
-| `skills/spec-driven/pieces/execute-2-task.md` | every Task starts | reading the Task; the search before adding; the `tdd` loop, by name; the gate; ticking the Task; the commit | 900 | `execute-2-task.md` for the next Task, or `execute-3-verify.md` after the last |
+| `skills/spec-driven/pieces/execute-2-task.md` | every Task starts | reading the Task; the doubt rule with `SPEC_DEVIATION`; touching only what the Task needs; the sentences of the search before adding that a Task needs; the `tdd` loop, by name; the gate; ticking the Task; the commit | 900 | `execute-2-task.md` for the next Task, or `execute-3-verify.md` after the last |
 | `skills/spec-driven/pieces/execute-3-verify.md` | the last Task is committed | the verification context; starting the `verifier` agent; `validate_state.py`; a pass; the failed items, one per turn | 700 | end the turn |
 | `skills/spec-driven/pieces/report-format.md` | a reviewer writes its report | the report format and the Finding format | 950 | write the report and reply |
-| `skills/spec-driven/pieces/review-rules.md` | a reviewer starts judging | the Smell Baseline; the failure-mode rule; what counts as a Need | 450 | `report-format.md` |
+| `skills/spec-driven/pieces/review-rules.md` | a reviewer starts judging | the Smell Baseline; the failure-mode rule; the sentences of the Need rule a reviewer judges by | 450 | `report-format.md` |
 | `skills/grilling/SKILL.md` | a grill starts | the interview rules | 1,000 | ask the first question and end the turn |
 | `skills/domain-modeling/SKILL.md` | a grill starts | what is written and when; the glossary duties | 600 | `pieces/grilling-record.md` at the first answer |
 | `skills/domain-modeling/pieces/grilling-record.md` | the first answer arrives, and again when the record is closed | the record's format and template; changing a Decision in place; `summary.md` | 1,100 | ask the next question and end the turn |
 | `skills/tdd/SKILL.md` | a Task has a `test` Scenario | the red, green, refactor loop for one Scenario; the test rule | 700 | return to `execute-2-task.md` |
 | `skills/spec-review/SKILL.md`, `skills/code-review/SKILL.md` | the user runs the command | review prep; starting the named agent or stopping; the SonarQube question | 350 together | `review-1-dispositions.md` |
 
-The agent files are loaded whole by the harness, so they are not cut. Each is at most 1,600 words: `agents/spec-reviewer.md`, `agents/change-reviewer.md` and the new `agents/verifier.md`, which holds the Verifier's checklist and its report template with one section for failed items.
+The agent files are loaded whole by the harness, so they are not cut. Each is at most 1,600 words: `agents/spec-reviewer.md`, `agents/change-reviewer.md` and the new `agents/verifier.md`, which holds the Verifier's checklist and its report template with one section for failed items. The Spec Reviewer's file has it run the two discovery listings (D-fit-smaller-models.51).
 
 Trigger files, each at most 1,100 words and named by one line in the Piece where its trigger can occur:
 
@@ -61,14 +61,29 @@ Trigger files, each at most 1,100 words and named by one line in the Piece where
 
 `skills/spec-driven/references/` is deleted. So are `lessons.md`, `context-limits.md` and `code-analysis.md`, with nothing in their place.
 
+`coding-principles.md` is deleted too, and the rules kept from it have these homes (D-fit-smaller-models.54). A home states the rule in full; another Piece repeats only the sentences its own step needs (D-fit-smaller-models.31).
+
+| Rule | Home | Repeated, in part, in |
+| --- | --- | --- |
+| The Need rule: nothing beyond what was asked | `skills/spec-driven/SKILL.md` | `review-rules.md` |
+| Disagree honestly; the writing rules | `skills/spec-driven/SKILL.md` | none |
+| Search before adding | `specify-1-start.md` | `design-2-write.md`, `execute-2-task.md` |
+| The simplicity rules Design reads | `design-1-core.md` | none |
+| The doubt rule with `SPEC_DEVIATION`; touch only what the Task needs; every changed line traces to the Task; the check for overcomplication | `execute-2-task.md` | none |
+| Never weaken a Scenario-proving test; what a test fakes | `skills/tdd/SKILL.md` | `review-rules.md` |
+| Execution Approval; only the human runs a review | `skills/spec-driven/SKILL.md` | `review-1-dispositions.md`, `execute-1-start.md` |
+
 #### `skills/spec-driven/scripts/phase_start.py`
 
 Prints the facts a phase needs, for the author. It also holds the functions that find those facts, which `prep_review.py` imports (D-fit-smaller-models.43).
 
 - `main(argv: list[str] | None = None) -> int` - the command `phase_start.py <specify|design|tasks|execute> [feature] [--paths PATH ...] [--root DIR]`. It prints the block and returns 0, or prints a line that starts with `STOP:` and returns 1.
-- `phase_block(root: str, phase: str, feature: str | None, paths: list[str]) -> list[str]` - the lines of the block: the repository, the skill's directory, graphify and the refreshed graph, the rule files, the binding Decisions, the feature's record, the state of the latest Spec Review (for `execute`), and the Piece to open.
-- `binding_decisions(root: str, paths: list[str], feature: str | None) -> list[tuple[str, str, str]]` - the ID, title and current Choice of every Decision that binds the project in an `active` record whose Areas overlap `paths`, and of every Decision in the feature's own record.
-- Moved here from `prep_review.py`, unchanged: `Stop`, `run(cmd: list[str], cwd: str) -> tuple[int, str, str]`, `must_git(root: str, *args: str) -> str`, `ensure_graphify(root: str) -> str`, `refresh_graph(root: str) -> str`, `standard_sources(root: str) -> list[str]`, `feature_records(root: str, feature: str) -> list[str]`, and `SKILL_DIR`.
+- `phase_block(root: str, phase: str, feature: str | None, paths: list[str]) -> list[str]` - the lines of the block: the repository, the skill's directory, graphify and the refreshed graph, the rule files, one line per binding Decision, the legacy decision sources that exist, the feature's record with the Choice of each of its Decisions, the Spec Review line (for `execute`), and the Piece to open.
+- `binding_decisions(root: str, paths: list[str]) -> list[tuple[str, str, str]]` - the ID, the title and the record's path of every Decision that binds the project in an `active` record whose Areas overlap `paths`.
+- `own_decisions(root: str, feature: str) -> list[tuple[str, str, str]]` - the ID, title and current Choice of every Decision in the feature's own record.
+- `legacy_sources(root: str) -> list[str]` - the legacy decision sources that exist: the root `docs/adr/`, each context's `docs/adr/`, and a `## Decisions` section in `.specs/STATE.md`.
+- `review_line(root: str, feature: str) -> str` - for `execute`: that the feature has no Spec Review yet, or the latest review file with its pending Findings, or that every Finding of it has a Disposition.
+- Moved here from `prep_review.py`: `Stop`, `run(cmd: list[str], cwd: str) -> tuple[int, str, str]`, `must_git(root: str, *args: str) -> str`, `ensure_graphify(root: str) -> str`, `refresh_graph(root: str) -> str`, `standard_sources(root: str) -> tuple[list[str], list[str]]` (the rule files and the lint configs), `feature_records(root: str, feature: str) -> list[str]`, `features_dir(root: str) -> str`, `latest(fdir: str, prefix: str) -> str | None`, `disposition_status(path: str) -> tuple[int, list[str]]`, and `SKILL_DIR`. One of them changes: `standard_sources` no longer lists a file under `docs/research/`.
 
 For `design`, `tasks` and `execute` the paths are the `Areas` of the feature's record. For `specify` the author passes `--paths`.
 
@@ -76,19 +91,21 @@ For `design`, `tasks` and `execute` the paths are the `Areas` of the feature's r
 
 One typed line per module or function.
 
-- `skills/spec-driven/scripts/prep_review.py`: `prep_verify(args: argparse.Namespace, root: str) -> list[str]` - the new `verify <feature>` mode: the feature, its plan files and record, the diff base, the commands to run, the report path and the line `Faults to inject: 3`.
-- `skills/spec-driven/scripts/prep_review.py`: `outside_tasks(root: str, feature: str, changed: list[str]) -> list[str]` - the changed files that no Task's `Where` names, listed in the Change Review context.
-- `skills/spec-driven/scripts/prep_review.py`: the `spec`, `change` and `verify` contexts print the binding Decisions with `phase_start.binding_decisions`, for the plan's or the Change's paths.
+- `skills/spec-driven/scripts/prep_review.py`: `prep_verify(args: argparse.Namespace, root: str) -> list[str]` - the new `verify <feature> [--critical]` mode: the feature, its plan files and record, the diff base, the commands to run, the report path and the line `Faults to inject: 3`, or `Faults to inject: 5` with `--critical` (D-fit-smaller-models.53).
+- `skills/spec-driven/scripts/prep_review.py`: `outside_tasks(root: str, feature: str, changed: list[str]) -> list[str]` - the changed files that no Task's `Where` names, listed in the Change Review context; files under `.specs/` are left out, and a file under a folder that a `Where` names counts as named (D-fit-smaller-models.56).
+- `skills/spec-driven/scripts/prep_review.py`: the `spec`, `change` and `verify` contexts print one line per binding Decision (`phase_start.binding_decisions`) and the legacy decision sources that exist (`phase_start.legacy_sources`), for the plan's or the Change's paths.
 - `skills/spec-driven/scripts/prep_review.py`: `change` mode takes `--no-sonar` and then prints one line saying the SonarQube evidence is missing by the user's choice; `reviewer_lessons` is removed.
 - `skills/spec-driven/scripts/validate_state.py`: `_verdict(text: str) -> str | None` - reads the `**Verdict**:` line, or the `**Overall**:` line of a report written before this change; a report with neither has no verdict and fails.
 - `skills/spec-driven/scripts/validate_state.py`: `_scenario_errors(root: str, feature: str) -> list[str]` - the errors of the Scenario check for the feature and for every feature.
 - `skills/spec-driven/scripts/validate_spec.py`: accepts the scopes Small and Full, and reads Medium, Large and Complex as Full; requires an `Assumptions` section or the older `Decisions & Assumptions`; checks the Decisions table and the Requirement Traceability table only where a spec has them.
 - `skills/spec-driven/scripts/validate_tasks.py`: no longer requires `Execution Plan`; checks a diagram against `Depends on` only where a plan has both; gives no warning when a `Where` names one code file and its test file (`is_test_path` of `scenarios_lib.py` tells which is which).
 - `skills/spec-driven/scripts/lessons.py`: deleted.
-- `render-adapters.js`: a fourth argument, the omp agent folder; for each file under `agents/` it also writes `<omp-dir>/agents/<name>.md` with a header that holds `name` and `description`.
+- `render-adapters.js`: a fourth argument, the omp agent folder; for each file under `agents/` it also writes `<omp-dir>/agents/<name>.md` with a header that holds `name`, `description` and a `tools` list with no editing tool (D-fit-smaller-models.47).
 - `install.sh`: passes `${PI_CODING_AGENT_DIR:-$HOME/.omp/agent}` to the renderer when `omp` is on PATH or that folder exists; its header comment no longer says omp reads the Claude files.
-- `tests/skill_layout.py`: `check(root: str) -> list[str]` - one message per broken rule of the layout: a word limit, a missing `Next:` line, a sideways link, a file of unknown kind under a workflow skill, the word "lesson", the text `<skill-dir>`. It is test support and is not installed.
+- `tests/skill_layout.py`: `check(root: str) -> list[str]` - one message per broken rule of the layout: a word limit of a Piece, a Trigger file, an agent file or the Main path as a whole, a missing `Next:` line, a sideways link, a file of unknown kind under a workflow skill, the text `<skill-dir>`. It is test support and is not installed.
 - `tests/test_skill_layout.py`, `tests/test_phase_start.py`, and additions to `tests/test_prep_review.py`, `tests/test_validate_state.py`, `tests/test_validate_spec.py`, `tests/test_validate_tasks.py` and `tests/test_install.py`: one test per `test` Scenario.
+
+`CONTEXT.md` loses two pointers to deleted files: its Grandfathered Test entry names `standards.md` section 3, and its Collaborator entry names `skills/tdd/mocking.md`. Each is removed in the Task that deletes the file.
 
 The six neighboring skills are rewritten file by file from their per-file reports. `diagnosing-bugs` gets the hand-off of D-fit-smaller-models.26. No file of theirs is split or moved.
 
@@ -128,7 +145,7 @@ Outside connectors: `phase_start.py` prints its block in a fixed shape, one fact
 
 ## Allocation
 
-The skills are plain files that `install.sh` copies into the Claude config folder, where opencode and omp also read them; the agents are rendered per harness. The scripts run on Python's standard library. The tests run with `python3 -m unittest discover -s tests`, against throwaway fixture repositories and against this repository's own skill tree. The second trial installs into throwaway folders through `CLAUDE_CONFIG_DIR`, `OPENCODE_CONFIG_DIR` and `PI_CODING_AGENT_DIR`, and runs opencode with a private server so that it reads them (D-fit-smaller-models.50).
+The skills are plain files that `install.sh` copies into the Claude config folder, where opencode and omp also read them; the agents are rendered per harness. The scripts run on Python's standard library. The tests run with `python3 -m unittest discover -s tests`, against throwaway fixture repositories and against this repository's own skill tree. The two trial runs install into throwaway folders through `CLAUDE_CONFIG_DIR`, `OPENCODE_CONFIG_DIR` and `PI_CODING_AGENT_DIR`, and run opencode with a private server so that it reads them (D-fit-smaller-models.50). The baseline run installs from the commit before this feature, `8755d5b`, checked out in a separate worktree; the second run installs from the feature's head.
 
 ## Code Reuse Analysis
 
@@ -228,6 +245,14 @@ Links only. The full text of each Decision lives in the Grilling Record.
 | `tdd` stays the home of the test loop | [D-fit-smaller-models.49](../../decisions/fit-smaller-models.md#d-fit-smaller-models49--tdd-stays-the-home-of-the-test-loop) |
 | The trial runs opencode on a private server with redirected folders | [D-fit-smaller-models.50](../../decisions/fit-smaller-models.md#d-fit-smaller-models50--the-trial-runs-opencode-on-a-private-server-with-redirected-folders) |
 | The scripts carry out the read rule, and its text is a Trigger file | [D-fit-smaller-models.51](../../decisions/fit-smaller-models.md#d-fit-smaller-models51--the-scripts-carry-out-the-read-rule-and-its-text-is-a-trigger-file) |
+| The Trigger files | [D-fit-smaller-models.52](../../decisions/fit-smaller-models.md#d-fit-smaller-models52--the-trigger-files) |
+| The Verifier injects three faults, or five on a feature the user names critical | [D-fit-smaller-models.53](../../decisions/fit-smaller-models.md#d-fit-smaller-models53--the-verifier-injects-three-faults-or-five-on-a-feature-the-user-names-critical) |
+| `coding-principles.md` is deleted, and the rules kept from it have named homes | [D-fit-smaller-models.54](../../decisions/fit-smaller-models.md#d-fit-smaller-models54--coding-principlesmd-is-deleted-and-the-rules-kept-from-it-have-named-homes) |
+| Task order is checked against the Scenarios | [D-fit-smaller-models.55](../../decisions/fit-smaller-models.md#d-fit-smaller-models55--task-order-is-checked-against-the-scenarios) |
+| What counts as changed outside every Task | [D-fit-smaller-models.56](../../decisions/fit-smaller-models.md#d-fit-smaller-models56--what-counts-as-changed-outside-every-task) |
 | An earlier Decision this design changed: other answers live in the record, not in a spec table | [D-grill-in-spec-driven.3](../../decisions/grill-in-spec-driven.md#d-grill-in-spec-driven3--no-per-feature-contextmd) |
 | An earlier Decision this design changed: what `validate_spec.py` requires | [D-grill-in-spec-driven.34](../../decisions/grill-in-spec-driven.md#d-grill-in-spec-driven34--validator-changes) |
 | An earlier Decision this design changed: the home of the read rule | [D-grill-in-spec-driven.41](../../decisions/grill-in-spec-driven.md#d-grill-in-spec-driven41--one-home-for-the-read-rule-and-discovery) |
+| An earlier Decision the review changed: the read rule no longer starts with discovery | [D-grill-in-spec-driven.17](../../decisions/grill-in-spec-driven.md#d-grill-in-spec-driven17--one-read-rule-for-every-consumer) |
+| An earlier Decision the review changed: where discovery runs | [D-grill-in-spec-driven.19](../../decisions/grill-in-spec-driven.md#d-grill-in-spec-driven19--discovery-runs-every-time-and-is-not-stored) |
+| An earlier Decision the review changed: where Design reads the simplicity rules | [D-prevent-overengineering.28](../../decisions/prevent-overengineering.md#d-prevent-overengineering28--coding-principles-are-loaded-at-design) |

@@ -60,11 +60,11 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 | [D-fit-smaller-models.4](../../decisions/fit-smaller-models.md#d-fit-smaller-models4--the-skills-are-audited-against-those-outcomes-before-the-spec-is-written) | The skills are audited against those outcomes before the Spec is written | Every section of the workflow's skills and agents is audited against the outcomes of D-fit-smaller-models.3, and the audit is written down as `docs/research/skill-audit.md`. | The cuts need evidence section by section, and the user asked for the audit before anything is planned. | user | feature |
 | [D-fit-smaller-models.5](../../decisions/fit-smaller-models.md#d-fit-smaller-models5--two-more-outcomes-are-essential-what-the-user-asked-for-and-a-readable-trail) | Two more outcomes are essential: what the user asked for, and a readable trail | Besides the nine outcomes of D-fit-smaller-models.3, a part of the skills is essential when it contributes to one of these two: the Change is what the user actually asked for (the grill, the Decisions, the reviewers' Thought Partnership dimension); and … | The nine outcomes describe the software that gets built. | user | project |
 | [D-fit-smaller-models.6](../../decisions/fit-smaller-models.md#d-fit-smaller-models6--the-main-path-is-cut-into-pieces-by-moment-of-use) | The main path is cut into pieces by moment of use | Each phase's instructions are cut into pieces where the moments of use differ, so that the model opens a piece when it reaches that moment. | In the trial the per-Task rules were read once and half lost 75 tool calls later, templates were read long before they were used, and a … | user | project |
-| [D-fit-smaller-models.7](../../decisions/fit-smaller-models.md#d-fit-smaller-models7--a-script-prints-the-facts-the-author-needs-at-the-start-of-each-phase) | A script prints the facts the author needs at the start of each phase | At the start of each phase the author runs one script command that prints a short block: whether graphify is installed and the graph is fresh, the project's rule files, the current choice of each Decision that binds the area, … | Every script was obeyed in the trial, and the three lookups the model got wrong (graphify, the skill's path, the read rule) are ones `prep_review.py` already … | user | project |
+| [D-fit-smaller-models.7](../../decisions/fit-smaller-models.md#d-fit-smaller-models7--a-script-prints-the-facts-the-author-needs-at-the-start-of-each-phase) | A script prints the facts the author needs at the start of each phase | At the start of each phase the author runs one script command that prints a short block: whether graphify is installed and the graph is fresh, the project's rule files, one line for each Decision that binds the area (its … | Every script was obeyed in the trial, and the three lookups the model got wrong (graphify, the skill's path, the read rule) are ones `prep_review.py` already … | user | project |
 | [D-fit-smaller-models.8](../../decisions/fit-smaller-models.md#d-fit-smaller-models8--the-verifier-becomes-a-named-agent-and-a-missing-agent-type-stops-the-skill) | The Verifier becomes a named agent, and a missing agent type stops the skill | The Verifier gets an agent file under `agents/`, like the Spec Reviewer and the Change Reviewer, and `install.sh` renders all three for each harness, omp included when its agent format allows. | The Verifier was the only independent agent whose prompt was written by the agent it checks, and a harness without the reviewer agent led the model … | user | project |
 | [D-fit-smaller-models.9](../../decisions/fit-smaller-models.md#d-fit-smaller-models9--the-completion-gate-runs-the-scenario-checks-itself) | The completion gate runs the Scenario checks itself | `validate_state.py` runs the Scenario check for the feature and the cross-feature check for every feature, and fails when either fails. | D-adopt-sdd-ideas.14 was a sentence in the Verifier's instructions, and the trial's Verifier waived it. | user | project |
 | [D-fit-smaller-models.10](../../decisions/fit-smaller-models.md#d-fit-smaller-models10--the-completion-gate-reads-the-reports-own-verdict) | The completion gate reads the report's own verdict | `validate_state.py` takes the verdict from one verdict line of the Verifier's report and fails a report whose verdict is not PASS, including one that says "Not Ready" beside a passing sensor line and one with no sensor result. | The gate's stated job is to reject a report that is not a pass, and it accepted one that says "Overall: Not Ready". | agent | project |
-| [D-fit-smaller-models.11](../../decisions/fit-smaller-models.md#d-fit-smaller-models11--the-earlier-inspect-scenarios-about-skill-text-are-retired-in-bulk) | The earlier `inspect` Scenarios about skill text are retired in bulk | This feature's `## Changes to Earlier Specs` section has one row per earlier feature (`integrate-skills`, `adopt-sdd-ideas`, `prevent-overengineering`) that retires all of that feature's `inspect` Scenarios about what a skill or agent file says. | Listing and restating 163 Scenarios one by one would rebuild, around the new files, the sentence-by-sentence contract that made the text grow. | user | feature |
+| [D-fit-smaller-models.11](../../decisions/fit-smaller-models.md#d-fit-smaller-models11--the-earlier-inspect-scenarios-about-skill-text-are-retired-in-bulk) | The earlier `inspect` Scenarios about skill text are retired in bulk | This feature's `## Changes to Earlier Specs` section has one row per earlier feature (`integrate-skills`, `adopt-sdd-ideas`, `prevent-overengineering`) that retires every `inspect` Scenario of that feature except the ones the row lists by ID as still true. | Listing and restating 163 Scenarios one by one would rebuild, around the new files, the sentence-by-sentence contract that made the text grow. | user | feature |
 | [D-fit-smaller-models.12](../../decisions/fit-smaller-models.md#d-fit-smaller-models12--a-test-enforces-a-word-budget-on-the-skills) | A test enforces a word budget on the skills | A unit test under `tests/` fails when a main-path piece is above its word limit, or when the main path as a whole is above its budget. | Checks a script ran held in the trial, and rules left to a reader's judgment did not. | user | project |
 | [D-fit-smaller-models.13](../../decisions/fit-smaller-models.md#d-fit-smaller-models13--the-reviewers-gain-checks-for-libraries-and-frameworks-coupling-and-minimal-change) | The reviewers gain checks for libraries and frameworks, coupling and minimal change | Both reviewers keep their nine dimensions and their report format. | The user named these outcomes as what the workflow is for, and the audit found them checked by one bullet, by half a line, or not … | user | project |
 | [D-fit-smaller-models.14](../../decisions/fit-smaller-models.md#d-fit-smaller-models14--unread-fields-dead-reference-text-and-history-as-instruction-are-deleted) | Unread fields, dead reference text and history-as-instruction are deleted | Three kinds of text are deleted from the skills and their templates. | Nothing reads these fields. | user | project |
@@ -84,34 +84,38 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 | [D-fit-smaller-models.28](../../decisions/fit-smaller-models.md#d-fit-smaller-models28--the-core-is-the-main-path-as-pieces-with-the-phase-start-script) | The Core is the Main path as Pieces, with the phase-start script | The Core of this feature is the Main path cut into Pieces, together with the script that prints each phase's facts. | It is the part a smaller model reads and runs on every feature, which is what the purpose is about. | agent | feature |
 | [D-fit-smaller-models.29](../../decisions/fit-smaller-models.md#d-fit-smaller-models29--the-word-limits) | The word limits | A Piece or a Trigger file holds at most 1,100 words, an agent file at most 1,600 words, and the whole Main path (the Pieces and the agent files together) at most 20,000 words. | The first audit estimated about 19,300 words on the main paths after treatment, and no piece above about 1,100. | agent | project |
 | [D-fit-smaller-models.30](../../decisions/fit-smaller-models.md#d-fit-smaller-models30--how-a-contradiction-with-one-right-side-is-settled) | How a contradiction with one right side is settled | A reported contradiction that has one right side is fixed without a question, by this order: what the script does, then an active Decision, then the glossary, then the more specific file. | Most of the 231 reported contradictions have one right side, and an order avoids a question for each of them. | agent | feature |
-| [D-fit-smaller-models.31](../../decisions/fit-smaller-models.md#d-fit-smaller-models31--one-home-per-rule) | One home per rule | Each rule is written once, in the Piece of the step that applies it. | 19,573 words state something another place also states, the 13 Critical Rules are restated in at least 286 places, and the trial's model gave the repetition … | agent | project |
-| [D-fit-smaller-models.32](../../decisions/fit-smaller-models.md#d-fit-smaller-models32--tickets-stay-in-every-plan-the-trigger-files) | Tickets stay in every plan; the Trigger files | Every plan keeps its Ticket block (D-grill-in-spec-driven.23, .24 and .39 stand). | It is the default of D-fit-smaller-models.2, and the one-Ticket block is a fixed structure the trial's model filled in correctly. | agent | project |
-| [D-fit-smaller-models.33](../../decisions/fit-smaller-models.md#d-fit-smaller-models33--the-verifier-writes-only-its-report) | The Verifier writes only its report | The Verifier writes its report and nothing else: no status field, no plan file. | Two files told the Verifier to write nothing else while others gave it Lessons and status fields to write, and in the trial the author's prompt … | agent | project |
+| [D-fit-smaller-models.31](../../decisions/fit-smaller-models.md#d-fit-smaller-models31--one-home-per-rule) | One home per rule | Each rule has one home: the file that states it in full, which is the Piece of the step that first applies it. | 19,573 words state something another place also states, the 13 Critical Rules are restated in at least 286 places, and the trial's model gave the repetition … | agent | project |
+| [D-fit-smaller-models.32](../../decisions/fit-smaller-models.md#d-fit-smaller-models32--tickets-stay-in-every-plan) | Tickets stay in every plan | Every plan keeps its Ticket block (D-grill-in-spec-driven.23, .24 and .39 stand). | It is the default of D-fit-smaller-models.2, and the one-Ticket block is a fixed structure the trial's model filled in correctly. | agent | project |
+| [D-fit-smaller-models.33](../../decisions/fit-smaller-models.md#d-fit-smaller-models33--the-verifier-writes-only-its-report) | The Verifier writes only its report | The Verifier writes its report and nothing else: no status field, no plan file. | Two files told the Verifier to write nothing else while others gave it Lessons and status fields to write. | agent | project |
 | [D-fit-smaller-models.34](../../decisions/fit-smaller-models.md#d-fit-smaller-models34--what-a-decision-on-a-failed-verification-item-is) | What a decision on a failed verification item is | For each failed item the user decides one of two things: fix the Change, or change the Spec (rewrite or retire the Scenario). | Both outcomes lead to a verification that can pass with no special case in the gate, and `docs/adr/0001` already says that only an explicit go-ahead authorizes … | agent | project |
 | [D-fit-smaller-models.35](../../decisions/fit-smaller-models.md#d-fit-smaller-models35--templates-show-only-required-sections) | Templates show only required sections | A template shows only the sections every plan must have. | A model completing a template fills what the template shows, which is how an unrequested `## Unchanged Behavior` criterion appeared in the trial. | agent | project |
 | [D-fit-smaller-models.36](../../decisions/fit-smaller-models.md#d-fit-smaller-models36--skill-files-use-the-installers-path-token) | Skill files use the installer's path token | Every skill file names the skill's directory with the `{{SPEC_DRIVEN_DIR}}` token that `render-adapters.js` already replaces at install time, instead of `<skill-dir>`. | The token exists and only four files use it; the trial's model guessed the path and needed three extra calls. | agent | project |
 | [D-fit-smaller-models.37](../../decisions/fit-smaller-models.md#d-fit-smaller-models37--missing-graphify-stops-the-phase) | Missing graphify stops the phase | When graphify is not installed, the phase-start block says so and tells the model to stop and ask the user to install it. | That is the existing rule, which sat in a file the trial's model never opened, so the model claimed graphify was missing and carried on. | agent | project |
 | [D-fit-smaller-models.38](../../decisions/fit-smaller-models.md#d-fit-smaller-models38--a-task-may-name-its-code-file-and-its-test-file) | A Task may name its code file and its test file | `validate_tasks.py` does not warn when a Task's `Where` names one code file and its test file. | The one-file rule cannot hold together with co-located tests, and it produced 17 to 22 identical warnings in each plan of `adopt-sdd-ideas`. | agent | project |
 | [D-fit-smaller-models.39](../../decisions/fit-smaller-models.md#d-fit-smaller-models39--how-the-second-trial-is-run) | How the second trial is run | The second trial installs the new skills into a throwaway config folder, never into the user's real setup, and Execute does not run `install.sh` against it (D-prevent-overengineering.31 stands). | The trial must not change the user's configuration, and a trial that silently did not run would be reported as evidence. | agent | feature |
-| [D-fit-smaller-models.40](../../decisions/fit-smaller-models.md#d-fit-smaller-models40--the-neighboring-skills-get-a-word-limit-too) | The neighboring skills get a word limit too | The 15 files of the six neighboring skills together hold at most 7,500 words after the rewrite, and the same test that enforces the Main path's limits enforces this one. | The per-file audit estimated 6,558 words left in those files; a limit makes "verbose instructions are simplified" (D-fit-smaller-models.18) checkable for the files that are not Pieces. | agent | project |
+| [D-fit-smaller-models.40](../../decisions/fit-smaller-models.md#d-fit-smaller-models40--the-neighboring-skills-get-a-word-limit-too) | The neighboring skills get a word limit too | The 15 files of the six neighboring skills together hold at most 7,500 words when this feature is verified. | The per-file audit estimated 6,558 words left in those files; a limit makes "verbose instructions are simplified" (D-fit-smaller-models.18) checkable for the files that are not Pieces. | agent | feature |
 | [D-fit-smaller-models.41](../../decisions/fit-smaller-models.md#d-fit-smaller-models41--the-core-lives-in-folders-pieces-triggers-and-two-scripts) | The Core lives in folders: `pieces/`, `triggers/`, and two scripts | Each workflow skill keeps `SKILL.md` as its entry Piece; its other Pieces live in `pieces/` and its Trigger files in `triggers/`; `skills/spec-driven/references/` goes away. | A folder cannot drift from the file it holds. | user | project |
 | [D-fit-smaller-models.42](../../decisions/fit-smaller-models.md#d-fit-smaller-models42--the-plan-templates-drop-three-hand-kept-copies) | The plan templates drop three hand-kept copies | A new spec has no Decisions table: it links its Grilling Record and keeps an `## Assumptions` section. | Each is a copy of something another file or a script already holds; each costs words in every plan, and the trial's model failed its edits … | user | project |
-| [D-fit-smaller-models.43](../../decisions/fit-smaller-models.md#d-fit-smaller-models43--the-fact-finding-functions-live-in-phase_startpy) | The fact-finding functions live in `phase_start.py` | The functions that find a phase's facts (`ensure_graphify`, `refresh_graph`, `standard_sources`, `feature_records`, `run`, `must_git`, `Stop` and `SKILL_DIR`) move from `prep_review.py` into `phase_start.py`, and `prep_review.py` imports them from there. | `phase_start.py` is Core and `prep_review.py` is Periphery, and the Periphery depends on the Core, never the reverse (D-prevent-overengineering.15, .20). | agent | project |
+| [D-fit-smaller-models.43](../../decisions/fit-smaller-models.md#d-fit-smaller-models43--the-fact-finding-functions-live-in-phase_startpy) | The fact-finding functions live in `phase_start.py` | The functions that find a phase's facts (`ensure_graphify`, `refresh_graph`, `standard_sources`, `feature_records`, `features_dir`, `latest`, `disposition_status`, `run`, `must_git`, `Stop` and `SKILL_DIR`) move from `prep_review.py` into `phase_start.py`, and `prep_review.py` imports them from there. | `phase_start.py` is Core and `prep_review.py` is Periphery, and the Periphery depends on the Core, never the reverse (D-prevent-overengineering.15, .20). | agent | project |
 | [D-fit-smaller-models.44](../../decisions/fit-smaller-models.md#d-fit-smaller-models44--a-files-kind-follows-from-its-path-and-the-layout-checks-are-test-support) | A file's kind follows from its path, and the layout checks are test support | Under a workflow skill (`spec-driven`, `grilling`, `domain-modeling`, `tdd`, `spec-review`, `code-review`), `SKILL.md` and every file in `pieces/` is a Piece, every file in `triggers/` is a Trigger file, and any other Markdown file is an error. | The limits are this repository's own concern; a project that uses the skills has no skill tree to check. | agent | project |
-| [D-fit-smaller-models.45](../../decisions/fit-smaller-models.md#d-fit-smaller-models45--what-the-phase-start-block-holds) | What the phase-start block holds | `phase_start.py <specify\|design\|tasks\|execute> [feature] [--paths PATH ...]` prints one fact per line: the repository, the skill's directory, graphify and the refreshed graph, the rule files, the binding Decisions with their current Choice, the feature's record, and the Piece to open. | Each line is a fact the trial's model looked up wrongly or not at all, or a fact a rule depends on: Execution Approval needs the … | agent | project |
+| [D-fit-smaller-models.45](../../decisions/fit-smaller-models.md#d-fit-smaller-models45--what-the-phase-start-block-holds) | What the phase-start block holds | `phase_start.py <specify\|design\|tasks\|execute> [feature] [--paths PATH ...]` prints one fact per line: the repository, the skill's directory, graphify and the refreshed graph, the rule files, one line for each binding Decision (its ID and title, and the record that holds it), … | Each line is a fact the trial's model looked up wrongly or not at all, or a fact a rule depends on: Execution Approval needs the … | user | project |
 | [D-fit-smaller-models.46](../../decisions/fit-smaller-models.md#d-fit-smaller-models46--the-validators-check-what-a-plan-has-with-no-version-flag) | The validators check what a plan has, with no version flag | `validate_spec.py`, `validate_tasks.py` and `validate_state.py` tell an older plan from a newer one by what is in it: a Decisions table, a traceability table, a diagram or a `Depends on` field is checked where it exists and not required where it … | A version line would be one more field for the model to write and get wrong, and D-fit-smaller-models.17 only needs older plans to keep passing. | agent | project |
-| [D-fit-smaller-models.47](../../decisions/fit-smaller-models.md#d-fit-smaller-models47--omp-gets-the-three-agents-with-a-two-line-header) | omp gets the three agents with a two-line header | `render-adapters.js` writes each agent to `<omp agent folder>/agents/<name>.md` with a header of `name` and `description` and no `spawns` line, when `omp` is on PATH or the folder exists. | omp's bundled agents show the format: an agent without a `tools` list has every tool, and one without `spawns` starts no sub-agent. | agent | project |
+| [D-fit-smaller-models.47](../../decisions/fit-smaller-models.md#d-fit-smaller-models47--omp-gets-the-three-agents-with-a-two-line-header) | omp gets the three agents with a two-line header | `render-adapters.js` writes each agent to `<omp agent folder>/agents/<name>.md` with a header of `name`, `description` and a `tools` list that holds the reading, searching, shell and writing tools and no editing tool, and with no `spawns` line, when `omp` is on … | omp's bundled agents show the format: an agent without a `tools` list has every tool, and one without `spawns` starts no sub-agent. | user | project |
 | [D-fit-smaller-models.48](../../decisions/fit-smaller-models.md#d-fit-smaller-models48--a-rule-wins-over-its-own-example) | A rule wins over its own example | Where a file's example contradicts the rule the same file states, the rule wins and the example is fixed. | Seven of the high-confidence contradictions are an example against its own rule, and the trial's model copied examples. | agent | feature |
 | [D-fit-smaller-models.49](../../decisions/fit-smaller-models.md#d-fit-smaller-models49--tdd-stays-the-home-of-the-test-loop) | `tdd` stays the home of the test loop | The red, green, refactor loop for one Scenario is stated in `skills/tdd/SKILL.md` and nowhere else. | The loop has one home, and `tdd` is also loaded on its own when the user asks about tests. | agent | project |
 | [D-fit-smaller-models.50](../../decisions/fit-smaller-models.md#d-fit-smaller-models50--the-trial-runs-opencode-on-a-private-server-with-redirected-folders) | The trial runs opencode on a private server with redirected folders | The second trial installs with `CLAUDE_CONFIG_DIR`, `OPENCODE_CONFIG_DIR` and `PI_CODING_AGENT_DIR` pointing at throwaway folders and runs `opencode run --standalone` with the same variables. | opencode's background service keeps the user's real configuration whatever the environment says; only a private server reads the variables. | agent | feature |
-| [D-fit-smaller-models.51](../../decisions/fit-smaller-models.md#d-fit-smaller-models51--the-scripts-carry-out-the-read-rule-and-its-text-is-a-trigger-file) | The scripts carry out the read rule, and its text is a Trigger file | The review contexts that `prep_review.py` prints (`spec`, `change` and `verify`) hold the current Choice of every Decision that binds the paths under review, found by the same function the phase-start block uses. | `references/decisions.md` goes away with its folder (D-fit-smaller-models.41), and the trial's author never opened it. | agent | project |
+| [D-fit-smaller-models.51](../../decisions/fit-smaller-models.md#d-fit-smaller-models51--the-scripts-carry-out-the-read-rule-and-its-text-is-a-trigger-file) | The scripts carry out the read rule, and its text is a Trigger file | The review contexts that `prep_review.py` prints (`spec`, `change` and `verify`) hold what the phase-start block holds about Decisions: one line for each Decision that binds the paths under review, and the legacy decision sources that exist. | `references/decisions.md` goes away with its folder (D-fit-smaller-models.41), and the trial's author never opened it. | user | project |
+| [D-fit-smaller-models.52](../../decisions/fit-smaller-models.md#d-fit-smaller-models52--the-trigger-files) | The Trigger files | These parts are Trigger files: slicing a plan into several Tickets and publishing them; pause and resume; a teammate's plan as input, with the Kiro and OpenSpec interop; changes to earlier Specs; batch workers, for more than eight Tasks; research; … | It is the default of D-fit-smaller-models.2 for a part a normal run does not need. | agent | project |
+| [D-fit-smaller-models.53](../../decisions/fit-smaller-models.md#d-fit-smaller-models53--the-verifier-injects-three-faults-or-five-on-a-feature-the-user-names-critical) | The Verifier injects three faults, or five on a feature the user names critical | The Verifier's script-built context states the number of faults to inject: three, or five when the user named the feature critical while giving Execution Approval. | In the trial the author's prompt chose the faults and their count. | user | project |
+| [D-fit-smaller-models.54](../../decisions/fit-smaller-models.md#d-fit-smaller-models54--coding-principlesmd-is-deleted-and-the-rules-kept-from-it-have-named-homes) | `coding-principles.md` is deleted, and the rules kept from it have named homes | `skills/spec-driven/references/coding-principles.md` is deleted. | D-fit-smaller-models.2 lets a part be deleted only by a Decision, and the design deleted this file without one and without placing its rules (spec-review-1 SR1-F7). | agent | project |
+| [D-fit-smaller-models.55](../../decisions/fit-smaller-models.md#d-fit-smaller-models55--task-order-is-checked-against-the-scenarios) | Task order is checked against the Scenarios | When Tasks are planned, the agent checks for every Scenario that the behavior its steps need is built by the Task that names it or by an earlier Task. | In the trial a Scenario of the delete Task ended with a search that a later Task built; the author, the script and the reviewer all … | user | project |
+| [D-fit-smaller-models.56](../../decisions/fit-smaller-models.md#d-fit-smaller-models56--what-counts-as-changed-outside-every-task) | What counts as changed outside every Task | In the Change Review's list of files changed outside every Task, files under `.specs/` are left out, and a file under a folder that a Task's `Where` names counts as named. | Every Task's commit ticks `tasks.md`, the Verifier writes its report and fixtures are named by folder, so the list would never be empty and the one … | agent | project |
 
 | Assumption | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| omp offers an agent file written to its agent folder as an agent type | `install.sh` writes the three agents there (D-fit-smaller-models.47), and one run of omp during Execute confirms it; if omp does not offer them, omp is left to the missing-agent stop (AGENT-03) | Design read omp's bundled agents and found the format, but did not run omp with a custom agent | n |
+| omp offers an agent file written to its agent folder as an agent type, and its `tools` list can keep writing while leaving out editing | `install.sh` writes the three agents there (D-fit-smaller-models.47), and one run of omp during Execute confirms it; if omp does not offer them, omp is left to the missing-agent stop (AGENT-03) | Design read omp's bundled agents and found the format, but did not run omp with a custom agent | n |
 | opencode on a private server reads skills from a redirected Claude config folder | the trial's first step checks it; if it does not, the trial's Task stays open (D-fit-smaller-models.50) | the background service ignores the redirected folders | n |
-| The audits' estimate (about 19,300 words on the main paths) can be reached | the limits of D-fit-smaller-models.29 stand; a limit is corrected once, by editing the test, if the rewrite shows it cannot be met | the estimates were made per section by four agents | n |
-| Every `inspect` Scenario of the three earlier specs whose Given names a file under `skills/` or `agents/` is "about skill text" | those are the ones retired; an `inspect` Scenario about another file is checked one by one in Design | D-fit-smaller-models.11 | n |
+| The audits' estimate (about 19,300 words on the main paths) can be reached | the limits of D-fit-smaller-models.29 stand; a limit the rewrite cannot meet is put to the user, who shortens the text or changes PIECE-01 | the estimates were made per section by four agents | n |
 | OpenRouter still serves `z-ai/glm-5.3-flash` to opencode when the trial runs | if it does not, the trial's Task stays open (D-fit-smaller-models.39) | `opencode models` listed it on 2026-12-15 | n |
 
 **Open questions:** none - all resolved or logged above.
@@ -186,14 +190,15 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: inspect
 
-5. **PIECE-05**: The workflow SHALL state each of its rules in full in exactly one file, and `SKILL.md` SHALL state only rules that apply in every phase.
+5. **PIECE-05**: The workflow SHALL give each rule one home, a file that states it in full, and `SKILL.md` SHALL state only rules that apply in every phase.
 
    ```gherkin
    Scenario: PIECE-05.S1 five rules that used to be repeated have one home each
      Given the final skill and agent files of the workflow
      When the Verifier searches them for the Need rule, search before adding, Execution Approval, "only the human runs a review" and the rule on what a test fakes
-     Then each of the five is stated in full in exactly one file
-     And every other mention of one of them is at most one line that names the rule
+     Then each of the five is stated in full in exactly one file, its home
+     And any other file that repeats one of them holds only the sentences its own step acts on
+     And every rule SKILL.md states applies in every phase
    ```
 
    **Proof**: inspect
@@ -226,7 +231,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    ```gherkin
    Scenario: SCOPE-01.S1 a Full spec passes the spec gate
-     Given a spec.md with the line "**Scope**: Full", an Assumptions section, no Decisions table and no Requirement Traceability table
+     Given a spec.md with a Grilling Record line, the line "**Scope**: Full", an Assumptions section, no Decisions table and no Requirement Traceability table
      When validate_spec.py runs on it
      Then it exits 0 with no error
    ```
@@ -264,16 +269,17 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
 **Acceptance Criteria**:
 
-1. **CTX-01**: WHEN the author runs the phase-start command for a phase and the paths the work touches THEN the script SHALL print whether graphify is installed and the graph was refreshed, the project's rule files, the current Choice of every Decision that binds those paths, the skill's directory, and the Piece to open.
+1. **CTX-01**: WHEN the author runs the phase-start command for a phase and the paths the work touches THEN the script SHALL print whether graphify is installed and the graph was refreshed, the project's rule files, one line with the ID and title of every Decision that binds those paths, the legacy decision sources that exist, the skill's directory, and the Piece to open.
 
    ```gherkin
    Scenario: CTX-01.S1 the block holds the phase's facts
-     Given a fixture repository with graphify installed, an AGENTS.md, an active Grilling Record that binds the project with Areas "src/" and holds D-demo.1 with the Choice "money is stored as integer cents", and another active record with Areas "docs/" that holds D-other.1
+     Given a fixture repository with graphify installed, an AGENTS.md, a file docs/research/coding-standards.md, a file docs/adr/0001-postgres.md, an active Grilling Record that binds the project with Areas "src/" and holds D-demo.1 titled "Money is stored as integer cents", and another active record with Areas "docs/" that holds D-other.1
      When the phase-start command runs for the phase specify and the path src/billing/
      Then the output says graphify is installed and the graph was refreshed
-     And it names AGENTS.md as a rule file
-     And it holds D-demo.1 with its Choice
+     And it names AGENTS.md as a rule file and does not name docs/research/coding-standards.md
+     And it holds one line with D-demo.1 and its title, and names the record that holds it
      And it does not hold D-other.1
+     And it names docs/adr/ as a legacy decision source
      And it names the skill's directory and the first Piece of Specify
    ```
 
@@ -291,6 +297,47 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
    ```
 
    **Proof**: test
+
+3. **CTX-03**: WHEN the phase-start command runs for `execute` THEN the block SHALL say whether the feature has a Spec Review, and whether every Finding of the latest one has a Disposition.
+
+   ```gherkin
+   Scenario: CTX-03.S1 no Spec Review yet
+     Given a fixture repository with a feature demo that has a spec.md and a tasks.md and no spec-review file
+     When the phase-start command runs for the phase execute and the feature demo
+     Then the block says that demo has no Spec Review yet
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: CTX-03.S2 a Finding without a Disposition
+     Given a fixture repository where demo's latest spec-review file has Finding SR1-F2 with the Disposition "_(pending)_"
+     When the phase-start command runs for the phase execute and the feature demo
+     Then the block names that review file and SR1-F2 as pending
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: CTX-03.S3 every Finding decided
+     Given a fixture repository where every Finding of demo's latest spec-review file has the Disposition accept or reject
+     When the phase-start command runs for the phase execute and the feature demo
+     Then the block names that review file and says every Finding has a Disposition
+   ```
+
+   **Proof**: test
+
+4. **DISC-01**: The Piece that starts Specify and the Spec Reviewer's instructions SHALL each have the two discovery listings run.
+
+   ```gherkin
+   Scenario: DISC-01.S1 discovery runs at two fixed moments
+     Given the final specify-1-start.md and agents/spec-reviewer.md
+     When a reader looks in each for the two fd listings of the repository
+     Then each tells its reader to run both listings and to name any planning material from another flow that bears on the work
+     And no other Piece and no other agent file tells its reader to run them
+   ```
+
+   **Proof**: inspect
 
 **Independent Test**: Run the phase-start command in this repository for Specify and for Execute and read the two blocks.
 
@@ -311,7 +358,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
      Given an empty Claude config folder and an existing OPENCODE_CONFIG_DIR
      When install.sh runs
      Then agents/verifier.md exists in both config folders
-     And the Claude Code file's disallowedTools line holds Agent
+     And the Claude Code file's disallowedTools line holds Edit, NotebookEdit and Agent
      And the opencode file holds the permissions rule that denies subagent
    ```
 
@@ -322,12 +369,12 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
      Given an empty Claude config folder and an existing omp agent folder named by PI_CODING_AGENT_DIR
      When install.sh runs
      Then agents/spec-reviewer.md, agents/change-reviewer.md and agents/verifier.md exist in the omp agent folder
-     And each starts with a header that holds name and description and no spawns line
+     And each starts with a header that holds name, description and a tools list with no editing tool, and no spawns line
    ```
 
    **Proof**: test
 
-2. **AGENT-02**: WHEN the main agent prepares a verification THEN a script SHALL print the Verifier's context: the feature, its plan files, its Grilling Record, the diff base, and the number of faults to inject.
+2. **AGENT-02**: WHEN the main agent prepares a verification THEN a script SHALL print the Verifier's context: the feature, its plan files, its Grilling Record, the diff base, and the number of faults to inject, which is three, or five when the feature is named critical.
 
    ```gherkin
    Scenario: AGENT-02.S1 the Verifier's context comes from the script
@@ -336,6 +383,15 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
      Then the output names demo's spec.md and tasks.md and its Grilling Record
      And it names the commit the Change is diffed against
      And it holds the line "Faults to inject: 3"
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: AGENT-02.S2 a critical feature gets five faults
+     Given a fixture repository with a feature demo whose Tasks are all committed
+     When the verification-context command runs for demo with --critical
+     Then the output holds the line "Faults to inject: 5"
    ```
 
    **Proof**: test
@@ -491,31 +547,44 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: inspect
 
-2. **REV-02**: WHEN review prep runs for a Change THEN the Review context SHALL list the files the Change touched that no Task's `Where` names.
+2. **REV-02**: WHEN review prep runs for a Change THEN the Review context SHALL list the files the Change touched that no Task's `Where` names, leaving out files under `.specs/` and files under a folder that a `Where` names.
 
    ```gherkin
    Scenario: REV-02.S1 files outside every Task are listed for the reviewer
-     Given a fixture repository where feature demo's Tasks name src/a.py and tests/test_a.py, and the commits since the base changed src/a.py and src/b.py
+     Given a fixture repository where feature demo's Tasks name src/a.py, tests/test_a.py and the folder tests/fixtures/, and the commits since the base changed src/a.py, src/b.py, tests/fixtures/case/spec.md and .specs/features/demo/tasks.md
      When prep_review.py change demo runs
      Then the Review context names src/b.py as changed outside every Task
-     And it does not name src/a.py there
+     And it names none of the other three files there
    ```
 
    **Proof**: test
 
-3. **REV-03**: WHEN review prep runs THEN the Review context SHALL hold the current Choice of every Decision that binds the paths under review.
+3. **REV-03**: WHEN review prep runs THEN the Review context SHALL hold one line with the ID and title of every Decision that binds the paths under review, and the legacy decision sources that exist.
 
    ```gherkin
    Scenario: REV-03.S1 the reviewer is handed the binding Decisions
-     Given a fixture repository with a feature demo whose plan touches src/, an active Grilling Record that binds the project with Areas "src/" and holds D-rules.1 with the Choice "money is stored as integer cents", and another active record with Areas "docs/" that holds D-other.1
+     Given a fixture repository with a feature demo whose plan touches src/, a file docs/adr/0001-postgres.md, an active Grilling Record that binds the project with Areas "src/" and holds D-rules.1 titled "Money is stored as integer cents", and another active record with Areas "docs/" that holds D-other.1
      When prep_review.py spec demo runs
-     Then the Review context holds D-rules.1 with its Choice
+     Then the Review context holds one line with D-rules.1 and its title
      And it does not hold D-other.1
+     And it names docs/adr/ as a legacy decision source
    ```
 
    **Proof**: test
 
-4. **SONAR-01**: IF SonarQube is not connected WHEN the user runs `/code-review` THEN the skill SHALL have the agent ask the user whether to fix the connection or to run without SonarQube.
+4. **REV-04**: WHEN the user rejects a Finding for a reason that is a rule for the future THEN the Main path SHALL have the agent record that rule as a Decision under the record's `## Review` section.
+
+   ```gherkin
+   Scenario: REV-04.S1 a standing reason becomes a Decision
+     Given the final Piece that follows a review
+     When a reader follows it for a Finding the user rejected with the reason "this repository requires the real graphify in its tests"
+     Then the agent is told to write that rule as a Decision under the Grilling Record's Review section, citing the Finding
+     And a rejection whose reason holds only for this plan leaves only its Disposition
+   ```
+
+   **Proof**: inspect
+
+5. **SONAR-01**: IF SonarQube is not connected WHEN the user runs `/code-review` THEN the skill SHALL have the agent ask the user whether to fix the connection or to run without SonarQube.
 
    ```gherkin
    Scenario: SONAR-01.S1 the user chooses what happens without SonarQube
@@ -527,7 +596,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: inspect
 
-5. **SONAR-02**: WHEN the user chooses to run without SonarQube THEN the Review context SHALL say that the Sonar evidence is missing.
+6. **SONAR-02**: WHEN the user chooses to run without SonarQube THEN the Review context SHALL say that the Sonar evidence is missing.
 
    ```gherkin
    Scenario: SONAR-02.S1 the context says the Sonar evidence is missing
@@ -563,14 +632,14 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 1. **GONE-01**: The workflow's skills, agents and scripts SHALL hold no step that loads or writes a Lesson.
 
    ```gherkin
-   Scenario: GONE-01.S1 no file of the workflow mentions Lessons
-     Given the skill, agent and script files of this repository
-     When the layout test searches the workflow's skills, the agents and skills/spec-driven/scripts
+   Scenario: GONE-01.S1 nothing loads or writes a Lesson
+     Given the final skill, agent and script files of the workflow
+     When the Verifier looks for the Lessons layer
      Then lessons.py and lessons.md do not exist
-     And no file there holds the word "lesson" in any letter case
+     And no Piece, Trigger file, agent file or script has a step that loads or writes a Lesson
    ```
 
-   **Proof**: test
+   **Proof**: inspect
 
    ```gherkin
    Scenario: GONE-01.S2 the one general rule is kept where Scenarios are written
@@ -602,13 +671,14 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: test
 
-3. **RETIRE-01**: WHEN this feature is built THEN every `inspect` Scenario of `integrate-skills`, `adopt-sdd-ideas` and `prevent-overengineering` whose Given names a file under `skills/` or `agents/` SHALL carry `**Proof**: retired` and a `Changed` line.
+3. **RETIRE-01**: WHEN this feature is built THEN every `inspect` Scenario of `integrate-skills`, `adopt-sdd-ideas` and `prevent-overengineering` SHALL carry `**Proof**: retired` and a `Changed` line, except the four that `## Changes to Earlier Specs` lists as still true.
 
    ```gherkin
    Scenario: RETIRE-01.S1 the earlier text-pinning Scenarios are retired
      Given the three earlier specs after this feature's Tasks
-     When the Verifier reads every Scenario in them whose Given names a file under skills/ or agents/ and whose proof was inspect
-     Then each carries "**Proof**: retired" followed by a Changed line that names fit-smaller-models
+     When the Verifier reads every Scenario in them whose proof was inspect before this feature
+     Then each carries "**Proof**: retired" followed by a Changed line that names fit-smaller-models, except READ-04.S1 of integrate-skills and FIX-23.S1, FIX-24.S1 and AUD-14.S1 of prevent-overengineering
+     And those four still carry "**Proof**: inspect"
      And validate_spec.py reports no error on any of the three specs
    ```
 
@@ -706,16 +776,28 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: test
 
-7. **NEIGH-01**: The 15 files of `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `grill-with-docs`, `prototype` and `setup-spec-driven` SHALL together hold at most 7,500 words.
+7. **NEIGH-01**: The 15 files of `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `grill-with-docs`, `prototype` and `setup-spec-driven` SHALL together hold at most 7,500 words when this feature is verified.
 
    ```gherkin
-   Scenario: NEIGH-01.S1 the neighboring skills fit their limit
-     Given the skill files of this repository
-     When the word-budget test counts the words of the six neighboring skills' Markdown files
+   Scenario: NEIGH-01.S1 the neighboring skills were shortened
+     Given the final Markdown files of the six neighboring skills
+     When the Verifier counts their words
      Then together they hold at most 7,500 words
    ```
 
-   **Proof**: test
+   **Proof**: inspect
+
+8. **ORDER-01**: WHEN Tasks are planned THEN the Main path SHALL have the agent check, for every Scenario, that the behavior its steps need is built by the Task that names it or by an earlier Task.
+
+   ```gherkin
+   Scenario: ORDER-01.S1 the plan is checked against its Scenarios
+     Given the final Piece that plans Tasks
+     When a reader follows it for a Scenario of a delete Task whose last step runs a search that a later Task builds
+     Then the agent is told to check every step of each Scenario against the Tasks before it
+     And to move the Task, or the Scenario's step, when a later Task builds what the step needs
+   ```
+
+   **Proof**: inspect
 
 **Independent Test**: Run the word-budget and layout tests, and read the hand-off section of `diagnosing-bugs`.
 
@@ -729,15 +811,16 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
 **Acceptance Criteria**:
 
-1. **TRIAL-01**: WHEN the other Tasks are done THEN the first trial's request SHALL be run again with GLM 5.3 Flash on opencode, and a report SHALL say for each mistake of the first trial whether it came back.
+1. **TRIAL-01**: WHEN the other Tasks are done THEN the first trial's request SHALL be run with GLM 5.3 Flash on opencode twice, once with the skills as they were before this feature and once with the new skills, and a report SHALL say for each mistake of the first trial whether it occurred in each run.
 
    ```gherkin
    Scenario: TRIAL-01.S1 the second trial is reported mistake by mistake
      Given docs/research/small-model-trial-2.md
      When a reader looks at how the run was made and what it found
-     Then it says the run used GLM 5.3 Flash on opencode, a fresh clone of the same project and a throwaway config folder
-     And it has one row for each of the 13 mistakes of the first trial, saying "came back" or "did not come back" with evidence
-     And it names the folder where the run's sessions are saved
+     Then it says both runs used GLM 5.3 Flash on opencode, a fresh clone of the same project and a throwaway config folder
+     And it has one row for each of the 13 mistakes of the first trial, saying for the baseline run and for the run with the new skills whether the mistake occurred, with evidence
+     And it names the folder where the sessions of both runs are saved
+     And it lists the mistakes that occurred with the new skills as items for the user to decide
    ```
 
    **Proof**: inspect
@@ -798,13 +881,14 @@ The grill settled that plans and reports written before this change must keep pa
 
 ## Changes to Earlier Specs
 
-Each row retires a named group of Scenarios, which is the exception D-fit-smaller-models.11 makes to the one-row-per-Scenario form.
+The first three rows each retire a named group of Scenarios, which is the exception D-fit-smaller-models.11 makes to the one-row-per-Scenario form. The files those Scenarios were proven on are rewritten into Pieces and Trigger files, so their PASS rows cite text that no longer exists; this feature states structure and behavior instead.
 
 | ID | New text or `retired` | Reason |
 | --- | --- | --- |
-| `integrate-skills`: every `inspect` Scenario whose Given names a file under `skills/` or `agents/` | `retired` | The files are rewritten into Pieces and Trigger files, so a Scenario that pins what one of the old files says is no longer true as written; this feature states structure and behavior instead (D-fit-smaller-models.11) |
-| `adopt-sdd-ideas`: every `inspect` Scenario whose Given names a file under `skills/` or `agents/` | `retired` | The same reason |
-| `prevent-overengineering`: every `inspect` Scenario whose Given names a file under `skills/` or `agents/` | `retired` | The same reason |
+| `integrate-skills`: every `inspect` Scenario except READ-04.S1 (49 Scenarios) | `retired` | The skill files they were proven on are rewritten (D-fit-smaller-models.11). READ-04.S1 is about `install.sh`, which keeps its `fd` warning, so it stays |
+| `adopt-sdd-ideas`: every `inspect` Scenario (19 Scenarios) | `retired` | The same reason. DOC-02.S1 is about the README, which DOC-01 of this feature rewrites |
+| `prevent-overengineering`: every `inspect` Scenario except FIX-23.S1, FIX-24.S1 and AUD-14.S1 (91 Scenarios) | `retired` | The same reason. The three exceptions are about `CONTEXT.md`'s sections and two of its terms, and about the README naming two records, all of which stay true. FIX-09.S1 and AUD-26.S1 are retired: the first has `CONTEXT.md` point at `standards.md`, which is deleted, and the second pins README text that DOC-01 rewrites |
+| `integrate-skills` GRILL-05 | IF a native spec has neither an `## Assumptions` section nor a `## Decisions & Assumptions` section THEN `validate_spec.py` SHALL exit 1 and name both section names, at every scope. | A new spec keeps an Assumptions section and no Decisions table (D-fit-smaller-models.42). Its Scenarios GRILL-05.S1 and GRILL-05.S2 keep their text: each spec in them has neither section, and the output still names "Decisions & Assumptions" |
 
 ---
 
@@ -818,12 +902,14 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | T31 | In Tasks |
 | PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | T26 | In Tasks |
 | PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | T20, T21 | In Tasks |
-| PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | T14, T22, T25, T28, T31 | In Tasks |
+| PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | T14, T25, T28, T31 | In Tasks |
 | TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | T31 | In Tasks |
 | STOP-01 | P1: A smaller model reads the Main path one Piece at a time | T21 | In Tasks |
 | SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | T7, T8, T31 | In Tasks |
 | CTX-01 | P1: The author gets each phase's facts from a script | T2, T3 | In Tasks |
 | CTX-02 | P1: The author gets each phase's facts from a script | T4 | In Tasks |
+| CTX-03 | P1: The author gets each phase's facts from a script | T44 | In Tasks |
+| DISC-01 | P1: The author gets each phase's facts from a script | T19 | In Tasks |
 | AGENT-01 | P1: The agents that check the work have fixed instructions | T15, T16 | In Tasks |
 | AGENT-02 | P1: The agents that check the work have fixed instructions | T10 | In Tasks |
 | AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | In Tasks |
@@ -835,6 +921,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | REV-01 | P1: Reviews check every Outcome and can run without SonarQube | T17, T18 | In Tasks |
 | REV-02 | P1: Reviews check every Outcome and can run without SonarQube | T11 | In Tasks |
 | REV-03 | P1: Reviews check every Outcome and can run without SonarQube | T13 | In Tasks |
+| REV-04 | P1: Reviews check every Outcome and can run without SonarQube | T22 | In Tasks |
 | SONAR-01 | P1: Reviews check every Outcome and can run without SonarQube | T29 | In Tasks |
 | SONAR-02 | P1: Reviews check every Outcome and can run without SonarQube | T12, T18 | In Tasks |
 | GONE-01 | P1: What serves no Outcome is gone | T19, T30 | In Tasks |
@@ -847,13 +934,14 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | RULE-05 | P1: The rules the audits found in conflict say one thing | T31 | In Tasks |
 | RULE-06 | P1: The rules the audits found in conflict say one thing | T9 | In Tasks |
 | NEIGH-01 | P1: The rules the audits found in conflict say one thing | T37 | In Tasks |
-| TRIAL-01 | P1: The shrink is tried on the smaller model | T43 | In Tasks |
+| ORDER-01 | P1: The rules the audits found in conflict say one thing | T21 | In Tasks |
+| TRIAL-01 | P1: The shrink is tried on the smaller model | T45, T43 | In Tasks |
 | DOC-01 | P1: The shrink is tried on the smaller model | T42 | In Tasks |
 | KEEP-01 | Unchanged behavior | T5 | In Tasks |
 | KEEP-02 | Unchanged behavior | T7, T9 | In Tasks |
 
-**ID format:** `[CATEGORY]-[NUMBER]` (`PIECE-NN`, `TRIG-NN`, `STOP-NN`, `SCOPE-NN`, `CTX-NN`, `AGENT-NN`, `GATE-NN`, `FAIL-NN`, `REV-NN`, `SONAR-NN`, `GONE-NN`, `RETIRE-NN`, `RULE-NN`, `NEIGH-NN`, `TRIAL-NN`, `DOC-NN`, `KEEP-NN`)
+**ID format:** `[CATEGORY]-[NUMBER]` (`PIECE-NN`, `TRIG-NN`, `STOP-NN`, `SCOPE-NN`, `CTX-NN`, `DISC-NN`, `AGENT-NN`, `GATE-NN`, `FAIL-NN`, `REV-NN`, `SONAR-NN`, `GONE-NN`, `RETIRE-NN`, `RULE-NN`, `NEIGH-NN`, `ORDER-NN`, `TRIAL-NN`, `DOC-NN`, `KEEP-NN`)
 
 **Status values:** Pending → In Design → In Tasks → Implementing → Verified
 
-**Coverage:** 37 total, 37 mapped to tasks, 0 unmapped
+**Coverage:** 41 total, 41 mapped to tasks, 0 unmapped
