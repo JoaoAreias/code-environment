@@ -16,13 +16,19 @@ What it checks (heuristic markdown inspection, not a full parser):
   ERROR  - a task depends on a task in a LATER phase (dependencies point back only)
   ERROR  - a task is listed in no Ticket (`### K<n>:` under `## Tickets`) or in more
            than one, or a Ticket's `Blocked by` names a Ticket not listed before it
-  ERROR  - a dependency edge shown in the diagram has no matching `Depends on`
-           (and vice-versa) when both sides are parseable
+  ERROR  - where a plan has both a diagram (`## Execution Plan`) and `Depends on`
+           fields: a dependency edge shown in the diagram has no matching
+           `Depends on` (and vice-versa) when both sides are parseable
   WARN   - legacy plan (the spec.md beside tasks.md has no `**Grilling Record**:` line):
            a missing `## Tickets` section and the Ticket rules above warn instead of failing
-  WARN   - a task's `Where` names multiple files (granularity smell -> split it)
+  WARN   - a task's `Where` names more than one code file, or more than one test
+           file (granularity smell -> split it); one code file with its test file is fine
   WARN   - a task says `Tests: none` (confirm the task names no Scenario)
   WARN   - the diagram could not be parsed confidently (cross-check skipped)
+
+A plan written before D-fit-smaller-models.42 may still have an Execution Plan
+diagram and `Depends on` fields; a newer one has neither, and Tasks run in the
+order they are listed.
 
 Usage:
   python3 <skill-dir>/scripts/validate_tasks.py [target] [--root DIR] [--strict]
@@ -41,9 +47,9 @@ import os
 import re
 import sys
 
-from scenarios_lib import SCEN_ID_RE, parse_spec, spec_is_native
+from scenarios_lib import SCEN_ID_RE, is_test_path, parse_spec, spec_is_native
 
-REQUIRED_SECTIONS = ["Test Coverage Matrix", "Gate Check Commands", "Tickets", "Execution Plan", "Task Breakdown"]
+REQUIRED_SECTIONS = ["Test Coverage Matrix", "Gate Check Commands", "Tickets", "Task Breakdown"]
 TASK_RE = re.compile(r"^#{2,4}\s+(T\d+)\s*:", re.IGNORECASE)
 TICKET_RE = re.compile(r"^#{2,4}\s+(K\d+)\s*:", re.IGNORECASE)
 EDGE_RE = re.compile(r"\bT\d+\b")
@@ -94,13 +100,14 @@ def parse_tasks(lines):
         m = TASK_RE.match(ln.strip())
         if m:
             current = m.group(1).upper()
-            tasks[current] = {"deps": set(), "tests": None, "gate": None, "where": "", "scenarios": None}
+            tasks[current] = {"deps": set(), "has_deps": False, "tests": None, "gate": None, "where": "", "scenarios": None}
             continue
         if current is None:
             continue
         stripped = ln.strip()
         dm = re.match(r"^\*{0,2}Depends on\*{0,2}\s*:\s*(.*)$", stripped, re.IGNORECASE)
         if dm:
+            tasks[current]["has_deps"] = True
             body = dm.group(1)
             if "none" not in body.lower():
                 for e in EDGE_RE.findall(body.upper()):
@@ -245,9 +252,13 @@ def check(tasks_path):
             warnings.append(f"{tid}: Tests: none - confirm the task names no Scenario")
         if t["gate"] is None:
             errors.append(f"{tid}: missing `Gate` field")
-        files = FILE_HINT_RE.findall(t["where"])
-        if len(set(files)) > 1:
-            warnings.append(f"{tid}: `Where` names multiple files {sorted(set(files))} - granularity smell, consider splitting")
+        files = sorted(set(FILE_HINT_RE.findall(t["where"])))
+        tests_named = [f for f in files if is_test_path(f)]
+        code = [f for f in files if f not in tests_named]
+        if len(code) > 1:
+            warnings.append(f"{tid}: `Where` names more than one code file {code} - granularity smell, consider splitting")
+        elif len(tests_named) > 1:
+            warnings.append(f"{tid}: `Where` names more than one test file {tests_named} - granularity smell, consider splitting")
 
     # Scenario assignment: every task with tests proves named Scenarios; every
     # spec Scenario is proven by some task.
@@ -281,11 +292,12 @@ def check(tasks_path):
             if p_dep is not None and p_dep > p_here:
                 errors.append(f"{tid} (phase {p_here}) depends on {dep} (phase {p_dep}) - dependencies must point backward or within the same phase")
 
-    # Diagram vs definition cross-check (best effort).
+    # Diagram vs definition cross-check (best effort), only where a plan has both.
     edges, parsed = parse_diagram_edges(lines)
-    if not parsed:
+    has_both = section_present(lines, "Execution Plan") and any(t["has_deps"] for t in tasks.values())
+    if has_both and not parsed:
         warnings.append("diagram arrows not parsed confidently - diagram/definition cross-check skipped (verify by hand)")
-    else:
+    elif has_both:
         def intra_phase(a, b):
             # Parity applies only within a phase. A backward cross-phase dependency
             # is validated by the forward-phase check above and needs no diagram arrow;

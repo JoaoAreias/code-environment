@@ -925,14 +925,14 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | SONAR-01 | P1: Reviews check every Outcome and can run without SonarQube | T29 | In Tasks |
 | SONAR-02 | P1: Reviews check every Outcome and can run without SonarQube | T12, T18 | In Tasks |
 | GONE-01 | P1: What serves no Outcome is gone | T19, T30 | In Tasks |
-| GONE-02 | P1: What serves no Outcome is gone | T9, T31 | In Tasks |
+| GONE-02 | P1: What serves no Outcome is gone | T9, T31 | Implementing |
 | RETIRE-01 | P1: What serves no Outcome is gone | T39, T40, T41 | In Tasks |
 | RULE-01 | P1: The rules the audits found in conflict say one thing | T24 | In Tasks |
 | RULE-02 | P1: The rules the audits found in conflict say one thing | T32 | In Tasks |
 | RULE-03 | P1: The rules the audits found in conflict say one thing | T33, T34, T35, T36, T37 | In Tasks |
 | RULE-04 | P1: The rules the audits found in conflict say one thing | T38 | In Tasks |
 | RULE-05 | P1: The rules the audits found in conflict say one thing | T31 | In Tasks |
-| RULE-06 | P1: The rules the audits found in conflict say one thing | T9 | In Tasks |
+| RULE-06 | P1: The rules the audits found in conflict say one thing | T9 | Implementing |
 | NEIGH-01 | P1: The rules the audits found in conflict say one thing | T37 | In Tasks |
 | ORDER-01 | P1: The rules the audits found in conflict say one thing | T21 | In Tasks |
 | TRIAL-01 | P1: The shrink is tried on the smaller model | T45, T43 | In Tasks |
