@@ -173,5 +173,30 @@ class ReviewerTools(unittest.TestCase):
             self.assertNotIn("edit", [rule.get("action") for rule in rules if rule.get("effect") == "deny"], name)
 
 
+class VerifierAgent(unittest.TestCase):
+
+    def test_the_verifier_is_rendered_for_both_harnesses(self):
+        """
+        Scenario: AGENT-01.S1 the Verifier is rendered for both harnesses
+          Given an empty Claude config folder and an existing OPENCODE_CONFIG_DIR
+          When install.sh runs
+          Then agents/verifier.md exists in both config folders
+          And the Claude Code file's disallowedTools line holds Edit, NotebookEdit and Agent
+          And the opencode file holds the permissions rule that denies subagent
+        """
+        tmp, claude = sandbox(self)
+        os.makedirs(os.path.join(tmp, "opencode"))
+        code, out = install(tmp, claude)
+        self.assertEqual(code, 0, out)
+        self.assertTrue(os.path.isfile(os.path.join(claude, "agents", "verifier.md")), out)
+        self.assertTrue(os.path.isfile(os.path.join(tmp, "opencode", "agents", "verifier.md")), out)
+        disallowed = [line.split(":", 1)[1] for line in frontmatter(claude, "agents", "verifier.md")
+                      if line.startswith("disallowedTools:")]
+        self.assertEqual(len(disallowed), 1)
+        self.assertEqual([tool.strip() for tool in disallowed[0].split(",")], ["Edit", "NotebookEdit", "Agent"])
+        rules = permission_rules(frontmatter(tmp, "opencode", "agents", "verifier.md"))
+        self.assertIn({"action": "subagent", "resource": "*", "effect": "deny"}, rules)
+
+
 if __name__ == "__main__":
     unittest.main()

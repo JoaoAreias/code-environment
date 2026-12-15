@@ -511,9 +511,9 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] AGENT-01.S1 holds, each proven by one test that carries its ID and text
-- [ ] AGENT-04.S1, FAIL-01.S1 hold in the final files, for the Verifier to confirm by reading them
-- [ ] Gate check passes: full, with `--only AGENT-01.S1`
+- [x] AGENT-01.S1 holds, each proven by one test that carries its ID and text
+- [x] AGENT-04.S1, FAIL-01.S1 hold in the final files, for the Verifier to confirm by reading them
+- [x] Gate check passes: full, with `--only AGENT-01.S1`
 
 **Tests**: integration
 **Scenarios**: AGENT-01.S1, AGENT-04.S1, FAIL-01.S1

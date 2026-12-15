@@ -910,13 +910,13 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | CTX-02 | P1: The author gets each phase's facts from a script | T4 | Implementing |
 | CTX-03 | P1: The author gets each phase's facts from a script | T44 | Implementing |
 | DISC-01 | P1: The author gets each phase's facts from a script | T19 | In Tasks |
-| AGENT-01 | P1: The agents that check the work have fixed instructions | T15, T16 | In Tasks |
+| AGENT-01 | P1: The agents that check the work have fixed instructions | T15, T16 | Implementing |
 | AGENT-02 | P1: The agents that check the work have fixed instructions | T10 | Implementing |
 | AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | In Tasks |
-| AGENT-04 | P1: The agents that check the work have fixed instructions | T15 | In Tasks |
+| AGENT-04 | P1: The agents that check the work have fixed instructions | T15 | Implementing |
 | GATE-01 | P1: The completion gate cannot be talked past | T5 | Implementing |
 | GATE-02 | P1: The completion gate cannot be talked past | T6 | Implementing |
-| FAIL-01 | P1: A failed verification goes to the user item by item | T15 | In Tasks |
+| FAIL-01 | P1: A failed verification goes to the user item by item | T15 | Implementing |
 | FAIL-02 | P1: A failed verification goes to the user item by item | T27 | In Tasks |
 | REV-01 | P1: Reviews check every Outcome and can run without SonarQube | T17, T18 | In Tasks |
 | REV-02 | P1: Reviews check every Outcome and can run without SonarQube | T11 | Implementing |
