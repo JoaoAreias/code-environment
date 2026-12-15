@@ -906,7 +906,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | T31 | In Tasks |
 | STOP-01 | P1: A smaller model reads the Main path one Piece at a time | T21 | In Tasks |
 | SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | T7, T8, T31 | In Tasks |
-| CTX-01 | P1: The author gets each phase's facts from a script | T2, T3 | In Tasks |
+| CTX-01 | P1: The author gets each phase's facts from a script | T2, T3 | Implementing |
 | CTX-02 | P1: The author gets each phase's facts from a script | T4 | In Tasks |
 | CTX-03 | P1: The author gets each phase's facts from a script | T44 | In Tasks |
 | DISC-01 | P1: The author gets each phase's facts from a script | T19 | In Tasks |
