@@ -212,7 +212,17 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Answer**: (a). → D-fit-smaller-models.42
 
 #### Design choices made without a question
-- The agent settled eight more choices as Decisions marked `Decided by: agent`: where the fact-finding functions live (D-fit-smaller-models.43), how a file's kind is told (.44), what the phase-start block holds (.45), how the validators tell an older plan (.46), how omp gets the agents (.47), that a rule wins over its own example (.48), that `tdd` stays the home of the test loop (.49), how the trial is run (.50), and that the scripts carry out the read rule while its text becomes a Trigger file (.51). `design.md` holds the list of the 61 high-confidence contradictions, merged into 46 rows, with the side that wins each.
+- The agent settled nine more choices as Decisions marked `Decided by: agent`: where the fact-finding functions live (D-fit-smaller-models.43), how a file's kind is told (.44), what the phase-start block holds (.45), how the validators tell an older plan (.46), how omp gets the agents (.47), that a rule wins over its own example (.48), that `tdd` stays the home of the test loop (.49), how the trial is run (.50), and that the scripts carry out the read rule while its text becomes a Trigger file (.51). `design.md` holds the list of the 61 high-confidence contradictions, merged into 46 rows, with the side that wins each.
+
+### Spec Review SR1 grill (2026-12-15)
+- The reviewer raised 19 Findings (7 Major, 11 Minor, 1 Cosmetic). The agent checked the evidence of seven of them against the repository (the counts of SR1-F1 and SR1-F3 and the cited lines of SR1-F2, SR1-F9, SR1-F13, SR1-F14 and SR1-F17) and found no evidence against any Finding. It recommended accepting all 19 and put five choices to the user.
+- **SR1-F3**: (a) one line per binding Decision, with its ID and title, plus the full text of the feature's own record; (b) the full Choice of every binding Decision, as planned. The agent added a fact the record had left out: the question behind D-fit-smaller-models.7 showed the user a figure of about 7,650 words for this repository, and the measured figure is 10,835. Recommended (a). Answer: (a). → D-fit-smaller-models.7, .45, .51
+- **SR1-F4**: (a) the script prints the legacy decision sources that exist, and the two discovery listings run at the start of Specify and in the Spec Review; (b) every phase and every review keeps running both. Recommended (a). Answer: (a). → D-fit-smaller-models.45, .51, D-grill-in-spec-driven.17, .19
+- **SR1-F8**: (a) one baseline run of the skills as they were, on opencode; (b) only marking the mistakes the harness caused. Recommended (a). Answer: (a). → D-fit-smaller-models.16
+- **SR1-F9**: (a) three faults for every feature; (b) the critical tier stays and the user names a feature as critical when approving execution. Recommended (b). Answer: (b). → D-fit-smaller-models.53
+- **SR1-F10**: the Verifier keeps the reviewers' ban on the Edit tool, or gets Edit back; the omp agents get a `tools` list without editing, or none. Recommended the ban kept and the list given. Answer: both as recommended. → D-fit-smaller-models.8, .47
+- The user's answer to all 19: "accept all".
+- The agent did not record Lessons from these Findings, because D-fit-smaller-models.25 deletes the Lessons layer.
 
 ## Decisions
 
@@ -253,17 +263,19 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: user
 
 ### D-fit-smaller-models.7 · A script prints the facts the author needs at the start of each phase
-- **Choice**: At the start of each phase the author runs one script command that prints a short block: whether graphify is installed and the graph is fresh, the project's rule files, the current choice of each Decision that binds the area, the skill's own path, and which piece to open next. The script reports and does not block a phase.
+- **Choice**: At the start of each phase the author runs one script command that prints a short block: whether graphify is installed and the graph is fresh, the project's rule files, one line for each Decision that binds the area (its ID and title, and the record that holds it), the legacy decision sources that exist, the skill's own path, and which piece to open next. The script reports and does not block a phase.
 - **Reason**: Every script was obeyed in the trial, and the three lookups the model got wrong (graphify, the skill's path, the read rule) are ones `prep_review.py` already performs for the reviewers.
 - **Trade-off**: A new script mode has to be built and tested, and the model can still skip running it, because nothing makes a phase wait for it.
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-12-15 by fit-smaller-models (Q22): the block no longer prints confirmed Lessons, because the Lessons layer is deleted (D-fit-smaller-models.25).
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F3, SR1-F4): the block lists each binding Decision in one line where it printed its whole Choice, and it names the legacy decision sources. The user chose this over about 8,000 to 10,000 words of Decision text at every phase start.
 
 ### D-fit-smaller-models.8 · The Verifier becomes a named agent, and a missing agent type stops the skill
-- **Choice**: The Verifier gets an agent file under `agents/`, like the Spec Reviewer and the Change Reviewer, and `install.sh` renders all three for each harness, omp included when its agent format allows. A script builds the Verifier's context, so the author no longer writes the Verifier's prompt. When the harness does not offer the agent type a skill names, the skill stops and tells the user; the main agent never writes a substitute prompt.
+- **Choice**: The Verifier gets an agent file under `agents/`, like the Spec Reviewer and the Change Reviewer, and `install.sh` renders all three for each harness, omp included when its agent format allows. The Verifier has the reviewers' tool limits, the ban on the Edit tool included. A script builds the Verifier's context, so the author no longer writes the Verifier's prompt. When the harness does not offer the agent type a skill names, the skill stops and tells the user; the main agent never writes a substitute prompt.
 - **Reason**: The Verifier was the only independent agent whose prompt was written by the agent it checks, and a harness without the reviewer agent led the model to improvise one. A named agent also keeps the tool limits of D-adopt-sdd-ideas.7.
 - **Trade-off**: A review or a verification cannot run on a harness until its agents are rendered there.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F10): says that the Verifier keeps the reviewers' Edit ban; it plants its faults in a scratch copy with the writing and shell tools.
 
 ### D-fit-smaller-models.9 · The completion gate runs the Scenario checks itself
 - **Choice**: `validate_state.py` runs the Scenario check for the feature and the cross-feature check for every feature, and fails when either fails. D-adopt-sdd-ideas.14 (`--all` fails on any break) then holds whatever the Verifier's report says.
@@ -278,10 +290,11 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: agent
 
 ### D-fit-smaller-models.11 · The earlier `inspect` Scenarios about skill text are retired in bulk
-- **Choice**: This feature's `## Changes to Earlier Specs` section has one row per earlier feature (`integrate-skills`, `adopt-sdd-ideas`, `prevent-overengineering`) that retires all of that feature's `inspect` Scenarios about what a skill or agent file says. A Task marks each of them `**Proof**: retired` with a `Changed` line. This feature does not restate them one by one: its own Scenarios state structure and behavior (a piece's word limit, one home per essential rule, what a script prints), not sentences. This is an exception to the one-row-per-Scenario form of D-adopt-sdd-ideas.4, for this feature.
+- **Choice**: This feature's `## Changes to Earlier Specs` section has one row per earlier feature (`integrate-skills`, `adopt-sdd-ideas`, `prevent-overengineering`) that retires every `inspect` Scenario of that feature except the ones the row lists by ID as still true. A Task marks each of them `**Proof**: retired` with a `Changed` line. This feature does not restate them one by one: its own Scenarios state structure and behavior (a piece's word limit, one home per essential rule, what a script prints), not sentences. This is an exception to the one-row-per-Scenario form of D-adopt-sdd-ideas.4, for this feature.
 - **Reason**: Listing and restating 163 Scenarios one by one would rebuild, around the new files, the sentence-by-sentence contract that made the text grow.
 - **Trade-off**: No Scenario pins an individual rule's wording any more. A rule lost in the rewrite is caught only by the audit tables and the Spec Review.
 - **Binds**: feature · **Decided by**: user
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F1): the rows named Scenarios by the path in their Given, which selected 79 of the 163 and none in `integrate-skills`. They now retire every `inspect` Scenario and list the exceptions.
 
 ### D-fit-smaller-models.12 · A test enforces a word budget on the skills
 - **Choice**: A unit test under `tests/` fails when a main-path piece is above its word limit, or when the main path as a whole is above its budget. A limit is raised only by editing the test.
@@ -308,10 +321,11 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: user
 
 ### D-fit-smaller-models.16 · A second trial is the feature's last Task, as evidence and not as a gate
-- **Choice**: The last Task of this feature replays the first trial's request with GLM 5.3 Flash on opencode, in a fresh clone of the same project, with the new skills installed into a throwaway config folder. It writes a report that says which of the first trial's mistakes came back. The feature can complete whatever the report says; what came back is put to the user for a decision, like review Findings.
+- **Choice**: The last Task of this feature replays the first trial's request with GLM 5.3 Flash on opencode, in a fresh clone of the same project, with the new skills installed into a throwaway config folder. Before it, the same request is run once with the skills as they were before this feature, also on opencode, as a baseline. It writes a report that says which of the first trial's mistakes came back. The feature can complete whatever the report says; what came back is put to the user for a decision, like review Findings.
 - **Reason**: Only a run by the smaller model speaks to the purpose of this feature. As a gate, one noisy run could start the kind of fix loop the Verifier rounds of `adopt-sdd-ideas` turned into.
 - **Trade-off**: The feature can be called done while a targeted mistake still comes back. Each run costs about a dollar and 15 to 20 minutes.
 - **Binds**: feature · **Decided by**: user
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F8): a baseline run was added, because the first trial ran on omp and the second runs on opencode.
 
 ### D-fit-smaller-models.17 · Plans and reports written before this change keep passing the gates
 - **Choice**: The gates read both shapes. The completion gate takes an old report's verdict from its `Overall:` line, and a plan that still has the fields and sections D-fit-smaller-models.14 deletes passes its validator. Only plans and reports written after this change must have the new shape.
@@ -386,11 +400,12 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: feature · **Decided by**: agent
 
 ### D-fit-smaller-models.29 · The word limits
-- **Choice**: A Piece or a Trigger file holds at most 1,100 words, an agent file at most 1,600 words, and the whole Main path (the Pieces and the agent files together) at most 20,000 words.
+- **Choice**: A Piece or a Trigger file holds at most 1,100 words, an agent file at most 1,600 words, and the whole Main path (the Pieces and the agent files together) at most 20,000 words. A limit the rewrite cannot meet is put to the user, who shortens the text or changes the limit; the agent does not raise it.
 - **Reason**: The first audit estimated about 19,300 words on the main paths after treatment, and no piece above about 1,100.
 - **Trade-off**: The numbers come from estimates and may need one correction after the rewrite, made by editing the test.
 - **Binds**: project · **Decided by**: agent
 - **Changed**: 2026-12-15 by fit-smaller-models (closure gate of the spec): an agent file got its own limit of 1,600 words. A harness loads an agent's instructions in one piece, so they cannot be cut by moment of use, and the audit estimated 1,400 to 1,550 words for each after treatment.
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F11): says who decides when a limit cannot be met.
 
 ### D-fit-smaller-models.30 · How a contradiction with one right side is settled
 - **Choice**: A reported contradiction that has one right side is fixed without a question, by this order: what the script does, then an active Decision, then the glossary, then the more specific file. Where a script contradicts a Decision, the script changes.
@@ -399,22 +414,25 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: feature · **Decided by**: agent
 
 ### D-fit-smaller-models.31 · One home per rule
-- **Choice**: Each rule is written once, in the Piece of the step that applies it. `SKILL.md` keeps only the rules that hold across every phase.
+- **Choice**: Each rule has one home: the file that states it in full, which is the Piece of the step that first applies it. Another Piece may repeat the sentences its own step needs (D-fit-smaller-models.6), and no more. `SKILL.md` keeps only the rules that hold across every phase.
 - **Reason**: 19,573 words state something another place also states, the 13 Critical Rules are restated in at least 286 places, and the trial's model gave the repetition as its reason for skipping a file.
-- **Trade-off**: A reader of one Piece no longer sees the rules that belong to another.
+- **Trade-off**: A sentence a later step needs is written twice, and the two copies have to be kept in step.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F5): a Piece may repeat the sentences its own step needs, as the user's D-fit-smaller-models.6 says; "written once" left a later step with a rule's name and nothing it could open.
 
-### D-fit-smaller-models.32 · Tickets stay in every plan; the Trigger files
-- **Choice**: Every plan keeps its Ticket block (D-grill-in-spec-driven.23, .24 and .39 stand). These parts become Trigger files: slicing a plan into several Tickets and publishing them; pause and resume; a teammate's plan as input, with the Kiro and OpenSpec interop; changes to earlier Specs; batch workers, for more than eight Tasks; research; the interactive walkthrough, when the user asks for it; a test that needs a fake; and a touched pre-existing test.
+### D-fit-smaller-models.32 · Tickets stay in every plan
+- **Choice**: Every plan keeps its Ticket block (D-grill-in-spec-driven.23, .24 and .39 stand).
 - **Reason**: It is the default of D-fit-smaller-models.2, and the one-Ticket block is a fixed structure the trial's model filled in correctly.
-- **Trade-off**: Each of these parts is reached only when the model notices its one-line trigger.
+- **Trade-off**: A plan of one Ticket carries a block that serves no Outcome.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F19): split in two; the list of Trigger files is now D-fit-smaller-models.52.
 
 ### D-fit-smaller-models.33 · The Verifier writes only its report
-- **Choice**: The Verifier writes its report and nothing else: no status field, no plan file. Its script-built context states the number of faults to inject as a number: three, the top of the standard tier.
-- **Reason**: Two files told the Verifier to write nothing else while others gave it Lessons and status fields to write, and in the trial the author's prompt chose the faults and their count.
+- **Choice**: The Verifier writes its report and nothing else: no status field, no plan file.
+- **Reason**: Two files told the Verifier to write nothing else while others gave it Lessons and status fields to write.
 - **Trade-off**: None.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F19): split in two; the fault count is now D-fit-smaller-models.53.
 
 ### D-fit-smaller-models.34 · What a decision on a failed verification item is
 - **Choice**: For each failed item the user decides one of two things: fix the Change, or change the Spec (rewrite or retire the Scenario). Either way the Verifier runs again. The decisions are recorded in the Grilling Record's Session path, like a review grill. Deciding an item does not authorize building: the fix Ticket is built on the user's go-ahead, as fixes after a review are. The bound of three fix rounds goes, because no round runs without the user.
@@ -453,10 +471,11 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: feature · **Decided by**: agent
 
 ### D-fit-smaller-models.40 · The neighboring skills get a word limit too
-- **Choice**: The 15 files of the six neighboring skills together hold at most 7,500 words after the rewrite, and the same test that enforces the Main path's limits enforces this one.
+- **Choice**: The 15 files of the six neighboring skills together hold at most 7,500 words when this feature is verified. The Verifier counts them once; no lasting test enforces the figure.
 - **Reason**: The per-file audit estimated 6,558 words left in those files; a limit makes "verbose instructions are simplified" (D-fit-smaller-models.18) checkable for the files that are not Pieces.
 - **Trade-off**: The number comes from an estimate, and one long skill can use up the room of the others.
-- **Binds**: project · **Decided by**: agent
+- **Binds**: feature · **Decided by**: agent
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F17): the lasting test was dropped. D-fit-smaller-models.12 asked for a budget on the Main path only, and the figure here checks a one-time shrink.
 
 ## Design
 
@@ -473,10 +492,11 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: user
 
 ### D-fit-smaller-models.43 · The fact-finding functions live in `phase_start.py`
-- **Choice**: The functions that find a phase's facts (`ensure_graphify`, `refresh_graph`, `standard_sources`, `feature_records`, `run`, `must_git`, `Stop` and `SKILL_DIR`) move from `prep_review.py` into `phase_start.py`, and `prep_review.py` imports them from there.
+- **Choice**: The functions that find a phase's facts (`ensure_graphify`, `refresh_graph`, `standard_sources`, `feature_records`, `features_dir`, `latest`, `disposition_status`, `run`, `must_git`, `Stop` and `SKILL_DIR`) move from `prep_review.py` into `phase_start.py`, and `prep_review.py` imports them from there.
 - **Reason**: `phase_start.py` is Core and `prep_review.py` is Periphery, and the Periphery depends on the Core, never the reverse (D-prevent-overengineering.15, .20).
-- **Trade-off**: Eight definitions move, so `prep_review.py` and its tests change although their behavior does not. D-fit-smaller-models.41 says the new script "reuses functions of `prep_review.py`"; the reuse stands and the direction of the import is the other way round.
+- **Trade-off**: Eleven definitions move, so `prep_review.py` and its tests change although their behavior does not. D-fit-smaller-models.41 says the new script "reuses functions of `prep_review.py`"; the reuse stands and the direction of the import is the other way round.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F13): three more functions move, because the block's `execute` line needs them and the two modules must not import each other.
 
 ### D-fit-smaller-models.44 · A file's kind follows from its path, and the layout checks are test support
 - **Choice**: Under a workflow skill (`spec-driven`, `grilling`, `domain-modeling`, `tdd`, `spec-review`, `code-review`), `SKILL.md` and every file in `pieces/` is a Piece, every file in `triggers/` is a Trigger file, and any other Markdown file is an error. Files under `agents/` are agent files. The checks of the word limits and the layout live in `tests/skill_layout.py` and are not installed with the skills.
@@ -485,10 +505,11 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: agent
 
 ### D-fit-smaller-models.45 · What the phase-start block holds
-- **Choice**: `phase_start.py <specify|design|tasks|execute> [feature] [--paths PATH ...]` prints one fact per line: the repository, the skill's directory, graphify and the refreshed graph, the rule files, the binding Decisions with their current Choice, the feature's record, and the Piece to open. For `execute` it also prints the latest Spec Review and whether every Finding has a Disposition. For `specify` the author passes the paths; for the other phases they are the Areas of the feature's record.
+- **Choice**: `phase_start.py <specify|design|tasks|execute> [feature] [--paths PATH ...]` prints one fact per line: the repository, the skill's directory, graphify and the refreshed graph, the rule files, one line for each binding Decision (its ID and title, and the record that holds it), the full Choice only for the Decisions of the feature's own record, the legacy decision sources that exist, and the Piece to open. A file under `docs/research/` is never listed as a rule file. For `execute` it also says one of three things about the Spec Review: there is none yet, the latest one has a Finding without a Disposition, or every Finding of the latest one is decided. For `specify` the author passes the paths; for the other phases they are the Areas of the feature's record.
 - **Reason**: Each line is a fact the trial's model looked up wrongly or not at all, or a fact a rule depends on: Execution Approval needs the Dispositions (`docs/adr/0001`).
-- **Trade-off**: In this repository the binding Decisions come to several thousand words in every block, because three records bind `skills/`.
-- **Binds**: project · **Decided by**: agent
+- **Trade-off**: The model has to open a record to read a binding Decision in full, and a title can be skimmed past. In this repository the one-line list is about 1,500 words.
+- **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F3, SR1-F4, SR1-F6, SR1-F14): one line per binding Decision instead of its whole Choice; the legacy decision sources are named; research notes are never rule files; and the `execute` line tells "no review yet" from "every Finding decided".
 
 ### D-fit-smaller-models.46 · The validators check what a plan has, with no version flag
 - **Choice**: `validate_spec.py`, `validate_tasks.py` and `validate_state.py` tell an older plan from a newer one by what is in it: a Decisions table, a traceability table, a diagram or a `Depends on` field is checked where it exists and not required where it does not. A report's verdict is its `**Verdict**:` line, or the `**Overall**:` line of a report written before this change; a report with neither fails.
@@ -497,10 +518,11 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: agent
 
 ### D-fit-smaller-models.47 · omp gets the three agents with a two-line header
-- **Choice**: `render-adapters.js` writes each agent to `<omp agent folder>/agents/<name>.md` with a header of `name` and `description` and no `spawns` line, when `omp` is on PATH or the folder exists. Whether omp then offers them as agent types is confirmed by one run of omp during Execute.
+- **Choice**: `render-adapters.js` writes each agent to `<omp agent folder>/agents/<name>.md` with a header of `name`, `description` and a `tools` list that holds the reading, searching, shell and writing tools and no editing tool, and with no `spawns` line, when `omp` is on PATH or the folder exists. Whether omp then offers them as agent types is confirmed by one run of omp during Execute.
 - **Reason**: omp's bundled agents show the format: an agent without a `tools` list has every tool, and one without `spawns` starts no sub-agent.
-- **Trade-off**: omp gets no tool limit beyond that, so the read-only rule in the agents' text is the only guard there (D-adopt-sdd-ideas.20).
-- **Binds**: project · **Decided by**: agent
+- **Trade-off**: The exact tool names are confirmed by the one run of omp; if omp's list cannot keep writing while leaving out editing, the read-only rule in the agents' text is the guard there (D-adopt-sdd-ideas.20).
+- **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F10): the omp agents get a `tools` list without an editing tool, as D-adopt-sdd-ideas.7 intends.
 
 ### D-fit-smaller-models.48 · A rule wins over its own example
 - **Choice**: Where a file's example contradicts the rule the same file states, the rule wins and the example is fixed. This extends the order of D-fit-smaller-models.30.
@@ -521,14 +543,43 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: feature · **Decided by**: agent
 
 ### D-fit-smaller-models.51 · The scripts carry out the read rule, and its text is a Trigger file
-- **Choice**: The review contexts that `prep_review.py` prints (`spec`, `change` and `verify`) hold the current Choice of every Decision that binds the paths under review, found by the same function the phase-start block uses. The read rule's text (what binds, the legacy decision sources, what to do when the index is broken) moves to the Trigger file `skills/spec-driven/triggers/decisions.md`, which a consumer opens when it needs the Decisions that bind some paths and has no script-built block, or when the block names a record it could not read.
+- **Choice**: The review contexts that `prep_review.py` prints (`spec`, `change` and `verify`) hold what the phase-start block holds about Decisions: one line for each Decision that binds the paths under review, and the legacy decision sources that exist. The two discovery listings run at the start of Specify and in the Spec Review, and nowhere else. The read rule's text (what binds, the legacy decision sources, what to do when the index is broken) moves to the Trigger file `skills/spec-driven/triggers/decisions.md`, which a consumer opens when it needs the Decisions that bind some paths and has no script-built block, or when the block names a record it could not read.
 - **Reason**: `references/decisions.md` goes away with its folder (D-fit-smaller-models.41), and the trial's author never opened it. A reviewer that gets the binding Decisions printed no longer reads 1,844 words to find them.
 - **Trade-off**: A skill outside a phase, such as a bug diagnosis, still applies the rule by reading, from the Trigger file.
-- **Binds**: project · **Decided by**: agent
+- **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F3, SR1-F4): the contexts carry the one-line list, not every Choice; and the Decision now says where discovery runs.
 
 ## Review
 
-_(no Review Decisions yet)_
+### D-fit-smaller-models.52 · The Trigger files
+- **Choice**: These parts are Trigger files: slicing a plan into several Tickets and publishing them; pause and resume; a teammate's plan as input, with the Kiro and OpenSpec interop; changes to earlier Specs; batch workers, for more than eight Tasks; research; the interactive walkthrough, when the user asks for it; a test that needs a fake; a touched pre-existing test; and the read rule's text (D-fit-smaller-models.51).
+- **Reason**: It is the default of D-fit-smaller-models.2 for a part a normal run does not need. Split out of D-fit-smaller-models.32, which held two choices (spec-review-1 SR1-F19).
+- **Trade-off**: Each of these parts is reached only when the model notices its one-line trigger.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.53 · The Verifier injects three faults, or five on a feature the user names critical
+- **Choice**: The Verifier's script-built context states the number of faults to inject: three, or five when the user named the feature critical while giving Execution Approval. `prep_review.py verify` takes `--critical` for that.
+- **Reason**: In the trial the author's prompt chose the faults and their count. Today's rule raises the count on payment, auth and data-integrity paths, and the user chose to keep that tier (spec-review-1 SR1-F9). Split out of D-fit-smaller-models.33 (SR1-F19).
+- **Trade-off**: The option of a full run with a mutation tool goes, and a feature is critical only when the user says so.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.54 · `coding-principles.md` is deleted, and the rules kept from it have named homes
+- **Choice**: `skills/spec-driven/references/coding-principles.md` is deleted. The rules the audit kept from it live here: the doubt rule with `SPEC_DEVIATION`, "touch only what the Task needs", "every changed line traces to the Task" and the check for overcomplication in `execute-2-task.md`; "disagree honestly", the Need rule and the writing rules in `SKILL.md`; search before adding in `specify-1-start.md`, with the sentences Design and a Task need repeated in their Pieces; "never weaken a Scenario-proving test" in `skills/tdd/SKILL.md`; and the simplicity rules Design reads in `design-1-core.md`.
+- **Reason**: D-fit-smaller-models.2 lets a part be deleted only by a Decision, and the design deleted this file without one and without placing its rules (spec-review-1 SR1-F7).
+- **Trade-off**: The rules are spread over five files where one file held them.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.55 · Task order is checked against the Scenarios
+- **Choice**: When Tasks are planned, the agent checks for every Scenario that the behavior its steps need is built by the Task that names it or by an earlier Task.
+- **Reason**: In the trial a Scenario of the delete Task ended with a search that a later Task built; the author, the script and the reviewer all missed it. The check was in the design and a Task only, with no Decision behind it (spec-review-1 SR1-F18).
+- **Trade-off**: One more step in planning, done by reading.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.56 · What counts as changed outside every Task
+- **Choice**: In the Change Review's list of files changed outside every Task, files under `.specs/` are left out, and a file under a folder that a Task's `Where` names counts as named.
+- **Reason**: Every Task's commit ticks `tasks.md`, the Verifier writes its report and fixtures are named by folder, so the list would never be empty and the one stray file would be lost in it (spec-review-1 SR1-F12).
+- **Trade-off**: A stray change to a plan file, or inside a folder a Task names, is not listed.
+- **Binds**: project · **Decided by**: agent
 
 ## Consequences
 
@@ -543,12 +594,14 @@ _(no Review Decisions yet)_
 - D-grill-in-spec-driven.17 to .19 (the read rule and discovery) stand. The scripts carry the rule out for the author and for the three checking agents (D-fit-smaller-models.51); D-grill-in-spec-driven.41 is rewritten to name the rule's new home.
 - Design added: the Pieces and Trigger files are named in `design.md`; `phase_start.py` holds the fact-finding functions; a new spec has no Decisions table and no traceability table, and a new `tasks.md` no diagram and no `Depends on`; omp gets the three agents.
 - Earlier Decisions rewritten by Design, each with a `Changed` line: D-grill-in-spec-driven.3, .34 and .41.
+- After Spec Review SR1: the phase-start block and the checkers' contexts list each binding Decision in one line and name the legacy decision sources; discovery runs at the start of Specify and in the Spec Review; a baseline trial runs before the second trial; the Verifier injects three faults, or five on a feature the user names critical; and Task order is checked against the Scenarios.
+- Earlier Decisions rewritten after the review, each with a `Changed` line: D-grill-in-spec-driven.17 and .19, and D-prevent-overengineering.28.
 - Deferred: a Scenario that lives only in a test (a feature of its own, next), and retiring the 34 unproven Scenarios of `personal_assistant`.
 
 ## Related
 
 - Spec: `.specs/features/fit-smaller-models/spec.md`
 - Design: `.specs/features/fit-smaller-models/design.md`
-- Reviews: none yet
+- Reviews: `.specs/features/fit-smaller-models/spec-review-1.md` (SR1: 19 Findings, all accepted; it changed D-fit-smaller-models.7, .8, .11, .16, .29, .31, .32, .33, .40, .43, .45, .47 and .51, and added .52 to .56)
 - Terms, relationships and rules added or changed in `CONTEXT.md`: **Outcome**, **Main path**, **Piece** and **Trigger file** added under "Skill layout"; the Rule "Skill text stays in the Main path only when it contributes to an Outcome" added; the Rule on failed verification items added; **Lesson** removed; the Rule on the order of work now names the two scopes.
-- Other records and legacy decision sources this one builds on or changes: it changes D-grill-in-spec-driven.11, .28 and .40, D-prevent-overengineering.19, .26 and .39, and D-adopt-sdd-ideas.4, .5, .14 and .34, each rewritten in its own record. Design also changed D-grill-in-spec-driven.3, .34 and .41. It builds on D-adopt-sdd-ideas.2, .3, .6, .7 and .14, D-prevent-overengineering.1, .2, .15, .18, .31 and .35, and `docs/adr/0001` to `0003`. Research notes used: `docs/research/small-model-trial-glm.md` and `docs/research/skill-audit.md` with `docs/research/skill-audit/`.
+- Other records and legacy decision sources this one builds on or changes: it changes D-grill-in-spec-driven.11, .28 and .40, D-prevent-overengineering.19, .26 and .39, and D-adopt-sdd-ideas.4, .5, .14 and .34, each rewritten in its own record. Design also changed D-grill-in-spec-driven.3, .34 and .41. Spec Review SR1 changed D-grill-in-spec-driven.17 and .19 and D-prevent-overengineering.28. It builds on D-adopt-sdd-ideas.2, .3, .6, .7 and .14, D-prevent-overengineering.1, .2, .15, .18, .31 and .35, and `docs/adr/0001` to `0003`. Research notes used: `docs/research/small-model-trial-glm.md` and `docs/research/skill-audit.md` with `docs/research/skill-audit/`.

@@ -454,10 +454,11 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Changed**: 2026-11-30 by prevent-overengineering (full audit): Repeated Switches prefers a shared lookup table, with polymorphism only in the core.
 
 ### D-prevent-overengineering.28 · Coding principles are loaded at Design
-- **Choice**: Design reads the Simplicity section of `coding-principles.md` before its first design choice, as Execute already does.
+- **Choice**: Design reads the simplicity rules before its first design choice. They are in the Piece that starts Design, `design-1-core.md`, since `coding-principles.md` is deleted (D-fit-smaller-models.54).
 - **Reason**: the simplicity rules existed but were read only after the plan was already large.
 - **Trade-off**: Design loads one more short reference.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F7): the rules moved into the Piece that starts Design.
 
 ### D-prevent-overengineering.29 · Rules live inline, plus one Critical Rule
 - **Choice**: these Decisions are written as edits to the files they govern, plus one Critical Rule in `skills/spec-driven/SKILL.md` stating the need test. No new reference file is created.

@@ -337,11 +337,13 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F11): cross-record supersession replaced by in-place rewriting.
 ### D-grill-in-spec-driven.17 · One read rule for every consumer
-- **Choice**: every consumer of Decisions (Specify, Design, Tasks, Execute, the Verifier, both reviewers, `tdd`, `diagnosing-bugs`, `improve-codebase-architecture`, domain-modeling) runs discovery (D-grill-in-spec-driven.18), then reads `summary.md` if present and opens the `active` records that either bind the project with Areas overlapping the paths being touched (or Areas `*`) or name the current feature in Specs. `draft` records are skipped. When a `summary.md` row cannot be parsed, names a missing file, or a record has no row, the consumer warns, names the problem, lists `.specs/decisions/*.md` and decides from each record's header instead. Legacy sources are checked when present, with or without `summary.md`: `STATE.md ## Decisions`; the root `docs/adr/`; each context's `docs/adr/` listed in `CONTEXT-MAP.md`, or, without a map, every directory found by `fd -t d -p 'docs/adr$'` with the discovery excludes; and the current feature's `context.md` whenever that file exists, whatever the plan kind. Active project-binding Decisions count as Repo Standards.
+- **Choice**: every consumer of Decisions (Specify, Design, Tasks, Execute, the Verifier, both reviewers, `tdd`, `diagnosing-bugs`, `improve-codebase-architecture`, domain-modeling) reads `summary.md` if present and opens the `active` records that either bind the project with Areas overlapping the paths being touched (or Areas `*`) or name the current feature in Specs. `draft` records are skipped. When a `summary.md` row cannot be parsed, names a missing file, or a record has no row, the consumer warns, names the problem, lists `.specs/decisions/*.md` and decides from each record's header instead. Legacy sources are checked when present, with or without `summary.md`: `STATE.md ## Decisions`; the root `docs/adr/`; each context's `docs/adr/` listed in `CONTEXT-MAP.md`, or, without a map, every directory found by `fd -t d -p 'docs/adr$'` with the discovery excludes; and the current feature's `context.md` whenever that file exists, whatever the plan kind. Active project-binding Decisions count as Repo Standards.
 - **Reason**: cheap reads in big repos, nothing silently ignored, collaborators' material on other flows is found, and a bad merge of `summary.md` does not block anyone.
 - **Trade-off**: every consumer pays a small read cost on every run.
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F2, SR1-F5, SR1-F7; spec-review-2 SR2-F4, SR2-F5): drafts skipped, malformed-index fallback, per-context `docs/adr/` added; `retired` removed; `context.md` read whenever it exists.
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F4): discovery left the read rule and runs where D-grill-in-spec-driven.19 says. For spec-driven's phases and the checking agents the scripts carry the rule out and name the legacy sources (D-fit-smaller-models.45, .51).
+
 ### D-grill-in-spec-driven.18 · Discovery is a general fd listing
 - **Choice**: two commands, read by the agent, which judges relevance and drills deeper where something looks like planning or decision material from another flow:
   ```sh
@@ -354,10 +356,11 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: project · **Decided by**: user
 
 ### D-grill-in-spec-driven.19 · Discovery runs every time and is not stored
-- **Choice**: every consumer runs discovery as step 0 of the read rule. Nothing stores the result. Specify and Design cite the outside sources they actually used in the Grilling Record's Context.
+- **Choice**: discovery runs at the start of Specify and in the Spec Review. Nothing stores the result. Specify and Design cite the outside sources they actually used in the Grilling Record's Context.
 - **Reason**: a stored list goes stale when a teammate adds a folder; two depth-limited fd calls are cheap.
-- **Trade-off**: repeated work across consumers.
+- **Trade-off**: material a teammate adds after Specify is seen only at the next Spec Review.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F4): discovery no longer runs in every phase and for every consumer; the user chose two fixed moments.
 
 ### D-grill-in-spec-driven.20 · Reviewer checks against Grilling Records
 - **Choice**: both reviewers follow the read rule. spec-reviewer adds: Thought Partnership (high-impact `Decided by: agent` Decisions; branches never asked that bear on the purpose or are hard to reverse and appear nowhere in the Session path, the Decisions or the listed defaults), Truthful Reporting (a Session-path answer the spec dropped or contradicts; spec content with no answer, Existing Capability or Repo Standard behind it), Practical Judgment (a conflict with an active project Decision or a discovered outside source that the record does not address), Communication (an incomplete record: thin Context, missing rejected options, a Decision without trade-off, several choices under one ID). change-reviewer adds: a Change contradicting an active Decision that was not rewritten, and a silent departure from a `Decided by: user` choice as a false Claim. Severity follows finding-format rules.
