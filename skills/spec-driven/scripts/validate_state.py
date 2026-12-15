@@ -15,7 +15,9 @@ verdict line that states a pass (`**Verdict**: PASS`, or `**Overall**: ✅ Ready
 in a report written before D-fit-smaller-models.10), at least one file:line
 evidence citation, the line `**Verifier**: independent sub-agent` that the
 Verifier sub-agent writes, and, when the feature has a `test` Scenario, a
-discrimination sensor result line.
+discrimination sensor result line. It also runs the Scenario check for the
+feature and the check across every feature (validate_scenarios.py, and its
+--all mode), and fails when either fails, whatever the report says.
 
 Operates only on the .specs/ markdown artifacts (stack- and tool-agnostic). No
 dependencies. Run from the project root (the dir that contains .specs), or pass
@@ -39,6 +41,7 @@ import re
 import sys
 
 from scenarios_lib import parse_spec
+from validate_scenarios import run as scenario_check
 
 # A file:line citation: a path with an extension, then :<line>. e.g. src/a.ts:42
 EVIDENCE_RE = re.compile(r"[\w./-]+\.[A-Za-z0-9]+:\d+")
@@ -138,6 +141,16 @@ def _check_feature(fdir, name):
     return errors
 
 
+def _scenario_errors(root, fdir, name):
+    """The errors of the Scenario check for the feature and of the check across every feature (D-fit-smaller-models.9)."""
+    own = []
+    if os.path.isfile(os.path.join(fdir, "spec.md")):  # without a spec the feature has no Scenario to check
+        own, _, _ = scenario_check(root, fdir, None, None, True, None, False)
+        own = [f"{name}: Scenario check: {e}" for e in own]
+    every, _, _ = scenario_check(root, None, None, None, True, None, True)
+    return own + [f"Scenario check across every feature: {e}" for e in every]
+
+
 def _resolve(root, feature):
     base, dirs = _feature_dirs(root)
     if not os.path.isdir(base):
@@ -172,6 +185,7 @@ def main(argv=None):
     all_errors = []
     for fdir, name in targets:
         all_errors += _check_feature(fdir, name)
+        all_errors += [e for e in _scenario_errors(root, fdir, name) if e not in all_errors]
 
     for e in all_errors:
         print(f"  ERROR {e}")

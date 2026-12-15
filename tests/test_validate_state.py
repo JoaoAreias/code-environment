@@ -102,5 +102,35 @@ class OldReports(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
 
+
+class ScenarioChecks(unittest.TestCase):
+
+    def test_another_features_unproven_scenario_fails_the_gate(self):
+        """
+        Scenario: GATE-02.S1 another feature's unproven Scenario fails the gate
+          Given a fixture repository with features alpha and beta, where alpha's report is a complete pass and beta has a test Scenario BETA-01.S1 with no test
+          When validate_state.py runs for alpha
+          Then it exits with a non-zero code
+          And its output names BETA-01.S1 of feature beta
+        """
+        repo = fixtures.build_repo(self, "two-features", "state-alpha-pass")
+        code, out = fixtures.run_script(repo, "validate_state.py", "alpha", "--root", repo)
+        self.assertNotEqual(code, 0, out)
+        self.assertRegex(out, r"ERROR .*BETA-01\.S1 of feature beta")
+
+    def test_the_features_own_unproven_scenario_fails_the_gate(self):
+        """
+        Scenario: GATE-02.S2 the feature's own unproven Scenario fails the gate
+          Given a fixture repository with feature alpha, whose report says PASS and whose test Scenario ALPHA-01.S1 has no test
+          When validate_state.py runs for alpha
+          Then it exits with a non-zero code
+          And its output names ALPHA-01.S1
+        """
+        repo = fixtures.build_repo(self, "state-alpha-untested", "state-alpha-pass")
+        code, out = fixtures.run_script(repo, "validate_state.py", "alpha", "--root", repo)
+        self.assertNotEqual(code, 0, out)
+        self.assertRegex(out, r"ERROR .*ALPHA-01\.S1")
+
+
 if __name__ == "__main__":
     unittest.main()
