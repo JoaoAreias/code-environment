@@ -88,7 +88,7 @@ def is_placeholder(text):
 # ----------------------------- spec parsing -----------------------------
 
 def spec_scope(text):
-    m = re.search(r"^\*{0,2}Scope\*{0,2}\s*:\s*\**\s*(Small|Medium|Large|Complex)", text, re.IGNORECASE | re.MULTILINE)
+    m = re.search(r"^\*{0,2}Scope\*{0,2}\s*:\s*\**\s*(Small|Full|Medium|Large|Complex)", text, re.IGNORECASE | re.MULTILINE)
     return m.group(1).capitalize() if m else None
 
 

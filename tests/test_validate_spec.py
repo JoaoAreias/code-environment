@@ -105,5 +105,36 @@ class UnchangedBehavior(unittest.TestCase):
         self.assertRegex(out, r"ERROR .*DEMO-02 has no Scenario")
 
 
+
+class TwoScopes(unittest.TestCase):
+
+    def test_a_full_spec_passes_the_spec_gate(self):
+        """
+        Scenario: SCOPE-01.S1 a Full spec passes the spec gate
+          Given a spec.md with a Grilling Record line, the line "**Scope**: Full", an Assumptions section, no Decisions table and no Requirement Traceability table
+          When validate_spec.py runs on it
+          Then it exits 0 with no error
+        """
+        code, out = validate(self, "base", "spec-full-new")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("ERROR", out)
+        self.assertIn("validate_spec: 0 error(s)", out)
+
+
+class OldSpecs(unittest.TestCase):
+
+    def test_an_old_spec_still_passes_the_spec_gate(self):
+        """
+        Scenario: KEEP-02.S1 an old spec still passes the spec gate
+          Given a spec.md with the line "**Scope**: Large" and a Requirement Traceability table that has a Status column
+          When validate_spec.py runs on it
+          Then it exits 0 with no error
+        """
+        code, out = validate(self, "base")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("ERROR", out)
+        self.assertIn("validate_spec: 0 error(s)", out)
+
+
 if __name__ == "__main__":
     unittest.main()

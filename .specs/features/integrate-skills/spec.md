@@ -215,7 +215,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
 
    **Proof**: inspect
 
-5. **GRILL-05**: IF a native spec has no `## Decisions & Assumptions` section THEN `validate_spec.py` SHALL exit 1 and name that section, at every scope.
+5. **GRILL-05**: IF a native spec has neither an `## Assumptions` section nor a `## Decisions & Assumptions` section THEN `validate_spec.py` SHALL exit 1 and name both section names, at every scope.
+
+   **Changed**: 2026-12-15 by fit-smaller-models: a new spec keeps an Assumptions section and no Decisions table (D-fit-smaller-models.42). GRILL-05.S1 and GRILL-05.S2 keep their text: each spec in them has neither section, and the output still names "Decisions & Assumptions".
 
    ```gherkin
    Scenario: GRILL-05.S1 small spec without the section

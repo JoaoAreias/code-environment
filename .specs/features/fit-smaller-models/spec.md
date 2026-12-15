@@ -905,7 +905,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | T14, T25, T28, T31 | In Tasks |
 | TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | T31 | In Tasks |
 | STOP-01 | P1: A smaller model reads the Main path one Piece at a time | T21 | In Tasks |
-| SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | T7, T8, T31 | In Tasks |
+| SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | T7, T8, T31 | Implementing |
 | CTX-01 | P1: The author gets each phase's facts from a script | T2, T3 | Implementing |
 | CTX-02 | P1: The author gets each phase's facts from a script | T4 | Implementing |
 | CTX-03 | P1: The author gets each phase's facts from a script | T44 | Implementing |
@@ -938,7 +938,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | TRIAL-01 | P1: The shrink is tried on the smaller model | T45, T43 | In Tasks |
 | DOC-01 | P1: The shrink is tried on the smaller model | T42 | In Tasks |
 | KEEP-01 | Unchanged behavior | T5 | Implementing |
-| KEEP-02 | Unchanged behavior | T7, T9 | In Tasks |
+| KEEP-02 | Unchanged behavior | T7, T9 | Implementing |
 
 **ID format:** `[CATEGORY]-[NUMBER]` (`PIECE-NN`, `TRIG-NN`, `STOP-NN`, `SCOPE-NN`, `CTX-NN`, `DISC-NN`, `AGENT-NN`, `GATE-NN`, `FAIL-NN`, `REV-NN`, `SONAR-NN`, `GONE-NN`, `RETIRE-NN`, `RULE-NN`, `NEIGH-NN`, `ORDER-NN`, `TRIAL-NN`, `DOC-NN`, `KEEP-NN`)
 
