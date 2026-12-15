@@ -46,8 +46,10 @@ import sys
 from phase_start import (SKILL_DIR, Stop, disposition_status, ensure_graphify, feature_records, features_dir,
                          latest, must_git, refresh_graph, run, standard_sources)
 from scenarios_lib import git, spec_is_native, spec_scope
+from validate_tasks import FILE_HINT_RE, parse_tasks
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+FOLDER_HINT_RE = re.compile(r"`([\w./-]+/)`")  # a folder a Task's Where names, written as `path/`
 # Shared planning files the pre-review commit protects next to the feature folder.
 # Every file named CONTEXT.md is protected too (see in_plan).
 SHARED_PLAN_PATHS = [".specs/decisions/", ".specs/STATE.md", ".specs/LESSONS.md", ".specs/lessons.json", "CONTEXT-MAP.md"]
@@ -308,6 +310,20 @@ def resolve_base(root, base):
     raise Stop("cannot find a base for the Change; pass --base <ref>")
 
 
+def outside_tasks(root, feature, changed):
+    """The changed files that no Task's Where names (D-fit-smaller-models.56).
+
+    Files under .specs/ are left out, and a file under a folder that a Where names counts as named.
+    """
+    path = os.path.join(features_dir(root), feature, "tasks.md")
+    tasks = parse_tasks(open(path, encoding="utf-8").read().splitlines()) if os.path.isfile(path) else {}
+    wheres = [t["where"] for t in tasks.values()]
+    files = {f for w in wheres for f in FILE_HINT_RE.findall(w)}
+    folders = {d for w in wheres for d in FOLDER_HINT_RE.findall(w)}
+    return [p for p in changed
+            if not p.startswith(".specs/") and p not in files and not any(p.startswith(d) for d in folders)]
+
+
 def prep_change(args, root):
     if dirty_paths(root):
         raise Stop("the working tree has uncommitted changes. A Change Review reads committed history only;\n"
@@ -378,6 +394,8 @@ def prep_change(args, root):
             total, open_ids = disposition_status(sr)
             out.append(f"- Spec Review: `{os.path.relpath(sr, root)}` · {total} Finding(s)"
                        + (f" · WITHOUT Disposition: {', '.join(open_ids)} (flag it)" if open_ids else " · all have Dispositions"))
+        outside = outside_tasks(root, feature, changed)
+        out.append("- Changed outside every Task: " + (", ".join(f"`{p}`" for p in outside) or "none"))
     out += [
         f"- Run: CR{n} · write the report to `{report if not fdir else os.path.relpath(report, root)}` · Finding IDs `CR{n}-F1`, ...",
         f"- Previous run: `{prev if not fdir else os.path.relpath(prev, root)}`" if prev else "- Previous run: none",

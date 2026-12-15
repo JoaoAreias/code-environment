@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import shutil
 import subprocess
 import unittest
 
@@ -23,6 +24,15 @@ def edit(repo, *paths):
 
 def git(repo, *args):
     return subprocess.run(["git", "-C", repo, *args], check=True, capture_output=True, text=True).stdout
+
+
+def commit_case(repo, case):
+    """Lay a fixture case over `repo` and commit it, the way build_repo lays out the first commit."""
+    shutil.copytree(os.path.join(fixtures.FIXTURES_DIR, case), repo, dirs_exist_ok=True, copy_function=fixtures._copy_sample)
+    git(repo, "rm", "-r", "-q", "--cached", ".")  # copy2 keeps mtimes, so re-hash every file instead of trusting the stat cache
+    git(repo, "add", "-A")
+    git(repo, "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false",
+        "commit", "-q", "--no-verify", "-m", "test: fixture " + case)
 
 
 def head_paths(repo):
@@ -330,6 +340,24 @@ class VerifierContext(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertRegex(out, r"(?m)^Faults to inject: 5$")
         self.assertNotRegex(out, r"(?m)^Faults to inject: 3$")
+
+
+class OutsideEveryTask(unittest.TestCase):
+
+    def test_files_outside_every_task_are_listed_for_the_reviewer(self):
+        """
+        Scenario: REV-02.S1 files outside every Task are listed for the reviewer
+          Given a fixture repository where feature demo's Tasks name src/a.py, tests/test_a.py and the folder tests/fixtures/, and the commits since the base changed src/a.py, src/b.py, tests/fixtures/case/spec.md and .specs/features/demo/tasks.md
+          When prep_review.py change demo runs
+          Then the Review context names src/b.py as changed outside every Task
+          And it names none of the other three files there
+        """
+        repo = fixtures.build_repo(self, "base", "change-outside-base")
+        base = git(repo, "rev-parse", "HEAD").strip()
+        commit_case(repo, "change-outside-edit")
+        code, out = fixtures.run_script(repo, "prep_review.py", "change", "demo", "--base", base)
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, r"(?m)^- Changed outside every Task: `src/b\.py`$")
 
 
 if __name__ == "__main__":
