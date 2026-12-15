@@ -1,19 +1,31 @@
 #!/usr/bin/env python3
 """
-phase_start.py - the facts a phase needs.
+phase_start.py - print the facts a phase needs, one per line (D-fit-smaller-models.45).
 
-This module holds the functions that find a phase's facts: whether graphify is
-installed, the refreshed graph, the rule files, the Grilling Records of a
-feature, and the state of a review file. prep_review.py imports them from here
-(D-fit-smaller-models.43).
+Usage:
+  python3 <skill-dir>/scripts/phase_start.py <specify|design|tasks|execute> [feature]
+          [--paths PATH ...] [--root DIR]
+
+The block names the repository, the skill's directory, graphify and the refreshed
+graph, the rule files, one line for each Decision that binds the paths, the
+feature's own Decisions with their Choice, the legacy decision sources that exist,
+and the Piece to open. For `specify` the author passes the paths; for the other
+phases they default to the Areas of the feature's Grilling Records.
+
+This module also holds the functions that find those facts; prep_review.py
+imports them from here (D-fit-smaller-models.43).
+
+Exit codes: 0 the block was printed, 1 a line starting with STOP: says why not.
 """
 
+import argparse
 import datetime as _dt
 import glob
 import os
 import re
 import shutil
 import subprocess
+import sys
 
 from scenarios_lib import find_tables, git
 
@@ -25,6 +37,14 @@ STANDARD_SOURCES = [
 ]
 STANDARD_GLOBS = ["docs/**/*standard*.md", "docs/**/*style*.md", "docs/**/*convention*.md",
                   "docs/**/*guideline*.md", ".cursor/rules/*", ".claude/rules/*", ".kiro/steering/*.md"]
+# The first Piece of each phase.
+FIRST_PIECE = {
+    "specify": "pieces/specify-1-start.md",
+    "design": "pieces/design-1-core.md",
+    "tasks": "pieces/tasks-1-plan.md",
+    "execute": "pieces/execute-1-start.md",
+}
+SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "graphify-out"}
 LINT_CONFIGS = [".eslintrc*", "eslint.config.*", "biome.json*", "ruff.toml", ".ruff.toml", "pyproject.toml",
                 ".golangci.y*ml", ".rubocop.yml", "detekt.yml", ".pre-commit-config.yaml", "tsconfig.json"]
 
@@ -103,6 +123,7 @@ def standard_sources(root):
     found = [p for p in STANDARD_SOURCES if os.path.isfile(os.path.join(root, p))]
     for g in STANDARD_GLOBS:
         found += [os.path.relpath(p, root) for p in glob.glob(os.path.join(root, g), recursive=True) if os.path.isfile(p)]
+    found = [p for p in found if not p.startswith("docs/research/")]  # a research note is never a rule file
     lint = [os.path.relpath(p, root) for g in LINT_CONFIGS for p in glob.glob(os.path.join(root, g))]
     return sorted(set(found)), sorted(set(lint))
 
@@ -121,3 +142,163 @@ def feature_records(root, feature):
             name = link.group(1) if link else row.get("file", "").strip("` ")
             records.append(os.path.normpath(os.path.join(".specs", "decisions", name)))
     return records
+
+
+def _header_field(header, name):
+    m = re.search(r"\*\*" + name + r"\*\*\s*:\s*([^·\n]*)", header)
+    return m.group(1).strip() if m else None
+
+
+def _areas(cell):
+    return [a.strip("` ") for a in re.split(r",", cell or "") if a.strip("` ")]
+
+
+def read_record(path):
+    """Return (header fields, Decisions) of a Grilling Record, or None when it has no Status or Areas line.
+
+    The fields are status, binds, areas (a list) and specs. Each Decision is (ID, title, Choice, Binds);
+    a Decision without a Choice line is skipped.
+    """
+    text = open(path, encoding="utf-8", errors="replace").read()
+    head = re.split(r"^## ", text, maxsplit=1, flags=re.MULTILINE)[0]
+    status, areas = _header_field(head, "Status"), _header_field(head, "Areas")
+    if status is None or areas is None:
+        return None
+    fields = {"status": status.lower(), "binds": (_header_field(head, "Binds") or "").lower(),
+              "areas": _areas(areas), "specs": _header_field(head, "Specs") or ""}
+    decisions = []
+    for block in re.split(r"^(?=###\s+D-)", text, flags=re.MULTILINE):
+        m = re.match(r"###\s+(D-[\w.-]+?\.\d+)\s*·\s*(.+)", block)
+        choice = re.search(r"\*\*Choice\*\*\s*:\s*(.+)", block)
+        if not m or not choice:
+            continue
+        binds = re.search(r"\*\*Binds\*\*\s*:\s*(\w+)", block)
+        decisions.append((m.group(1), m.group(2).strip(), choice.group(1).strip(),
+                          binds.group(1).lower() if binds else fields["binds"]))
+    return fields, decisions
+
+
+def _records(root):
+    folder = os.path.join(root, ".specs", "decisions")
+    if not os.path.isdir(folder):
+        return []
+    return [os.path.join(".specs", "decisions", f) for f in sorted(os.listdir(folder))
+            if f.endswith(".md") and f != "summary.md"]
+
+
+def _overlaps(areas, paths):
+    def norm(p):
+        p = p.strip()
+        return (p[2:] if p.startswith("./") else p).rstrip("/")
+    for area in areas:
+        if area == "*":
+            return True
+        for path in paths:
+            a, p = norm(area), norm(path)
+            if a == p or p.startswith(a + "/") or a.startswith(p + "/"):
+                return True
+    return False
+
+
+def binding_decisions(root, paths):
+    """(ID, title, record path) of every Decision that binds the project in an active record whose Areas overlap `paths`."""
+    found = []
+    for rel in _records(root):
+        record = read_record(os.path.join(root, rel))
+        if record is None:
+            continue
+        fields, decisions = record
+        if fields["status"] != "active" or fields["binds"] != "project" or not _overlaps(fields["areas"], paths):
+            continue
+        found += [(did, title, rel) for did, title, _, binds in decisions if binds == "project"]
+    return found
+
+
+def unreadable_records(root):
+    return [rel for rel in _records(root) if read_record(os.path.join(root, rel)) is None]
+
+
+def own_decisions(root, feature):
+    """(ID, title, Choice) of every Decision in the feature's own Grilling Records."""
+    found = []
+    for rel in feature_records(root, feature):
+        path = os.path.join(root, rel)
+        record = read_record(path) if os.path.isfile(path) else None
+        if record:
+            found += [(did, title, choice) for did, title, choice, _ in record[1]]
+    return found
+
+
+def feature_areas(root, feature):
+    areas = []
+    for rel in feature_records(root, feature):
+        path = os.path.join(root, rel)
+        record = read_record(path) if os.path.isfile(path) else None
+        if record:
+            areas += [a for a in record[0]["areas"] if a not in areas]
+    return areas
+
+
+def legacy_sources(root):
+    """The legacy decision sources that exist: every docs/adr/ folder and a ## Decisions section in .specs/STATE.md."""
+    found = []
+    for folder, dirs, _ in os.walk(root):
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
+        rel = os.path.relpath(folder, root).replace(os.sep, "/")
+        if rel == "docs/adr" or rel.endswith("/docs/adr"):
+            found.append(rel + "/")
+    state = os.path.join(root, ".specs", "STATE.md")
+    if os.path.isfile(state) and re.search(r"^## Decisions\b", open(state, encoding="utf-8", errors="replace").read(), re.MULTILINE):
+        found.append("`.specs/STATE.md` section `## Decisions`")
+    return [f if f.startswith("`") else f"`{f}`" for f in found]
+
+
+def phase_block(root, phase, feature, paths):
+    graph = refresh_graph(root)
+    standards, lint = standard_sources(root)
+    if not paths and feature:
+        paths = feature_areas(root, feature)
+    lines = [f"## Phase start ({phase}{' · ' + feature if feature else ''})", "",
+             f"- Repository: `{root}`",
+             f"- spec-driven skill: `{SKILL_DIR}`",
+             f"- graphify: installed; {graph}",
+             f"- Rule files: {', '.join('`' + s + '`' for s in standards) or 'none found'}",
+             f"- Lint/format configs: {', '.join('`' + s + '`' for s in lint) or 'none found'}",
+             f"- Paths: {', '.join('`' + p + '`' for p in paths) or 'none given'}"]
+    binding = binding_decisions(root, paths)
+    lines += [f"- Binding Decision: {did} · {title} (`{rel}`)" for did, title, rel in binding] or ["- Binding Decisions: none"]
+    lines += [f"- Unreadable Grilling Record: `{rel}` (no Status or Areas line)" for rel in unreadable_records(root)]
+    if feature:
+        records = feature_records(root, feature)
+        lines.append(f"- Feature record: {', '.join('`' + r + '`' for r in records) or 'none named for this feature in `.specs/decisions/summary.md`'}")
+        lines += [f"- {did} · {title}: {choice}" for did, title, choice in own_decisions(root, feature)]
+    legacy = legacy_sources(root)
+    if feature and os.path.isfile(os.path.join(features_dir(root), feature, "context.md")):
+        legacy.append(f"`.specs/features/{feature}/context.md`")
+    lines += [f"- Legacy decision source: {src}" for src in legacy] or ["- Legacy decision sources: none"]
+    lines.append(f"- Open next: `{SKILL_DIR}/{FIRST_PIECE[phase]}`")
+    return lines
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="phase_start.py", description="Print the facts a phase needs.")
+    p.add_argument("phase", choices=sorted(FIRST_PIECE))
+    p.add_argument("feature", nargs="?", default=None)
+    p.add_argument("--paths", nargs="*", default=[])
+    p.add_argument("--root", default=".")
+    args = p.parse_args(argv)
+    rc, top, _ = git(os.path.abspath(args.root), "rev-parse", "--show-toplevel")
+    if rc != 0:
+        print("STOP: not inside a git repository.")
+        return 1
+    try:
+        lines = phase_block(top.strip(), args.phase, args.feature, args.paths)
+    except Stop as e:
+        print(f"STOP: {e}")
+        return 1
+    print("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
