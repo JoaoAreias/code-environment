@@ -1,7 +1,7 @@
 # Fit Smaller Models Design
 
 **Spec**: `.specs/features/fit-smaller-models/spec.md`
-**Grilling Record**: `.specs/decisions/fit-smaller-models.md` (Design section: D-fit-smaller-models.41 to D-fit-smaller-models.50)
+**Grilling Record**: `.specs/decisions/fit-smaller-models.md` (Design section: D-fit-smaller-models.41 to D-fit-smaller-models.51)
 **Status**: Draft
 
 ---
@@ -47,6 +47,7 @@ Trigger files, each at most 1,100 words and named by one line in the Piece where
 | Trigger file | Trigger | Named in |
 | --- | --- | --- |
 | `skills/spec-driven/triggers/tickets.md` | the plan needs more than one Ticket, or the user says "publish tickets" | `tasks-1-plan.md`, `review-1-dispositions.md` |
+| `skills/spec-driven/triggers/decisions.md` | a skill needs the Decisions that bind some paths and has no script-built block, or the block names a record it could not read | `SKILL.md`, and the neighboring skills that read Decisions |
 | `skills/spec-driven/triggers/pause-resume.md` | the user pauses or resumes work | `SKILL.md` |
 | `skills/spec-driven/triggers/foreign-plan.md` | the input is a plan written outside spec-driven, or a legacy plan; holds the Kiro and OpenSpec interop | `specify-1-start.md` |
 | `skills/spec-driven/triggers/earlier-specs.md` | the feature changes or retires an earlier Scenario | `specify-2-write.md`, `tasks-1-plan.md` |
@@ -77,6 +78,7 @@ One typed line per module or function.
 
 - `skills/spec-driven/scripts/prep_review.py`: `prep_verify(args: argparse.Namespace, root: str) -> list[str]` - the new `verify <feature>` mode: the feature, its plan files and record, the diff base, the commands to run, the report path and the line `Faults to inject: 3`.
 - `skills/spec-driven/scripts/prep_review.py`: `outside_tasks(root: str, feature: str, changed: list[str]) -> list[str]` - the changed files that no Task's `Where` names, listed in the Change Review context.
+- `skills/spec-driven/scripts/prep_review.py`: the `spec`, `change` and `verify` contexts print the binding Decisions with `phase_start.binding_decisions`, for the plan's or the Change's paths.
 - `skills/spec-driven/scripts/prep_review.py`: `change` mode takes `--no-sonar` and then prints one line saying the SonarQube evidence is missing by the user's choice; `reviewer_lessons` is removed.
 - `skills/spec-driven/scripts/validate_state.py`: `_verdict(text: str) -> str | None` - reads the `**Verdict**:` line, or the `**Overall**:` line of a report written before this change; a report with neither has no verdict and fails.
 - `skills/spec-driven/scripts/validate_state.py`: `_scenario_errors(root: str, feature: str) -> list[str]` - the errors of the Scenario check for the feature and for every feature.
@@ -225,5 +227,7 @@ Links only. The full text of each Decision lives in the Grilling Record.
 | A rule wins over its own example | [D-fit-smaller-models.48](../../decisions/fit-smaller-models.md#d-fit-smaller-models48--a-rule-wins-over-its-own-example) |
 | `tdd` stays the home of the test loop | [D-fit-smaller-models.49](../../decisions/fit-smaller-models.md#d-fit-smaller-models49--tdd-stays-the-home-of-the-test-loop) |
 | The trial runs opencode on a private server with redirected folders | [D-fit-smaller-models.50](../../decisions/fit-smaller-models.md#d-fit-smaller-models50--the-trial-runs-opencode-on-a-private-server-with-redirected-folders) |
+| The scripts carry out the read rule, and its text is a Trigger file | [D-fit-smaller-models.51](../../decisions/fit-smaller-models.md#d-fit-smaller-models51--the-scripts-carry-out-the-read-rule-and-its-text-is-a-trigger-file) |
 | An earlier Decision this design changed: other answers live in the record, not in a spec table | [D-grill-in-spec-driven.3](../../decisions/grill-in-spec-driven.md#d-grill-in-spec-driven3--no-per-feature-contextmd) |
 | An earlier Decision this design changed: what `validate_spec.py` requires | [D-grill-in-spec-driven.34](../../decisions/grill-in-spec-driven.md#d-grill-in-spec-driven34--validator-changes) |
+| An earlier Decision this design changed: the home of the read rule | [D-grill-in-spec-driven.41](../../decisions/grill-in-spec-driven.md#d-grill-in-spec-driven41--one-home-for-the-read-rule-and-discovery) |

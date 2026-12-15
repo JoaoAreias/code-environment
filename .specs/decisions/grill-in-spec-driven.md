@@ -503,10 +503,11 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Changed**: 2026-12-15 by fit-smaller-models (grill Q18, Q15): the four scopes became two (D-fit-smaller-models.21), and older plans keep passing.
 
 ### D-grill-in-spec-driven.41 · One home for the read rule and discovery
-- **Choice**: the read rule (D-grill-in-spec-driven.17), discovery (D-grill-in-spec-driven.18) and the legacy-path check live in one new file, `skills/spec-driven/references/decisions.md`. spec-driven's phases link to it; both reviewer agents read it through `{{SPEC_DRIVEN_DIR}}`; `tdd`, `diagnosing-bugs`, `improve-codebase-architecture` and `domain-modeling` point to it as `../spec-driven/references/decisions.md`. domain-modeling keeps only the formats it owns (D-grill-in-spec-driven.14).
+- **Choice**: the read rule (D-grill-in-spec-driven.17), discovery (D-grill-in-spec-driven.18) and the legacy-path check live in one file, the Trigger file `skills/spec-driven/triggers/decisions.md`. For spec-driven's phases and for the three checking agents the scripts carry the rule out and print the binding Decisions (D-fit-smaller-models.45, .51); `tdd`, `diagnosing-bugs`, `improve-codebase-architecture` and `domain-modeling`, when they run outside a phase, point to the Trigger file. domain-modeling keeps only the formats it owns (D-grill-in-spec-driven.14).
 - **Reason**: one source for a rule ten consumers follow; spec-driven owns `.specs/`.
 - **Trade-off**: four non-spec-driven skills now depend on spec-driven being installed beside them.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-15 by fit-smaller-models (Design): the rule's home moved from `references/decisions.md` to a Trigger file, and the scripts now carry it out for the phases and the checking agents (D-fit-smaller-models.51).
 
 ## Review
 

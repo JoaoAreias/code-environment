@@ -104,6 +104,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 | [D-fit-smaller-models.48](../../decisions/fit-smaller-models.md#d-fit-smaller-models48--a-rule-wins-over-its-own-example) | A rule wins over its own example | Where a file's example contradicts the rule the same file states, the rule wins and the example is fixed. | Seven of the high-confidence contradictions are an example against its own rule, and the trial's model copied examples. | agent | feature |
 | [D-fit-smaller-models.49](../../decisions/fit-smaller-models.md#d-fit-smaller-models49--tdd-stays-the-home-of-the-test-loop) | `tdd` stays the home of the test loop | The red, green, refactor loop for one Scenario is stated in `skills/tdd/SKILL.md` and nowhere else. | The loop has one home, and `tdd` is also loaded on its own when the user asks about tests. | agent | project |
 | [D-fit-smaller-models.50](../../decisions/fit-smaller-models.md#d-fit-smaller-models50--the-trial-runs-opencode-on-a-private-server-with-redirected-folders) | The trial runs opencode on a private server with redirected folders | The second trial installs with `CLAUDE_CONFIG_DIR`, `OPENCODE_CONFIG_DIR` and `PI_CODING_AGENT_DIR` pointing at throwaway folders and runs `opencode run --standalone` with the same variables. | opencode's background service keeps the user's real configuration whatever the environment says; only a private server reads the variables. | agent | feature |
+| [D-fit-smaller-models.51](../../decisions/fit-smaller-models.md#d-fit-smaller-models51--the-scripts-carry-out-the-read-rule-and-its-text-is-a-trigger-file) | The scripts carry out the read rule, and its text is a Trigger file | The review contexts that `prep_review.py` prints (`spec`, `change` and `verify`) hold the current Choice of every Decision that binds the paths under review, found by the same function the phase-start block uses. | `references/decisions.md` goes away with its folder (D-fit-smaller-models.41), and the trial's author never opened it. | agent | project |
 
 | Assumption | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
@@ -502,7 +503,19 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: test
 
-3. **SONAR-01**: IF SonarQube is not connected WHEN the user runs `/code-review` THEN the skill SHALL have the agent ask the user whether to fix the connection or to run without SonarQube.
+3. **REV-03**: WHEN review prep runs THEN the Review context SHALL hold the current Choice of every Decision that binds the paths under review.
+
+   ```gherkin
+   Scenario: REV-03.S1 the reviewer is handed the binding Decisions
+     Given a fixture repository with a feature demo whose plan touches src/, an active Grilling Record that binds the project with Areas "src/" and holds D-rules.1 with the Choice "money is stored as integer cents", and another active record with Areas "docs/" that holds D-other.1
+     When prep_review.py spec demo runs
+     Then the Review context holds D-rules.1 with its Choice
+     And it does not hold D-other.1
+   ```
+
+   **Proof**: test
+
+4. **SONAR-01**: IF SonarQube is not connected WHEN the user runs `/code-review` THEN the skill SHALL have the agent ask the user whether to fix the connection or to run without SonarQube.
 
    ```gherkin
    Scenario: SONAR-01.S1 the user chooses what happens without SonarQube
@@ -514,7 +527,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: inspect
 
-4. **SONAR-02**: WHEN the user chooses to run without SonarQube THEN the Review context SHALL say that the Sonar evidence is missing.
+5. **SONAR-02**: WHEN the user chooses to run without SonarQube THEN the Review context SHALL say that the Sonar evidence is missing.
 
    ```gherkin
    Scenario: SONAR-02.S1 the context says the Sonar evidence is missing
@@ -801,45 +814,46 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ------ | ------- |
-| PIECE-01 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
-| PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
-| PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
-| PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
-| PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
-| TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
-| STOP-01 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
-| SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | Design | In Design |
-| CTX-01 | P1: The author gets each phase's facts from a script | Design | In Design |
-| CTX-02 | P1: The author gets each phase's facts from a script | Design | In Design |
-| AGENT-01 | P1: The agents that check the work have fixed instructions | Design | In Design |
-| AGENT-02 | P1: The agents that check the work have fixed instructions | Design | In Design |
-| AGENT-03 | P1: The agents that check the work have fixed instructions | Design | In Design |
-| AGENT-04 | P1: The agents that check the work have fixed instructions | Design | In Design |
-| GATE-01 | P1: The completion gate cannot be talked past | Design | In Design |
-| GATE-02 | P1: The completion gate cannot be talked past | Design | In Design |
-| FAIL-01 | P1: A failed verification goes to the user item by item | Design | In Design |
-| FAIL-02 | P1: A failed verification goes to the user item by item | Design | In Design |
-| REV-01 | P1: Reviews check every Outcome and can run without SonarQube | Design | In Design |
-| REV-02 | P1: Reviews check every Outcome and can run without SonarQube | Design | In Design |
-| SONAR-01 | P1: Reviews check every Outcome and can run without SonarQube | Design | In Design |
-| SONAR-02 | P1: Reviews check every Outcome and can run without SonarQube | Design | In Design |
-| GONE-01 | P1: What serves no Outcome is gone | Design | In Design |
-| GONE-02 | P1: What serves no Outcome is gone | Design | In Design |
-| RETIRE-01 | P1: What serves no Outcome is gone | Design | In Design |
-| RULE-01 | P1: The rules the audits found in conflict say one thing | Design | In Design |
-| RULE-02 | P1: The rules the audits found in conflict say one thing | Design | In Design |
-| RULE-03 | P1: The rules the audits found in conflict say one thing | Design | In Design |
-| RULE-04 | P1: The rules the audits found in conflict say one thing | Design | In Design |
-| RULE-05 | P1: The rules the audits found in conflict say one thing | Design | In Design |
-| RULE-06 | P1: The rules the audits found in conflict say one thing | Design | In Design |
-| NEIGH-01 | P1: The rules the audits found in conflict say one thing | Design | In Design |
-| TRIAL-01 | P1: The shrink is tried on the smaller model | Design | In Design |
-| DOC-01 | P1: The shrink is tried on the smaller model | Design | In Design |
-| KEEP-01 | Unchanged behavior | Design | In Design |
-| KEEP-02 | Unchanged behavior | Design | In Design |
+| PIECE-01 | P1: A smaller model reads the Main path one Piece at a time | T1, T23, T31 | In Tasks |
+| PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | T31 | In Tasks |
+| PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | T26 | In Tasks |
+| PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | T20, T21 | In Tasks |
+| PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | T14, T22, T25, T28, T31 | In Tasks |
+| TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | T31 | In Tasks |
+| STOP-01 | P1: A smaller model reads the Main path one Piece at a time | T21 | In Tasks |
+| SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | T7, T8, T31 | In Tasks |
+| CTX-01 | P1: The author gets each phase's facts from a script | T2, T3 | In Tasks |
+| CTX-02 | P1: The author gets each phase's facts from a script | T4 | In Tasks |
+| AGENT-01 | P1: The agents that check the work have fixed instructions | T15, T16 | In Tasks |
+| AGENT-02 | P1: The agents that check the work have fixed instructions | T10 | In Tasks |
+| AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | In Tasks |
+| AGENT-04 | P1: The agents that check the work have fixed instructions | T15 | In Tasks |
+| GATE-01 | P1: The completion gate cannot be talked past | T5 | In Tasks |
+| GATE-02 | P1: The completion gate cannot be talked past | T6 | In Tasks |
+| FAIL-01 | P1: A failed verification goes to the user item by item | T15 | In Tasks |
+| FAIL-02 | P1: A failed verification goes to the user item by item | T27 | In Tasks |
+| REV-01 | P1: Reviews check every Outcome and can run without SonarQube | T17, T18 | In Tasks |
+| REV-02 | P1: Reviews check every Outcome and can run without SonarQube | T11 | In Tasks |
+| REV-03 | P1: Reviews check every Outcome and can run without SonarQube | T13 | In Tasks |
+| SONAR-01 | P1: Reviews check every Outcome and can run without SonarQube | T29 | In Tasks |
+| SONAR-02 | P1: Reviews check every Outcome and can run without SonarQube | T12, T18 | In Tasks |
+| GONE-01 | P1: What serves no Outcome is gone | T19, T30 | In Tasks |
+| GONE-02 | P1: What serves no Outcome is gone | T9, T31 | In Tasks |
+| RETIRE-01 | P1: What serves no Outcome is gone | T39, T40, T41 | In Tasks |
+| RULE-01 | P1: The rules the audits found in conflict say one thing | T24 | In Tasks |
+| RULE-02 | P1: The rules the audits found in conflict say one thing | T32 | In Tasks |
+| RULE-03 | P1: The rules the audits found in conflict say one thing | T33, T34, T35, T36, T37 | In Tasks |
+| RULE-04 | P1: The rules the audits found in conflict say one thing | T38 | In Tasks |
+| RULE-05 | P1: The rules the audits found in conflict say one thing | T31 | In Tasks |
+| RULE-06 | P1: The rules the audits found in conflict say one thing | T9 | In Tasks |
+| NEIGH-01 | P1: The rules the audits found in conflict say one thing | T37 | In Tasks |
+| TRIAL-01 | P1: The shrink is tried on the smaller model | T43 | In Tasks |
+| DOC-01 | P1: The shrink is tried on the smaller model | T42 | In Tasks |
+| KEEP-01 | Unchanged behavior | T5 | In Tasks |
+| KEEP-02 | Unchanged behavior | T7, T9 | In Tasks |
 
 **ID format:** `[CATEGORY]-[NUMBER]` (`PIECE-NN`, `TRIG-NN`, `STOP-NN`, `SCOPE-NN`, `CTX-NN`, `AGENT-NN`, `GATE-NN`, `FAIL-NN`, `REV-NN`, `SONAR-NN`, `GONE-NN`, `RETIRE-NN`, `RULE-NN`, `NEIGH-NN`, `TRIAL-NN`, `DOC-NN`, `KEEP-NN`)
 
 **Status values:** Pending → In Design → In Tasks → Implementing → Verified
 
-**Coverage:** 36 total, 0 mapped to tasks, 36 unmapped ⚠️ (mapped in Tasks)
+**Coverage:** 37 total, 37 mapped to tasks, 0 unmapped

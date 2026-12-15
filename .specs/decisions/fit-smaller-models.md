@@ -212,7 +212,7 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Answer**: (a). → D-fit-smaller-models.42
 
 #### Design choices made without a question
-- The agent settled eight more choices as Decisions marked `Decided by: agent`: where the fact-finding functions live (D-fit-smaller-models.43), how a file's kind is told (.44), what the phase-start block holds (.45), how the validators tell an older plan (.46), how omp gets the agents (.47), that a rule wins over its own example (.48), that `tdd` stays the home of the test loop (.49), and how the trial is run (.50). `design.md` holds the list of the 61 high-confidence contradictions, merged into 46 rows, with the side that wins each.
+- The agent settled eight more choices as Decisions marked `Decided by: agent`: where the fact-finding functions live (D-fit-smaller-models.43), how a file's kind is told (.44), what the phase-start block holds (.45), how the validators tell an older plan (.46), how omp gets the agents (.47), that a rule wins over its own example (.48), that `tdd` stays the home of the test loop (.49), how the trial is run (.50), and that the scripts carry out the read rule while its text becomes a Trigger file (.51). `design.md` holds the list of the 61 high-confidence contradictions, merged into 46 rows, with the side that wins each.
 
 ## Decisions
 
@@ -520,6 +520,12 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Trade-off**: The trial depends on a behavior of opencode that is checked only when the trial starts.
 - **Binds**: feature · **Decided by**: agent
 
+### D-fit-smaller-models.51 · The scripts carry out the read rule, and its text is a Trigger file
+- **Choice**: The review contexts that `prep_review.py` prints (`spec`, `change` and `verify`) hold the current Choice of every Decision that binds the paths under review, found by the same function the phase-start block uses. The read rule's text (what binds, the legacy decision sources, what to do when the index is broken) moves to the Trigger file `skills/spec-driven/triggers/decisions.md`, which a consumer opens when it needs the Decisions that bind some paths and has no script-built block, or when the block names a record it could not read.
+- **Reason**: `references/decisions.md` goes away with its folder (D-fit-smaller-models.41), and the trial's author never opened it. A reviewer that gets the binding Decisions printed no longer reads 1,844 words to find them.
+- **Trade-off**: A skill outside a phase, such as a bug diagnosis, still applies the rule by reading, from the Trigger file.
+- **Binds**: project · **Decided by**: agent
+
 ## Review
 
 _(no Review Decisions yet)_
@@ -534,9 +540,9 @@ _(no Review Decisions yet)_
 - The `inspect` Scenarios about skill text in `integrate-skills`, `adopt-sdd-ideas` and `prevent-overengineering` are marked retired.
 - From now on: a rule is not written in two places; prompt text is not added above a limit without editing the test; the main agent never writes the prompt of an agent that checks it; no fix is built after a failed verification before the user has decided each failed item; and the agent ends its turn after each planning phase.
 - Earlier Decisions rewritten in place, each with a `Changed` line: D-grill-in-spec-driven.11, .28 and .40; D-prevent-overengineering.19, .26 and .39; D-adopt-sdd-ideas.4, .5, .14 and .34.
-- D-grill-in-spec-driven.17 to .19 and .41 (the read rule and discovery) stand. For the author they are carried out by the phase-start script; Design rewrites them if the rule itself has to change.
+- D-grill-in-spec-driven.17 to .19 (the read rule and discovery) stand. The scripts carry the rule out for the author and for the three checking agents (D-fit-smaller-models.51); D-grill-in-spec-driven.41 is rewritten to name the rule's new home.
 - Design added: the Pieces and Trigger files are named in `design.md`; `phase_start.py` holds the fact-finding functions; a new spec has no Decisions table and no traceability table, and a new `tasks.md` no diagram and no `Depends on`; omp gets the three agents.
-- Earlier Decisions rewritten by Design, each with a `Changed` line: D-grill-in-spec-driven.3 and .34.
+- Earlier Decisions rewritten by Design, each with a `Changed` line: D-grill-in-spec-driven.3, .34 and .41.
 - Deferred: a Scenario that lives only in a test (a feature of its own, next), and retiring the 34 unproven Scenarios of `personal_assistant`.
 
 ## Related
@@ -545,4 +551,4 @@ _(no Review Decisions yet)_
 - Design: `.specs/features/fit-smaller-models/design.md`
 - Reviews: none yet
 - Terms, relationships and rules added or changed in `CONTEXT.md`: **Outcome**, **Main path**, **Piece** and **Trigger file** added under "Skill layout"; the Rule "Skill text stays in the Main path only when it contributes to an Outcome" added; the Rule on failed verification items added; **Lesson** removed; the Rule on the order of work now names the two scopes.
-- Other records and legacy decision sources this one builds on or changes: it changes D-grill-in-spec-driven.11, .28 and .40, D-prevent-overengineering.19, .26 and .39, and D-adopt-sdd-ideas.4, .5, .14 and .34, each rewritten in its own record. Design also changed D-grill-in-spec-driven.3 and .34. It builds on D-adopt-sdd-ideas.2, .3, .6, .7 and .14, D-prevent-overengineering.1, .2, .15, .18, .31 and .35, and `docs/adr/0001` to `0003`. Research notes used: `docs/research/small-model-trial-glm.md` and `docs/research/skill-audit.md` with `docs/research/skill-audit/`.
+- Other records and legacy decision sources this one builds on or changes: it changes D-grill-in-spec-driven.11, .28 and .40, D-prevent-overengineering.19, .26 and .39, and D-adopt-sdd-ideas.4, .5, .14 and .34, each rewritten in its own record. Design also changed D-grill-in-spec-driven.3, .34 and .41. It builds on D-adopt-sdd-ideas.2, .3, .6, .7 and .14, D-prevent-overengineering.1, .2, .15, .18, .31 and .35, and `docs/adr/0001` to `0003`. Research notes used: `docs/research/small-model-trial-glm.md` and `docs/research/skill-audit.md` with `docs/research/skill-audit/`.

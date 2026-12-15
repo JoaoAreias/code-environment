@@ -1,0 +1,1091 @@
+# Fit Smaller Models Tasks
+
+## Execution Protocol (MANDATORY -- do not skip)
+
+Implement these tasks with the `spec-driven` skill: **activate it by name and follow its Execute flow and Critical Rules.** Do not search for skill files by filesystem path. The skill is the source of truth for the full flow (Execution Approval, per-task cycle, sub-agent delegation, adequacy review, Verifier, discrimination sensor).
+
+**Do not start before Execution Approval:** a `/spec-review` ran, its Findings have Dispositions, and the human said to execute.
+
+**If the skill cannot be activated, STOP and tell the user - do not proceed without it.**
+
+This plan is built with the skills as they are installed today. The repository's own skill files change under it and are not installed during Execute (D-prevent-overengineering.31).
+
+---
+
+**Spec**: `.specs/features/fit-smaller-models/spec.md`
+**Design**: `.specs/features/fit-smaller-models/design.md`
+**Grilling Record**: `.specs/decisions/fit-smaller-models.md`
+**Status**: Draft
+
+---
+
+## Test Coverage Matrix
+
+> Generated from codebase, project guidelines, and spec - confirm before Execute. Guidelines found: none (no `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING*` or test config); D-grill-in-spec-driven.38 sets the test strategy, and the six existing files under `tests/` were sampled.
+
+| Code Layer | Required Test Type | Proof type | Location Pattern | Run Command |
+| ---------- | ------------------ | ---------- | ---------------- | ----------- |
+| Scripts (`skills/spec-driven/scripts/*.py`) | integration (`unittest`, fixture repository in a temp dir, script run as a subprocess) | test | `tests/test_*.py`, fixtures in `tests/fixtures/<case>/` | `python3 -m unittest discover -s tests` |
+| Installer and renderer (`install.sh`, `render-adapters.js`) | integration (`unittest`, temp `CLAUDE_CONFIG_DIR`, `OPENCODE_CONFIG_DIR` and `PI_CODING_AGENT_DIR`) | test | `tests/test_install.py` | `python3 -m unittest discover -s tests` |
+| The skill tree's size and layout (`tests/skill_layout.py`) | integration (`unittest`, against a fixture tree and against this repository's own tree) | test | `tests/test_skill_layout.py` | `python3 -m unittest discover -s tests` |
+| Skill and agent prose (`skills/**/*.md`, `agents/*.md`, `README.md`), the earlier specs, the trial report | inspect | inspect | `validation.md` Scenario-Anchored table, one row per `inspect` Scenario | build gate only |
+
+Fixture rule (D-grill-in-spec-driven.38): sample specs, plans and reports are files under `tests/fixtures/<case>/`, copied in by `tests/fixtures.py`; no test function contains sample Scenario text. A sample test is stored as `<name>.py.txt`, and `build_repo` drops the `.txt` suffix when it copies the file.
+
+## Gate Check Commands
+
+> Generated from codebase - confirm before Execute.
+
+| Gate Level | When to Use | Command |
+| ---------- | ----------- | ------- |
+| Quick | After tasks with unit tests only | not used: this repository has no unit-only tests |
+| Full | After a Task that names a `test` Scenario | `python3 -m unittest discover -s tests && python3 skills/spec-driven/scripts/validate_scenarios.py fit-smaller-models --root . --only <the Task's test Scenario IDs> --since HEAD` |
+| Build | After a Task that names only `inspect` Scenarios or none, and after each phase | `bash -n install.sh && node --check render-adapters.js && python3 -m py_compile skills/spec-driven/scripts/*.py && python3 -m unittest discover -s tests && python3 skills/spec-driven/scripts/validate_spec.py fit-smaller-models --root . && python3 skills/spec-driven/scripts/validate_tasks.py fit-smaller-models --root .` |
+
+---
+
+## Tickets
+
+### K1: The size and layout of a skills tree can be checked
+**Delivers**: A check exists that says which file of a skills tree is above its word limit, so every later Ticket can be held to the limits.
+**Covers**: PIECE-01 · PIECE-01.S2
+**Blocked by**: none
+**Tasks**: T1
+
+### K2: The author gets each phase's facts from a script
+**Delivers**: One command prints what a phase needs: whether graphify is installed, the rule files, the Decisions that bind the work, the skill's directory and the Piece to open. Without graphify it stops.
+**Covers**: CTX-01, CTX-02 · CTX-01.S1, CTX-02.S1
+**Blocked by**: none
+**Tasks**: T2, T3, T4
+
+### K3: The completion gate cannot be talked past
+**Delivers**: The gate fails a report that does not state a pass, and it runs the Scenario checks itself, for the feature and for every feature. A report written before this change still passes.
+**Covers**: GATE-01, KEEP-01, GATE-02 · GATE-01.S1, GATE-01.S2, GATE-01.S3, KEEP-01.S1, GATE-02.S1, GATE-02.S2
+**Blocked by**: none
+**Tasks**: T5, T6
+
+### K4: Plans in the new shape pass the gates, and older plans still do
+**Delivers**: A spec with two scopes and no copied tables passes, a task plan without a diagram passes, a Task may name its code file and its test file, and plans written before this change pass as before.
+**Covers**: SCOPE-01, KEEP-02, GONE-02, RULE-06 · SCOPE-01.S1, KEEP-02.S1, SCOPE-01.S2, GONE-02.S2, KEEP-02.S2, RULE-06.S1, RULE-06.S2
+**Blocked by**: none
+**Tasks**: T7, T8, T9
+
+### K5: The agents that check the work get fixed instructions and script-built contexts
+**Delivers**: The Verifier is an agent like the two reviewers, rendered for Claude Code, opencode and omp. A script builds its context and hands every checker the binding Decisions. The Change Review context lists files outside every Task and can say that the Sonar evidence is missing.
+**Covers**: AGENT-02, REV-02, SONAR-02, REV-03, PIECE-05, AGENT-01, AGENT-04, FAIL-01, REV-01 · AGENT-02.S1, REV-02.S1, SONAR-02.S1, REV-03.S1, AGENT-01.S1, AGENT-04.S1, FAIL-01.S1, AGENT-01.S2, REV-01.S1, SONAR-02.S2
+**Blocked by**: K2
+**Tasks**: T10, T11, T12, T13, T14, T15, T16, T17, T18
+
+### K6: Planning is read one Piece at a time
+**Delivers**: Specify, Design, Tasks and the handling of a review are Pieces of at most 1,100 words that name what follows, with one spec template, two scopes and a stop after each phase. The grill and the Grilling Record are Pieces too.
+**Covers**: GONE-01, PIECE-04, STOP-01, PIECE-05, PIECE-01, RULE-01 · GONE-01.S2, PIECE-04.S1, STOP-01.S1, RULE-01.S1
+**Blocked by**: K2, K4
+**Tasks**: T19, T20, T21, T22, T23, T24, T25
+
+### K7: Execute and verification are read one Piece at a time
+**Delivers**: The per-Task rules are one Piece opened at every Task, a failed verification goes to the user item by item, a missing agent type stops the skill, the Lessons layer is gone, and the workflow's whole skill tree passes its limits.
+**Covers**: PIECE-03, FAIL-02, PIECE-05, AGENT-03, SONAR-01, GONE-01, PIECE-01, PIECE-02, TRIG-01, GONE-02, RULE-05, SCOPE-01 · PIECE-03.S1, FAIL-02.S1, AGENT-03.S1, SONAR-01.S1, GONE-01.S1, PIECE-01.S1, PIECE-02.S1, RULE-05.S1, PIECE-05.S1, TRIG-01.S1, GONE-02.S1, SCOPE-01.S3
+**Blocked by**: K1, K3, K5, K6
+**Tasks**: T26, T27, T28, T29, T30, T31
+
+### K8: The neighboring skills say one thing in fewer words
+**Delivers**: The six skills that hand their result to the workflow are shortened and no longer contradict it, a bug diagnosis commits its red test as a Scenario, and the four unrelated skills lose their contradictions.
+**Covers**: RULE-02, RULE-03, NEIGH-01, RULE-04 · RULE-02.S1, NEIGH-01.S1, RULE-03.S1, RULE-04.S1
+**Blocked by**: K1, K6
+**Tasks**: T32, T33, T34, T35, T36, T37, T38
+
+### K9: The earlier specs and the README tell the truth
+**Delivers**: The Scenarios of the three earlier features that pinned the old skill text are retired, and the README describes the workflow as it now is.
+**Covers**: RETIRE-01, DOC-01 · RETIRE-01.S1, DOC-01.S1
+**Blocked by**: K7, K8
+**Tasks**: T39, T40, T41, T42
+
+### K10: The shrink is tried on the smaller model
+**Delivers**: GLM 5.3 Flash runs the first trial's request again on opencode with the new skills, and a report says which of the first trial's mistakes came back.
+**Covers**: TRIAL-01 · TRIAL-01.S1
+**Blocked by**: K9
+**Tasks**: T43
+
+---
+
+## Execution Plan
+
+Each phase is one Ticket. Phases are ordered and run sequentially - each phase completes before the next begins, and tasks within a phase execute in order.
+
+### Phase 1: K1 The size and layout of a skills tree can be checked
+
+```
+T1
+```
+
+### Phase 2: K2 The author gets each phase's facts from a script
+
+```
+T2 → T3 → T4
+```
+
+### Phase 3: K3 The completion gate cannot be talked past
+
+```
+T5 → T6
+```
+
+### Phase 4: K4 Plans in the new shape pass the gates, and older plans still do
+
+```
+T7 → T8 → T9
+```
+
+### Phase 5: K5 The agents that check the work get fixed instructions and script-built contexts
+
+```
+T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18
+```
+
+### Phase 6: K6 Planning is read one Piece at a time
+
+```
+T19 → T20 → T21 → T22 → T23 → T24 → T25
+```
+
+### Phase 7: K7 Execute and verification are read one Piece at a time
+
+```
+T26 → T27 → T28 → T29 → T30 → T31
+```
+
+### Phase 8: K8 The neighboring skills say one thing in fewer words
+
+```
+T32 → T33 → T34 → T35 → T36 → T37 → T38
+```
+
+### Phase 9: K9 The earlier specs and the README tell the truth
+
+```
+T39 → T40 → T41 → T42
+```
+
+### Phase 10: K10 The shrink is tried on the smaller model
+
+```
+T43
+```
+
+At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 to K4 (9 Tasks), K5 (9), K6 (7), K7 (6), K8 (7), K9 and K10 (5). That is more than one batch, so the sub-agent offer is made first.
+
+---
+
+## Task Breakdown
+
+### Phase 1: K1 The size and layout of a skills tree can be checked
+
+#### T1: Check the word limits of a skills tree
+
+**What**: `check(root)` in `tests/skill_layout.py` classifies each Markdown file of a skills tree by its path (Piece, Trigger file, agent file, neighboring skill) and returns one message for each file above its word limit and for a total above its limit.
+**Where**: `tests/skill_layout.py` (test in `tests/test_skill_layout.py`, fixture under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: `tests/fixtures.py` `build_repo`
+**Requirement**: PIECE-01
+
+**Done when**:
+
+- [ ] PIECE-01.S2 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only PIECE-01.S2`
+
+**Tests**: integration
+**Scenarios**: PIECE-01.S2
+**Gate**: full
+
+**Commit**: `test(layout): check the word limits of a skills tree`
+
+---
+
+### Phase 2: K2 The author gets each phase's facts from a script
+
+#### T2: Move the fact-finding functions into `phase_start.py`
+
+**What**: `Stop`, `run`, `must_git`, `ensure_graphify`, `refresh_graph`, `standard_sources`, `feature_records` and `SKILL_DIR` move from `prep_review.py` to a new `phase_start.py`, and `prep_review.py` imports them. No behavior changes.
+**Where**: `skills/spec-driven/scripts/phase_start.py` (also `skills/spec-driven/scripts/prep_review.py`)
+**Depends on**: None
+**Reuses**: the eight definitions, unchanged
+**Requirement**: CTX-01
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `refactor(scripts): move the fact-finding functions into phase_start.py`
+
+---
+
+#### T3: Print the phase block
+
+**What**: `phase_start.py <phase> [feature] [--paths ...]` prints the repository, the skill's directory, graphify and the refreshed graph, the rule files, the binding Decisions with their Choice, the feature's record, the state of the latest Spec Review for `execute`, and the Piece to open.
+**Where**: `skills/spec-driven/scripts/phase_start.py` (test in `tests/test_phase_start.py`, fixture under `tests/fixtures/`)
+**Depends on**: T2
+**Reuses**: `refresh_graph`, `standard_sources`, `feature_records`, `disposition_status` of `prep_review.py`
+**Requirement**: CTX-01
+
+**Done when**:
+
+- [ ] CTX-01.S1 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only CTX-01.S1`
+
+**Tests**: integration
+**Scenarios**: CTX-01.S1
+**Gate**: full
+
+**Commit**: `feat(scripts): print the facts a phase needs`
+
+---
+
+#### T4: Stop the phase when graphify is missing
+
+**What**: Without graphify, `phase_start.py` prints a line that starts with `STOP: graphify is not installed`, tells the agent to ask the user to install it, and exits 1.
+**Where**: `skills/spec-driven/scripts/phase_start.py` (test in `tests/test_phase_start.py`)
+**Depends on**: T3
+**Reuses**: `ensure_graphify`, `Stop`
+**Requirement**: CTX-02
+
+**Done when**:
+
+- [ ] CTX-02.S1 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only CTX-02.S1`
+
+**Tests**: integration
+**Scenarios**: CTX-02.S1
+**Gate**: full
+
+**Commit**: `feat(scripts): stop a phase when graphify is missing`
+
+---
+
+### Phase 3: K3 The completion gate cannot be talked past
+
+#### T5: Read the verdict from the report's own line
+
+**What**: `validate_state.py` takes the verdict from the `**Verdict**:` line, or from the `**Overall**:` line of a report written before this change, fails a report with neither or with a verdict that is not a pass, and fails a feature with a `test` Scenario whose report has no sensor result.
+**Where**: `skills/spec-driven/scripts/validate_state.py` (test in `tests/test_validate_state.py`, fixtures under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: `_verdict`, `_check_feature`; the three cases under `docs/research/skill-audit/validate-state-cases/`
+**Requirement**: GATE-01, KEEP-01
+
+**Done when**:
+
+- [ ] GATE-01.S1, GATE-01.S2, GATE-01.S3, KEEP-01.S1 hold, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only GATE-01.S1,GATE-01.S2,GATE-01.S3,KEEP-01.S1`
+
+**Tests**: integration
+**Scenarios**: GATE-01.S1, GATE-01.S2, GATE-01.S3, KEEP-01.S1
+**Gate**: full
+
+**Commit**: `fix(scripts): read the verdict from the report's own line`
+
+---
+
+#### T6: Run the Scenario checks inside the completion gate
+
+**What**: `validate_state.py` runs the Scenario check for the feature and for every feature, and fails with the errors of either.
+**Where**: `skills/spec-driven/scripts/validate_state.py` (test in `tests/test_validate_state.py`, fixtures under `tests/fixtures/`)
+**Depends on**: T5
+**Reuses**: `validate_scenarios.py` and its `--all` mode
+**Requirement**: GATE-02
+
+**Done when**:
+
+- [ ] GATE-02.S1, GATE-02.S2 hold, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only GATE-02.S1,GATE-02.S2`
+
+**Tests**: integration
+**Scenarios**: GATE-02.S1, GATE-02.S2
+**Gate**: full
+
+**Commit**: `feat(scripts): run the Scenario checks inside the completion gate`
+
+---
+
+### Phase 4: K4 Plans in the new shape pass the gates, and older plans still do
+
+#### T7: Accept two scopes and a spec without the copied tables
+
+**What**: `validate_spec.py` accepts `Scope: Small` and `Scope: Full`, reads Medium, Large and Complex as Full, requires an `Assumptions` section or the older `Decisions & Assumptions`, and checks a Decisions table or a Requirement Traceability table only where the spec has one.
+**Where**: `skills/spec-driven/scripts/validate_spec.py` (also `skills/spec-driven/scripts/scenarios_lib.py`; test in `tests/test_validate_spec.py`, fixtures under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: `section_bounds`, `spec_scope`
+**Requirement**: SCOPE-01, KEEP-02
+
+**Done when**:
+
+- [ ] SCOPE-01.S1, KEEP-02.S1 hold, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only SCOPE-01.S1,KEEP-02.S1`
+
+**Tests**: integration
+**Scenarios**: SCOPE-01.S1, KEEP-02.S1
+**Gate**: full
+
+**Commit**: `feat(scripts): accept two scopes and a spec without the copied tables`
+
+---
+
+#### T8: Stop a Full plan without a design before review
+
+**What**: `prep_review.py spec` stops and names `design.md` when a Full-scope plan has none.
+**Where**: `skills/spec-driven/scripts/prep_review.py` (test in `tests/test_prep_review.py`, fixture under `tests/fixtures/`)
+**Depends on**: T7
+**Reuses**: `spec_scope`, the existing stop for a missing `design.md`
+**Requirement**: SCOPE-01
+
+**Done when**:
+
+- [ ] SCOPE-01.S2 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only SCOPE-01.S2`
+
+**Tests**: integration
+**Scenarios**: SCOPE-01.S2
+**Gate**: full
+
+**Commit**: `feat(scripts): stop a Full plan without a design before review`
+
+---
+
+#### T9: Accept a task plan without the diagram, and a Task with its test file
+
+**What**: `validate_tasks.py` no longer requires `Execution Plan`, checks a diagram against `Depends on` only where a plan has both, and gives no warning when a `Where` names one code file and its test file.
+**Where**: `skills/spec-driven/scripts/validate_tasks.py` (test in `tests/test_validate_tasks.py`, fixtures under `tests/fixtures/`)
+**Depends on**: T8
+**Reuses**: `is_test_path` of `scenarios_lib.py`, `FILE_HINT_RE`
+**Requirement**: GONE-02, KEEP-02, RULE-06
+
+**Done when**:
+
+- [ ] GONE-02.S2, KEEP-02.S2, RULE-06.S1, RULE-06.S2 hold, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only GONE-02.S2,KEEP-02.S2,RULE-06.S1,RULE-06.S2`
+
+**Tests**: integration
+**Scenarios**: GONE-02.S2, KEEP-02.S2, RULE-06.S1, RULE-06.S2
+**Gate**: full
+
+**Commit**: `feat(scripts): accept a task plan without the diagram`
+
+---
+
+### Phase 5: K5 The agents that check the work get fixed instructions and script-built contexts
+
+#### T10: Build the Verifier's context
+
+**What**: `prep_review.py verify <feature>` prints the feature, its plan files and record, the diff base, the commands to run, the report path and the line `Faults to inject: 3`.
+**Where**: `skills/spec-driven/scripts/prep_review.py` (test in `tests/test_prep_review.py`, fixture under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: `header`, `feature_records`, `resolve_base`
+**Requirement**: AGENT-02
+
+**Done when**:
+
+- [ ] AGENT-02.S1 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only AGENT-02.S1`
+
+**Tests**: integration
+**Scenarios**: AGENT-02.S1
+**Gate**: full
+
+**Commit**: `feat(scripts): build the Verifier's context`
+
+---
+
+#### T11: List the files a Change touched outside every Task
+
+**What**: The Change Review context names each changed file that no Task's `Where` names.
+**Where**: `skills/spec-driven/scripts/prep_review.py` (test in `tests/test_prep_review.py`, fixture under `tests/fixtures/`)
+**Depends on**: T10
+**Reuses**: `FILE_HINT_RE` of `validate_tasks.py`, the changed-file list of `prep_change`
+**Requirement**: REV-02
+
+**Done when**:
+
+- [ ] REV-02.S1 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only REV-02.S1`
+
+**Tests**: integration
+**Scenarios**: REV-02.S1
+**Gate**: full
+
+**Commit**: `feat(scripts): list the files a Change touched outside every Task`
+
+---
+
+#### T12: Say when the Sonar evidence is missing
+
+**What**: `prep_review.py change --no-sonar` adds one line to the Review context saying the SonarQube evidence is missing by the user's choice.
+**Where**: `skills/spec-driven/scripts/prep_review.py` (test in `tests/test_prep_review.py`)
+**Depends on**: T11
+**Reuses**: the `--unverified` line of `prep_change`
+**Requirement**: SONAR-02
+
+**Done when**:
+
+- [ ] SONAR-02.S1 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only SONAR-02.S1`
+
+**Tests**: integration
+**Scenarios**: SONAR-02.S1
+**Gate**: full
+
+**Commit**: `feat(scripts): say when the Sonar evidence is missing`
+
+---
+
+#### T13: Hand every checker the binding Decisions
+
+**What**: The `spec`, `change` and `verify` contexts hold the current Choice of every Decision that binds the paths under review.
+**Where**: `skills/spec-driven/scripts/prep_review.py` (test in `tests/test_prep_review.py`, fixture under `tests/fixtures/`)
+**Depends on**: T12
+**Reuses**: `binding_decisions` of `phase_start.py`
+**Requirement**: REV-03
+
+**Done when**:
+
+- [ ] REV-03.S1 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only REV-03.S1`
+
+**Tests**: integration
+**Scenarios**: REV-03.S1
+**Gate**: full
+
+**Commit**: `feat(scripts): hand every checker the binding Decisions`
+
+---
+
+#### T14: Write the reviewers' two Pieces
+
+**What**: `report-format.md` holds the report and Finding format, with a Spec Review example that marks Functional Correctness `not assessable` and cites plan locations (C3). `review-rules.md` holds the Smell Baseline as judgment calls, the failure-mode rule and what counts as a Need (C19). `finding-format.md` and `standards.md` are deleted.
+**Where**: `skills/spec-driven/pieces/report-format.md`, `skills/spec-driven/pieces/review-rules.md` (deletes `skills/spec-driven/references/finding-format.md` and `skills/spec-driven/references/standards.md`)
+**Depends on**: T13
+**Reuses**: the text of the two deleted references
+**Requirement**: PIECE-05
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(spec-driven): write the reviewers' two Pieces`
+
+---
+
+#### T15: Add the Verifier agent
+
+**What**: `agents/verifier.md` holds the Verifier's checklist and its report template: it writes only `validation.md`, finishes its run before it lists the failed items in one section, states its verdict on a `**Verdict**:` line, and has no code-quality table (C20, C21, C27 to C30). `install.sh` renders it for Claude Code and opencode.
+**Where**: `agents/verifier.md` (test in `tests/test_install.py`)
+**Depends on**: T14
+**Reuses**: the Verifier text of `references/validate.md` and `references/sub-agents.md`; the agent loop of `render-adapters.js`
+**Requirement**: AGENT-01, AGENT-04, FAIL-01
+
+**Done when**:
+
+- [ ] AGENT-01.S1 holds, each proven by one test that carries its ID and text
+- [ ] AGENT-04.S1, FAIL-01.S1 hold in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: full, with `--only AGENT-01.S1`
+
+**Tests**: integration
+**Scenarios**: AGENT-01.S1, AGENT-04.S1, FAIL-01.S1
+**Gate**: full
+
+**Commit**: `feat(agents): add the Verifier agent`
+
+---
+
+#### T16: Render the three agents for omp
+
+**What**: `render-adapters.js` takes the omp agent folder as a fourth argument and writes each agent there with a header of `name` and `description`; `install.sh` passes the folder when omp is on PATH or the folder exists, and its header comment no longer says omp reads the Claude files. One run of omp against a throwaway folder confirms that it offers the three agent types.
+**Where**: `render-adapters.js` (also `install.sh`; test in `tests/test_install.py`)
+**Depends on**: T15
+**Reuses**: the opencode branch of the agent loop
+**Requirement**: AGENT-01
+
+**Done when**:
+
+- [ ] AGENT-01.S2 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only AGENT-01.S2`
+
+**Tests**: integration
+**Scenarios**: AGENT-01.S2
+**Gate**: full
+
+**Commit**: `feat(install): render the three agents for omp`
+
+---
+
+#### T17: Rewrite the Spec Reviewer within its limit
+
+**What**: `agents/spec-reviewer.md` is at most 1,600 words, states no rule another file owns, reads the binding Decisions from its context, checks use of libraries and frameworks, coupling and minimal change, and settles C1 and C2.
+**Where**: `agents/spec-reviewer.md`
+**Depends on**: T16
+**Reuses**: `report-format.md`, `review-rules.md`
+**Requirement**: REV-01
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(agents): rewrite the Spec Reviewer within its limit`
+
+---
+
+#### T18: Rewrite the Change Reviewer within its limit
+
+**What**: `agents/change-reviewer.md` is at most 1,600 words, checks use of libraries and frameworks, coupling and minimal change (with the list of files outside every Task), and reviews without SonarQube when its context says the evidence is missing.
+**Where**: `agents/change-reviewer.md`
+**Depends on**: T17
+**Reuses**: `report-format.md`, `review-rules.md`
+**Requirement**: REV-01, SONAR-02
+
+**Done when**:
+
+- [ ] REV-01.S1, SONAR-02.S2 hold in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: REV-01.S1, SONAR-02.S2
+**Gate**: build
+
+**Commit**: `docs(agents): rewrite the Change Reviewer within its limit`
+
+---
+
+### Phase 6: K6 Planning is read one Piece at a time
+
+#### T19: Cut Specify into three Pieces
+
+**What**: `specify-1-start.md`, `specify-2-write.md` (with the one spec template and the rule that every clause of a criterion gets a Then step) and `specify-3-gate.md` replace `references/specify.md`. `foreign-plan.md`, `earlier-specs.md` and `decisions.md` are Trigger files. `references/decisions.md` is deleted. Settles C5, C10, C16 and C17.
+**Where**: `skills/spec-driven/pieces/specify-1-start.md`, `skills/spec-driven/pieces/specify-2-write.md`, `skills/spec-driven/pieces/specify-3-gate.md`, `skills/spec-driven/triggers/foreign-plan.md`, `skills/spec-driven/triggers/earlier-specs.md`, `skills/spec-driven/triggers/decisions.md` (deletes `skills/spec-driven/references/specify.md` and `skills/spec-driven/references/decisions.md`)
+**Depends on**: None
+**Reuses**: the text of the two deleted references; `phase_start.py`
+**Requirement**: GONE-01
+
+**Done when**:
+
+- [ ] GONE-01.S2 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: GONE-01.S2
+**Gate**: build
+
+**Commit**: `docs(spec-driven): cut Specify into three Pieces`
+
+---
+
+#### T20: Cut Design into two Pieces
+
+**What**: `design-1-core.md` and `design-2-write.md` (with the design template) replace `references/design.md`; `research.md` is a Trigger file. Settles C11.
+**Where**: `skills/spec-driven/pieces/design-1-core.md`, `skills/spec-driven/pieces/design-2-write.md`, `skills/spec-driven/triggers/research.md` (deletes `skills/spec-driven/references/design.md`)
+**Depends on**: T19
+**Reuses**: the text of the deleted reference
+**Requirement**: PIECE-04
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(spec-driven): cut Design into two Pieces`
+
+---
+
+#### T21: Cut Tasks into two Pieces
+
+**What**: `tasks-1-plan.md` (with the check that each Scenario's behavior is built by its Task or an earlier one) and `tasks-2-write.md` (with a tasks template that has no diagram, no `Depends on`, no Status line and no check tables) replace `references/tasks.md`; `tickets.md` is a Trigger file. Each of the three planning phases now ends by presenting its artifact and ending the turn. Settles C23 to C26.
+**Where**: `skills/spec-driven/pieces/tasks-1-plan.md`, `skills/spec-driven/pieces/tasks-2-write.md`, `skills/spec-driven/triggers/tickets.md` (deletes `skills/spec-driven/references/tasks.md` and `skills/spec-driven/references/tickets.md`)
+**Depends on**: T20
+**Reuses**: the text of the two deleted references
+**Requirement**: PIECE-04, STOP-01
+
+**Done when**:
+
+- [ ] PIECE-04.S1, STOP-01.S1 hold in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: PIECE-04.S1, STOP-01.S1
+**Gate**: build
+
+**Commit**: `docs(spec-driven): cut Tasks into two Pieces`
+
+---
+
+#### T22: Write the Piece that follows a review
+
+**What**: `review-1-dispositions.md` replaces `references/review.md`: the Findings table, Dispositions, grilling a Finding, applying accepted Findings and Execution Approval. A `--no-spec` report is not committed (C15).
+**Where**: `skills/spec-driven/pieces/review-1-dispositions.md` (deletes `skills/spec-driven/references/review.md`)
+**Depends on**: T21
+**Reuses**: the text of the deleted reference
+**Requirement**: PIECE-05
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(spec-driven): write the Piece that follows a review`
+
+---
+
+#### T23: Shorten the grilling skill
+
+**What**: `skills/grilling/SKILL.md` is at most 1,100 words, ends with a `Next:` line, and excepts a question the calling skill still owes after "decide the rest" (C5).
+**Where**: `skills/grilling/SKILL.md`
+**Depends on**: T22
+**Reuses**: its own text
+**Requirement**: PIECE-01
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(grilling): shorten the skill to one Piece`
+
+---
+
+#### T24: Cut domain-modeling into a Piece and its record format
+
+**What**: `skills/domain-modeling/SKILL.md` keeps what is written and when and no longer says what to ask (C4). `pieces/grilling-record.md` holds the record's format, the one rule on who changes a Decision, and `summary.md`. `triggers/context-format.md` holds the glossary format. The two format files at the skill's root are deleted.
+**Where**: `skills/domain-modeling/SKILL.md`, `skills/domain-modeling/pieces/grilling-record.md`, `skills/domain-modeling/triggers/context-format.md` (deletes `GRILLING-RECORD-FORMAT.md` and `CONTEXT-FORMAT.md`)
+**Depends on**: T23
+**Reuses**: the text of the two deleted files
+**Requirement**: RULE-01
+
+**Done when**:
+
+- [ ] RULE-01.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: RULE-01.S1
+**Gate**: build
+
+**Commit**: `docs(domain-modeling): cut the skill into a Piece and its record format`
+
+---
+
+#### T25: Rewrite the entry Piece
+
+**What**: `skills/spec-driven/SKILL.md` is at most 1,100 words: what the workflow is, the rules that hold in every phase (each once, with the writing rules of C7), the two scopes (C6) and the phase-start command. `pause-resume.md` is a Trigger file. `memory.md`, `coding-principles.md`, `context-limits.md` and `code-analysis.md` are deleted (C8, C14).
+**Where**: `skills/spec-driven/SKILL.md`, `skills/spec-driven/triggers/pause-resume.md` (deletes `skills/spec-driven/references/memory.md`, `skills/spec-driven/references/coding-principles.md`, `skills/spec-driven/references/context-limits.md` and `skills/spec-driven/references/code-analysis.md`)
+**Depends on**: T24
+**Reuses**: the text of the deleted references
+**Requirement**: PIECE-05
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(spec-driven): rewrite the entry Piece`
+
+---
+
+### Phase 7: K7 Execute and verification are read one Piece at a time
+
+#### T26: Cut the start of Execute and the per-Task rules into Pieces
+
+**What**: `execute-1-start.md` and `execute-2-task.md` replace the author's part of `references/implement.md`; the per-Task Piece is opened again at every Task and calls `tdd` by name. `batch-workers.md` and `touched-old-test.md` are Trigger files. Settles C12 and C18.
+**Where**: `skills/spec-driven/pieces/execute-1-start.md`, `skills/spec-driven/pieces/execute-2-task.md`, `skills/spec-driven/triggers/batch-workers.md`, `skills/spec-driven/triggers/touched-old-test.md` (deletes `skills/spec-driven/references/implement.md`)
+**Depends on**: None
+**Reuses**: the text of the deleted reference
+**Requirement**: PIECE-03
+
+**Done when**:
+
+- [ ] PIECE-03.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: PIECE-03.S1
+**Gate**: build
+
+**Commit**: `docs(spec-driven): cut Execute into a start Piece and a per-Task Piece`
+
+---
+
+#### T27: Write the Piece that runs and follows verification
+
+**What**: `execute-3-verify.md` has the agent build the Verifier's context with the script, start the `verifier` agent or stop, run `validate_state.py`, and on a failed report put the failed items to the user one per turn before any fix is planned. `walkthrough.md` is a Trigger file. `references/validate.md` and `references/sub-agents.md` are deleted (C22).
+**Where**: `skills/spec-driven/pieces/execute-3-verify.md`, `skills/spec-driven/triggers/walkthrough.md` (deletes `skills/spec-driven/references/validate.md` and `skills/spec-driven/references/sub-agents.md`)
+**Depends on**: T26
+**Reuses**: the text of the two deleted references; `prep_review.py verify`
+**Requirement**: FAIL-02
+
+**Done when**:
+
+- [ ] FAIL-02.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: FAIL-02.S1
+**Gate**: build
+
+**Commit**: `docs(spec-driven): write the Piece that runs and follows verification`
+
+---
+
+#### T28: Shorten tdd to the test loop
+
+**What**: `skills/tdd/SKILL.md` holds the loop for one Scenario and the test rule, once per Task where the old text said every cycle (C32). `triggers/fakes.md` and `triggers/test-examples.md` replace `mocking.md` and `tests.md`, with the glossary's term for an Implementation-Coupled Test (C33).
+**Where**: `skills/tdd/SKILL.md`, `skills/tdd/triggers/fakes.md`, `skills/tdd/triggers/test-examples.md` (deletes `mocking.md` and `tests.md`)
+**Depends on**: T27
+**Reuses**: the text of the two deleted files
+**Requirement**: PIECE-05
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(tdd): shorten the skill to the test loop`
+
+---
+
+#### T29: Stop the review skills on a missing agent, and ask about SonarQube
+
+**What**: `spec-review` and `code-review` stop and tell the user when the named agent type does not exist, show a reply that starts with `STOP:` and stop (C31), and end by naming `review-1-dispositions.md`. `code-review` asks the user what to do when SonarQube is not connected.
+**Where**: `skills/spec-review/SKILL.md`, `skills/code-review/SKILL.md`
+**Depends on**: T28
+**Reuses**: `prep_review.py change --no-sonar`
+**Requirement**: AGENT-03, SONAR-01
+
+**Done when**:
+
+- [ ] AGENT-03.S1, SONAR-01.S1 hold in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: AGENT-03.S1, SONAR-01.S1
+**Gate**: build
+
+**Commit**: `docs(review): stop on a missing agent and ask about SonarQube`
+
+---
+
+#### T30: Delete the Lessons layer
+
+**What**: `lessons.py` and `references/lessons.md` are deleted, `prep_review.py` and `validate_state.py` no longer name Lessons, and the layout check reports the word "lesson" in a workflow skill, an agent or a script.
+**Where**: `skills/spec-driven/scripts/lessons.py` (deleted; also `skills/spec-driven/references/lessons.md`, `skills/spec-driven/scripts/prep_review.py`, `skills/spec-driven/scripts/validate_state.py`, `tests/skill_layout.py`; test in `tests/test_skill_layout.py`)
+**Depends on**: T29
+**Reuses**: `check` of `tests/skill_layout.py`
+**Requirement**: GONE-01
+
+**Done when**:
+
+- [ ] GONE-01.S1 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only GONE-01.S1`
+
+**Tests**: integration
+**Scenarios**: GONE-01.S1
+**Gate**: full
+
+**Commit**: `feat(spec-driven): delete the Lessons layer`
+
+---
+
+#### T31: Hold the workflow's skill tree to its limits
+
+**What**: The layout check also reports a Piece without a final `Next:` line, a sideways link, a Markdown file of unknown kind under a workflow skill, and the text `<skill-dir>`. Three tests run it on this repository. The Task ends when they pass and when the Verifier-facing checks of this Ticket hold: nine parts are Trigger files named by one line each, five rules have one home each, no unread field or dead reference is left, and only two scopes and one spec template are named.
+**Where**: `tests/skill_layout.py` (test in `tests/test_skill_layout.py`; any Piece or Trigger file the checks show to be over its limit or wrongly linked)
+**Depends on**: T30
+**Reuses**: `check` of `tests/skill_layout.py`
+**Requirement**: PIECE-01, PIECE-02, PIECE-05, TRIG-01, GONE-02, RULE-05, SCOPE-01
+
+**Done when**:
+
+- [ ] PIECE-01.S1, PIECE-02.S1, RULE-05.S1 hold, each proven by one test that carries its ID and text
+- [ ] PIECE-05.S1, TRIG-01.S1, GONE-02.S1, SCOPE-01.S3 hold in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: full, with `--only PIECE-01.S1,PIECE-02.S1,RULE-05.S1`
+
+**Tests**: integration
+**Scenarios**: PIECE-01.S1, PIECE-02.S1, RULE-05.S1, PIECE-05.S1, TRIG-01.S1, GONE-02.S1, SCOPE-01.S3
+**Gate**: full
+
+**Commit**: `test(layout): hold the workflow's skill tree to its limits`
+
+---
+
+### Phase 8: K8 The neighboring skills say one thing in fewer words
+
+#### T32: Rewrite diagnosing-bugs with the new hand-off
+
+**What**: `skills/diagnosing-bugs/SKILL.md` is shortened from its per-file report, and its hand-off commits the repro as a red test that carries its Given/When/Then and a comment naming the production issue, and tells Specify to copy that Scenario into the fix's Spec (C35).
+**Where**: `skills/diagnosing-bugs/SKILL.md`
+**Depends on**: None
+**Reuses**: `docs/research/skill-audit/per-file/skills__diagnosing-bugs__SKILL.md`
+**Requirement**: RULE-02
+
+**Done when**:
+
+- [ ] RULE-02.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: RULE-02.S1
+**Gate**: build
+
+**Commit**: `docs(diagnosing-bugs): commit the repro as a Scenario and shorten the skill`
+
+---
+
+#### T33: Rewrite codebase-design
+
+**What**: The three files are shortened from their per-file reports; depth is defined as leverage and the diagrams that measured it by implementation are deleted (C34).
+**Where**: `skills/codebase-design/SKILL.md`, `skills/codebase-design/DEEPENING.md`, `skills/codebase-design/DESIGN-IT-TWICE.md`
+**Depends on**: T32
+**Reuses**: the three per-file reports
+**Requirement**: RULE-03
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(codebase-design): shorten the skill and settle its contradictions`
+
+---
+
+#### T34: Rewrite improve-codebase-architecture
+
+**What**: The two files are shortened from their per-file reports, and the report examples follow the rule on banned words (C36).
+**Where**: `skills/improve-codebase-architecture/SKILL.md`, `skills/improve-codebase-architecture/HTML-REPORT.md`
+**Depends on**: T33
+**Reuses**: the two per-file reports
+**Requirement**: RULE-03
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(improve-codebase-architecture): shorten the skill and fix its examples`
+
+---
+
+#### T35: Rewrite grill-with-docs
+
+**What**: `skills/grill-with-docs/SKILL.md` is shortened from its per-file report and states one action when the user wants the result built: hand it to Specify.
+**Where**: `skills/grill-with-docs/SKILL.md`
+**Depends on**: T34
+**Reuses**: its per-file report
+**Requirement**: RULE-03
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(grill-with-docs): shorten the skill`
+
+---
+
+#### T36: Rewrite prototype
+
+**What**: The three files are shortened from their per-file reports, and `UI.md` no longer fixes a top-level path (C37).
+**Where**: `skills/prototype/SKILL.md`, `skills/prototype/LOGIC.md`, `skills/prototype/UI.md`
+**Depends on**: T35
+**Reuses**: the three per-file reports
+**Requirement**: RULE-03
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(prototype): shorten the skill and settle its contradictions`
+
+---
+
+#### T37: Rewrite setup-spec-driven, and hold the six skills to their limit
+
+**What**: The five files are shortened from their per-file reports, the docs layout is inferred and not asked (C38), and the GitHub seed has one read command (C39). A test holds the six neighboring skills to 7,500 words together. The Task ends when every row C1 to C39 of `design.md` holds in the final files.
+**Where**: `skills/setup-spec-driven/SKILL.md`, `skills/setup-spec-driven/domain.md`, `skills/setup-spec-driven/issue-tracker-github.md`, `skills/setup-spec-driven/issue-tracker-gitlab.md`, `skills/setup-spec-driven/issue-tracker-local.md` (test in `tests/test_skill_layout.py`)
+**Depends on**: T36
+**Reuses**: the five per-file reports; `check` of `tests/skill_layout.py`
+**Requirement**: NEIGH-01, RULE-03
+
+**Done when**:
+
+- [ ] NEIGH-01.S1 holds, each proven by one test that carries its ID and text
+- [ ] RULE-03.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: full, with `--only NEIGH-01.S1`
+
+**Tests**: integration
+**Scenarios**: NEIGH-01.S1, RULE-03.S1
+**Gate**: full
+
+**Commit**: `docs(setup-spec-driven): shorten the skill and hold the six skills to their limit`
+
+---
+
+#### T38: Fix the contradictions of the four unrelated skills
+
+**What**: Rows C40 to C46 of `design.md` are settled in `caveman` and `escrita-natural`, and nothing else in the four skills changes.
+**Where**: `skills/caveman/README.md`, `skills/caveman/SKILL.md`, `skills/escrita-natural/README.md`, `skills/escrita-natural/SKILL.md`
+**Depends on**: T37
+**Reuses**: the four per-file reports
+**Requirement**: RULE-04
+
+**Done when**:
+
+- [ ] RULE-04.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: RULE-04.S1
+**Gate**: build
+
+**Commit**: `docs(skills): fix the contradictions of caveman and escrita-natural`
+
+---
+
+### Phase 9: K9 The earlier specs and the README tell the truth
+
+#### T39: Retire the text-pinning Scenarios of integrate-skills
+
+**What**: Every `inspect` Scenario of the `integrate-skills` spec whose Given names a file under `skills/` or `agents/` gets `**Proof**: retired` and a `Changed` line naming this feature.
+**Where**: `.specs/features/integrate-skills/spec.md`
+**Depends on**: None
+**Reuses**: `skills/spec-driven/triggers/earlier-specs.md`
+**Requirement**: RETIRE-01
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(spec): retire the text-pinning Scenarios of integrate-skills`
+
+---
+
+#### T40: Retire the text-pinning Scenarios of adopt-sdd-ideas
+
+**What**: The same, in the `adopt-sdd-ideas` spec.
+**Where**: `.specs/features/adopt-sdd-ideas/spec.md`
+**Depends on**: T39
+**Reuses**: `skills/spec-driven/triggers/earlier-specs.md`
+**Requirement**: RETIRE-01
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(spec): retire the text-pinning Scenarios of adopt-sdd-ideas`
+
+---
+
+#### T41: Retire the text-pinning Scenarios of prevent-overengineering
+
+**What**: The same, in the `prevent-overengineering` spec. `validate_spec.py` then reports no error on any of the three specs.
+**Where**: `.specs/features/prevent-overengineering/spec.md`
+**Depends on**: T40
+**Reuses**: `skills/spec-driven/triggers/earlier-specs.md`
+**Requirement**: RETIRE-01
+
+**Done when**:
+
+- [ ] RETIRE-01.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: RETIRE-01.S1
+**Gate**: build
+
+**Commit**: `docs(spec): retire the text-pinning Scenarios of prevent-overengineering`
+
+---
+
+#### T42: Bring the README up to date
+
+**What**: `README.md` names two scopes, describes Pieces, Trigger files, the phase-start command and the Verifier agent, and no longer describes a Lessons layer.
+**Where**: `README.md`
+**Depends on**: T41
+**Reuses**: the final skills and scripts
+**Requirement**: DOC-01
+
+**Done when**:
+
+- [ ] DOC-01.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: DOC-01.S1
+**Gate**: build
+
+**Commit**: `docs(readme): describe the workflow as it now is`
+
+---
+
+### Phase 10: K10 The shrink is tried on the smaller model
+
+#### T43: Run the second trial and report it
+
+**What**: The new skills are installed into throwaway folders, the first trial's request is run again with GLM 5.3 Flash on opencode in a fresh clone of the same project, the sessions are saved under `~/Documents/sdd-trials/`, and a report says for each of the first trial's 13 mistakes whether it came back. If opencode does not read the throwaway skills, or the model cannot be reached, the Task stays open and the user is told.
+**Where**: `docs/research/small-model-trial-2.md`
+**Depends on**: None
+**Reuses**: `docs/research/small-model-trial-glm.md`; the driver and renderer saved with the first trial
+**Requirement**: TRIAL-01
+
+**Done when**:
+
+- [ ] TRIAL-01.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: TRIAL-01.S1
+**Gate**: build
+
+**Commit**: `docs(research): report the second trial with GLM 5.3 Flash`
+
+---
