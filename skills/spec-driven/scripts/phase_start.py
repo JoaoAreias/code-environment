@@ -100,7 +100,8 @@ def ensure_graphify(root):
     exe = shutil.which("graphify")
     if not exe:
         raise Stop("graphify is not installed, so duplicate detection has no evidence.\n"
-                   "Install it with `uv tool install graphifyy` (or re-run code-environment's install.sh), then retry.")
+                   "Stop here and ask the user to install it with `uv tool install graphifyy` "
+                   "(or by re-running code-environment's install.sh), then retry.")
     exclude = os.path.join(must_git(root, "rev-parse", "--absolute-git-dir"), "info", "exclude")
     os.makedirs(os.path.dirname(exclude), exist_ok=True)
     current = open(exclude, encoding="utf-8").read() if os.path.exists(exclude) else ""

@@ -1,6 +1,10 @@
 """Scenario tests for phase_start.py. Fixtures: tests/fixtures/phase-start/ and the cases laid over it."""
 
 import os
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 
 import fixtures
@@ -37,6 +41,29 @@ class PhaseBlock(unittest.TestCase):
         self.assertIn("- Legacy decision source: `docs/adr/`", lines)
         self.assertIn(f"- spec-driven skill: `{SKILL_DIR}`", lines)
         self.assertIn(f"- Open next: `{SKILL_DIR}/pieces/specify-1-start.md`", lines)
+
+
+class MissingGraphify(unittest.TestCase):
+
+    def test_missing_graphify_stops_the_phase(self):
+        """
+        Scenario: CTX-02.S1 missing graphify stops the phase
+          Given a fixture repository and a PATH on which graphify is not found
+          When the phase-start command runs for the phase specify
+          Then its output holds a line that starts with "STOP: graphify is not installed"
+          And the output tells the agent to ask the user to install it
+          And the exit code is not 0
+        """
+        repo = fixtures.build_repo(self, "phase-start")
+        bin_dir = tempfile.mkdtemp(prefix="path-without-graphify-")
+        self.addCleanup(shutil.rmtree, bin_dir, ignore_errors=True)
+        os.symlink(shutil.which("git"), os.path.join(bin_dir, "git"))
+        r = subprocess.run([sys.executable, os.path.join(fixtures.SCRIPTS_DIR, "phase_start.py"), "specify"],
+                           cwd=repo, capture_output=True, text=True, env={**os.environ, "PATH": bin_dir})
+        out = r.stdout + r.stderr
+        self.assertTrue(any(line.startswith("STOP: graphify is not installed") for line in out.splitlines()), out)
+        self.assertIn("ask the user to install it", out)
+        self.assertNotEqual(r.returncode, 0, out)
 
 
 if __name__ == "__main__":
