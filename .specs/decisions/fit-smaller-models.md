@@ -228,6 +228,10 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - With 44 Tasks built in another session, the user asked the agent to check the work. Every gate and all 84 tests passed, and the skill tree was within its limits. The agent found five defects and six smaller ones: three rules of the grill removed from `domain-modeling` and never moved to `grilling`; a phase-start block that cannot see a draft record although `specify-1-start.md` says it can; the per-Task Scenario check skipped at a Quick gate; every `docs/adr/` folder of the tree listed as a legacy decision source, test fixtures included; two different command lists for the Verifier; a Status still set in a traceability table; the rule that the Verifier never gets the cheapest model gone without a Decision; a feature's own Decisions printed twice; Design told that the block covers paths it adds; a Build gate "after each Ticket" that no step runs; and no step that runs `git status` after a review.
 - The agent asked whether to plan a fix Ticket for the user to approve. The user's answer: "Fix the defects". The agent planned them as Ticket K11 (T47 to T53), with six new Scenarios, and built it before the trial Tasks. → D-fit-smaller-models.45
 
+### Trial runs (2026-12-16)
+- The user approved running the two trial Tasks ("Yes, please."). The first isolation check failed: with `CLAUDE_CONFIG_DIR` and `OPENCODE_CONFIG_DIR` redirected, opencode still listed the user's real skills and not a probe skill. The agent changed its own Decision in the open and went on with a throwaway home and a clone outside the home tree. → D-fit-smaller-models.50
+- Both runs finished. The report is `docs/research/small-model-trial-2.md`; the sessions are in `~/Documents/sdd-trials/2026-12-16-glm-5.3-flash-opencode/`.
+
 ## Decisions
 
 ### D-fit-smaller-models.1 · The skills shrink, and what is essential stays protected
@@ -542,10 +546,11 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: agent
 
 ### D-fit-smaller-models.50 · The trial runs opencode on a private server with redirected folders
-- **Choice**: The second trial installs with `CLAUDE_CONFIG_DIR`, `OPENCODE_CONFIG_DIR` and `PI_CODING_AGENT_DIR` pointing at throwaway folders and runs `opencode run --standalone` with the same variables. Its first step checks that opencode lists the skills from the throwaway folder; if it does not, the Task stops and the user is told (D-fit-smaller-models.39).
+- **Choice**: Both trial runs install with `CLAUDE_CONFIG_DIR`, `OPENCODE_CONFIG_DIR` and `PI_CODING_AGENT_DIR` pointing into a throwaway home, and run `opencode run --standalone` with `HOME` and `XDG_CONFIG_HOME` pointing at that home and with the project clone outside the real home tree. The data, cache and state folders stay the real ones, so opencode keeps its own sign-in. The first step checks that opencode lists the throwaway skills and none of the real ones; if no isolation can be found, the Task stops and the user is told (D-fit-smaller-models.39).
 - **Reason**: opencode's background service keeps the user's real configuration whatever the environment says; only a private server reads the variables. Whether it then reads skills from the redirected Claude folder is not yet verified.
 - **Trade-off**: The trial depends on a behavior of opencode that is checked only when the trial starts.
 - **Binds**: feature · **Decided by**: agent
+- **Changed**: 2026-12-16 by fit-smaller-models (T45): the check with the three variables alone failed, because opencode reads `~/.claude/skills` by the home folder and also walks up from the working folder. The agent found an isolation that leaves the user's real setup untouched (a throwaway home and a clone outside the home tree) and went on instead of stopping.
 
 ### D-fit-smaller-models.51 · The scripts carry out the read rule, and its text is a Trigger file
 - **Choice**: The review contexts that `prep_review.py` prints (`spec`, `change` and `verify`) hold what the phase-start block holds about Decisions: one line for each Decision that binds the paths under review, and the legacy decision sources that exist. The two discovery listings run at the start of Specify and in the Spec Review, and nowhere else. The read rule's text (what binds, the legacy decision sources, what to do when the index is broken) moves to the Trigger file `skills/spec-driven/triggers/decisions.md`, which a consumer opens when it needs the Decisions that bind some paths and has no script-built block, or when the block names a record it could not read.

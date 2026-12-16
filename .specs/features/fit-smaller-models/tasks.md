@@ -1281,8 +1281,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] The deliverable above is in place and the build gate passes
-- [ ] Gate check passes: build
+- [x] The deliverable above is in place and the build gate passes
+- [x] Gate check passes: build
 
 **Tests**: none
 **Gate**: build
