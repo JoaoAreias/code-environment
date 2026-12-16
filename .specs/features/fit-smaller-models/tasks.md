@@ -764,8 +764,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] PIECE-03.S1 holds in the final files, for the Verifier to confirm by reading them
-- [ ] Gate check passes: build
+- [x] PIECE-03.S1 holds in the final files, for the Verifier to confirm by reading them
+- [x] Gate check passes: build
 
 **Tests**: inspect
 **Scenarios**: PIECE-03.S1
