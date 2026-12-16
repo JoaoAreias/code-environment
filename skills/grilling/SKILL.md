@@ -21,6 +21,8 @@ The questions model the domain: its concepts, what each means, how they relate, 
 
 Tactical patterns (Aggregates, Value Objects, Repositories) appear only when a stated need calls for them: asking what a *Rate* is models the domain, a `Rate` class does not.
 
+**Challenge my words.** Call out a term that conflicts with `CONTEXT.md`, and ask which meaning holds. When I say how something works, check the code and surface any contradiction. Test a concept's boundary with a concrete case only when it bears on the purpose or on a hard-to-reverse decision; any other boundary is a default.
+
 ## Ask only what matters
 
 Ask three kinds of question:
@@ -29,7 +31,7 @@ Ask three kinds of question:
 2. **Hard-to-reverse decisions**: choices that are costly to undo once built or announced.
 3. **Ideas for improvement**: ways to serve the purpose better at the same or lower cost.
 
-Challenge a vague answer only where the vagueness bears on one of these three. Every other branch is menial, such as how to treat a missing value or an empty group: settle it yourself with the simplest rule that works, and list those defaults, one line each, at the shared-understanding check, so I can override any of them in one reply. There is no fixed number of questions.
+Challenge a vague answer only where the vagueness bears on one of these three. Every other branch is menial, such as how to treat a missing value: settle it yourself with the simplest rule that works, and list those defaults, one line each, at the shared-understanding check, so I can override any of them in one reply.
 
 ## Recommend the simplest option
 
@@ -39,11 +41,11 @@ Your recommendation is the simplest option that meets the stated need. Recommend
 
 An idea for improvement serves the purpose at the same or lower cost: a simpler approach, dropping a part that does not serve the purpose, or a cheaper way to the same result. An idea that adds a capability is not grilled: note it in one line as deferred (in a spec, an Out of Scope row) and move on.
 
-Propose a design pattern, as a question, only when it removes lines, files, concepts or cases compared with the direct approach (a lookup table instead of an if-chain, a library call instead of hand-written code), and say what it removes. A pattern that adds a layer for flexibility never qualifies.
+Propose a design pattern, as a question, only when it removes lines, files, concepts or cases compared with the direct approach (a lookup table instead of an if-chain), and say what it removes. A pattern that adds a layer for flexibility never qualifies.
 
 ## One question per turn
 
-Every turn of yours holds exactly one question, and it is the last thing in the turn, even when two questions look independent: my answer to the first usually changes the second.
+Every turn of yours holds exactly one question, and it is the last thing in the turn, even when two questions look independent.
 
 Each question has three parts:
 
