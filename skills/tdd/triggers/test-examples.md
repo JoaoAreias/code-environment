@@ -29,7 +29,7 @@ Characteristics:
 - Uses public API only
 - Survives internal refactors
 - Describes WHAT, not HOW
-- One logical assertion per test
+- One Scenario per test, with an assertion for every Then step
 
 ## Bad Tests
 

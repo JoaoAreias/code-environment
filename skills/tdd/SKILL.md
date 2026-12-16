@@ -53,4 +53,4 @@ def test_rejects_expired_card():
 - Never delete it or skip it, and never use the test framework's skip, disable or pending mechanism to get past a failure.
 - When one looks wrong, the Scenario is the question: stop and ask the user before you change either.
 
-Next: return to `execute-2-task.md` of spec-driven and go on to its gate.
+Next: return to `execute-2-task.md` of spec-driven and go on with the step after "Tests first".

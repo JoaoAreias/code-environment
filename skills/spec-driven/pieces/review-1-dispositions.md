@@ -4,7 +4,7 @@ A reviewer has written its report: the Spec Reviewer on a plan, or the Change Re
 
 ## 1. Show the report
 
-Show the report's path, its opening summary sections and its table of Findings. Do not paste the rest.
+Show the report's path, its opening summary sections and the table of Findings from the reviewer's reply. Do not paste the rest, and add no opinion of your own.
 
 ## 2. Ask for Dispositions
 
@@ -49,6 +49,6 @@ The record format `domain-modeling` owns says how a Decision is rewritten in pla
 
 ## 7. A reviewer that touched more than its report
 
-A reviewer writes only its report. When `git status` shows anything else changed, tell the user which paths and the commit to restore them from, and restore nothing without their go-ahead.
+A reviewer writes only its report. When it returns, run `git status --porcelain`. When anything else changed, tell the user which paths and the commit to restore them from (the snapshot commit `prep_review.py` made for a Spec Review, `HEAD` for a Change Review), and restore nothing without their go-ahead.
 
 Next: end the turn.

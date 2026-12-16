@@ -8,7 +8,7 @@ Run `python3 {{SPEC_DRIVEN_DIR}}/scripts/prep_review.py verify <feature>`, with 
 
 ## 2. Start the `verifier` agent
 
-Start a sub-agent of the type `verifier` and give it the Verification context, verbatim, as its whole prompt. Add nothing: no faults of your own, no hints, no summary of the work.
+Start a sub-agent of the type `verifier` and give it the Verification context, verbatim, as its whole prompt. Add nothing: no faults of your own, no hints, no summary of the work. When the harness lets you choose a model for a sub-agent, never give the Verifier the cheapest one.
 
 When the harness offers no agent of the type `verifier`, or cannot start one, stop and tell the user that independent verification cannot run and the feature is not done. Never start another agent type in its place, never write a Verifier prompt of your own, and never write `validation.md` yourself.
 
