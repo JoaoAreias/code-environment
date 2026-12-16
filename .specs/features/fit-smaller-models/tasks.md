@@ -1133,8 +1133,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] CTX-04.S1 holds, each proven by one test that carries its ID and text
-- [ ] Gate check passes: full, with `--only CTX-04.S1`
+- [x] CTX-04.S1 holds, each proven by one test that carries its ID and text
+- [x] Gate check passes: full, with `--only CTX-04.S1`
 
 **Tests**: integration
 **Scenarios**: CTX-04.S1

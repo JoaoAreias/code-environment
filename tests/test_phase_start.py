@@ -105,5 +105,22 @@ class SpecReviewLine(unittest.TestCase):
                          ["- Spec Review: `.specs/features/demo/spec-review-1.md` · 2 Finding(s) · every Finding has a Disposition"])
 
 
+class FeatureRecord(unittest.TestCase):
+
+    def test_a_draft_record_is_named(self):
+        """
+        Scenario: CTX-04.S1 a draft record is named
+          Given a fixture repository where .specs/decisions/draft-demo.md has the header lines "Specs: demo" and "Status: draft" and no row in summary.md
+          When the phase-start command runs for the phase specify and the feature demo
+          Then the block's Feature record line names .specs/decisions/draft-demo.md
+          And it says the record is a draft to resume
+        """
+        repo = fixtures.build_repo(self, "phase-start", "phase-start-draft")
+        code, out = fixtures.run_script(repo, "phase_start.py", "specify", "demo", "--paths", "src/")
+        self.assertEqual(code, 0, out)
+        record = [line for line in out.splitlines() if line.startswith("- Feature record:")]
+        self.assertEqual(record, ["- Feature record: `.specs/decisions/draft-demo.md` (a draft: resume it)"], out)
+
+
 if __name__ == "__main__":
     unittest.main()

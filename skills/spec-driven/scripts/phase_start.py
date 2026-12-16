@@ -230,6 +230,16 @@ def own_decisions(root, feature):
     return found
 
 
+def draft_records(root, feature):
+    """Repo-relative paths of the draft Grilling Records whose header names `feature` in Specs. A draft has no summary.md row."""
+    found = []
+    for rel in _records(root):
+        record = read_record(os.path.join(root, rel))
+        if record and record[0]["status"] == "draft" and feature in re.findall(r"[\w.-]+", record[0]["specs"]):
+            found.append(rel)
+    return found
+
+
 def feature_areas(root, feature):
     areas = []
     for rel in feature_records(root, feature):
@@ -281,7 +291,9 @@ def phase_block(root, phase, feature, paths):
     lines += [f"- Unreadable Grilling Record: `{rel}` (no Status or Areas line)" for rel in unreadable_records(root)]
     if feature:
         records = feature_records(root, feature)
-        lines.append(f"- Feature record: {', '.join('`' + r + '`' for r in records) or 'none named for this feature in `.specs/decisions/summary.md`'}")
+        named = ['`' + r + '`' for r in records]
+        named += [f"`{r}` (a draft: resume it)" for r in draft_records(root, feature) if r not in records]
+        lines.append(f"- Feature record: {', '.join(named) or 'none named for this feature in `.specs/decisions/summary.md`, and no draft'}")
         lines += [f"- {did} · {title}: {choice}" for did, title, choice in own_decisions(root, feature)]
     legacy = legacy_sources(root)
     if feature and os.path.isfile(os.path.join(features_dir(root), feature, "context.md")):
