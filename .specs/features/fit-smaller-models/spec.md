@@ -927,7 +927,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | GATE-01 | P1: The completion gate cannot be talked past | T5 | Implementing |
 | GATE-02 | P1: The completion gate cannot be talked past | T6 | Implementing |
 | FAIL-01 | P1: A failed verification goes to the user item by item | T15 | Implementing |
-| FAIL-02 | P1: A failed verification goes to the user item by item | T27 | In Tasks |
+| FAIL-02 | P1: A failed verification goes to the user item by item | T27 | Implementing |
 | REV-01 | P1: Reviews check every Outcome and can run without SonarQube | T17, T18 | Implementing |
 | REV-02 | P1: Reviews check every Outcome and can run without SonarQube | T11 | Implementing |
 | REV-03 | P1: Reviews check every Outcome and can run without SonarQube | T13 | Implementing |
