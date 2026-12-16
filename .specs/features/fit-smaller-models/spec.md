@@ -937,7 +937,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | GONE-01 | P1: What serves no Outcome is gone | T19, T30 | Implementing |
 | GONE-02 | P1: What serves no Outcome is gone | T9, T31 | Implementing |
 | RETIRE-01 | P1: What serves no Outcome is gone | T39, T40, T41 | In Tasks |
-| RULE-01 | P1: The rules the audits found in conflict say one thing | T24 | In Tasks |
+| RULE-01 | P1: The rules the audits found in conflict say one thing | T24 | Implementing |
 | RULE-02 | P1: The rules the audits found in conflict say one thing | T32 | In Tasks |
 | RULE-03 | P1: The rules the audits found in conflict say one thing | T33, T34, T35, T36, T37 | In Tasks |
 | RULE-04 | P1: The rules the audits found in conflict say one thing | T38 | In Tasks |
