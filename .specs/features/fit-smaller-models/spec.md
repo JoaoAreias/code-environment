@@ -993,7 +993,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | DISC-01 | P1: The author gets each phase's facts from a script | T19 | Implementing |
 | CTX-04 | P1: The author gets each phase's facts from a script | T47 | Implementing |
 | CTX-05 | P1: The author gets each phase's facts from a script | T48 | Implementing |
-| CTX-06 | P1: The author gets each phase's facts from a script | T49 | In Tasks |
+| CTX-06 | P1: The author gets each phase's facts from a script | T49 | Implementing |
 | AGENT-01 | P1: The agents that check the work have fixed instructions | T15, T16 | Implementing |
 | AGENT-02 | P1: The agents that check the work have fixed instructions | T10, T50 | Implementing |
 | AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | Implementing |

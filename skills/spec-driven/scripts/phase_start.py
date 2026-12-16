@@ -290,7 +290,8 @@ def phase_block(root, phase, feature, paths):
              f"- Rule files: {', '.join('`' + s + '`' for s in standards) or 'none found'}",
              f"- Lint/format configs: {', '.join('`' + s + '`' for s in lint) or 'none found'}",
              f"- Paths: {', '.join('`' + p + '`' for p in paths) or 'none given'}"]
-    binding = binding_decisions(root, paths)
+    own = feature_records(root, feature) if feature else []
+    binding = [d for d in binding_decisions(root, paths) if d[2] not in own]  # its own record is printed in full below
     lines += [f"- Binding Decision: {did} · {title} (`{rel}`)" for did, title, rel in binding] or ["- Binding Decisions: none"]
     lines += [f"- Unreadable Grilling Record: `{rel}` (no Status or Areas line)" for rel in unreadable_records(root)]
     if feature:

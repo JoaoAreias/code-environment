@@ -140,5 +140,23 @@ class LegacySources(unittest.TestCase):
                                   "- Legacy decision source: `src/billing/docs/adr/`"], out)
 
 
+class OwnDecisions(unittest.TestCase):
+
+    def test_a_features_own_decisions_are_printed_once(self):
+        """
+        Scenario: CTX-06.S1 a feature's own Decisions are printed once
+          Given a fixture repository where feature demo's active Grilling Record binds the project with Areas "src/" and holds D-demo.1 with the Choice "money is stored as integer cents"
+          When the phase-start command runs for the phase design and the feature demo
+          Then exactly one line of the block holds D-demo.1
+          And that line holds its Choice
+        """
+        repo = fixtures.build_repo(self, "phase-start", "phase-start-own")
+        code, out = fixtures.run_script(repo, "phase_start.py", "design", "demo")
+        self.assertEqual(code, 0, out)
+        demo = [line for line in out.splitlines() if "D-demo.1" in line]
+        self.assertEqual(len(demo), 1, out)
+        self.assertIn("money is stored as integer cents", demo[0])
+
+
 if __name__ == "__main__":
     unittest.main()
