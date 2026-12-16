@@ -919,7 +919,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | CTX-01 | P1: The author gets each phase's facts from a script | T2, T3 | Implementing |
 | CTX-02 | P1: The author gets each phase's facts from a script | T4 | Implementing |
 | CTX-03 | P1: The author gets each phase's facts from a script | T44 | Implementing |
-| DISC-01 | P1: The author gets each phase's facts from a script | T19 | In Tasks |
+| DISC-01 | P1: The author gets each phase's facts from a script | T19 | Implementing |
 | AGENT-01 | P1: The agents that check the work have fixed instructions | T15, T16 | Implementing |
 | AGENT-02 | P1: The agents that check the work have fixed instructions | T10 | Implementing |
 | AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | In Tasks |
@@ -934,7 +934,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | REV-04 | P1: Reviews check every Outcome and can run without SonarQube | T22 | In Tasks |
 | SONAR-01 | P1: Reviews check every Outcome and can run without SonarQube | T29 | In Tasks |
 | SONAR-02 | P1: Reviews check every Outcome and can run without SonarQube | T12, T18 | Implementing |
-| GONE-01 | P1: What serves no Outcome is gone | T19, T30 | In Tasks |
+| GONE-01 | P1: What serves no Outcome is gone | T19, T30 | Implementing |
 | GONE-02 | P1: What serves no Outcome is gone | T9, T31 | Implementing |
 | RETIRE-01 | P1: What serves no Outcome is gone | T39, T40, T41 | In Tasks |
 | RULE-01 | P1: The rules the audits found in conflict say one thing | T24 | In Tasks |
