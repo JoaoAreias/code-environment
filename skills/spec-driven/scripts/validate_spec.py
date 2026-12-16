@@ -12,6 +12,7 @@ What it checks (heuristic markdown inspection, not a full parser):
   ERROR  - a required section is missing (the same list at both scopes, Small and Full;
            a native spec needs `Assumptions` or the older `Decisions & Assumptions`)
   ERROR  - `Existing Capabilities` or `Standards` is empty or still a placeholder
+  ERROR  - no acceptance criterion with an ID is parsed, at either scope (no heading is required)
   ERROR  - an acceptance criterion has no requirement ID or no SHALL (not EARS-shaped)
   ERROR  - an acceptance criterion has no Scenario, or a Scenario lacks Given/When/Then,
            sits under the wrong criterion, or reuses an ID
@@ -189,7 +190,7 @@ def check(spec_path):
         elif note.startswith("warn"):
             warnings.append(f"L{ac['line']}: {ac['id']} has SHALL but no EARS keyword (WHEN/WHILE/WHERE/IF or ubiquitous 'The … shall'): {ac['text'][:60]}")
     if not parsed["acs"]:
-        warnings.append("no acceptance criteria with IDs parsed - is the spec filled in?")
+        errors.append("no acceptance criteria with IDs parsed - is the spec filled in?")
 
     # 3. Assumptions (or Decisions & Assumptions): table cells filled. Tables are found by header name.
     #    A legacy spec keeps its old section, checked at the scopes that always had it.

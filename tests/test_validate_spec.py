@@ -120,6 +120,18 @@ class TwoScopes(unittest.TestCase):
         self.assertNotIn("ERROR", out)
         self.assertIn("validate_spec: 0 error(s)", out)
 
+    def test_a_spec_with_no_acceptance_criterion_fails_the_spec_gate(self):
+        """
+        Scenario: SCOPE-01.S4 a spec with no acceptance criterion fails the spec gate
+          Given a spec.md with the line "**Scope**: Small", the Problem Statement, Existing Capabilities, Standards and Assumptions sections, and no acceptance criterion with an ID
+          When validate_spec.py runs on it
+          Then it exits 1
+          And its error says that no acceptance criteria with IDs were parsed
+        """
+        code, out = validate(self, "base", "spec-no-criterion")
+        self.assertEqual(code, 1, out)
+        self.assertRegex(out, r"ERROR no acceptance criteria with IDs parsed")
+
 
 class OldSpecs(unittest.TestCase):
 

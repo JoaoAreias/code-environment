@@ -597,8 +597,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] SCOPE-01.S4 holds, each proven by one test that carries its ID and text
-- [ ] Gate check passes: full, with `--only SCOPE-01.S4`
+- [x] SCOPE-01.S4 holds, each proven by one test that carries its ID and text
+- [x] Gate check passes: full, with `--only SCOPE-01.S4`
 
 **Tests**: integration
 **Scenarios**: SCOPE-01.S4
