@@ -931,7 +931,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | REV-01 | P1: Reviews check every Outcome and can run without SonarQube | T17, T18 | Implementing |
 | REV-02 | P1: Reviews check every Outcome and can run without SonarQube | T11 | Implementing |
 | REV-03 | P1: Reviews check every Outcome and can run without SonarQube | T13 | Implementing |
-| REV-04 | P1: Reviews check every Outcome and can run without SonarQube | T22 | In Tasks |
+| REV-04 | P1: Reviews check every Outcome and can run without SonarQube | T22 | Implementing |
 | SONAR-01 | P1: Reviews check every Outcome and can run without SonarQube | T29 | In Tasks |
 | SONAR-02 | P1: Reviews check every Outcome and can run without SonarQube | T12, T18 | Implementing |
 | GONE-01 | P1: What serves no Outcome is gone | T19, T30 | Implementing |
