@@ -227,7 +227,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: inspect
 
-8. **SCOPE-01**: The workflow SHALL have two scopes, Small and Full, and one spec template for both.
+8. **SCOPE-01**: The workflow SHALL have two scopes, Small and Full, and one spec template for both, and the spec gate SHALL fail a spec with no acceptance criterion at either scope.
 
    ```gherkin
    Scenario: SCOPE-01.S1 a Full spec passes the spec gate
@@ -256,6 +256,16 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
    ```
 
    **Proof**: inspect
+
+   ```gherkin
+   Scenario: SCOPE-01.S4 a spec with no acceptance criterion fails the spec gate
+     Given a spec.md with the line "**Scope**: Small", the Problem Statement, Existing Capabilities, Standards and Assumptions sections, and no acceptance criterion with an ID
+     When validate_spec.py runs on it
+     Then it exits 1
+     And its error says that no acceptance criteria with IDs were parsed
+   ```
+
+   **Proof**: test
 
 **Independent Test**: Run the word-budget and layout tests on the repository, then read Specify's Pieces from the first to the stop after the spec.
 
@@ -905,7 +915,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | T14, T25, T28, T31 | Implementing |
 | TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | T31 | In Tasks |
 | STOP-01 | P1: A smaller model reads the Main path one Piece at a time | T21 | In Tasks |
-| SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | T7, T8, T31 | Implementing |
+| SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | T7, T8, T46, T31 | Implementing |
 | CTX-01 | P1: The author gets each phase's facts from a script | T2, T3 | Implementing |
 | CTX-02 | P1: The author gets each phase's facts from a script | T4 | Implementing |
 | CTX-03 | P1: The author gets each phase's facts from a script | T44 | Implementing |

@@ -78,9 +78,9 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs, plans and reports are fi
 
 ### K6: Planning is read one Piece at a time
 **Delivers**: Specify, Design, Tasks and the handling of a review are Pieces of at most 1,100 words that name what follows, with one spec template, two scopes and a stop after each phase. The grill and the Grilling Record are Pieces too.
-**Covers**: GONE-01, DISC-01, PIECE-04, STOP-01, ORDER-01, REV-04, PIECE-01, RULE-01, PIECE-05 · GONE-01.S2, DISC-01.S1, PIECE-04.S1, STOP-01.S1, ORDER-01.S1, REV-04.S1, RULE-01.S1
+**Covers**: SCOPE-01, GONE-01, DISC-01, PIECE-04, STOP-01, ORDER-01, REV-04, PIECE-01, RULE-01, PIECE-05 · SCOPE-01.S4, GONE-01.S2, DISC-01.S1, PIECE-04.S1, STOP-01.S1, ORDER-01.S1, REV-04.S1, RULE-01.S1
 **Blocked by**: K2, K4
-**Tasks**: T19, T20, T21, T22, T23, T24, T25
+**Tasks**: T46, T19, T20, T21, T22, T23, T24, T25
 
 ### K7: Execute and verification are read one Piece at a time
 **Delivers**: The per-Task rules are one Piece opened at every Task, a failed verification goes to the user item by item, a missing agent type stops the skill, the Lessons layer is gone, and the workflow's whole skill tree passes its limits.
@@ -145,7 +145,7 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18
 ### Phase 6: K6 Planning is read one Piece at a time
 
 ```
-T19 → T20 → T21 → T22 → T23 → T24 → T25
+T46 → T19 → T20 → T21 → T22 → T23 → T24 → T25
 ```
 
 ### Phase 7: K7 Execute and verification are read one Piece at a time
@@ -172,7 +172,7 @@ T39 → T40 → T41 → T42
 T45 → T43
 ```
 
-At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 to K4 (10 Tasks), K5 (9), K6 (7), K7 (6), K8 (7), K9 and K10 (6). That is more than one batch, so the sub-agent offer is made first.
+At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 to K4 (10 Tasks), K5 (9), K6 (8), K7 (6), K8 (7), K9 and K10 (6). That is more than one batch, so the sub-agent offer is made first.
 
 ---
 
@@ -587,11 +587,32 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 ### Phase 6: K6 Planning is read one Piece at a time
 
+#### T46: Fail a spec with no acceptance criterion
+
+**What**: `validate_spec.py` turns its warning "no acceptance criteria with IDs parsed" into an error, at both scopes. No heading is required: an older spec keeps its criteria under `## User Stories` and still passes. Added at Execute by the user's decision D-fit-smaller-models.57.
+**Where**: `skills/spec-driven/scripts/validate_spec.py` (test in `tests/test_validate_spec.py`, fixture under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: the existing criteria parse and its warning
+**Requirement**: SCOPE-01
+
+**Done when**:
+
+- [ ] SCOPE-01.S4 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only SCOPE-01.S4`
+
+**Tests**: integration
+**Scenarios**: SCOPE-01.S4
+**Gate**: full
+
+**Commit**: `feat(scripts): fail a spec with no acceptance criterion`
+
+---
+
 #### T19: Cut Specify into three Pieces
 
 **What**: `specify-1-start.md` (with the two discovery listings and the search for an existing capability stated in full), `specify-2-write.md` (with the one spec template and the rule that every clause of a criterion gets a Then step) and `specify-3-gate.md` replace `references/specify.md`. `foreign-plan.md`, `earlier-specs.md` and `decisions.md` are Trigger files. `references/decisions.md` is deleted. Settles C5, C10, C16 and C17.
 **Where**: `skills/spec-driven/pieces/specify-1-start.md`, `skills/spec-driven/pieces/specify-2-write.md`, `skills/spec-driven/pieces/specify-3-gate.md`, `skills/spec-driven/triggers/foreign-plan.md`, `skills/spec-driven/triggers/earlier-specs.md`, `skills/spec-driven/triggers/decisions.md` (deletes `skills/spec-driven/references/specify.md` and `skills/spec-driven/references/decisions.md`)
-**Depends on**: None
+**Depends on**: T46
 **Reuses**: the text of the two deleted references; `phase_start.py`
 **Requirement**: GONE-01, DISC-01
 

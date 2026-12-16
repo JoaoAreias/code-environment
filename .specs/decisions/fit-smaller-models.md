@@ -581,6 +581,12 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Trade-off**: A stray change to a plan file, or inside a folder a Task names, is not listed.
 - **Binds**: project · **Decided by**: agent
 
+### D-fit-smaller-models.57 · The spec gate fails a spec with no acceptance criterion
+- **Choice**: `validate_spec.py` requires the same four sections at both scopes (Problem Statement, Existing Capabilities, Standards, and Assumptions or the older Decisions & Assumptions), and fails a spec in which it parses no acceptance criterion with an ID. No heading is required for the criteria, so an older spec that keeps them under `## User Stories` still passes. Proven by SCOPE-01.S4, built by T46 before the spec template of T19.
+- **Reason**: Once Acceptance Criteria stopped being a required heading in T7, a spec with no criterion only drew a warning, and a smaller model reads past warnings. Decided by the user at Execute, after batch 1.
+- **Trade-off**: A spec that is only a draft can no longer pass the gate with its criteria still to come.
+- **Binds**: project · **Decided by**: user
+
 ## Consequences
 
 - The 28 workflow files and the 15 files of the six neighboring skills are rewritten: the Main path becomes Pieces of at most 1,100 words, what a normal run does not need becomes Trigger files, each rule gets one home, and the reported contradictions are fixed.
