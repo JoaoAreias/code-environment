@@ -17,7 +17,7 @@ Usage:
 
 spec:   requires tasks.md at every scope and design.md at Full (or the older Medium, Large or Complex);
         commits the plan (.specs/features/<feature>/ plus .specs/decisions/,
-        .specs/STATE.md, the lessons store, CONTEXT-MAP.md and every CONTEXT.md)
+        .specs/STATE.md, CONTEXT-MAP.md and every CONTEXT.md)
         so a reviewer's stray edit can always be undone, refusing when other
         uncommitted changes exist.
         A path to a file or folder outside .specs/features/ is a foreign plan
@@ -46,7 +46,7 @@ import subprocess
 import sys
 
 from phase_start import (SKILL_DIR, Stop, binding_decisions, disposition_status, ensure_graphify, feature_areas,
-                         feature_records, features_dir, latest, legacy_sources, must_git, refresh_graph, run,
+                         feature_records, features_dir, latest, legacy_sources, must_git, refresh_graph,
                          standard_sources, unreadable_records)
 from scenarios_lib import git, spec_is_native, spec_scope
 from validate_tasks import FILE_HINT_RE, parse_tasks
@@ -55,7 +55,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER_HINT_RE = re.compile(r"`([\w./-]+/)`")  # a folder a Task's Where names, written as `path/`
 # Shared planning files the pre-review commit protects next to the feature folder.
 # Every file named CONTEXT.md is protected too (see in_plan).
-SHARED_PLAN_PATHS = [".specs/decisions/", ".specs/STATE.md", ".specs/LESSONS.md", ".specs/lessons.json", "CONTEXT-MAP.md"]
+SHARED_PLAN_PATHS = [".specs/decisions/", ".specs/STATE.md", "CONTEXT-MAP.md"]
 
 
 def list_features(root):
@@ -87,14 +87,6 @@ def next_run(fdir, prefix):
     n = max(nums) + 1 if nums else 1
     prev = os.path.join(fdir, f"{prefix}-{n - 1}.md") if nums else None
     return n, os.path.join(fdir, f"{prefix}-{n}.md"), prev
-
-
-def reviewer_lessons(root):
-    if not os.path.isfile(os.path.join(root, ".specs", "lessons.json")):
-        return "(no lessons store)"
-    rc, out, err = run([sys.executable, os.path.join(HERE, "lessons.py"), "--root", root, "list",
-                        "--status", "confirmed", "--audience", "reviewer"], root)
-    return out or err
 
 
 def script_summary(root, *args, keep=25):
@@ -136,7 +128,7 @@ def header(lines, title, root):
     lines.append(f"## Review context ({title})")
     lines.append("")
     lines.append(f"- Repository: `{root}`")
-    lines.append(f"- spec-driven skill: `{SKILL_DIR}` (scripts in `scripts/`, references in `references/`)")
+    lines.append(f"- spec-driven skill: `{SKILL_DIR}` (scripts in `scripts/`, Pieces in `pieces/`, Trigger files in `triggers/`)")
 
 
 def feature_in_path(root, target):
@@ -310,10 +302,6 @@ def prep_spec(args, root):
         f"- Lint/format configs: {', '.join('`' + s + '`' for s in lint) or 'none found'}",
         f"- Graph: {graph}",
         "",
-        "### Reviewer Lessons (confirmed)",
-        "",
-        reviewer_lessons(root),
-        "",
         "### Structural checks",
         "",
         *checks,
@@ -434,10 +422,6 @@ def prep_change(args, root):
         "```",
         commits,
         "```",
-        "",
-        "### Reviewer Lessons (confirmed)",
-        "",
-        reviewer_lessons(root),
     ]
     if feature:
         rc, text = script_summary(root, os.path.join(HERE, "validate_scenarios.py"), feature, "--root", root, "--since", base_sha)

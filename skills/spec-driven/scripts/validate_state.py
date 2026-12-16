@@ -21,8 +21,8 @@ feature and the check across every feature (validate_scenarios.py, and its
 
 Operates only on the .specs/ markdown artifacts (stack- and tool-agnostic). No
 dependencies. Run from the project root (the dir that contains .specs), or pass
---root. Meant to be invoked by the skill as the closing gate of Execute, the
-same way lessons.py is invoked at distillation - not a manual step.
+--root. Meant to be invoked by the skill as the closing gate of Execute - not
+a manual step.
 
 Usage:
   python3 <skill-dir>/scripts/validate_state.py [feature]
@@ -130,7 +130,7 @@ def _check_feature(fdir, name):
     elif verdict == "unfilled":
         errors.append(f"{name}: validation.md verdict is still the template placeholder '[PASS | FAIL]' - not filled")
     elif verdict == "fail":
-        errors.append(f"{name}: the report's verdict is not a pass - route the ranked gaps to fix tasks, then re-verify (feature is not done)")
+        errors.append(f"{name}: the report's verdict is not a pass - the user decides each failed item before any fix is planned (feature is not done)")
     if verdict == "pass" and not EVIDENCE_RE.search(text):
         errors.append(f"{name}: validation.md is PASS but cites no file:line evidence - evidence-or-zero not satisfied")
     if _has_test_scenario(fdir) and not _has_sensor_result(text):
