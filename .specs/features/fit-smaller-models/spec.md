@@ -922,7 +922,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | DISC-01 | P1: The author gets each phase's facts from a script | T19 | Implementing |
 | AGENT-01 | P1: The agents that check the work have fixed instructions | T15, T16 | Implementing |
 | AGENT-02 | P1: The agents that check the work have fixed instructions | T10 | Implementing |
-| AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | In Tasks |
+| AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | Implementing |
 | AGENT-04 | P1: The agents that check the work have fixed instructions | T15 | Implementing |
 | GATE-01 | P1: The completion gate cannot be talked past | T5 | Implementing |
 | GATE-02 | P1: The completion gate cannot be talked past | T6 | Implementing |
@@ -932,7 +932,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | REV-02 | P1: Reviews check every Outcome and can run without SonarQube | T11 | Implementing |
 | REV-03 | P1: Reviews check every Outcome and can run without SonarQube | T13 | Implementing |
 | REV-04 | P1: Reviews check every Outcome and can run without SonarQube | T22 | Implementing |
-| SONAR-01 | P1: Reviews check every Outcome and can run without SonarQube | T29 | In Tasks |
+| SONAR-01 | P1: Reviews check every Outcome and can run without SonarQube | T29 | Implementing |
 | SONAR-02 | P1: Reviews check every Outcome and can run without SonarQube | T12, T18 | Implementing |
 | GONE-01 | P1: What serves no Outcome is gone | T19, T30 | Implementing |
 | GONE-02 | P1: What serves no Outcome is gone | T9, T31 | Implementing |
