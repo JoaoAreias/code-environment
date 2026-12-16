@@ -1,8 +1,8 @@
 # code-environment
 
 Personal Claude Code skills, agents and hooks, kept here as the source of
-truth and pushed into `~/.claude/` (and `~/.config/opencode/`) with
-`install.sh`.
+truth and pushed into `~/.claude/` (and into `~/.config/opencode/` and
+`~/.omp/agent/` when those harnesses are installed) with `install.sh`.
 
 ## Install / upgrade
 
@@ -24,9 +24,13 @@ missing (never duplicated).
   `skipped <name>: not installed by this repo`
 - copies every `skills/<name>/` folder that has a `SKILL.md` into
   `~/.claude/skills/<name>/`
-- renders `agents/*.md` (harness-neutral sources) through
-  `render-adapters.js` into `~/.claude/agents/` (Claude Code; omp reads them
-  too) and, when opencode is installed, into `~/.config/opencode/agents/`
+- renders `agents/*.md` (harness-neutral sources: the Spec Reviewer, the
+  Change Reviewer and the Verifier) through `render-adapters.js` into
+  `~/.claude/agents/` (Claude Code), into `~/.config/opencode/agents/` when
+  opencode is installed, and into `~/.omp/agent/agents/` when omp is
+  installed
+- replaces `{{SPEC_DRIVEN_DIR}}` in the installed skills and agents with the
+  installed spec-driven skill's path, so they can run its scripts
 - turns the human-only `spec-review` and `code-review` skills into opencode
   commands and denies opencode's model loading them as skills
   (`permission.skill` in `opencode.json`)
@@ -37,8 +41,8 @@ missing (never duplicated).
   to `~/.claude/settings.json` (backing it up once, on first run, to
   `settings.json.bak`)
 
-`CLAUDE_CONFIG_DIR` and `OPENCODE_CONFIG_DIR` override the target
-directories. Edit the repo sources, never the rendered files.
+`CLAUDE_CONFIG_DIR`, `OPENCODE_CONFIG_DIR` and `PI_CODING_AGENT_DIR` (omp)
+override the target directories. Edit the repo sources, never the rendered files.
 
 ## Layout
 
@@ -52,6 +56,7 @@ CONTEXT.md               domain model of the spec-driven workflow: terms, relati
 .specs/decisions/        Grilling Records: the Decisions behind it, with summary.md as index
 .specs/features/         this repo's own specs, designs, tasks and review reports
 docs/adr/                legacy decisions (0001-0003): still read, never written again
+docs/research/           research notes, the skill audit and the small-model trial reports
 install.sh
 ```
 
@@ -68,9 +73,33 @@ have to remain siblings.
 one-line bug fix included, goes through the same flow:
 
 ```
-Specify (grill) → Design (Medium+) → Tasks + Tickets → /spec-review → Dispositions
+Specify (grill) → Design (Full) → Tasks + Tickets → /spec-review → Dispositions
   → ["publish tickets"] → Execution Approval → Execute (tdd) → Verifier → /code-review
 ```
+
+The skill is cut so that an agent reads only what the moment needs:
+
+- **`SKILL.md`** holds the rules that hold in every phase and the two
+  scopes.
+- **The phase-start command**,
+  `python3 skills/spec-driven/scripts/phase_start.py <specify|design|tasks|execute> [feature]`
+  ([`phase_start.py`](skills/spec-driven/scripts/phase_start.py)), starts
+  every phase. It prints the phase's facts in one block: whether graphify is
+  installed (it stops when it is not) and the refreshed graph, the
+  project's rule files, the Decisions that bind the paths, the legacy
+  decision sources, the skill's directory and the Piece to open. A line
+  that starts with `STOP:` stops the phase.
+- **Pieces** ([`skills/spec-driven/pieces/`](skills/spec-driven/pieces/))
+  are the Main path: one file per moment of use, such as writing the spec
+  or working one Task. Each Piece ends by naming the next one.
+- **Trigger files** ([`skills/spec-driven/triggers/`](skills/spec-driven/triggers/))
+  are opened only when their trigger occurs: "publish tickets", a
+  teammate's plan as input, a change to an earlier spec, pausing and
+  resuming, and the like.
+
+A test ([`tests/skill_layout.py`](tests/skill_layout.py)) holds every
+Piece, Trigger file and agent file, and the Main path as a whole, to a word
+limit.
 
 1. **Specify is a grill**, run by the rules of
    [`grilling`](skills/grilling/SKILL.md). Before the first question the
@@ -84,13 +113,16 @@ Specify (grill) → Design (Medium+) → Tasks + Tickets → /spec-review → Di
    the simplest option recommended ("you decide" and "decide the rest" are
    the two shortcuts). Every answer goes into a Grilling Record as it goes,
    and every settled term, relationship or rule into `CONTEXT.md`. The last
-   question is the scope (Small, Medium, Large or Complex): the agent
-   proposes it and the user confirms it. At shared understanding it writes
-   `spec.md`: the purpose and the core in the Problem Statement, and
-   acceptance criteria with Gherkin Scenarios. Scenarios, not tests, are the
-   contract.
-2. **Design** is required at Medium scope and above. It maps the core, the
-   part of the feature that answers its purpose, to modules with the user,
+   question is the scope, Small or Full: the agent proposes it and the user
+   confirms it. Small is a change stated in one sentence that touches about
+   three files; Full is anything larger. A plan written under the old
+   scopes (Medium, Large or Complex) is read as Full. At shared
+   understanding it writes `spec.md`: the purpose and the core in the
+   Problem Statement, and acceptance criteria with Gherkin Scenarios.
+   Scenarios, not tests, are the contract.
+2. **Design** runs for every Full feature, and for a Small one only when
+   the change holds an architectural choice. It maps the core, the part of
+   the feature that answers its purpose, to modules with the user,
    and describes the feature through three structures: modules, components
    and connectors, and allocation. The weight is Middle Out: the core gets
    typed public interfaces, explicit connectors and a stated coupling
@@ -121,29 +153,37 @@ Specify (grill) → Design (Medium+) → Tasks + Tickets → /spec-review → Di
    test: write the test, see it fail, then write the code that makes it
    pass. Every test proves the behaviour one Scenario names through real
    code and fakes only what lies outside that behaviour
-   ([`mocking.md`](skills/tdd/mocking.md)). Each Task passes its gate and
+   ([`fakes.md`](skills/tdd/triggers/fakes.md)). Each Task passes its gate and
    gets one atomic Conventional Commit.
-9. **The Verifier runs automatically after the last Task.** It is always a
-   separate sub-agent, never the agent that wrote the code. When no
-   sub-agent can be started, Execute stops, says that independent
-   verification cannot run, and the feature stays not done; the completion
-   gate `validate_state.py` fails a `validation.md` without the line
-   `**Verifier**: independent sub-agent`. The Verifier checks every Scenario
-   against the built Change and runs a discrimination sensor on the tests. A
-   Scenario marked `**Proof**: inspect` (a prompt, configuration,
-   infrastructure code) has no test: the Verifier reads the final files and
-   records one PASS row with `file:line` evidence for it in `validation.md`.
-   It also runs the cross-feature check,
-   `validate_scenarios.py --all`, which checks the `test` Scenarios of
-   every feature under `.specs/features/`, so a Change cannot break another
-   feature's proof unnoticed. A test that is missing or whose Scenario text
-   drifted is an error, whenever the break happened. Gaps and errors come
-   back as Tasks in one fix Ticket per round.
+9. **The Verifier runs automatically after the last Task.** It is the
+   `verifier` agent ([`agents/verifier.md`](agents/verifier.md)), rendered
+   for Claude Code, opencode and omp like the two reviewers, so its
+   instructions are fixed and never written by the agent it checks.
+   `prep_review.py verify <feature>` prints its context, and the agent that
+   built the Change passes that context on unchanged. When the harness has
+   no `verifier` agent, Execute stops, says that independent verification
+   cannot run, and the feature stays not done. The Verifier checks every
+   Scenario against the built Change and runs a discrimination sensor on
+   the tests in a scratch copy. A Scenario marked `**Proof**: inspect` (a
+   prompt, configuration, infrastructure code) has no test: the Verifier
+   reads the final files and records one PASS row with `file:line` evidence
+   for it in `validation.md`. The completion gate, `validate_state.py`,
+   then reads the report's own verdict line and fails anything but PASS, a
+   report without the line `**Verifier**: independent sub-agent` included.
+   It also runs the Scenario check for the feature and the cross-feature
+   check, `validate_scenarios.py --all`, which checks the `test` Scenarios
+   of every feature under `.specs/features/`, so a Change cannot break
+   another feature's proof unnoticed. A failed verification goes to the
+   user one item per turn: for each, the user decides whether the Change
+   or the Spec is wrong. Only after the last decision do the fixes become
+   Tasks in one fix Ticket for the round, built after a new go-ahead.
 10. **The human runs `/code-review`.** The `change-reviewer` agent judges
     the built Change like a staff engineer, with graphify and SonarQube
     evidence, checks it against the active Decisions, and, in its Simplicity
-    dimension, flags code the Change adds that no need requires. The agent
-    only says the review is available. It never starts it.
+    dimension, flags code the Change adds that no need requires. When no
+    SonarQube tool is available, `/code-review` asks the user whether to
+    run without it, and the report then says the Sonar evidence is missing.
+    The agent only says the review is available. It never starts it.
 
 A later feature can change or retire a Scenario that an earlier feature
 owns. Its spec declares each change in a `## Changes to Earlier Specs`
@@ -153,12 +193,15 @@ changes. A retired Scenario keeps its text and its proof line becomes
 `**Proof**: retired`: it needs no test and no `validation.md` row, and
 `validate_scenarios.py` fails a test that still carries its ID and text.
 
-Both reviewers are tool-limited as far as each harness allows. In Claude
-Code the rendered agents carry `disallowedTools: Edit, NotebookEdit, Agent`:
-a reviewer cannot edit a file or start a sub-agent, and it writes its report
-with Write. In opencode the rendered agents are denied the `subagent` action
-only. They keep their edit tool, which there also writes the report, so the
-rule that a reviewer writes nothing but its report stays in the prompt.
+The three agents (both reviewers and the Verifier) are tool-limited as far
+as each harness allows. In Claude Code the rendered agents carry
+`disallowedTools: Edit, NotebookEdit, Agent`: an agent cannot edit a file or
+start a sub-agent, and it writes its report with Write. In omp the rendered
+agents get only `read, grep, glob, lsp, ast_grep, bash, write`: no edit tool
+and no sub-agents. In opencode the rendered agents are denied the
+`subagent` action only. They keep their edit tool, which there also writes
+the report, so the rule that an agent writes nothing but its report stays
+in the prompt.
 
 Every addition to a plan or a Change names the need it serves: something
 the user stated, or something an existing criterion, Repo Standard or
@@ -185,7 +228,9 @@ A Decision that changes is rewritten in place with a `Changed` line; git
 keeps the old text. Skills that need the Decisions (spec-driven's phases,
 both reviewers, `tdd`, `diagnosing-bugs`, `improve-codebase-architecture`,
 `domain-modeling`) all find them through one read rule,
-[`skills/spec-driven/references/decisions.md`](skills/spec-driven/references/decisions.md).
+[`skills/spec-driven/triggers/decisions.md`](skills/spec-driven/triggers/decisions.md).
+Inside spec-driven, the phase-start command applies that rule and prints
+the Decisions that bind the work.
 
 Older decision logs are legacy decision sources. A `docs/adr/` folder, a
 `## Decisions` section in `.specs/STATE.md` and a feature's `context.md` are
@@ -195,6 +240,9 @@ for the current flow are in two Grilling Records:
 [`.specs/decisions/grill-in-spec-driven.md`](.specs/decisions/grill-in-spec-driven.md)
 and
 [`.specs/decisions/prevent-overengineering.md`](.specs/decisions/prevent-overengineering.md).
+The two scopes, the Pieces and Trigger files, the phase-start command and
+the Verifier agent come from
+[`.specs/decisions/fit-smaller-models.md`](.specs/decisions/fit-smaller-models.md).
 
 ### Plans from older rules and other flows
 
@@ -218,8 +266,8 @@ only about its gaps and writes a native spec that links the source.
   yourself. spec-driven lists each repo with it to find Decisions and other
   flows' plans, gitignored ones included. `install.sh` warns when it is
   missing, and Specify stops and asks for it.
-- A configured SonarQube MCP server for `/code-review` (the review stops and
-  says so when it is missing).
+- A configured SonarQube MCP server for `/code-review`. When it is missing,
+  the review asks whether to run without it.
 
 The repo's own tests run with `python3 -m unittest discover -s tests -v`.
 They call the real graphify, not a stub.
@@ -249,7 +297,7 @@ Where they come from:
 | Skill | Source |
 |---|---|
 | `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `improve-codebase-architecture`, `prototype`, `research`, `resolving-merge-conflicts`, `setup-spec-driven`, `tdd` | Based on [mattpocock/skills](https://github.com/mattpocock/skills) (`skills/engineering`), MIT. They started as copies and have been changed to fit this workflow: Decisions go into Grilling Records, and every route to building code leads to spec-driven. |
-| `spec-driven` | Adapted from Tech Leads Club — Spec-Driven Development v3.3.0 by Felipe Rodrigues ([felipfr](https://github.com/felipfr)), licensed [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). Modified: renamed; Specify as a grill with Grilling Records; Tickets; Execution Approval; Gherkin Scenarios as the test contract with `test` and `inspect` proofs; graphify search; Repo Standards and smell baseline; review lessons; new scripts. |
+| `spec-driven` | Adapted from Tech Leads Club — Spec-Driven Development v3.3.0 by Felipe Rodrigues ([felipfr](https://github.com/felipfr)), licensed [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). Modified: renamed; Specify as a grill with Grilling Records; Tickets; Execution Approval; Gherkin Scenarios as the test contract with `test` and `inspect` proofs; graphify search; Repo Standards and smell baseline; two scopes; the Main path cut into Pieces and Trigger files; the phase-start command; the Verifier as an agent; new scripts. |
 | `spec-review`, `code-review` | This repo |
 | `caveman` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) — skill only, not the proxy |
 | `escrita-natural` | [JoaoAreias/escrita-natural](https://github.com/JoaoAreias/escrita-natural) |
@@ -260,6 +308,7 @@ Where they come from:
 |---|---|---|
 | `spec-reviewer` | `/spec-review` | Judges a finished plan before build; writes `spec-review-N.md` |
 | `change-reviewer` | `/code-review` | Judges a built Change after the Verifier; writes `change-review-N.md` |
+| `verifier` | spec-driven Execute, after the last Task | Proves every Scenario of the built feature and runs the discrimination sensor; writes `validation.md` |
 
 ## Notes
 
