@@ -190,14 +190,14 @@ def plan_paths(root, feature):
 
 
 def decision_lines(root, paths):
-    """One line per Decision that binds `paths`, and the legacy decision sources that exist (D-fit-smaller-models.51)."""
+    """One line per Decision that binds `paths`, and the legacy decision sources that govern them (D-fit-smaller-models.45, .51)."""
     if paths:
         lines = [f"- Binding Decision: {did} · {title} (`{rel}`)" for did, title, rel in binding_decisions(root, paths)]
         lines = lines or ["- Binding Decisions: none for the paths under review"]
     else:
         lines = ["- Binding Decisions: no paths under review to match against Areas; read `.specs/decisions/summary.md`"]
     lines += [f"- Unreadable Grilling Record: `{rel}` (no Status or Areas line)" for rel in unreadable_records(root)]
-    return lines + [f"- Legacy decision source: {src}" for src in legacy_sources(root)]
+    return lines + [f"- Legacy decision source: {src}" for src in legacy_sources(root, paths)]
 
 
 def feature_target(root, feature):

@@ -122,5 +122,23 @@ class FeatureRecord(unittest.TestCase):
         self.assertEqual(record, ["- Feature record: `.specs/decisions/draft-demo.md` (a draft: resume it)"], out)
 
 
+class LegacySources(unittest.TestCase):
+
+    def test_a_nested_docs_adr_is_listed_only_for_the_paths_it_governs(self):
+        """
+        Scenario: CTX-05.S1 a nested docs/adr is listed only for the paths it governs
+          Given a fixture repository with docs/adr/0001-postgres.md, src/billing/docs/adr/0002-cents.md and tests/fixtures/case/docs/adr/0003-sample.md
+          When the phase-start command runs for the phase specify and the path src/billing/
+          Then the block names docs/adr/ and src/billing/docs/adr/ as legacy decision sources
+          And it does not name tests/fixtures/case/docs/adr/
+        """
+        repo = fixtures.build_repo(self, "phase-start", "phase-start-nested-adr")
+        code, out = fixtures.run_script(repo, "phase_start.py", "specify", "--paths", "src/billing/")
+        self.assertEqual(code, 0, out)
+        legacy = [line for line in out.splitlines() if line.startswith("- Legacy decision source:")]
+        self.assertEqual(legacy, ["- Legacy decision source: `docs/adr/`",
+                                  "- Legacy decision source: `src/billing/docs/adr/`"], out)
+
+
 if __name__ == "__main__":
     unittest.main()

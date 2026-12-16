@@ -250,13 +250,17 @@ def feature_areas(root, feature):
     return areas
 
 
-def legacy_sources(root):
-    """The legacy decision sources that exist: every docs/adr/ folder and a ## Decisions section in .specs/STATE.md."""
+def legacy_sources(root, paths=()):
+    """The legacy decision sources that govern `paths`.
+
+    They are the root docs/adr/, a nested docs/adr/ whose parent folder overlaps one of `paths`
+    (src/billing/docs/adr/ governs src/billing/total.py), and a ## Decisions section in .specs/STATE.md.
+    """
     found = []
     for folder, dirs, _ in os.walk(root):
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
         rel = os.path.relpath(folder, root).replace(os.sep, "/")
-        if rel == "docs/adr" or rel.endswith("/docs/adr"):
+        if rel == "docs/adr" or (rel.endswith("/docs/adr") and _overlaps([rel[:-len("/docs/adr")]], paths)):
             found.append(rel + "/")
     state = os.path.join(root, ".specs", "STATE.md")
     if os.path.isfile(state) and re.search(r"^## Decisions\b", open(state, encoding="utf-8", errors="replace").read(), re.MULTILINE):
@@ -295,7 +299,7 @@ def phase_block(root, phase, feature, paths):
         named += [f"`{r}` (a draft: resume it)" for r in draft_records(root, feature) if r not in records]
         lines.append(f"- Feature record: {', '.join(named) or 'none named for this feature in `.specs/decisions/summary.md`, and no draft'}")
         lines += [f"- {did} · {title}: {choice}" for did, title, choice in own_decisions(root, feature)]
-    legacy = legacy_sources(root)
+    legacy = legacy_sources(root, paths)
     if feature and os.path.isfile(os.path.join(features_dir(root), feature, "context.md")):
         legacy.append(f"`.specs/features/{feature}/context.md`")
     lines += [f"- Legacy decision source: {src}" for src in legacy] or ["- Legacy decision sources: none"]
