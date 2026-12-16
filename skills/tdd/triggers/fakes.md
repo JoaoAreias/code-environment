@@ -1,11 +1,11 @@
-# When to Mock
+# Fakes
 
-Every test proves the behaviour one Scenario names. That behaviour is usually in the Core, and it may be periphery code, such as downloading rates from an outside API, when the grill gave that code a Scenario. Periphery code that no Scenario names gets no test of its own. The Scenario draws the line of what is under test.
+Open this when a test needs a fake: the code under test uses a repository, a gateway, an HTTP client, other core functionality, the clock, sleeping, randomness or an environment variable.
 
-- Everything the Scenario's behaviour includes runs for real. When the Scenario describes a flow across several pieces of functionality, all of them run for real. When the behaviour includes a database query, the test runs the real repository against a local stand-in database (in-memory SQLite, PGLite or similar), so the real query runs and only the database server is replaced. When it does not, the repository lies outside the line and is faked.
-- Everything outside it is replaced by a simple fake. What the thing is decides how the fake gets in:
-  - **Collaborators** are objects the project or a third party provides with behaviour of their own: repositories and databases, gateways and HTTP clients, and other core functionality the Scenario is not about, such as `MakePayment`. They are passed in as typed dependencies. A collaborator the project owns, or a third-party client whose library ships no test double, is faked through a small structural `Protocol`. A third-party client whose library ships its own test double, such as `httpx.MockTransport`, is passed in real and configured with that double; no `Protocol` or fake class is written for it. Only periphery code holds a third-party client. A core module never takes one: it reaches the outside system through a small structural `Protocol` that its tests fake (`../spec-driven/references/design.md`, step 5), and the peripheral adapter that implements that `Protocol` takes the real client.
-  - **Runtime facilities** are part of the language itself: the clock, sleeping, randomness and environment variables. The code reads them directly, for example `datetime.now()`, and the test mocks them with the test framework, for example `unittest.mock.patch` or `freezegun`. They are never parameters and need no `Protocol`.
+The test rule in `tdd` draws the line: everything the Scenario's behaviour includes runs for real, a whole flow across several pieces of functionality included, and everything outside it is a simple fake. What the thing outside the line is decides how its fake gets in:
+
+- **Collaborators** are objects the project or a third party provides with behaviour of their own: repositories and databases, gateways and HTTP clients, and other core functionality the Scenario is not about, such as `MakePayment`. They are passed in as typed dependencies. A collaborator the project owns, or a third-party client whose library ships no test double, is faked through a small structural `Protocol`. A third-party client whose library ships its own test double, such as `httpx.MockTransport`, is passed in real and configured with that double; no `Protocol` or fake class is written for it. Only periphery code holds a third-party client. A core module never takes one: it reaches the outside system through a small structural `Protocol` that its tests fake, and the peripheral adapter that implements that `Protocol` takes the real client.
+- **Runtime facilities** are part of the language itself: the clock, sleeping, randomness and environment variables. The code reads them directly, for example `datetime.now()`, and the test mocks them with the test framework, for example `unittest.mock.patch` or `freezegun`. They are never parameters and need no `Protocol`.
 
 Example: `GenerateInvoices` reads contracts through a `ContractRepository` and charges each invoice through `MakePayment`, which is also core functionality. A Scenario says that generating invoices creates one invoice per active contract. Its test runs the real `GenerateInvoices` with a fake `ContractRepository` and a fake `MakePayment`, so nobody is paid. Another Scenario says that generating invoices charges each one. Its behaviour includes the payment, so its test runs `GenerateInvoices` and `MakePayment` for real and fakes only the database and the payment gateway. A third Scenario says that a cancelled contract is not invoiced, and the SQL inside `ContractRepository` decides which contracts are active. Its behaviour includes that query, so its test runs the real `ContractRepository` against a local stand-in database.
 
@@ -40,7 +40,7 @@ async def download_rates(client: httpx.AsyncClient, url: str) -> pd.DataFrame:
 
 ## Fakes are typed by a structural Protocol
 
-A faked dependency is typed by a small structural `Protocol` that lists only the methods the caller uses. Such fakes are for collaborators the project owns, such as `ContractRepository` and `MakePayment`, and for third-party clients whose library ships no test double. The real class and the fake both satisfy it without inheriting from it, so the type checker accepts both. Design allows such a `Protocol` in exactly two cases: toward an outside system or volatile periphery, and for a dependency a Scenario's test must fake (`../spec-driven/references/design.md`, step 5).
+A faked dependency is typed by a small structural `Protocol` that lists only the methods the caller uses. Such fakes are for collaborators the project owns, such as `ContractRepository` and `MakePayment`, and for third-party clients whose library ships no test double. The real class and the fake both satisfy it without inheriting from it, so the type checker accepts both. Design allows such a `Protocol` in exactly two cases: toward an outside system or volatile periphery, and for a dependency a Scenario's test must fake, as spec-driven's Design rule on coupling says.
 
 ```python
 class ContractRepository(Protocol):
@@ -79,8 +79,6 @@ def test_one_invoice_per_active_contract():
 
 A fake is simple: it returns fixed data or keeps what it was sent. It has no logic of its own worth testing.
 
-## What a test asserts
+## What a test asserts with a fake
 
-- The test asserts what the functionality produces: the value it returns, or the resulting state as the public interface shows it.
-- It asserts what a fake received only when that is the behaviour: a message sent outside the system, such as a charge sent to the payment gateway or an email sent. In the charging Scenario above, the test runs the real `MakePayment` and asserts the charges the fake gateway received, because sending them is the behaviour.
-- A test never asserts only a configuration value, and a test never exists only to call a mock. Coverage is wanted, but only from tests that run real functionality.
+In the charging Scenario above, the test runs the real `MakePayment` and asserts the charges the fake gateway received, because sending them is the behavior. In the first Scenario, it asserts the invoices `generate_invoices` returned, and nothing about what the fakes were called with.

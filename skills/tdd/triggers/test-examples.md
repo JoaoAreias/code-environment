@@ -1,8 +1,10 @@
-# Good and Bad Tests
+# Test Examples
+
+Open this when a test is flagged as Implementation-Coupled, shallow or tautological, or when the user asks what makes a good test.
 
 ## Good Tests
 
-**Behaviour through real code**: Run the behaviour the Scenario names for real, and fake only what lies outside it. [mocking.md](mocking.md) says what a test fakes and how.
+**Behaviour through real code**: Run the behaviour the Scenario names for real, and fake only what lies outside it. [fakes](fakes.md) says how a test fakes what lies outside it.
 
 ```typescript
 // GOOD: runs the real checkout; the payment gateway lies outside the Scenario, so it is a fake
@@ -31,7 +33,7 @@ Characteristics:
 
 ## Bad Tests
 
-**Implementation-detail tests**: Coupled to internal structure.
+**Implementation-Coupled Tests**: they assert how the code works instead of what it achieves, so they break on a refactor that changes no behavior.
 
 ```typescript
 // BAD: fakes the discount the Scenario is about, so the test proves only the fake
