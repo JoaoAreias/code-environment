@@ -341,6 +341,22 @@ class VerifierContext(unittest.TestCase):
         self.assertRegex(out, r"(?m)^Faults to inject: 5$")
         self.assertNotRegex(out, r"(?m)^Faults to inject: 3$")
 
+    def test_the_context_lists_the_verifiers_exact_commands(self):
+        """
+        Scenario: AGENT-02.S3 the context lists the Verifier's exact commands
+          Given a fixture repository with a feature demo whose Tasks are all committed
+          When the verification-context command runs for demo
+          Then its Commands list holds the Scenario check for demo with --since and the diff base
+          And it holds the Scenario check with --all
+        """
+        repo = fixtures.build_repo(self, *READY, "records")
+        base = git(repo, "rev-parse", "HEAD")
+        code, out = fixtures.run_script(repo, "prep_review.py", "verify", "demo", "--base", "HEAD")
+        self.assertEqual(code, 0, out)
+        commands = out.split("### Commands", 1)[1]
+        self.assertRegex(commands, rf"(?m)^- `python3 \S+/validate_scenarios\.py demo --root \S+ --since {base[:12]}`$")
+        self.assertRegex(commands, r"(?m)^- `python3 \S+/validate_scenarios\.py --all --root \S+`$")
+
 
 class OutsideEveryTask(unittest.TestCase):
 

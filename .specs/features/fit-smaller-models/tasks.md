@@ -1196,8 +1196,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] AGENT-02.S3 holds, each proven by one test that carries its ID and text
-- [ ] Gate check passes: full, with `--only AGENT-02.S3`
+- [x] AGENT-02.S3 holds, each proven by one test that carries its ID and text
+- [x] Gate check passes: full, with `--only AGENT-02.S3`
 
 **Tests**: integration
 **Scenarios**: AGENT-02.S3

@@ -44,10 +44,7 @@ For each Scenario, take the outcome its Then steps name. Then:
 
 Result is `PASS` or `GAP`. Where the Spec does not define a precise outcome, write `Spec-precision gap` and count it as a failed item; never pass a vague assertion silently.
 
-Write the table into `validation.md` first. Then run, from the repository root:
-
-- `python3 SD/scripts/validate_scenarios.py <feature> --since <diff base>`
-- `python3 SD/scripts/validate_scenarios.py --all`
+Write the table into `validation.md` first. Then run the two `validate_scenarios.py` commands the context lists under `### Commands`, exactly as written: the feature's check with `--since`, and the check with `--all`.
 
 The first reads your table by its `Scenario` and `Result` column names, so keep them. For an `inspect` Scenario, two rows with its ID fail the check. Every error either command prints is a failed item, whichever feature owns the Scenario.
 
