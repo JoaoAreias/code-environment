@@ -943,7 +943,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | RULE-04 | P1: The rules the audits found in conflict say one thing | T38 | In Tasks |
 | RULE-05 | P1: The rules the audits found in conflict say one thing | T31 | Implementing |
 | RULE-06 | P1: The rules the audits found in conflict say one thing | T9 | Implementing |
-| NEIGH-01 | P1: The rules the audits found in conflict say one thing | T37 | In Tasks |
+| NEIGH-01 | P1: The rules the audits found in conflict say one thing | T37 | Implementing |
 | ORDER-01 | P1: The rules the audits found in conflict say one thing | T21 | Implementing |
 | TRIAL-01 | P1: The shrink is tried on the smaller model | T45, T43 | In Tasks |
 | DOC-01 | P1: The shrink is tried on the smaller model | T42 | In Tasks |
