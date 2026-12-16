@@ -911,10 +911,10 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | PIECE-01 | P1: A smaller model reads the Main path one Piece at a time | T1, T23, T31 | Implementing |
 | PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | T31 | In Tasks |
 | PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | T26 | In Tasks |
-| PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | T20, T21 | In Tasks |
+| PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | T20, T21 | Implementing |
 | PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | T14, T25, T28, T31 | Implementing |
 | TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | T31 | In Tasks |
-| STOP-01 | P1: A smaller model reads the Main path one Piece at a time | T21 | In Tasks |
+| STOP-01 | P1: A smaller model reads the Main path one Piece at a time | T21 | Implementing |
 | SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | T7, T8, T46, T31 | Implementing |
 | CTX-01 | P1: The author gets each phase's facts from a script | T2, T3 | Implementing |
 | CTX-02 | P1: The author gets each phase's facts from a script | T4 | Implementing |
@@ -944,7 +944,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | RULE-05 | P1: The rules the audits found in conflict say one thing | T31 | In Tasks |
 | RULE-06 | P1: The rules the audits found in conflict say one thing | T9 | Implementing |
 | NEIGH-01 | P1: The rules the audits found in conflict say one thing | T37 | In Tasks |
-| ORDER-01 | P1: The rules the audits found in conflict say one thing | T21 | In Tasks |
+| ORDER-01 | P1: The rules the audits found in conflict say one thing | T21 | Implementing |
 | TRIAL-01 | P1: The shrink is tried on the smaller model | T45, T43 | In Tasks |
 | DOC-01 | P1: The shrink is tried on the smaller model | T42 | In Tasks |
 | KEEP-01 | Unchanged behavior | T5 | Implementing |
