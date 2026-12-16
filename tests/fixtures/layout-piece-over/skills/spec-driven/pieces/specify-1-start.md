@@ -71,4 +71,6 @@ filler filler filler filler filler filler filler filler filler filler filler fil
 filler filler filler filler filler filler filler filler filler filler filler filler filler filler filler
 filler filler filler filler filler filler filler filler filler filler filler filler filler filler filler
 filler filler filler filler filler filler filler filler filler filler filler filler filler filler filler
-filler filler filler filler filler filler
+filler filler
+
+Next: end the turn.

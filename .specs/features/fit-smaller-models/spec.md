@@ -909,11 +909,11 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ------ | ------- |
 | PIECE-01 | P1: A smaller model reads the Main path one Piece at a time | T1, T23, T31 | Implementing |
-| PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | T31 | In Tasks |
+| PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | T31 | Implementing |
 | PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | T26 | Implementing |
 | PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | T20, T21 | Implementing |
 | PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | T14, T25, T28, T31 | Implementing |
-| TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | T31 | In Tasks |
+| TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | T31 | Implementing |
 | STOP-01 | P1: A smaller model reads the Main path one Piece at a time | T21 | Implementing |
 | SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | T7, T8, T46, T31 | Implementing |
 | CTX-01 | P1: The author gets each phase's facts from a script | T2, T3 | Implementing |
@@ -941,7 +941,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | RULE-02 | P1: The rules the audits found in conflict say one thing | T32 | In Tasks |
 | RULE-03 | P1: The rules the audits found in conflict say one thing | T33, T34, T35, T36, T37 | In Tasks |
 | RULE-04 | P1: The rules the audits found in conflict say one thing | T38 | In Tasks |
-| RULE-05 | P1: The rules the audits found in conflict say one thing | T31 | In Tasks |
+| RULE-05 | P1: The rules the audits found in conflict say one thing | T31 | Implementing |
 | RULE-06 | P1: The rules the audits found in conflict say one thing | T9 | Implementing |
 | NEIGH-01 | P1: The rules the audits found in conflict say one thing | T37 | In Tasks |
 | ORDER-01 | P1: The rules the audits found in conflict say one thing | T21 | Implementing |

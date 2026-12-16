@@ -27,8 +27,8 @@ if (!repoDir || !claudeDir) {
 const TOKEN = /\{\{SPEC_DRIVEN_DIR\}\}/g;
 const COMMAND_SKILLS = ['spec-review', 'code-review'];
 const specDriven = path.join(claudeDir, 'skills', 'spec-driven');
-// Every agent in agents/ is a reviewer: it writes one report and edits nothing
-// else, and it starts no sub-agents (D-adopt-sdd-ideas.29).
+// Every agent in agents/ (the two reviewers and the Verifier) writes one report
+// and edits nothing else, and it starts no sub-agents (D-adopt-sdd-ideas.29).
 const CLAUDE_TOOL_LIMIT = 'disallowedTools: Edit, NotebookEdit, Agent';
 // opencode's `edit` action also covers writing the report, so only sub-agents
 // are denied there (D-adopt-sdd-ideas.30).

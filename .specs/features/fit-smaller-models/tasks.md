@@ -868,9 +868,9 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] PIECE-01.S1, PIECE-02.S1, RULE-05.S1 hold, each proven by one test that carries its ID and text
-- [ ] PIECE-05.S1, TRIG-01.S1, GONE-02.S1, SCOPE-01.S3 hold in the final files, for the Verifier to confirm by reading them
-- [ ] Gate check passes: full, with `--only PIECE-01.S1,PIECE-02.S1,RULE-05.S1`
+- [x] PIECE-01.S1, PIECE-02.S1, RULE-05.S1 hold, each proven by one test that carries its ID and text
+- [x] PIECE-05.S1, TRIG-01.S1, GONE-02.S1, SCOPE-01.S3 hold in the final files, for the Verifier to confirm by reading them
+- [x] Gate check passes: full, with `--only PIECE-01.S1,PIECE-02.S1,RULE-05.S1`
 
 **Tests**: integration
 **Scenarios**: PIECE-01.S1, PIECE-02.S1, RULE-05.S1, PIECE-05.S1, TRIG-01.S1, GONE-02.S1, SCOPE-01.S3
