@@ -134,7 +134,9 @@ none
      And it says no other question is asked until the purpose is clear
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 2. **GRL-02**: The grilling skill SHALL limit questions to those that affect the purpose, hard-to-reverse decisions and ideas for improvement, SHALL challenge vagueness only where it bears on one of these, and SHALL settle menial branches as one-line defaults listed at the shared-understanding check.
 
@@ -149,7 +151,9 @@ none
      And neither file promises a relentless interview about every aspect
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 3. **GRL-03**: The grilling skill SHALL require each recommendation to be the simplest option that meets the stated need, SHALL forbid the agent to justify an option as "more rigorous", "more robust", "best practice", "future-proof" or "reusable later", and WHEN the user uses one of these words THEN SHALL have the agent ask for the concrete case they mean.
 
@@ -162,7 +166,9 @@ none
      And it says that when the user uses one of them, the agent asks for the concrete case, and the answer is the need
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **GRL-05**: The grilling skill SHALL allow an idea for improvement only when it serves the purpose at the same or lower cost, and SHALL send an idea that adds a capability to Out of Scope as deferred, in one line, without grilling it.
 
@@ -174,7 +180,9 @@ none
      And it says an idea that adds a capability is noted as deferred in one line and not grilled
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **GRL-06**: The grilling skill SHALL let the agent propose a design pattern only when the proposal names what it removes (lines, files, concepts or cases), and SHALL state that a pattern adding a layer for flexibility never qualifies.
 
@@ -186,7 +194,9 @@ none
      And it says a pattern that adds a layer for flexibility does not qualify
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 6. **GRL-07**: WHEN a grill keeps a glossary THEN the grilling skill SHALL have the agent read `CONTEXT.md` (and `CONTEXT-MAP.md`) before the first question, state the purpose in the glossary's terms, ask questions that model the domain (concepts, what each means, how they relate, which invariants hold, how they change over time), record terms and Decisions as `domain-modeling` says without restating its rules, and use tactical patterns (Aggregates, Value Objects, Repositories, Domain Events, Factories) only when a stated need calls for them.
 
@@ -200,7 +210,9 @@ none
      And it says tactical patterns appear only when a stated need calls for them
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 7. **GRL-08**: The `domain-modeling` skill SHALL say that `grilling` decides what is asked and `domain-modeling` decides what is written, and SHALL use a concrete scenario to test a concept's boundary only when that boundary bears on the purpose or a hard-to-reverse decision, settling any other boundary with the simplest rule as a one-line default.
 
@@ -215,7 +227,9 @@ none
      And the rule to write each term as soon as it is settled is still stated here
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: read the final `skills/grilling/SKILL.md` and `skills/domain-modeling/SKILL.md` and find every rule above, each in one file only.
 
@@ -239,7 +253,9 @@ none
      And it says a suspected need is put to the user as a question
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 2. **SPC-02**: `specify.md` SHALL replace the implicit-requirement sweep with a private risk check in which the agent asks about a dimension only when it can name a concrete case, offering "handle it", which becomes a criterion, and "accept the risk", which becomes a Decision.
 
@@ -252,7 +268,9 @@ none
      And no rule asks one question per dimension or requires an N/A for every dimension
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 3. **SPC-03**: The spec templates in `specify.md` SHALL contain no implicit-requirement sweep table, and the scope table in `skills/spec-driven/SKILL.md` SHALL contain no sweep column.
 
@@ -264,7 +282,9 @@ none
      And no row of the Auto-Sizing table mentions a sweep
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **SPC-04**: The Specify grill SHALL ask, in order, the Redundant Feature question when one exists, then the purpose, then the domain and other questions, and SHALL propose the scope with one line of reasoning as the last question before the shared-understanding check; the agent SHALL put every later scope change to the user as a question.
 
@@ -277,7 +297,9 @@ none
      And they say the agent never raises or lowers a confirmed scope without asking
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **SPC-05**: The spec templates' Problem Statement SHALL state the purpose settled by the grill and name the core, the part of the feature that answers the purpose, in the glossary's terms.
 
@@ -288,7 +310,9 @@ none
      Then the placeholder asks for the purpose and for the core, the part of the feature that answers it, in the glossary's terms
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 6. **SPC-06**: The Medium-and-up spec template SHALL mark Goals, Success Criteria, Edge Cases and References as sections written only when they have content.
 
@@ -299,7 +323,9 @@ none
      Then Goals, Success Criteria, Edge Cases and References are each marked as written only when they have content
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 7. **SPC-07**: `specify.md` SHALL run the interview by `grilling` without restating or extending its rules, and SHALL add only spec-specific steps; a criterion that reads two ways SHALL be asked about only when the ambiguity bears on the purpose, and otherwise logged as an assumption.
 
@@ -314,7 +340,9 @@ none
      And its closure gate asks about an ambiguous criterion only when the ambiguity bears on the purpose, and otherwise logs an assumption
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 8. **SPC-08**: The `specify.md` reference SHALL let the grill raise only improvements that change what is built, and SHALL leave design patterns, libraries and code structure to Design, stating that reason.
 
@@ -326,7 +354,9 @@ none
      And it says patterns, libraries and code structure are Design's questions because how to build waits for the domain and behaviour
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 9. **SPC-09**: WHERE a risk applies to the feature, `specify.md` SHALL require a failure-mode Scenario only for a risk the grill decided to handle, SHALL raise an unaddressed risk as a grill question, and SHALL use the template's failure placeholder only for a handled risk.
 
@@ -339,7 +369,9 @@ none
      And the template's failure placeholder is marked for handled risks only
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: specify a one-function change and confirm the grill asks the purpose before the scope, asks no per-dimension questions, and the spec has no sweep table.
 
@@ -363,7 +395,9 @@ none
      And it has no Error Handling Strategy table and no per-component Purpose/Location/Interfaces/Dependencies block
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 2. **DES-02**: WHEN Design starts THEN the agent SHALL map the core named in the spec to modules and put the mapping to the user as one grill question; the core SHALL get typed public interfaces, explicit connectors and a dependency direction, and each peripheral module or function SHALL get one typed line.
 
@@ -376,7 +410,9 @@ none
      And each peripheral module or function gets one typed line
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 3. **DES-03**: The design SHALL record only the public side of each element and SHALL leave private implementation details out.
 
@@ -387,7 +423,9 @@ none
      Then the file says only its public side is recorded and private implementation details are not design
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **DES-04**: For each connector touching the core, the design SHALL state the kinds of coupling and the dependency direction (periphery depends on core), and SHALL add an abstraction, a small structural `Protocol` listing only the methods the caller uses, only where the core would otherwise depend on an outside system or volatile periphery, or where a Scenario's test must fake the dependency.
 
@@ -400,7 +438,9 @@ none
      And it says the abstraction is a small structural Protocol listing only the methods the caller uses
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **DES-05**: The design SHALL follow Postel's law at outside connectors: outputs follow their contract exactly; inputs tolerate unknown fields, absent documented optional fields, whitespace and field order; no handling is designed for unseen variants without a need; internal calls stay strict and typed.
 
@@ -412,7 +452,9 @@ none
      And it says internal module calls stay strict and type-checked
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 6. **DES-06**: The design SHALL use typed signatures, and its Tips SHALL contain neither "Interfaces first" nor the split-at-3+-things rule, replaced by a rule to split only when a part is reused elsewhere, must be tested alone by a Scenario, or changes for an unrelated reason.
 
@@ -425,7 +467,9 @@ none
      And they say to split only for reuse, a Scenario that tests the part alone, or unrelated reasons to change
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 7. **DES-07**: WHEN Design loads its context THEN it SHALL read the Simplicity section of `coding-principles.md` before the first design choice.
 
@@ -436,7 +480,9 @@ none
      Then it includes reading the Simplicity section of coding-principles.md
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 8. **DES-08**: The `standards.md` reference SHALL judge Data Clumps and Primitive Obsession only in the core named by the spec, and SHALL not raise them when no spec names a core.
 
@@ -448,7 +494,9 @@ none
      And each says it is not raised when no spec names a core
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: design a feature with one core computation and two I/O steps, and confirm the I/O steps are one typed line each.
 
@@ -472,7 +520,9 @@ none
      And it forbids parameters that exist only for tests, naming sleep=, clock=, transport= and now=
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 2. **TST-02**: The `mocking.md` guide SHALL let the Scenario draw the line of what is under test: everything the Scenario's behaviour includes runs for real, everything outside it is faked, with collaborators the project owns (repositories, gateways, other core functionality) replaced by a simple fake typed by a structural `Protocol` and third-party clients configured with their library's own test double where one exists, and the guide SHALL contain no SDK-style wrapper section.
 
@@ -487,7 +537,9 @@ none
      And it has no section recommending a wrapper object with one function per endpoint
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 3. **TST-03**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each require every test to prove the behaviour one Scenario names, in the Core or in periphery code, by running it for real and asserting what it produces; `mocking.md` SHALL say that periphery code no Scenario names gets no test of its own; and the three SHALL forbid tests that only assert a configuration value, tests that only call a mock, and assertions on what a fake received unless the behaviour is a message sent outside the system.
 
@@ -503,7 +555,9 @@ none
      And implement.md no longer says call and state assertions "may both be needed"
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **TST-04**: WHEN a Change breaks a test that does not follow TST-03's rule THEN `standards.md`, `implement.md`, `SKILL.md`'s Execution contract and `coding-principles.md` SHALL require the test to be removed, not repaired or claimed, with a `Removed test:` Claim in the commit body, and a Scenario it touched SHALL be proven by a new test that follows the rule.
 
@@ -516,7 +570,9 @@ none
      And standards.md and implement.md say a Scenario it touched is proven by a new test that follows the rule
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: read the final `mocking.md` and write the FX download test from it: the function takes a client, the test asserts a value in the result.
 
@@ -539,7 +595,9 @@ none
      Then there are nine, and Simplicity is one of them
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 2. **REV-02**: The Simplicity dimension SHALL raise a Finding for any type, parameter, module, abstraction, guard, Scenario or process step that serves no need, and for any option chosen as more rigorous with no need, with a recommendation that removes, merges, or applies a pattern or refactoring that removes more code than it adds.
 
@@ -552,7 +610,9 @@ none
      And the Spec Reviewer's Speculative Generality check sits under Simplicity, not Engineering Craft
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 3. **REV-03**: IF a Finding's recommendation adds something THEN the reviewer SHALL cite the need it serves or a concrete failure case, and WHERE the Finding can also be resolved by removing, the recommendation SHALL offer the removal.
 
@@ -564,7 +624,9 @@ none
      And a Finding that can be resolved by removing offers the removal
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **REV-04**: WHILE judging a Change, the Change Reviewer SHALL recommend refactoring only code the Change adds or modifies, and SHALL report a larger refactoring of existing code as one deferred line, not a Finding.
 
@@ -576,7 +638,9 @@ none
      And it says a larger refactoring is reported as one deferred line
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **REV-05**: The Simplicity dimension SHALL raise Findings for incidental coupling and for abstractions that decouple parts that never change separately, and SHALL never raise a Finding against a type annotation.
 
@@ -588,7 +652,9 @@ none
      And they say type annotations are never a Simplicity Finding
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 6. **REV-06**: The Spec Reviewer SHALL no longer re-check `N/A because` entries of an implicit-requirement sweep, and SHALL raise a Production Risk Finding only with a concrete failure case.
 
@@ -600,7 +666,9 @@ none
      And a Production Risk Finding must name a concrete failure case
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 7. **REV-07**: The failure-mode checks in `standards.md`, `finding-format.md` and both reviewer agents SHALL first read the feature's Grilling Records: a risk the grill accepted SHALL not be raised, a risk the grill decided to handle without a covering Scenario SHALL be a Major Finding, and an applicable risk no record addresses SHALL be a Thought Partnership Finding that asks the user to grill it.
 
@@ -614,7 +682,9 @@ none
      And an applicable risk the record does not address becomes a Thought Partnership Finding asking to grill it, not a Scenario to add
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: run `/spec-review` on a plan with an unused config class and a risk the record accepted, and see a Simplicity Finding that removes the class and no Finding for the accepted risk.
 
@@ -638,7 +708,9 @@ none
      And it says a test fakes what lies outside the Scenario's behaviour and points to mocking.md
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 2. **FIX-02**: The `skills/tdd/tests.md` reference SHALL follow the test rule of `mocking.md`: its red flags SHALL name faking the behaviour under test and asserting a call that is not an outbound message, and its examples SHALL include a good test that fakes a dependency outside the Scenario and a bad test that only checks a mock.
 
@@ -652,7 +724,9 @@ none
      And no example treats a charge sent to a payment service as a forbidden assertion
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 3. **FIX-03**: The `agents/change-reviewer.md` agent SHALL accept a deleted test that was unclaimed or that broke the test rule, each with a `Removed test:` Claim, and SHALL place its check of the Change against active Decisions under Practical Judgment.
 
@@ -664,7 +738,9 @@ none
      And the check against active Decisions sits under Practical Judgment, so the checks list nine dimensions
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **FIX-04**: The `mocking.md`, `standards.md` and `implement.md` references SHALL each say that collaborators (repositories, gateways, HTTP clients, other core functionality) are passed in, those the project owns faked through a structural `Protocol` and third-party clients configured with their library's own test double, and that runtime facilities (the clock, sleeping, randomness, environment variables) are read directly and mocked with the test framework, never passed as parameters.
 
@@ -678,7 +754,9 @@ none
      And mocking.md still bans sleep=, clock=, transport= and now= parameters
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **FIX-05**: The `specify.md` reference SHALL use "the scope", as a noun on its own, only for the Small, Medium, Large or Complex size, SHALL call what a feature includes its boundary, SHALL point to `domain-modeling` for writing the Grilling Record instead of restating its rules, and SHALL contain no "[graceful handling]" placeholder.
 
@@ -691,7 +769,9 @@ none
      And "[graceful handling]" no longer appears
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 6. **FIX-06**: The Auto-Sizing table in `skills/spec-driven/SKILL.md` SHALL describe Design by the core and the three structures, not by components.
 
@@ -703,7 +783,9 @@ none
      And it no longer says "components, reuse table" or "architecture + components"
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 7. **FIX-07**: The example report in `finding-format.md` SHALL cite only design sections the template has, and its dimension table, Findings and final message SHALL give the same number of Findings.
 
@@ -715,7 +797,9 @@ none
      And the dimension table, the Findings and the example final message give the same count
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 8. **FIX-08**: The example commit body in `implement.md` SHALL label a removed mock-call test as breaking the test rule, not as unclaimed.
 
@@ -726,7 +810,9 @@ none
      Then the "Removed test:" example for a test that asserted a call says it breaks the test rule
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 9. **FIX-09**: The `CONTEXT.md` glossary SHALL say that a touched Grandfathered Test that breaks the test rule is removed, not claimed.
 
@@ -737,7 +823,9 @@ none
      Then it says a touched test is claimed or treated as Unclaimed, or removed when it breaks the test rule, pointing to standards.md section 3
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: it has CONTEXT.md point at standards.md, which is deleted, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 10. **FIX-10**: The `implement.md` reference SHALL apply its "rewrite it" instruction only to a test the Task writes, and SHALL leave a touched pre-existing test that breaks the test rule to the removal rule.
 
@@ -749,7 +837,9 @@ none
       And a touched pre-existing test that breaks the rule is still sent to removal, not rewriting
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 11. **FIX-11**: The `specify.md` reference SHALL finish the Grilling Record as `domain-modeling` says before writing `spec.md`, without restating `domain-modeling`'s finishing steps in step 2.5 or in its Tips.
 
@@ -762,7 +852,9 @@ none
       And the Tip about writing the record as you go points to domain-modeling instead of restating its steps
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 12. **FIX-12**: The `skills/tdd/SKILL.md` skill SHALL say that `design.md` names the core and its public interfaces.
 
@@ -774,7 +866,9 @@ none
       And it no longer says design.md "names the components and their interfaces"
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 13. **FIX-13**: The `DEEPENING.md` reference SHALL allow a `Protocol` in the cases `design.md` step 5 allows, even with one adapter, and SHALL treat old tests on shallow modules by the removal rule of `standards.md` section 3.
 
@@ -788,7 +882,9 @@ none
       And it says a test that proves a Scenario is rewritten at the interface, not deleted
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 14. **FIX-14**: The `codebase-design` skill SHALL keep the single-adapter exception of `design.md` step 5 and SHALL not tie the number of tests to the number of methods.
 
@@ -801,7 +897,9 @@ none
       And it says the Scenarios set how many tests exist
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 15. **FIX-15**: The `improve-codebase-architecture` skill SHALL quote the one-adapter principle with the exception `design.md` step 5 allows.
 
@@ -812,7 +910,9 @@ none
       Then the one-adapter principle is quoted with the exception design.md step 5 allows
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 16. **FIX-16**: The Spec Reviewer SHALL raise an applicable risk that no Grilling Record addresses as a Thought Partnership question to grill, never as a Production Risk Finding.
 
@@ -823,7 +923,9 @@ none
       Then they say an applicable risk no record addresses is raised under Thought Partnership as a question to grill, not as a Production Risk Finding
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 17. **FIX-17**: The Change Reviewer SHALL send an unaddressed risk to a grill question, and SHALL ask for a human's confirmation only for a deviation that bears on the purpose or is hard to reverse.
 
@@ -836,7 +938,9 @@ none
       And it says a minor doubt settled with the simplest reading and noted is not a Finding
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 18. **FIX-18**: The example report in `finding-format.md` SHALL show its Production Risk Finding as a risk the grill decided to handle.
 
@@ -847,7 +951,9 @@ none
       Then its Where line says the grill decided to handle the risk, citing PAY-03
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 19. **FIX-19**: The `sub-agents.md` reference, `skills/spec-driven/SKILL.md` and the gate table of `implement.md` SHALL describe a mechanical batch, or a Task without tests, without naming horizontal layers.
 
@@ -858,7 +964,9 @@ none
       Then none of the files names "Entities" or "DTOs" or "entities" as the work of a phase or a Task
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 20. **FIX-20**: The `mocking.md` guide SHALL name both cases in which `design.md` allows a `Protocol`.
 
@@ -869,7 +977,9 @@ none
       Then it names an outside system or volatile periphery, and a dependency a Scenario's test must fake
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 21. **FIX-21**: The `grilling` skill SHALL let a skill that runs the grill put one question of its own before the purpose.
 
@@ -880,7 +990,9 @@ none
       Then it says a skill that runs the grill may put one question of its own first, as Specify does with the Redundant Feature question
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 22. **FIX-22**: The `tdd` skill SHALL define a seam as where a module's public interface lives, without the word "boundary".
 
@@ -892,7 +1004,9 @@ none
       And the definition no longer uses the word "boundary"
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 23. **FIX-23**: The `CONTEXT.md` glossary SHALL hold its settled relationships and rules in a Relationships section and a Rules section.
 
@@ -927,7 +1041,9 @@ none
       And each file says the library's own test double applies to the peripheral code that holds the client
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 26. **FIX-26**: The `implement.md` and `tasks.md` references SHALL describe a Task without tests as one whose `Tests` field is `none` or whose Scenarios are all `inspect`, without an entity example.
 
@@ -939,7 +1055,9 @@ none
       And neither file describes such a Task as "entity-only" or "config/entity-only"
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 27. **FIX-27**: The `mocking.md` guide and `CONTEXT.md` SHALL name a collaborator from the core without the word "service".
 
@@ -951,7 +1069,9 @@ none
       And neither file uses the words "core service"
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 28. **FIX-28**: The gate table of `implement.md` SHALL give the Build gate of a Task without tests the same commands as `tasks.md`: build, lint and all tests.
 
@@ -963,7 +1083,9 @@ none
       And implement.md no longer says "Build + lint only"
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 29. **FIX-29**: The `memory.md` reference SHALL show a Handoff example whose Task is a slice of behaviour, not a horizontal layer.
 
@@ -975,7 +1097,9 @@ none
       And it no longer says "implement repository layer"
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 30. **FIX-30**: The `tasks.md` reference SHALL decide a Task's `Tests` field by the Scenarios the Task names, not by the code layer it touches.
 
@@ -988,7 +1112,9 @@ none
       And it no longer requires a test because a Task creates or modifies a code layer
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 31. **FIX-31**: WHEN a Task's `Tests` field is `none`, `validate_tasks.py` SHALL warn that the Task must name no Scenario, instead of pointing to the code layer.
 
@@ -1010,7 +1136,9 @@ none
       And neither file says "core-domain"
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 33. **FIX-33**: The `tasks.md` reference SHALL describe the test co-location check, in step 5 and in its Task template, by the Scenarios a Task names, not by the coverage matrix or the code layer.
 
@@ -1024,7 +1152,9 @@ none
       And the Task template's Tests field says it follows the Scenarios the task names
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 34. **FIX-34**: The docstring of `validate_tasks.py` SHALL describe the `Tests: none` warning as a check that the task names no Scenario.
 
@@ -1036,7 +1166,9 @@ none
       And it no longer says "confirm the coverage matrix agrees"
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: grep every skill and agent file and `CONTEXT.md` for test-double rules and the bare noun "the scope", and find each one in agreement with `mocking.md` and D-prevent-overengineering.39.
 
@@ -1061,7 +1193,9 @@ none
      And diagnosing-bugs no longer says that sizing rules raise the scope
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 2. **AUD-02**: The Auto-Sizing table and `specify.md` SHALL describe what the scope changes in the spec, never the length of the grill, because the scope is set after the grill.
 
@@ -1074,7 +1208,9 @@ none
      And specify.md does not tie the grill or the private risk check to a scope
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 3. **AUD-03**: The `tasks.md`, `implement.md` and `validate.md` references SHALL set the tests by the Scenarios: one test per `test` Scenario, no test without one, and no depth target by code layer.
 
@@ -1087,7 +1223,9 @@ none
      And "All branches" as a test-coverage target, "error/failure path", "Key query paths", "may exceed the current repo", "Coverage Expectation", "per-layer depth" and "Repo depth is a floor" no longer appear in the three files (the mutation-sensor tier that D-prevent-overengineering.48 keeps in validate.md is not a coverage target)
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **AUD-04**: The `design.md` reference SHALL raise a concern found in existing code only when it has a concrete case in this feature, as one grill question with "handle it" and "accept the risk", and SHALL require no mitigation for any other concern.
 
@@ -1101,7 +1239,9 @@ none
      And the Risks & Concerns section lists only the concerns the user chose to handle
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **AUD-05**: The Change Reviewer SHALL raise a Functional Correctness or Production Risk Finding about a failure mode only with a concrete failure case, and SHALL not raise a risk the Grilling Records accepted.
 
@@ -1113,7 +1253,9 @@ none
      And both say a risk the Grilling Records accepted is not raised
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 6. **AUD-06**: The Spec Reviewer SHALL raise an un-asked branch only when it bears on the purpose or is hard to reverse and appears nowhere in the Session path, the Decisions or the listed defaults.
 
@@ -1126,7 +1268,9 @@ none
      And "gray areas nobody raised" no longer appears
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 7. **AUD-07**: The `codebase-design` skill SHALL follow the simplicity and test rules: no brief that maximises flexibility, tests through the interface only, and a database stand-in only when the Scenario's behaviour includes the query.
 
@@ -1140,7 +1284,9 @@ none
      And DEEPENING.md says a third-party client uses its library's own test double when one exists
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 8. **AUD-08**: The skills SHALL use one design vocabulary: the terms of `design.md` are the base, and `codebase-design` adds depth, leverage, locality, seam and adapter with the mapping stated once.
 
@@ -1154,7 +1300,9 @@ none
      And tdd says codebase-design adds its terms on top of the vocabulary of design.md
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 9. **AUD-09**: The `mocking.md`, `standards.md` and `implement.md` references SHALL agree on two cases: a third-party client uses its library's own test double when one exists, and a database query inside the Scenario's behaviour runs for real against a local stand-in database.
 
@@ -1169,7 +1317,9 @@ none
      And standards.md section 3 and implement.md's test rule 4 say the same or point to mocking.md without contradicting it
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 10. **AUD-10**: The `design.md`, `grill-with-docs` and `improve-codebase-architecture` files SHALL point to `grilling` and `domain-modeling` for their rules instead of restating them.
 
@@ -1183,7 +1333,9 @@ none
       And "walk the decision tree" no longer appears
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 11. **AUD-11**: The `domain-modeling` skill and `CONTEXT-FORMAT.md` SHALL make `CONTEXT.md` hold the domain model: the terms, then a Relationships section, then a Rules section.
 
@@ -1198,7 +1350,9 @@ none
       And grilling says the whole CONTEXT.md is read before the first question
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 12. **AUD-12**: The `design.md` reference SHALL name modules and public functions in the terms of `CONTEXT.md`.
 
@@ -1209,7 +1363,9 @@ none
       Then the file says modules and public functions are named in the terms of CONTEXT.md
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 13. **AUD-13**: The reviewers SHALL guard the domain rules: the Spec Reviewer checks the purpose, the core, the terms and that what the grill settled reached `CONTEXT.md`, and the Change Reviewer checks the names in code and tests.
 
@@ -1225,7 +1381,9 @@ none
      And the Spec Reviewer's legacy-plan paragraph exempts a legacy plan from the Problem Statement check and the settled-entry check, which older rules did not ask for
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 14. **AUD-14**: The `CONTEXT.md` glossary SHALL define Collaborator and Runtime facility.
 
@@ -1250,7 +1408,9 @@ none
       And no row of SKILL.md's Auto-Sizing table ties the approach question to a scope
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 16. **AUD-16**: The `tasks.md` reference SHALL have no mandatory question about tools: the agent picks them and names them only on a Task that needs one.
 
@@ -1262,7 +1422,9 @@ none
       And the file says the agent picks the tools, names them only on a Task that needs one, and the user overrides them when reviewing tasks.md
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 17. **AUD-17**: The `coding-principles.md` reference SHALL tell the agent to ask during Execute only when a doubt bears on the purpose or is hard to reverse, and SHALL say it is read at Design and before every implementation.
 
@@ -1276,7 +1438,9 @@ none
       And the header says the file is read at Design and before every implementation
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 18. **AUD-18**: The `specify.md` reference SHALL write a "should have" or "nice to have" story only when the grill settled one.
 
@@ -1287,7 +1451,9 @@ none
       Then the rule and both template stories say a P2 or P3 story is written only when the grill settled one
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 19. **AUD-19**: The `standards.md` reference SHALL fix Repeated Switches first with one shared lookup table and offer polymorphism only in the core.
 
@@ -1299,7 +1465,9 @@ none
       And it offers polymorphism only in the core named by the spec
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 20. **AUD-20**: The `diagnosing-bugs` skill SHALL not tell Specify to ask how the fix behaves in neighbouring cases.
 
@@ -1311,7 +1479,9 @@ none
       And the file says Specify asks by the grilling rules
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 21. **AUD-21**: The `improve-codebase-architecture` skill and its HTML report SHALL have each candidate state what it removes.
 
@@ -1323,7 +1493,9 @@ none
       And the card field list in HTML-REPORT.md has the same field
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 22. **AUD-22**: The `GRILLING-RECORD-FORMAT.md` reference SHALL have the Context state the purpose in one line, and the Related section list the terms, relationships and rules added or changed in `CONTEXT.md`.
 
@@ -1335,7 +1507,9 @@ none
       And the Related section lists the terms, relationships and rules added or changed in CONTEXT.md
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 23. **AUD-23**: The `prototype` skill SHALL say in one place that prototype code never becomes production code.
 
@@ -1348,7 +1522,9 @@ none
       And SKILL.md no longer carries a paragraph overriding LOGIC.md and UI.md
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 24. **AUD-24**: The `sub-agents.md` reference SHALL describe a phase as one Ticket.
 
@@ -1360,7 +1536,9 @@ none
       And "Foundation" no longer appears as a phase
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 25. **AUD-25**: The remaining wording of the spec-driven references and of `grilling` SHALL agree with the Decisions.
 
@@ -1375,7 +1553,9 @@ none
       And SKILL.md's Context Loading lists coding-principles.md at Design
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 26. **AUD-26**: The `README.md` SHALL describe the current flow.
 
@@ -1391,7 +1571,9 @@ none
       And the rows for grilling, domain-modeling and codebase-design in the skills table match what those skills now do
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: it pins README text that DOC-01 of fit-smaller-models rewrites, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: give a fresh agent the Decision list and every file under `skills/` and `agents/`, and have it find no contradiction.
 
