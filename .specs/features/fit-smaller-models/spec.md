@@ -940,7 +940,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | RULE-01 | P1: The rules the audits found in conflict say one thing | T24 | Implementing |
 | RULE-02 | P1: The rules the audits found in conflict say one thing | T32 | Implementing |
 | RULE-03 | P1: The rules the audits found in conflict say one thing | T33, T34, T35, T36, T37 | Implementing |
-| RULE-04 | P1: The rules the audits found in conflict say one thing | T38 | In Tasks |
+| RULE-04 | P1: The rules the audits found in conflict say one thing | T38 | Implementing |
 | RULE-05 | P1: The rules the audits found in conflict say one thing | T31 | Implementing |
 | RULE-06 | P1: The rules the audits found in conflict say one thing | T9 | Implementing |
 | NEIGH-01 | P1: The rules the audits found in conflict say one thing | T37 | Implementing |
