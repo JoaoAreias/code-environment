@@ -50,6 +50,6 @@ One row per code layer: the required test type, the proof type, where the tests 
 | Full | after a Task with integration or e2e tests |
 | Build | after a Task with no test (`Tests: none` or only `inspect` Scenarios), and after each Ticket |
 
-The Build gate runs the build, the linter and every test. A Full gate also runs `python3 {{SPEC_DRIVEN_DIR}}/scripts/validate_scenarios.py <feature> --only <the Task's test Scenario IDs> --since HEAD`.
+The Build gate runs the build, the linter and every test; Execute runs it again after the last Task of each Ticket. The gate of every Task that names a `test` Scenario, Quick or Full, also runs `python3 {{SPEC_DRIVEN_DIR}}/scripts/validate_scenarios.py <feature> --only <the Task's test Scenario IDs> --since HEAD`.
 
 Next: [`tasks-2-write.md`](tasks-2-write.md)

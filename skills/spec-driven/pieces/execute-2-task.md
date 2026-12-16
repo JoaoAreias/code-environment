@@ -34,14 +34,14 @@ When the Task modifies or breaks a test that claims no Scenario, open [a touched
 ## 5. Touch only what the Task needs
 
 - Write the simplest code that meets the Task's `Done when`, and no more.
-- Touch only the files the Task's `Where` names, plus the status updates of step 8.
+- Touch only the files the Task's `Where` names, plus the ticked boxes of step 8.
 - Every changed line traces to the Task. Do not improve adjacent code, comments or formatting, and do not refactor what is not broken. Match the existing style.
 - Remove only the imports, variables and functions your own change left unused. Dead code that was there before stays; mention it.
 - A bug or an idea you notice is reported to the user, in chat or in the batch report, and not acted on. An Out of Scope row goes into `spec.md` only on the user's go-ahead.
 
 ## 6. The gate
 
-Look up the command for the Task's `Gate` level in the `## Gate Check Commands` section of `tasks.md`, and run it as written. A Full gate includes `python3 {{SPEC_DRIVEN_DIR}}/scripts/validate_scenarios.py <feature> --only <IDs> --since HEAD`, where `<IDs>` are the Task's `test` Scenarios only; a Scenario with no `**Proof**:` line is `test`, and an `inspect` ID is never passed. A non-zero exit means fix and run it again. The test runner decides, not your own reading of the code.
+Look up the command for the Task's `Gate` level in the `## Gate Check Commands` section of `tasks.md`, and run it as written. Whatever the level, a Task that names a `test` Scenario also runs `python3 {{SPEC_DRIVEN_DIR}}/scripts/validate_scenarios.py <feature> --only <IDs> --since HEAD`, where `<IDs>` are the Task's `test` Scenarios only; a Scenario with no `**Proof**:` line is `test`, and an `inspect` ID is never passed. After the last Task of a Ticket, run the Build gate as well. A non-zero exit means fix and run it again. The test runner decides, not your own reading of the code.
 
 ## 7. Check the work
 
@@ -52,8 +52,8 @@ With the gate green, ask two things and act on the answers:
 
 ## 8. Tick, then commit
 
-1. In `tasks.md`, tick every `Done when` box of the Task. When `spec.md` has a traceability table, set the Status of the criteria this Task finished. These edits go into the Task's commit, never into a later one.
-2. Stage exactly the Task's files and the status edits. For a file the Task deletes, use `git rm` or `git add -A -- <path>`.
+1. In `tasks.md`, tick every `Done when` box of the Task. The ticks go into the Task's commit, never into a later one.
+2. Stage exactly the Task's files and `tasks.md` with its ticked boxes. For a file the Task deletes, use `git rm` or `git add -A -- <path>`.
 3. Write one Conventional Commit, using the Task's `Commit` line as its subject. The body holds the `Searched:` line, every `Removed test:` line, each doubt you settled with the simplest reading, and each `SPEC_DEVIATION`.
 4. Check the whole message, body included: `python3 {{SPEC_DRIVEN_DIR}}/scripts/check_commit.py --message "<message>"`. Fix it until it exits 0, then commit.
 5. Run `git show --stat HEAD` and confirm the commit holds every file of the Task and nothing else.
