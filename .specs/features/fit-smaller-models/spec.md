@@ -349,6 +349,42 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: inspect
 
+5. **CTX-04**: WHEN the phase-start command runs for a feature whose Grilling Record is a draft THEN the block SHALL name that record and say that it is a draft to resume.
+
+   ```gherkin
+   Scenario: CTX-04.S1 a draft record is named
+     Given a fixture repository where .specs/decisions/draft-demo.md has the header lines "Specs: demo" and "Status: draft" and no row in summary.md
+     When the phase-start command runs for the phase specify and the feature demo
+     Then the block's Feature record line names .specs/decisions/draft-demo.md
+     And it says the record is a draft to resume
+   ```
+
+   **Proof**: test
+
+6. **CTX-05**: WHEN the phase-start command runs for some paths THEN the block SHALL name the root `docs/adr/` and each nested `docs/adr/` whose parent folder overlaps those paths, and no other `docs/adr/` folder.
+
+   ```gherkin
+   Scenario: CTX-05.S1 a nested docs/adr is listed only for the paths it governs
+     Given a fixture repository with docs/adr/0001-postgres.md, src/billing/docs/adr/0002-cents.md and tests/fixtures/case/docs/adr/0003-sample.md
+     When the phase-start command runs for the phase specify and the path src/billing/
+     Then the block names docs/adr/ and src/billing/docs/adr/ as legacy decision sources
+     And it does not name tests/fixtures/case/docs/adr/
+   ```
+
+   **Proof**: test
+
+7. **CTX-06**: WHEN the phase-start command runs for a feature THEN the block SHALL print each Decision of the feature's own record once, with its Choice, and not among the binding Decisions.
+
+   ```gherkin
+   Scenario: CTX-06.S1 a feature's own Decisions are printed once
+     Given a fixture repository where feature demo's active Grilling Record binds the project with Areas "src/" and holds D-demo.1 with the Choice "money is stored as integer cents"
+     When the phase-start command runs for the phase design and the feature demo
+     Then exactly one line of the block holds D-demo.1
+     And that line holds its Choice
+   ```
+
+   **Proof**: test
+
 **Independent Test**: Run the phase-start command in this repository for Specify and for Execute and read the two blocks.
 
 ---
@@ -402,6 +438,16 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
      Given a fixture repository with a feature demo whose Tasks are all committed
      When the verification-context command runs for demo with --critical
      Then the output holds the line "Faults to inject: 5"
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: AGENT-02.S3 the context lists the Verifier's exact commands
+     Given a fixture repository with a feature demo whose Tasks are all committed
+     When the verification-context command runs for demo
+     Then its Commands list holds the Scenario check for demo with --since and the diff base
+     And it holds the Scenario check with --all
    ```
 
    **Proof**: test
@@ -797,7 +843,32 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: inspect
 
-8. **ORDER-01**: WHEN Tasks are planned THEN the Main path SHALL have the agent check, for every Scenario, that the behavior its steps need is built by the Task that names it or by an earlier Task.
+8. **RULE-07**: The grilling skill SHALL have the agent call out a term that conflicts with the glossary, test a concept's boundary with a concrete case when that boundary bears on the purpose or on a hard-to-reverse decision, and check what the user says against the code.
+
+   ```gherkin
+   Scenario: RULE-07.S1 the grill challenges words, boundaries and claims
+     Given the final skills/grilling/SKILL.md
+     When a reader looks for what the agent does with the user's words during a grill
+     Then the agent is told to call out a term that conflicts with CONTEXT.md and ask which meaning holds
+     And to test a concept's boundary with a concrete case only when the boundary bears on the purpose or on a hard-to-reverse decision
+     And to check a statement about how something works against the code and surface a contradiction
+   ```
+
+   **Proof**: inspect
+
+9. **RULE-08**: WHEN a Task names a `test` Scenario THEN the Main path SHALL have the Scenario check run in that Task's gate, whatever the gate's level.
+
+   ```gherkin
+   Scenario: RULE-08.S1 the Scenario check runs at a Quick gate too
+     Given the final execute-2-task.md and tasks-1-plan.md
+     When a reader follows a Task that names a test Scenario and has a Quick gate
+     Then the agent is told to run validate_scenarios.py with --only, the Task's test Scenario IDs and --since HEAD
+     And the same is said for a Task with a Full gate
+   ```
+
+   **Proof**: inspect
+
+10. **ORDER-01**: WHEN Tasks are planned THEN the Main path SHALL have the agent check, for every Scenario, that the behavior its steps need is built by the Task that names it or by an earlier Task.
 
    ```gherkin
    Scenario: ORDER-01.S1 the plan is checked against its Scenarios
@@ -920,8 +991,11 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | CTX-02 | P1: The author gets each phase's facts from a script | T4 | Implementing |
 | CTX-03 | P1: The author gets each phase's facts from a script | T44 | Implementing |
 | DISC-01 | P1: The author gets each phase's facts from a script | T19 | Implementing |
+| CTX-04 | P1: The author gets each phase's facts from a script | T47 | In Tasks |
+| CTX-05 | P1: The author gets each phase's facts from a script | T48 | In Tasks |
+| CTX-06 | P1: The author gets each phase's facts from a script | T49 | In Tasks |
 | AGENT-01 | P1: The agents that check the work have fixed instructions | T15, T16 | Implementing |
-| AGENT-02 | P1: The agents that check the work have fixed instructions | T10 | Implementing |
+| AGENT-02 | P1: The agents that check the work have fixed instructions | T10, T50 | Implementing |
 | AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | Implementing |
 | AGENT-04 | P1: The agents that check the work have fixed instructions | T15 | Implementing |
 | GATE-01 | P1: The completion gate cannot be talked past | T5 | Implementing |
@@ -944,6 +1018,8 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | RULE-05 | P1: The rules the audits found in conflict say one thing | T31 | Implementing |
 | RULE-06 | P1: The rules the audits found in conflict say one thing | T9 | Implementing |
 | NEIGH-01 | P1: The rules the audits found in conflict say one thing | T37 | Implementing |
+| RULE-07 | P1: The rules the audits found in conflict say one thing | T51 | In Tasks |
+| RULE-08 | P1: The rules the audits found in conflict say one thing | T52 | In Tasks |
 | ORDER-01 | P1: The rules the audits found in conflict say one thing | T21 | Implementing |
 | TRIAL-01 | P1: The shrink is tried on the smaller model | T45, T43 | In Tasks |
 | DOC-01 | P1: The shrink is tried on the smaller model | T42 | Implementing |
@@ -954,4 +1030,4 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 
 **Status values:** Pending → In Design → In Tasks → Implementing → Verified
 
-**Coverage:** 41 total, 41 mapped to tasks, 0 unmapped
+**Coverage:** 46 total, 46 mapped to tasks, 0 unmapped

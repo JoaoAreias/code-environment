@@ -100,10 +100,16 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs, plans and reports are fi
 **Blocked by**: K7, K8
 **Tasks**: T39, T40, T41, T42
 
+### K11: The defects found before the trial are fixed
+**Delivers**: The phase-start block names a draft record, lists a nested `docs/adr/` only for the paths it governs and prints a feature's own Decisions once; the Verifier gets one list of commands; the grill gets three rules back; the Scenario check runs at every Task that has a test; and five smaller statements in the Pieces are corrected.
+**Covers**: CTX-04, CTX-05, CTX-06, AGENT-02, RULE-07, RULE-08 · CTX-04.S1, CTX-05.S1, CTX-06.S1, AGENT-02.S3, RULE-07.S1, RULE-08.S1
+**Blocked by**: K7, K8
+**Tasks**: T47, T48, T49, T50, T51, T52, T53
+
 ### K10: The shrink is tried on the smaller model
 **Delivers**: GLM 5.3 Flash runs the first trial's request on opencode twice, with the skills as they were and with the new skills, and a report says which of the first trial's mistakes occurred in each run.
 **Covers**: TRIAL-01 · TRIAL-01.S1
-**Blocked by**: K9
+**Blocked by**: K9, K11
 **Tasks**: T45, T43
 
 ---
@@ -166,7 +172,13 @@ T32 → T33 → T34 → T35 → T36 → T37 → T38
 T39 → T40 → T41 → T42
 ```
 
-### Phase 10: K10 The shrink is tried on the smaller model
+### Phase 10: K11 The defects found before the trial are fixed
+
+```
+T47 → T48 → T49 → T50 → T51 → T52 → T53
+```
+
+### Phase 11: K10 The shrink is tried on the smaller model
 
 ```
 T45 → T43
@@ -1109,7 +1121,155 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 ---
 
-### Phase 10: K10 The shrink is tried on the smaller model
+### Phase 10: K11 The defects found before the trial are fixed
+
+#### T47: Name a draft record in the phase-start block
+
+**What**: The `Feature record:` line also finds a record that has no row in `summary.md`: a record whose header names the feature in `Specs` and reads `Status: draft` is named, with the words that it is a draft to resume.
+**Where**: `skills/spec-driven/scripts/phase_start.py` (test in `tests/test_phase_start.py`, fixture under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: `read_record`, `_records`
+**Requirement**: CTX-04
+
+**Done when**:
+
+- [ ] CTX-04.S1 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only CTX-04.S1`
+
+**Tests**: integration
+**Scenarios**: CTX-04.S1
+**Gate**: full
+
+**Commit**: `fix(scripts): name a draft record in the phase-start block`
+
+---
+
+#### T48: List a nested `docs/adr/` only for the paths it governs
+
+**What**: `legacy_sources` takes the paths of the work: it lists the root `docs/adr/` and a nested `docs/adr/` only when the folder that holds it overlaps one of the paths. `prep_review.py` passes the paths under review.
+**Where**: `skills/spec-driven/scripts/phase_start.py` (also `skills/spec-driven/scripts/prep_review.py`; test in `tests/test_phase_start.py`, fixture under `tests/fixtures/`)
+**Depends on**: T47
+**Reuses**: `_overlaps`
+**Requirement**: CTX-05
+
+**Done when**:
+
+- [ ] CTX-05.S1 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only CTX-05.S1`
+
+**Tests**: integration
+**Scenarios**: CTX-05.S1
+**Gate**: full
+
+**Commit**: `fix(scripts): list a nested docs/adr only for the paths it governs`
+
+---
+
+#### T49: Print a feature's own Decisions once
+
+**What**: The Decisions of the feature's own record are printed once, with their Choice, and are left out of the `Binding Decision:` lines.
+**Where**: `skills/spec-driven/scripts/phase_start.py` (test in `tests/test_phase_start.py`, fixture under `tests/fixtures/`)
+**Depends on**: T48
+**Reuses**: `binding_decisions`, `own_decisions`
+**Requirement**: CTX-06
+
+**Done when**:
+
+- [ ] CTX-06.S1 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only CTX-06.S1`
+
+**Tests**: integration
+**Scenarios**: CTX-06.S1
+**Gate**: full
+
+**Commit**: `fix(scripts): print a feature's own Decisions once`
+
+---
+
+#### T50: Give the Verifier one list of commands
+
+**What**: The Verification context lists the Scenario check for the feature with `--since` and the diff base, and the Scenario check with `--all`. `agents/verifier.md` tells the Verifier to run the commands its context lists and no longer keeps a list of its own.
+**Where**: `skills/spec-driven/scripts/prep_review.py` (also `agents/verifier.md`; test in `tests/test_prep_review.py`)
+**Depends on**: T49
+**Reuses**: `prep_verify`
+**Requirement**: AGENT-02
+
+**Done when**:
+
+- [ ] AGENT-02.S3 holds, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only AGENT-02.S3`
+
+**Tests**: integration
+**Scenarios**: AGENT-02.S3
+**Gate**: full
+
+**Commit**: `fix(scripts): give the Verifier one list of commands`
+
+---
+
+#### T51: Put three rules of the grill back
+
+**What**: `skills/grilling/SKILL.md` again tells the agent to call out a term that conflicts with the glossary, to test a concept's boundary with a concrete case when it bears on the purpose or on a hard-to-reverse decision, and to check what the user says against the code. The Piece stays within 1,100 words.
+**Where**: `skills/grilling/SKILL.md`
+**Depends on**: T50
+**Reuses**: the three rules of the old `skills/domain-modeling/SKILL.md` (`git show 8755d5b:skills/domain-modeling/SKILL.md`)
+**Requirement**: RULE-07
+
+**Done when**:
+
+- [ ] RULE-07.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: RULE-07.S1
+**Gate**: build
+
+**Commit**: `docs(grilling): put three rules of the grill back`
+
+---
+
+#### T52: Run the Scenario check at every Task that has a test
+
+**What**: `execute-2-task.md` and `tasks-1-plan.md` have the Scenario check run in the gate of every Task that names a `test` Scenario, at a Quick gate as at a Full one. The per-Task Piece also runs the Build gate after the last Task of a Ticket, and no longer has the agent set a Status in a traceability table.
+**Where**: `skills/spec-driven/pieces/execute-2-task.md`, `skills/spec-driven/pieces/tasks-1-plan.md`
+**Depends on**: T51
+**Reuses**: the gate text of both Pieces
+**Requirement**: RULE-08
+
+**Done when**:
+
+- [ ] RULE-08.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: RULE-08.S1
+**Gate**: build
+
+**Commit**: `docs(spec-driven): run the Scenario check at every Task that has a test`
+
+---
+
+#### T53: Correct five statements the check found
+
+**What**: `execute-3-verify.md` says the Verifier never gets the cheapest model when the harness lets a model be chosen. `design-1-core.md` tells Design to add a new path to the record's Areas and run the phase-start command again. `review-1-dispositions.md` has the agent run `git status` when a reviewer returns and names the commit to restore from. `skills/tdd/SKILL.md` sends the reader back to the step after the tests, not to the gate. `test-examples.md` says a test asserts every Then step of its Scenario.
+**Where**: `skills/spec-driven/pieces/execute-3-verify.md`, `skills/spec-driven/pieces/design-1-core.md`, `skills/spec-driven/pieces/review-1-dispositions.md`, `skills/tdd/SKILL.md`, `skills/tdd/triggers/test-examples.md`
+**Depends on**: T52
+**Reuses**: the five passages
+**Requirement**: RULE-03
+
+**Done when**:
+
+- [ ] The deliverable above is in place and the build gate passes
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `docs(skills): correct five statements the check before the trial found`
+
+---
+
+### Phase 11: K10 The shrink is tried on the smaller model
 
 #### T45: Run the baseline trial
 
