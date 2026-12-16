@@ -177,7 +177,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And every question lists its options and marks one as recommended
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 2. **GRILL-02**: WHEN the user answers a question with "you decide" THEN the agent SHALL record its recommended option as that question's Decision with `Decided by: agent`.
 
@@ -189,7 +191,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And that Decision reads "Decided by: agent"
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 3. **GRILL-03**: WHEN the user answers "decide the rest" THEN the agent SHALL list its default for every remaining branch in one turn and wait for overrides.
 
@@ -201,7 +205,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And the agent writes nothing to spec.md until the user replies
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **GRILL-04**: WHEN Specify starts THEN the agent SHALL run the graphify capability search and report any Redundant Feature before its first question.
 
@@ -213,7 +219,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And it asks what the user needs beyond it before any other question
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **GRILL-05**: IF a native spec has neither an `## Assumptions` section nor a `## Decisions & Assumptions` section THEN `validate_spec.py` SHALL exit 1 and name both section names, at every scope.
 
@@ -260,7 +268,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And spec.md's Decisions & Assumptions table has a row choosing "download, not email"
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 8. **GRILL-08**: IF the harness cannot load the `grilling` skill by name THEN Specify SHALL read `grilling/SKILL.md` from the skills directory that contains spec-driven.
 
@@ -272,7 +282,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      Then the agent reads grilling/SKILL.md next to the spec-driven directory before its first question
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 9. **GRILL-09**: IF a row of the Decisions table has an empty Choice or Rationale cell, or a row of the Assumptions table has an empty Chosen default or Rationale cell, THEN `validate_spec.py` SHALL exit 1 and name the row. It SHALL find each table by its header names, not by position.
 
@@ -306,7 +318,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
       And spec.md lists every dimension with a criterion ID or an "N/A because" reason
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: Run Specify on a fixture request and inspect the turns, the Grilling Record and the spec; run `validate_spec.py` on fixture specs.
 
@@ -330,7 +344,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And its Session path holds that question, its options, the recommendation and the answer
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
    ```gherkin
    Scenario: REC-01.S2 slug already taken
@@ -340,7 +356,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And csv-export.md is unchanged
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 2. **REC-02**: WHEN the user answers a later question THEN the agent SHALL append it to the Session path before asking the next question.
 
@@ -351,7 +369,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      Then csv-export.md holds three answered questions before the fourth question is shown
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 3. **REC-03**: WHEN the user confirms shared understanding THEN the agent SHALL complete the record's Decisions and Consequences, set `Status: active`, and add its `summary.md` row in Date order before writing `spec.md`.
 
@@ -365,7 +385,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And spec.md's Decisions & Assumptions rows link to D-csv-export anchors in that record
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **REC-04**: The Grilling Record SHALL contain Context, Session path, Decisions, Consequences and Related sections; every Decision SHALL hold exactly one choice and state choice, reason, trade-off, Binds and Decided by.
 
@@ -378,7 +400,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And every Decision holds one choice and lists choice, reason, trade-off, Binds and Decided by
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **REC-05**: WHEN a Disposition, a later phase or a later feature changes a Decision THEN the agent SHALL rewrite that Decision in its original record with a `Changed` line naming the date, the feature and the source, and SHALL put any Decision a review adds under that record's `## Review` section with the next ID.
 
@@ -392,7 +416,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And no Decision in csv-export.md reads "superseded"
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
    ```gherkin
    Scenario: REC-05.S2 a later feature changes another record's decision
@@ -403,7 +429,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And invoice-pdf's own record does not restate the old choice as a new Decision
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
    ```gherkin
    Scenario: REC-05.S3 review adds a decision
@@ -412,7 +440,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      Then csv-export.md has a Review section holding D-csv-export.9 that cites SR1-F4
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 6. **REC-06**: WHEN Design makes a choice THEN the agent SHALL record it under `## Design` in the feature's Grilling Record with the next Decision ID, and `design.md` SHALL link to it.
 
@@ -424,7 +454,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And design.md's Tech Decisions links to D-csv-export.7
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 7. **REC-07**: WHERE `docs/adr/` or a `.specs/STATE.md ## Decisions` section exists, `summary.md` SHALL carry one legacy line per path.
 
@@ -437,7 +469,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And a legacy line naming .specs/STATE.md
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 8. **REC-08**: The spec-driven flow SHALL NOT write ADR files or `AD-NNN` entries.
 
@@ -450,7 +484,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And the Decision is in the feature's Grilling Record
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 9. **REC-09**: WHEN a `/grill-with-docs` session that is not about a feature ends THEN it SHALL leave a Grilling Record whose `summary.md` row has Specs `none`.
 
@@ -462,7 +498,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And its summary.md row reads Specs "none"
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 10. **REC-10**: WHEN Specify starts for a feature that already has a `draft` Grilling Record THEN the agent SHALL resume from that record's Session path instead of starting a new record.
 
@@ -475,7 +513,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
       And no second record for csv-export is created
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: Run a short grill on a fixture repository and inspect `.specs/decisions/` after each answer.
 
@@ -500,7 +540,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And it does not open dark-mode.md or billing-ledger.md
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 2. **READ-02**: WHEN a consumer starts THEN it SHALL run the two `fd` discovery listings and name any planning or decision material from other flows that bears on its work.
 
@@ -512,7 +554,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And the Grilling Record's Context cites the sources it used
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 3. **READ-03**: IF `fd` is not installed THEN the consumer SHALL stop and ask the user to install `fd` before continuing.
 
@@ -524,7 +568,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And it asks no planning question until fd is available
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **READ-04**: IF `fd` is not on PATH THEN `install.sh` SHALL print a warning naming `fd` and still finish the install.
 
@@ -549,7 +595,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And it opens billing-rules.md
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 6. **READ-06**: The spec-driven skill SHALL tell agents that `graphify-out/` is the graph cache, that it may be gitignored, and that it is never deleted or cleaned up, only refreshed with `graphify update .`.
 
@@ -561,7 +609,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And the agent refreshed it with graphify update . if it needed a newer graph
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: Run a consumer on a fixture repository with a known `summary.md` and outside-flow folders; read the installer and SKILL.md changes.
 
@@ -640,7 +690,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      Then the report has a Finding citing the Session path question and the spec criterion
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **REV-04**: IF a Decision that changes behavior, data or cost is marked `Decided by: agent` THEN the spec-reviewer SHALL raise a Thought Partnership Finding naming it.
 
@@ -651,7 +703,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      Then the report has a Thought Partnership Finding naming D-csv-export.5
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **REV-05**: IF a Decision in the Grilling Record lacks a trade-off or holds several unrelated choices, or the Session path lacks the options offered, THEN the spec-reviewer SHALL raise a Communication Finding naming the gap.
 
@@ -662,7 +716,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      Then the report has a Communication Finding naming D-csv-export.2
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
    ```gherkin
    Scenario: REV-05.S2 bundled decision
@@ -671,7 +727,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      Then the report has a Communication Finding naming D-csv-export.4
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 6. **REV-06**: IF a Change contradicts an active Decision that was not rewritten THEN the change-reviewer SHALL raise a Finding citing the Decision ID.
 
@@ -683,7 +741,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      Then the report has a Finding citing D-money.1 and the float's file:line
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: Run `prep_review.py` on a fixture repository; run both reviewers on a seeded plan and Change.
 
@@ -789,7 +849,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And each issue links to the spec and carries no ready-for-agent label
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
    ```gherkin
    Scenario: TKT-06.S2 already published ticket is skipped
@@ -799,7 +861,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And K1 still names issue 41
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
    ```gherkin
    Scenario: TKT-06.S3 tracker fails mid-way
@@ -811,7 +875,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And saying "publish tickets" again creates only K3
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 7. **TKT-07**: IF the user asks to publish Tickets while no Spec Review exists, or while a Finding of the latest Spec Review has no Disposition, THEN the agent SHALL refuse and say why.
 
@@ -823,7 +889,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And the agent lists SR1-F3 as pending
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
    ```gherkin
    Scenario: TKT-07.S2 publish blocked without a review
@@ -833,7 +901,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And the agent says a Spec Review must run first
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 8. **TKT-08**: WHEN the Tasks phase runs, at any scope, THEN the agent SHALL slice the Spec into Tickets of about one day each before cutting Tasks.
 
@@ -845,7 +915,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And every task in tasks.md is listed in that Ticket
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 9. **TKT-09**: WHEN a Verifier round or a Change Review produces fix tasks THEN the agent SHALL add one fix Ticket for that round, Blocked by the Tickets it repairs and covering the Scenarios it repairs.
 
@@ -857,7 +929,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And K3 is Blocked by K2 and covers the two Scenarios
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
    ```gherkin
    Scenario: TKT-09.S2 change review fixes get a fix ticket
@@ -867,7 +941,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And each fix task has a Fixes field naming its Finding
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: Run `validate_tasks.py` and `prep_review.py` on fixtures; publish to a local tracker in a fixture repository.
 
@@ -914,7 +990,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      Then the agent reads 09-validation-suite/context.md before writing the test
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **PLAN-04**: WHEN `prep_review.py spec` is given the path of a foreign plan, a file or a folder, THEN it SHALL skip the structural validators, say why, name the report path `.specs/reviews/<repo-relative path as a slug>/spec-review-<n>.md` with run numbers counted per plan (a short hash of the path is appended to the slug when that folder already belongs to a different plan path), treat a folder as one plan made of every markdown file in it, and leave the foreign files unchanged.
 
@@ -974,7 +1052,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And docs/rfcs/042-billing.md is unchanged
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 6. **PLAN-06**: WHEN `prep_review.py spec` is given a path inside `.specs/features/<f>/` THEN it SHALL review feature `<f>` exactly as if the feature name had been given.
 
@@ -1066,7 +1146,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And after the last Task the Scenario-Anchored table in validation.md has exactly one row for CSV-02.S1 with a file:line, a reason and a Result of PASS or GAP
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: Run `validate_scenarios.py` on fixture specs with and without `validation.md` rows; read the Execute and Verifier references.
 
@@ -1132,7 +1214,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And a passing run after it
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **FLOW-04**: WHEN `diagnosing-bugs` confirms a root cause THEN the agent SHALL hand the repro, root cause and seam to a Small Specify and SHALL NOT apply the fix.
 
@@ -1144,7 +1228,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And no production file has changed
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **FLOW-05**: WHEN the Verifier passes THEN the agent SHALL tell the human that `/code-review` is available and SHALL NOT run it.
 
@@ -1156,7 +1242,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And no change-review file is created
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 6. **FLOW-06**: WHEN a `prototype` session settles its question THEN the agent SHALL keep the prototype on a throwaway branch, record the verdict, and hand the verdict to Specify, and SHALL NOT fold it into production code.
 
@@ -1169,7 +1257,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And no file outside the prototype has changed on the main branch
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: Run `install.sh` against temporary config directories; run Execute, diagnosing-bugs and prototype on fixture repositories.
 
@@ -1186,7 +1276,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      Then the agent reads docs/adr/0002-integer-cents.md before writing the test
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
    ```gherkin
    Scenario: EDGE-01.S2 context listed in the map
@@ -1195,7 +1287,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      Then the agent reads src/billing/docs/adr/0002-integer-cents.md before writing the test
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
    ```gherkin
    Scenario: EDGE-01.S3 context found without a map
@@ -1204,7 +1298,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      Then the agent runs the docs/adr probe and reads src/billing/docs/adr/0002-integer-cents.md
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 2. **EDGE-02**: WHEN a non-feature Grilling Record turns into a feature THEN Specify SHALL continue that record instead of starting a new one.
 
@@ -1216,7 +1312,9 @@ Full text, reasons and trade-offs live in the Grilling Record. Decided by `user`
      And its summary.md row reads Specs "billing-events"
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 ---
 
