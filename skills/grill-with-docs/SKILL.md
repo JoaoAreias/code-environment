@@ -6,28 +6,16 @@ disable-model-invocation: true
 
 # Grill with Docs
 
-A grilling session for something that is **not a feature**: a direction ("should billing move to events?"), a trade-off, a naming question, a design idea that is not yet a request to build. The session leaves two things behind: a **Grilling Record** under `.specs/decisions/` and an up-to-date glossary in `CONTEXT.md`. It builds nothing and writes no spec.
+A grilling session for something that is **not a feature**: a direction ("should billing move to events?"), a trade-off, a naming question, a design idea that is not yet a request to build. It builds nothing and writes no spec.
 
-## Features go through spec-driven
+## A feature goes to Specify
 
-If the user wants a feature planned or built, this is the wrong entry point. spec-driven's Specify phase runs the same interview, with the same two skills, and then writes the spec that the reviews and Execute need. Say so in one sentence and start spec-driven's Specify instead of grilling here. Carry on in this skill only when the subject is not a feature, or when the user answers that they want it grilled before deciding whether it becomes one.
+When the user wants a feature planned or built, say in one sentence that spec-driven's Specify runs this same interview and writes the spec, and wait for one reply. Unless the user asks to grill it first, load `spec-driven` by name and start its Specify phase.
 
 ## Run the grill
 
-Call the Skill tool twice, for "grilling" and "domain-modeling". If the harness cannot load a skill by name, read `../grilling/SKILL.md`, `../domain-modeling/SKILL.md` and `../domain-modeling/GRILLING-RECORD-FORMAT.md` from this skill's directory.
+Call the Skill tool for "grilling", which decides what is asked, and for "domain-modeling", which decides what is written: the glossary in `CONTEXT.md` and the session's Grilling Record, with `Specs: none`. If the harness cannot load a skill by name, read `../grilling/SKILL.md` and `../domain-modeling/SKILL.md` from this skill's directory.
 
-- `grilling` gives the rules of the interview: what is asked and in what order, one question per turn, concrete options, one recommendation, and the "you decide" and "decide the rest" escapes.
-- `domain-modeling` gives what is written down and how: the glossary format, the Grilling Record format and the `summary.md` format. Follow it exactly. Before the first question it also has you find the Decisions that already bind the subject, through the read rule in `../spec-driven/references/decisions.md`.
+## When the user wants the result built
 
-## What the session writes
-
-Write the Grilling Record and keep `CONTEXT.md` current exactly as `domain-modeling` says, from the first answer to the record's row in `.specs/decisions/summary.md`. It also says how a `draft` record is resumed and how a changed Decision is rewritten. Only two points are specific to this skill:
-
-- The record's header reads `Specs: none`, because no spec links it.
-- Its row in `summary.md`, added when the record is finished, reads `none` in the Specs cell.
-
-Nothing else is written.
-
-## When the grill turns into a feature
-
-The session ends at shared understanding. It does not go on to design, plan or build. If the user then wants what was decided built, point them to spec-driven: Specify continues this same record, sets its Specs from `none` to the feature's name, and writes the spec from it. Do not start a second record for the feature.
+The session ends at shared understanding and goes no further on its own. When the user wants what was decided built, hand it to Specify: load `spec-driven` by name and start its Specify phase from this record. Specify continues the same record and sets its Specs to the feature's name.
