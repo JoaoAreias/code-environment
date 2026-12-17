@@ -15,7 +15,7 @@ The list of agent types may not show `verifier`: start it anyway. Only when that
 ## 3. When the Verifier returns
 
 1. Run `git status --porcelain`. The Verifier writes only `.specs/features/<feature>/validation.md`. When anything else changed, tell the user which paths and the commit to restore them from, and restore nothing without their go-ahead.
-2. Run `python3 {{SPEC_DRIVEN_DIR}}/scripts/validate_state.py <feature>`. It fails a report without the line `**Verifier**: independent sub-agent`, without a `**Verdict**: PASS` line, without `file:line` evidence, or without a `**Sensor result**:` line when the feature has a `test` Scenario. It also runs the Scenario check for this feature and across every feature, and fails when either fails, whatever the report says.
+2. Run `python3 {{SPEC_DRIVEN_DIR}}/scripts/validate_state.py <feature>`. It checks the report and runs the Scenario check for this feature and across every feature, whatever the report says.
 
 The feature passes only when the report's verdict is PASS and `validate_state.py` exits 0. Anything else is a failed verification: go to step 5.
 
@@ -32,6 +32,8 @@ The failed items are the entries under the report's `## Failed items`, plus each
 1. **One item per turn.** Show the first failed item: what failed, its evidence, and the Scenario it concerns. Offer the two options:
    - **fix the Change**: the code or the tests are wrong, and the Scenario stands;
    - **change the Spec**: the Scenario is wrong, and it is rewritten or retired.
+
+   An error in another feature's Scenarios blocks the gate like any other; "leave it for later" is not an option, because the feature cannot pass while it stands.
 
    Give your recommendation with its evidence, then end the turn and wait for the user's answer.
 2. **Record each decision** in the feature's Grilling Record, in its Session path, under a subsection such as `### Verification round 1 (<YYYY-MM-DD>)`: the item, the two options, your recommendation, and the user's answer. Then put the next item, in the next turn.
