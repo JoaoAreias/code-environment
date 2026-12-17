@@ -373,6 +373,16 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: test
 
+   ```gherkin
+   Scenario: CTX-05.S2 a path that contains a nested docs/adr's folder lists it
+     Given a fixture repository with docs/adr/0001-postgres.md, src/billing/docs/adr/0002-cents.md and tests/fixtures/case/docs/adr/0003-sample.md
+     When the phase-start command runs for the phase specify and the path src/
+     Then the block names docs/adr/ and src/billing/docs/adr/ as legacy decision sources
+     And it does not name tests/fixtures/case/docs/adr/
+   ```
+
+   **Proof**: test
+
 7. **CTX-06**: WHEN the phase-start command runs for a feature THEN the block SHALL print each Decision of the feature's own record once, with its Choice, and not among the binding Decisions.
 
    ```gherkin
@@ -1004,7 +1014,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | CTX-03 | P1: The author gets each phase's facts from a script | T44 | Implementing |
 | DISC-01 | P1: The author gets each phase's facts from a script | T19 | Implementing |
 | CTX-04 | P1: The author gets each phase's facts from a script | T47 | Implementing |
-| CTX-05 | P1: The author gets each phase's facts from a script | T48 | Implementing |
+| CTX-05 | P1: The author gets each phase's facts from a script | T48, T56 | In Tasks |
 | CTX-06 | P1: The author gets each phase's facts from a script | T49 | Implementing |
 | AGENT-01 | P1: The agents that check the work have fixed instructions | T15, T16 | Implementing |
 | AGENT-02 | P1: The agents that check the work have fixed instructions | T10, T50 | Implementing |

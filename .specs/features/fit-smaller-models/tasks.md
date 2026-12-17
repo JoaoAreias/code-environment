@@ -118,6 +118,12 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs, plans and reports are fi
 **Blocked by**: K10
 **Tasks**: T54, T55
 
+### K13: Fix verification round 2
+**Delivers**: a fix for VR2-1 (no test notices when a path stops overlapping an Area or a nested `docs/adr/` folder inside it)
+**Covers**: CTX-05 · CTX-05.S2
+**Blocked by**: K12
+**Tasks**: T56
+
 ---
 
 ## Execution Plan
@@ -194,6 +200,12 @@ T45 → T43
 
 ```
 T54 → T55
+```
+
+### Phase 13: K13 Fix verification round 2
+
+```
+T56
 ```
 
 At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 to K4 (10 Tasks), K5 (9), K6 (8), K7 (6), K8 (7), K9 and K10 (6). That is more than one batch, so the sub-agent offer is made first.
@@ -1369,5 +1381,30 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 **Gate**: full
 
 **Commit**: `test(scripts): prove that a report with no verdict line fails the gate`
+
+---
+
+### Phase 13: K13 Fix verification round 2
+
+#### T56: Prove that a path lists the nested ADR folders inside it
+
+**What**: One test proves CTX-05.S2: run for the path `src/`, the phase-start block lists the root `docs/adr/` and the nested `src/billing/docs/adr/`, and not the one under `tests/fixtures/`. No production code changes.
+**Where**: `tests/test_phase_start.py`
+**Depends on**: None
+**Reuses**: `fixtures.build_repo`, the fixture cases `phase-start` and `phase-start-nested-adr`
+**Requirement**: CTX-05
+**Fixes**: VR2-1
+
+**Done when**:
+
+- [ ] CTX-05.S2 holds, proven by one test that carries its ID and text
+- [ ] With `or a.startswith(p + "/")` taken out of `_overlaps` in `phase_start.py`, that test fails; checked by applying and reverting the change
+- [ ] Gate check passes: full, with `--only CTX-05.S2`
+
+**Tests**: integration
+**Scenarios**: CTX-05.S2
+**Gate**: full
+
+**Commit**: `test(scripts): prove that a path lists the nested ADR folders inside it`
 
 ---

@@ -248,6 +248,17 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Answer**: (a).
 - With both items decided, the agent planned them as fix Ticket K12 (T54, T55) and committed the plan change. It is built only on the user's go-ahead.
 
+### Verification round 2 (2026-12-17)
+- The user approved fix Ticket K12 ("Yes"), and T54 and T55 were built. The second Verifier reported FAIL: 64 of 64 Scenarios proven, 89 tests passing, and 2 of 3 injected faults caught. The survivor is one failed item.
+
+#### VR2-1 · No test notices when a path stops overlapping an Area or a nested `docs/adr/` folder inside it
+- **Item**: with `or a.startswith(p + "/")` removed from `_overlaps` in `phase_start.py`, all 89 tests pass. Every test runs the script with a path equal to an Area or inside one; none uses a path that contains one. CTX-05 and the read rule count both directions as overlap. The agent removed each of the other two cases in turn and tests failed both times, so only this case is unproven.
+- **Options**: (a) Fix the Change: a new Scenario under CTX-05 runs the command for `src/` and expects the nested `src/billing/docs/adr/` to be listed, with its test. (b) Change the Spec: CTX-05.S1 changes its example from `src/billing/` to `src/`; nothing is added, and the case of an equal path has less behind it.
+- **Recommended**: (a). It closes the gap without weakening another test.
+- **Answer**: (a).
+- The agent also told the user that each round has found a different untested line, and that nothing ends the loop except a round with no survivor; it will put that to the user as an item with the trial's eight.
+- The agent planned the item as fix Ticket K13 (T56) and committed the plan change. It is built only on the user's go-ahead.
+
 ## Decisions
 
 ### D-fit-smaller-models.1 · The skills shrink, and what is essential stays protected
