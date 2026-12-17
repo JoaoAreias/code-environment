@@ -81,6 +81,48 @@ I re-ran the gates on run F's result: the full suite and every validator pass, a
 4. **Look at plan size.** Sixteen Scenarios for two endpoints is more than run B's eight. The rule that every Decision gets a criterion may be producing it.
 5. **Fix the `###` quirk in `validate_spec.py`.**
 
+## Second iteration: run G
+
+Four more changes went in after run F:
+
+| # | Change | Answers |
+|---|---|---|
+| 12 | The scope question is literal text to copy; what gets built is never a scope option. | run F, item 3 |
+| 13 | After the accepted Findings are applied, the plan edits are committed on their own before the turn ends. | run F, item 5 |
+| 14 | `validate_spec.py` keeps reading a section across its sub-headings. | run F, item 6 |
+| 15 | The private risk check is shorter. | run F, item 4 |
+
+Run G used these skills with opencode's `question` tool allowed again, to test change 11.
+
+| | Run F | Run G |
+|---|---|---|
+| Feature built and correct | yes | yes |
+| Tests | 52 pass, 16 new | 44 pass, 8 new |
+| Plan | 16 Scenarios, 4 Tasks, then 2 fix Tasks | 8 Scenarios, 2 Tasks, then 1 fix Task |
+| Grill questions | 5, and 1 in Design, and 1 from the review | 5, and 1 in Design |
+| Decisions made by the user, by the agent | 9, 2 | 6, 1 |
+| Spec Review Findings | 1 Major, 3 Minor | 1 Cosmetic |
+| Verifier | FAIL with 1 item, then PASS | FAIL with 1 item, then PASS |
+| Fix round | 19 tool calls, $0.15 | 13 tool calls, $0.05 |
+| User turns | 15 | 15 |
+| Cost with sub-agents | $1.03 | see the totals below |
+
+What run G showed:
+
+- **The harness message no longer overrode the stops.** The `question` tool was cancelled with the same "continue without an answer" text. GLM wrote "the question tool cannot ask in this run, so I ask in text, one question per turn", asked, and ended its turn.
+- **The scope question was asked word for word,** and both options built the same feature.
+- **The tree was clean after the Dispositions.**
+- **The per-Task command was run before every Task,** the reviewer and both Verifiers were the named agents, and the re-verification checked only the fix Ticket.
+- **The plan went back to 8 Scenarios.** One run cannot say whether the shorter risk check did that.
+
+I re-ran the gates on run G's result: 44 tests pass, every validator passes, and `validate_scenarios.py --all` reports 0 errors.
+
+What is still open after run G:
+
+- The spec again holds an `Unchanged Behavior` criterion that came from a listed default, not from a question.
+- The Spec Review found one Cosmetic Finding. Either the plan was clean or the reviewer looked less hard than in runs B and F; one run cannot tell.
+- Every result here is one run. A second run on the same skills is the next step, to see whether run G repeats.
+
 ## Limits
 
 - One run per skill version, and three of the four runs were cut short.
