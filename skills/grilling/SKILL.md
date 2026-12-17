@@ -19,7 +19,7 @@ Then make the purpose clear: why the thing is being built, or why the decision i
 
 The questions model the domain: its concepts, what each means, how they relate, which invariants hold, and how they change over time. This skill decides what is asked; `domain-modeling` decides what is written.
 
-Tactical patterns (Aggregates, Value Objects, Repositories) appear only when a stated need calls for them: asking what a *Rate* is models the domain, a `Rate` class does not.
+Tactical patterns (Aggregates, Value Objects, Repositories) appear only when a stated need calls for them.
 
 **Challenge my words.** Call out a term that conflicts with `CONTEXT.md`, and ask which meaning holds. When I say how something works, check the code and surface any contradiction. Test a concept's boundary with a concrete case only when it bears on the purpose or on a hard-to-reverse decision; any other boundary is a default.
 

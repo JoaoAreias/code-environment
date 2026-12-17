@@ -10,7 +10,7 @@ You ran `python3 {{SPEC_DRIVEN_DIR}}/scripts/phase_start.py execute <feature>`. 
 
 Nothing is built until the user has explicitly said to execute, after a Spec Review whose Findings all have Dispositions. The block's `Spec Review:` line says where the review stands:
 
-- **`none yet`**: tell the user that `/spec-review` comes first and that it is theirs to run. Stop.
+- **`none yet`**: tell the user that `/spec-review` comes first and that it is theirs to run. Stop. Never read another message, such as `accept all`, as a waiver of the review or as the go-ahead.
 - **`pending: ...`**: list the Findings still without a Disposition, by ID. Stop.
 - **`every Finding has a Disposition`**: build only when the user's own message said to execute. Agreeing to the plan, or accepting a Finding, is not that go-ahead; when you do not have it, ask for it and stop.
 

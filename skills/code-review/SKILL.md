@@ -16,7 +16,7 @@ Change Review of committed work. `SD` = `{{SPEC_DRIVEN_DIR}}`. `<arguments>` = w
    - Exit 1 (`STOP: ...`): show the message to the user verbatim and stop.
    - Exit 0: the output is the **Review context**. If the user passed `--sonar-project KEY`, append the line `- Sonar project: KEY`.
 3. Start a sub-agent of the type `change-reviewer` with the Review context, verbatim, as its whole prompt. Add nothing: no summary, no opinion about the code.
-   - When the harness offers no agent of the type `change-reviewer`, or cannot start one, stop and tell the user that the Change Review cannot run until that agent is installed. Never start another agent type in its place, and never write a reviewer prompt of your own.
+   - The list of agent types may not show `change-reviewer`: start it anyway. Only when that call fails, stop and tell the user that the Change Review cannot run until that agent is installed. Never start another agent type in its place, and never write a reviewer prompt of your own.
 4. When it returns: if its reply starts with `STOP:`, show it to the user and stop.
 
 Next: open `SD/pieces/review-1-dispositions.md` with the reviewer's report.

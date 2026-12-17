@@ -31,7 +31,7 @@ Each criterion has an ID (`<CAT>-<NN>`, such as `PAY-01`), contains SHALL, and r
 
 One requirement per criterion. Use concrete values (a status code, a message, a bound), never "quickly" or "gracefully".
 
-A behavior that already works and that the grill settled this feature must keep goes under `## Unchanged Behavior`, as "WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]", with an ID and Scenarios like any criterion. A behavior you only suspect is at risk is a grill question, not a criterion.
+A behavior that already works and that the grill settled this feature must keep goes under `## Unchanged Behavior` (never one the user did not name), as "WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]", with an ID and Scenarios like any criterion. A behavior you only suspect is at risk is a grill question, not a criterion.
 
 When the feature changes or retires a criterion or Scenario that an earlier feature's spec owns, open [changes to earlier specs](../triggers/earlier-specs.md).
 
