@@ -46,7 +46,7 @@ Result is `PASS` or `GAP`. Where the Spec does not define a precise outcome, wri
 
 Write the table into `validation.md` first. Then run the two `validate_scenarios.py` commands the context lists under `### Commands`, exactly as written: the feature's check with `--since`, and the check with `--all`.
 
-The first reads your table by its `Scenario` and `Result` column names, so keep them. For an `inspect` Scenario, two rows with its ID fail the check. Every error either command prints is a failed item, whichever feature owns the Scenario.
+The first reads your table by its `Scenario` and `Result` columns: keep them, and give an `inspect` Scenario one row only. Every error either command prints is a failed item, whichever feature owns the Scenario.
 
 ### 4. Discrimination sensor
 

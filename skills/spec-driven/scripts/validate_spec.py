@@ -108,14 +108,15 @@ def section_bounds(lines, name):
     """Return (start, end) line indices for a `## name` section body."""
     start = None
     for i, ln in enumerate(lines):
-        if re.match(r"^#{1,3}\s+" + re.escape(name) + r"\s*$", ln.strip()):
-            start = i + 1
+        m = re.match(r"^(#{1,3})\s+" + re.escape(name) + r"\s*$", ln.strip())
+        if m:
+            start, level = i + 1, len(m.group(1))
             break
     if start is None:
         return None
     end = len(lines)
     for j in range(start, len(lines)):
-        if re.match(r"^#{1,3}\s+\S", lines[j]):
+        if re.match(r"^#{1,%d}\s+\S" % level, lines[j]):  # a deeper sub-heading stays inside the section
             end = j
             break
     return (start, end)

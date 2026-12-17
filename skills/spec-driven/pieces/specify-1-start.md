@@ -58,16 +58,15 @@ Run the interview by the `grilling` rules, in this order:
 
 **What, not how.** Raise only ideas that change what is built. Patterns, libraries and code structure are how it is built; Design raises them.
 
-**A fixed boundary.** The grill adds no capability. An idea that belongs to another feature becomes an Out of Scope row with reason `deferred`. A product or behavior the user points at ("like X") goes into the spec's `## References` section.
+**A fixed boundary.** The grill adds no capability. An idea that belongs to another feature becomes an Out of Scope row with reason `deferred`. A product the user points at ("like X") goes into `## References`.
 
-**The private risk check.** Read the feature, silently, against these risks: input validation and bounds; failure and partial failure; idempotency, retries and duplicates; auth boundaries and rate limits; concurrency and ordering; data lifecycle and expiry; observability; an outside dependency failing; state-transition integrity. Ask about one only when you can name a concrete case in this feature: who or what triggers it, and what goes wrong. A risk you skip leaves no trace. A named case is one question with two options: "handle it", with the simplest handling, which becomes a criterion with a Scenario for the failure mode; or "accept the risk", which becomes a Decision and no criterion.
+**The private risk check.** Read the feature, silently, against these risks: input bounds; partial failure; retries and duplicates; auth and rate limits; concurrency; data lifecycle; observability; an outside dependency failing; state transitions. Ask about one only when you can name a concrete case in this feature: who or what triggers it, and what goes wrong. A named case is one question with two options: "handle it", with the simplest handling, which becomes a criterion with a Scenario for the failure mode; or "accept the risk", which becomes a Decision and no criterion.
 
-**The scope.** Propose one of two scopes, with one line of reasoning tied to the purpose and the domain model:
+**The scope.** Ask it in these words, adding one line of reasoning to your recommendation:
 
-- **Small**: a change you can state in one sentence, touching about three files. Design runs only when the change holds an architectural choice.
-- **Full**: anything larger. Design runs.
+> What scope does this plan get? (a) **Small**: no design document. (b) **Full**: a design document is written before the tasks. Both build exactly the same feature.
 
-Both options describe the same feature: they differ only in whether Design runs, never in what gets built. The user confirms or corrects it. After that you never change the scope without asking.
+Recommend Small for a change you can state in one sentence that touches about three files and holds no architectural choice; otherwise Full. What gets built is never a scope option: it is settled by the questions before this one. The user confirms or corrects it. After that you never change the scope without asking.
 
 **After "decide the rest".** Write nothing to `spec.md` until the user replies to your list of defaults. The scope question and the shared-understanding check are still asked after it.
 
