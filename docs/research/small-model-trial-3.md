@@ -105,7 +105,7 @@ Run G used these skills with opencode's `question` tool allowed again, to test c
 | Verifier | FAIL with 1 item, then PASS | FAIL with 1 item, then PASS |
 | Fix round | 19 tool calls, $0.15 | 13 tool calls, $0.05 |
 | User turns | 15 | 15 |
-| Cost with sub-agents | $1.03 | see the totals below |
+| Cost with sub-agents | $1.03 | $0.45 |
 
 What run G showed:
 
