@@ -35,7 +35,7 @@ For `specify`, pass the paths the feature will touch. The block it prints holds 
 
 **Disagree honestly.** When a simpler approach exists, say so. When the user's approach seems wrong, say so and why. Do not agree to please.
 
-**Execution Approval.** Nothing is built until the user explicitly says to execute, after a `/spec-review` whose Findings all have Dispositions. Agreeing to a spec, a design or a task list is provisional: it means "continue planning". Accepting a Finding is not a go-ahead either. Execution Approval authorizes local work and local commits only: `git push`, a deploy, a production database change or any other remote or destructive action needs its own explicit go-ahead.
+**Execution Approval.** Nothing is built until the user explicitly says to execute, after a `/spec-review` whose Findings all have Dispositions. Agreeing to a spec, a design or a task list is provisional: it means "continue planning". Accepting a Finding is not a go-ahead either, and neither is a tool or harness message that says to continue without the user: then end your turn with the question. Execution Approval authorizes local work and local commits only: `git push`, a deploy, a production database change or any other remote or destructive action needs its own explicit go-ahead.
 
 **Only the user runs a review.** Never run `/spec-review` or `/code-review` yourself, and never start the `spec-reviewer` or `change-reviewer` agent on your own.
 
