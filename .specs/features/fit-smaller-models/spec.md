@@ -601,6 +601,33 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: inspect
 
+3. **FAIL-03**: WHEN the Verification context is built for a feature that has a Verifier report and whose last Ticket is a fix Ticket THEN it SHALL say the round is a re-verification, name each fix Task with what it fixes and the Scenarios it names, and tell the Verifier to plant no new fault.
+
+   ```gherkin
+   Scenario: FAIL-03.S1 the context says a round is a re-verification
+     Given a fixture repository with a feature demo that has a validation.md, and whose last Ticket K2 lists one Task T3 with the fields "Fixes: CR1-F1" and "Scenarios: DEMO-01.S1"
+     When the verification-context command runs for demo
+     Then its output holds a line that says the round is a re-verification of K2 and names the report .specs/features/demo/validation.md
+     And it holds a line that names T3, CR1-F1 and DEMO-01.S1
+     And its faults line says to plant no new fault
+   ```
+
+   **Proof**: test
+
+4. **FAIL-04**: The Verifier's instructions SHALL have a re-verification round check only the failed items of the report it starts from, the Scenarios the fix Tasks name and the gates, plant no new fault and keep the rows it did not check, and the Main path SHALL leave a failed report in place for that round.
+
+   ```gherkin
+   Scenario: FAIL-04.S1 a re-verification round checks only the fixes
+     Given the final agents/verifier.md and execute-3-verify.md
+     When a reader follows a round whose context says it is a re-verification
+     Then the Verifier is told to check only the failed items of the report it starts from, the Scenarios the context's fix Tasks name, the Tasks, the gate and the Scenario commands
+     And to plant no new fault, re-planting only a surviving fault that the report lists as a failed item
+     And to keep the rows of the Scenarios it did not check
+     And execute-3-verify.md tells the agent to leave a failed report in place for the next round
+   ```
+
+   **Proof**: inspect
+
 **Independent Test**: Read the Piece that follows verification against a report with failed items.
 
 ---
@@ -646,6 +673,26 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
      Then the Review context holds one line with D-rules.1 and its title
      And it does not hold D-other.1
      And it names docs/adr/ as a legacy decision source
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: REV-03.S2 the Change Reviewer is handed the binding Decisions
+     Given a fixture repository where the commits since the base changed src/a.py and src/b.py of feature demo, with an active Grilling Record that binds the project with Areas "src/" and holds D-rules.1 titled "Money is stored as integer cents", and another active record with Areas "docs/" that holds D-other.1
+     When prep_review.py change demo runs
+     Then the Review context holds one line with D-rules.1 and its title
+     And it does not hold D-other.1
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: REV-03.S3 the review of a teammate's plan is handed the binding Decisions
+     Given a fixture repository with a committed docs/rfcs/042-billing.md, an active Grilling Record that binds the project with Areas "docs/" and holds D-other.1 titled "Docs use short sentences", and another active record with Areas "src/" that holds D-rules.1
+     When prep_review.py spec docs/rfcs/042-billing.md runs
+     Then the Review context holds one line with D-other.1 and its title
+     And it does not hold D-rules.1
    ```
 
    **Proof**: test
@@ -1005,7 +1052,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | T31 | Implementing |
 | PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | T26 | Implementing |
 | PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | T20, T21 | Implementing |
-| PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | T14, T25, T28, T31 | Implementing |
+| PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | T14, T25, T28, T31, T57 | In Tasks |
 | TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | T31 | Implementing |
 | STOP-01 | P1: A smaller model reads the Main path one Piece at a time | T21 | Implementing |
 | SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | T7, T8, T46, T31 | Implementing |
@@ -1024,9 +1071,11 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | GATE-02 | P1: The completion gate cannot be talked past | T6, T54 | Implementing |
 | FAIL-01 | P1: A failed verification goes to the user item by item | T15 | Implementing |
 | FAIL-02 | P1: A failed verification goes to the user item by item | T27 | Implementing |
+| FAIL-03 | P1: A failed verification goes to the user item by item | T60 | In Tasks |
+| FAIL-04 | P1: A failed verification goes to the user item by item | T61 | In Tasks |
 | REV-01 | P1: Reviews check every Outcome and can run without SonarQube | T17, T18 | Implementing |
 | REV-02 | P1: Reviews check every Outcome and can run without SonarQube | T11 | Implementing |
-| REV-03 | P1: Reviews check every Outcome and can run without SonarQube | T13 | Implementing |
+| REV-03 | P1: Reviews check every Outcome and can run without SonarQube | T13, T58, T59 | In Tasks |
 | REV-04 | P1: Reviews check every Outcome and can run without SonarQube | T22 | Implementing |
 | SONAR-01 | P1: Reviews check every Outcome and can run without SonarQube | T29 | Implementing |
 | SONAR-02 | P1: Reviews check every Outcome and can run without SonarQube | T12, T18 | Implementing |
@@ -1052,4 +1101,4 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 
 **Status values:** Pending → In Design → In Tasks → Implementing → Verified
 
-**Coverage:** 46 total, 46 mapped to tasks, 0 unmapped
+**Coverage:** 48 total, 48 mapped to tasks, 0 unmapped

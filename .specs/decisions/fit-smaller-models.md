@@ -259,6 +259,28 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - The agent also told the user that each round has found a different untested line, and that nothing ends the loop except a round with no survivor; it will put that to the user as an item with the trial's eight.
 - The agent planned the item as fix Ticket K13 (T56) and committed the plan change. It is built only on the user's go-ahead.
 
+### Verification round 3 (2026-12-17)
+- The user approved fix Ticket K13 ("Yes"), and T56 was built. The third Verifier reported FAIL: 64 of 65 Scenarios proven, 90 tests passing, 1 of 3 injected faults caught, and two failed items. One of them is a Scenario (PIECE-05.S1) that the first two Verifiers had passed.
+- Three full rounds had found five failed items (2, 1, 2), none repeated. Before putting the two new items, the agent asked how the loop ends.
+
+#### How does the verification loop end?
+- **Options**: (a) Keep the rule: a full Verifier after every fix Ticket, until a round is clean. (b) Re-verification checks only the fixes: the first round stays the full check; a later round checks the failed items of the round before, the Scenarios the fix Tasks touched and the gates, plants no new faults and does not read untouched Scenarios again. (c) Survivors never fail a feature: a surviving fault is listed for the user, and only an unproven Scenario or a failing gate fails the feature. (d) Stop for this feature only: the user closes it on the three reports, and the rule stays.
+- **Recommended**: (b). It keeps the three faults per feature, five when critical, and removes the part with no end.
+- **Answer**: (b). → D-fit-smaller-models.58
+
+#### VR3-1 · PIECE-05.S1 does not say what holds when a step acts on a whole rule
+- **Item**: the Scenario says each of five rules is "stated in full in exactly one file". "Only the user runs a review" is stated in full in `SKILL.md` and in `review-1-dispositions.md`, and Execution Approval in `SKILL.md` and in `execute-1-start.md`. Each repeat is acted on by its own step, which the Scenario's second Then and D-fit-smaller-models.31 allow. The first two Verifiers passed the Scenario; the third called it a spec-precision gap.
+- **Options**: (a) Fix the Change: each of the two rules keeps its full text in one place and the other place keeps one short line. (b) Change the Spec: the Scenario says each of the five rules is stated in full in its home, and in no other file except `SKILL.md`; the files stay.
+- **Recommended**: (b). The two rules keep the user in control of reviews and of building, and the trial showed that a rule far from its step is lost.
+- **Answer**: (b).
+
+#### VR3-2 · No test notices when the Change Review's context loses its Decision lines
+- **Item**: with the Decision lines removed from `prep_change` in `prep_review.py`, all 90 tests pass; REV-03.S1 runs the Spec Review of a feature only. The agent ran the same check on the script's other contexts: the Spec Review of a teammate's plan and the Verifier's context lose their lines unnoticed too. REV-03 states the first; no criterion states the second, which counts as unproven.
+- **Options**: (a) Fix the Change for the Change Review only: one Scenario and one test. (b) Fix the Change for the Change Review and the review of a teammate's plan: two Scenarios and two tests. (c) Change the Spec: REV-03 covers only the Spec Review of a feature.
+- **Recommended**: (b). Both are stated by REV-03 and have the same cause, and under D-fit-smaller-models.58 no later round would find the second.
+- **Answer**: (b).
+- With both items and the loop question decided, the agent planned them as fix Ticket K14 (T57 to T61) and committed the plan change. How a round is known to be a re-verification, and what it writes, is the agent's Decision. → D-fit-smaller-models.59
+
 ## Decisions
 
 ### D-fit-smaller-models.1 · The skills shrink, and what is essential stays protected
@@ -623,6 +645,18 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Reason**: Once Acceptance Criteria stopped being a required heading in T7, a spec with no criterion only drew a warning, and a smaller model reads past warnings. Decided by the user at Execute, after batch 1.
 - **Trade-off**: A spec that is only a draft can no longer pass the gate with its criteria still to come.
 - **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.58 · A re-verification round checks only the fixes
+- **Choice**: The first Verifier round of a feature is the full check: every Scenario, the gates and the discrimination sensor with its faults. A round that follows a fix Ticket checks only the failed items of the round before, the Scenarios the fix Tasks touched and the gates. It plants no new faults and does not judge again a Scenario the fix Tasks did not touch.
+- **Reason**: Three full rounds on this feature found five failed items, none repeated. Each fresh Verifier plants three new faults where the tests look weakest and reads every `inspect` Scenario again, so a feature that fails is sampled until a round happens to be clean, with no upper limit, while a feature that passes its first round is sampled once. The user chose this among four options; it keeps the fault count of D-fit-smaller-models.53 as a count per feature.
+- **Trade-off**: Weak tests outside the first round's faults stay unknown, as they do for a feature that passes its first round. A fix Task that breaks a Scenario it did not touch is caught only by the gates and the Scenario scripts, not by a reader.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.59 · The script says when a round is a re-verification, and the round edits the report before it
+- **Choice**: `prep_review.py verify` calls a round a re-verification when the feature already has a `validation.md` and every Task of the last Ticket in `tasks.md` carries a `**Fixes**` field. The context then names that Ticket, the report to start from, and each fix Task with what it fixes and the Scenarios it names, and its faults line says to plant no new fault. In every other case the context is the one of a first round. A re-verification round edits the report in place: it rewrites the rows it checked, keeps the others, and re-plants only a surviving fault that the report lists as a failed item. A failed report therefore stays in the working tree, uncommitted, until the next round.
+- **Reason**: Fix Tickets are appended one per round (`triggers/tickets.md`), so the last Ticket is the round's fixes, and the report is the only record of the failed items. The gates read one row per Scenario from `validation.md`, so rows that were not checked again have to stay.
+- **Trade-off**: A lost report turns the next round into a full one. A row kept from an earlier round can be out of date when a fix Task changed a file its Scenario reads without naming that Scenario.
+- **Binds**: project · **Decided by**: agent
 
 ## Consequences
 

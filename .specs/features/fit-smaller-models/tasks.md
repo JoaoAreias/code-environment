@@ -124,6 +124,12 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs, plans and reports are fi
 **Blocked by**: K12
 **Tasks**: T56
 
+### K14: Fix verification round 3
+**Delivers**: fixes for VR3-1 (PIECE-05.S1 does not say what holds when a step acts on a whole rule) and VR3-2 (no test notices when a review context loses its Decision lines), and the user's decision on how the verification loop ends (D-fit-smaller-models.58): a round after a fix Ticket checks only the fixes
+**Covers**: PIECE-05, REV-03, FAIL-03, FAIL-04 · PIECE-05.S1, REV-03.S2, REV-03.S3, FAIL-03.S1, FAIL-04.S1
+**Blocked by**: K13
+**Tasks**: T57, T58, T59, T60, T61
+
 ---
 
 ## Execution Plan
@@ -206,6 +212,12 @@ T54 → T55
 
 ```
 T56
+```
+
+### Phase 14: K14 Fix verification round 3
+
+```
+T57 → T58 → T59 → T60 → T61
 ```
 
 At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 to K4 (10 Tasks), K5 (9), K6 (8), K7 (6), K8 (7), K9 and K10 (6). That is more than one batch, so the sub-agent offer is made first.
@@ -1406,5 +1418,119 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 **Gate**: full
 
 **Commit**: `test(scripts): prove that a path lists the nested ADR folders inside it`
+
+---
+
+### Phase 14: K14 Fix verification round 3
+
+#### T57: Say in PIECE-05.S1 where a rule may be stated in full
+
+**What**: PIECE-05.S1 is rewritten in place in `spec.md`, with a `**Changed**` line: each of the five rules is stated in full in its home, and in no other file except `SKILL.md`. No skill file changes.
+**Where**: `.specs/features/fit-smaller-models/spec.md`
+**Depends on**: None
+**Reuses**: the Scenario as written
+**Requirement**: PIECE-05
+**Fixes**: VR3-1
+
+**Done when**:
+
+- [ ] PIECE-05.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: PIECE-05.S1
+**Gate**: build
+
+**Commit**: `docs(spec): say where a rule may be stated in full`
+
+---
+
+#### T58: Prove that the Change Review context lists the binding Decisions
+
+**What**: One test proves REV-03.S2: after commits that change `src/a.py` and `src/b.py`, `prep_review.py change demo` prints the line of the Decision whose Areas are `src/` and not the one whose Areas are `docs/`. No production code changes.
+**Where**: `tests/test_prep_review.py`
+**Depends on**: T57
+**Reuses**: `commit_case`, the fixture cases `base`, `change-outside-base`, `change-outside-edit` and `review-decisions`
+**Requirement**: REV-03
+**Fixes**: VR3-2
+
+**Done when**:
+
+- [ ] REV-03.S2 holds, proven by one test that carries its ID and text
+- [ ] With `*decision_lines(root, changed),` taken out of `prep_change`, that test fails; checked by applying and reverting the change
+- [ ] Gate check passes: full, with `--only REV-03.S2`
+
+**Tests**: integration
+**Scenarios**: REV-03.S2
+**Gate**: full
+
+**Commit**: `test(scripts): prove the Change Review lists the binding Decisions`
+
+---
+
+#### T59: Prove that the review of a teammate's plan lists the binding Decisions
+
+**What**: One test proves REV-03.S3: for the plan `docs/rfcs/042-billing.md`, `prep_review.py spec` prints the line of the Decision whose Areas are `docs/` and not the one whose Areas are `src/`. No production code changes.
+**Where**: `tests/test_prep_review.py`
+**Depends on**: T58
+**Reuses**: the fixture cases `foreign-rfc` and `review-decisions`
+**Requirement**: REV-03
+**Fixes**: VR3-2
+
+**Done when**:
+
+- [ ] REV-03.S3 holds, proven by one test that carries its ID and text
+- [ ] With `decision_lines(root, files)` replaced by an empty list in the foreign-plan branch, that test fails; checked by applying and reverting the change
+- [ ] Gate check passes: full, with `--only REV-03.S3`
+
+**Tests**: integration
+**Scenarios**: REV-03.S3
+**Gate**: full
+
+**Commit**: `test(scripts): prove a foreign plan's review lists the Decisions`
+
+---
+
+#### T60: Say in the Verification context when a round is a re-verification
+
+**What**: `prep_review.py verify` prints, for a feature that has a `validation.md` and whose last Ticket holds only Tasks with a `**Fixes**` field: a `Round:` line that names that Ticket and the report, one `Fix Task:` line per Task with what it fixes and the Scenarios it names, and a faults line that says to plant no new fault. In every other case its output stays as it is. `parse_tasks` also returns a Task's `**Fixes**` field.
+**Where**: `skills/spec-driven/scripts/prep_review.py` (also `skills/spec-driven/scripts/validate_tasks.py`; test in `tests/test_prep_review.py`)
+**Depends on**: T59
+**Reuses**: `parse_tasks`, `parse_tickets`, the fixture cases `base` and `tasks-fix-ticket`
+**Requirement**: FAIL-03
+**Fixes**: D-fit-smaller-models.58
+
+**Done when**:
+
+- [ ] FAIL-03.S1 holds, proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only FAIL-03.S1`
+
+**Tests**: integration
+**Scenarios**: FAIL-03.S1
+**Gate**: full
+
+**Commit**: `feat(scripts): say when a verification round is a re-verification`
+
+---
+
+#### T61: Have a re-verification round check only the fixes
+
+**What**: `agents/verifier.md` gets a section for a round whose context says re-verification: check only the failed items of the report it starts from, the Scenarios the fix Tasks name, the Tasks, the gate and the Scenario commands; plant no new fault, re-planting only a surviving fault the report lists as a failed item; edit the report in place and keep the rows not checked. `execute-3-verify.md` tells the agent to leave a failed report in place. `CONTEXT.md` and `README.md` say what a re-verification round is. The word limits still hold.
+**Where**: `agents/verifier.md`, `skills/spec-driven/pieces/execute-3-verify.md` (also `CONTEXT.md`, `README.md`)
+**Depends on**: T60
+**Reuses**: the Verifier's run steps and report template
+**Requirement**: FAIL-04
+**Fixes**: D-fit-smaller-models.58
+
+**Done when**:
+
+- [ ] FAIL-04.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: FAIL-04.S1
+**Gate**: build
+
+**Commit**: `docs(agents): have a re-verification round check only the fixes`
 
 ---
