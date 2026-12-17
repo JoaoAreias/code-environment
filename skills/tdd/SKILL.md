@@ -17,7 +17,7 @@ It never builds on its own. A feature or a bug fix starts in spec-driven: Specif
 
 ## The loop, for one Scenario
 
-1. **Red.** Write the Scenario's test. Run it and see it fail for the reason the Scenario describes. Report the command and the failure before you edit any production file. A test that passes before the code exists proves nothing: fix the test, or tell the user the behavior already exists.
+1. **Red.** Write the Scenario's test. Run it and see it fail for the reason the Scenario describes. Report the command and the failure before you edit any production file. A test that passes before the code exists proves nothing: fix the test, or, when an earlier cycle's code already covers it, say so and go on. Never write the tests of several Scenarios in one step.
 2. **Green.** Write only the code that makes this test pass. Run it again and report the passing run.
 3. **Refactor**, with the test green, only the code this cycle wrote. Wider restructuring is not part of the Task: tell the user about it.
 

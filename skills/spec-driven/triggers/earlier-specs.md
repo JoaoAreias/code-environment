@@ -45,3 +45,7 @@ The Task applies every row for its earlier spec in one commit:
 3. **The tests.** A test that carries a rewritten Scenario's ID is updated to its new text and new outcome. A test that claims a retired Scenario is removed, with a commit-body line `Removed test: <file>::<name> - Scenario <ID> retired; asserted <what it checked>`.
 
 Committed apart, the earlier spec and its tests would disagree and `validate_scenarios.py` would fail in between. The reviewed plan declared these test changes, so they need no further question. A change to another feature's spec or tests that no row declares goes to the user.
+
+## Retiring many Scenarios
+
+Never retire Scenarios by hand, one edit each. The Task that applies the rows runs `python3 {{SPEC_DRIVEN_DIR}}/scripts/retire_scenarios.py <owning feature> --by <this feature> --reason "<why>" --ids <ID,ID,...>`, or `--unproven` for every `test` Scenario of that feature that no test proves. It sets `**Proof**: retired`, keeps the text and adds the `**Changed**` line.

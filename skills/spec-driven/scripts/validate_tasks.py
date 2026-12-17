@@ -100,7 +100,7 @@ def parse_tasks(lines):
         m = TASK_RE.match(ln.strip())
         if m:
             current = m.group(1).upper()
-            tasks[current] = {"deps": set(), "has_deps": False, "tests": None, "gate": None, "where": "", "scenarios": None}
+            tasks[current] = {"deps": set(), "has_deps": False, "tests": None, "gate": None, "where": "", "scenarios": None, "fixes": None}
             continue
         if current is None:
             continue
@@ -121,6 +121,9 @@ def parse_tasks(lines):
         sm = re.match(r"^\*{0,2}Scenarios\*{0,2}\s*:\s*(.*)$", stripped, re.IGNORECASE)
         if sm:
             tasks[current]["scenarios"] = {a + ".S" + b for a, b in SCEN_ID_RE.findall(sm.group(1))}
+        fm = re.match(r"^\*{0,2}Fixes\*{0,2}\s*:\s*(.*)$", stripped, re.IGNORECASE)
+        if fm:
+            tasks[current]["fixes"] = fm.group(1).strip()
         gm = re.match(r"^\*{0,2}Gate\*{0,2}\s*:\s*(.*)$", stripped, re.IGNORECASE)
         if gm:
             tasks[current]["gate"] = gm.group(1).strip()

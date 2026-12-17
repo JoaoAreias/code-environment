@@ -67,7 +67,7 @@ Run the interview by the `grilling` rules, in this order:
 - **Small**: a change you can state in one sentence, touching about three files. Design runs only when the change holds an architectural choice.
 - **Full**: anything larger. Design runs.
 
-The user confirms or corrects it. After that you never change the scope without asking.
+Both options describe the same feature: they differ only in whether Design runs, never in what gets built. The user confirms or corrects it. After that you never change the scope without asking.
 
 **After "decide the rest".** Write nothing to `spec.md` until the user replies to your list of defaults. The scope question and the shared-understanding check are still asked after it.
 

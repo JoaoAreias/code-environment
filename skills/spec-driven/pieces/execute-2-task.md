@@ -1,6 +1,6 @@
 # Execute 2: One Task
 
-Open this Piece again at the start of every Task, even when you remember it. Work one Task at a time, from the first step to its commit.
+Start every Task by running `python3 {{SPEC_DRIVEN_DIR}}/scripts/phase_start.py task <feature>`: it prints the next unticked Task and the rules of this Piece in short. Work one Task at a time, from the first step to its commit.
 
 ## 1. Pick the Task and state the plan
 
@@ -60,4 +60,4 @@ With the gate green, ask two things and act on the answers:
 
 One Task, one commit. Nothing is pushed.
 
-Next: [`execute-2-task.md`](execute-2-task.md) again for the next unticked Task, or [`execute-3-verify.md`](execute-3-verify.md) once every Task is ticked.
+Next: run `phase_start.py task <feature>` again; it names the next Task, or [`execute-3-verify.md`](execute-3-verify.md) once every Task is ticked.

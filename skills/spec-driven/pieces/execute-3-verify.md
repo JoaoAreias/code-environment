@@ -36,7 +36,7 @@ The failed items are the entries under the report's `## Failed items`, plus each
    Give your recommendation with its evidence, then end the turn and wait for the user's answer.
 2. **Record each decision** in the feature's Grilling Record, in its Session path, under a subsection such as `### Verification round 1 (<YYYY-MM-DD>)`: the item, the two options, your recommendation, and the user's answer. Then put the next item, in the next turn.
 3. **After the last decision**, and not before, plan the fixes as one fix Ticket for the round, as [tickets](../triggers/tickets.md) says. Each item gets a fix Task with a `**Fixes**` field naming it. For "change the Spec", the fix Task rewrites the Scenario in `spec.md`, or retires it with `**Proof**: retired` and its text kept, and brings its test in line. Run `validate_tasks.py <feature>` and commit the plan change on its own: `docs(tasks): add fix Ticket for verification round <r>`.
-4. **Present the fix Ticket and end the turn.** It is built only when the user says to execute it. Then the fix Tasks run through `execute-2-task.md`, and this Piece runs again with a new Verifier. No fix round ever runs without the user.
+4. **Present the fix Ticket and end the turn.** It is built only when the user says to execute it. Then the fix Tasks run through `execute-2-task.md`, and this Piece runs again with a new Verifier. No fix round ever runs without the user. Leave the failed report in place, uncommitted: the next Verifier starts from it and checks only the fixes.
 
 When the user asks to be walked through the built feature, open [the walkthrough](../triggers/walkthrough.md).
 

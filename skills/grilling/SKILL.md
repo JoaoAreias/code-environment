@@ -5,7 +5,7 @@ description: Grill the user about a plan, decision, or idea, starting from its p
 
 Interview me about this until we reach a shared understanding. Start from why it exists, ask only the questions that matter to that purpose, and resolve dependencies between decisions one by one, each with your recommended answer.
 
-Look up a *fact* the environment can tell you instead of asking me. The *decisions* are mine: put each one to me and wait for my answer.
+Look up a *fact* instead of asking me. The *decisions* are mine: put each to me and wait.
 
 Do not act on the plan until I confirm we have reached a shared understanding.
 
@@ -31,7 +31,7 @@ Ask three kinds of question:
 2. **Hard-to-reverse decisions**: choices that are costly to undo once built or announced.
 3. **Ideas for improvement**: ways to serve the purpose better at the same or lower cost.
 
-Challenge a vague answer only where the vagueness bears on one of these three. Every other branch is menial, such as how to treat a missing value: settle it yourself with the simplest rule that works, and list those defaults, one line each, at the shared-understanding check, so I can override any of them in one reply.
+Challenge a vague answer only where the vagueness bears on one of these three. Every other branch is menial, such as how to treat a missing value: settle it yourself with the simplest rule that works, and list those defaults, one line each, at the shared-understanding check, so I can override any of them in one reply. A choice later features must follow (a contract, what deleting means) is never menial: ask it.
 
 ## Recommend the simplest option
 
@@ -53,7 +53,7 @@ Each question has three parts:
 2. **The options**, labelled (a), (b), (c): concrete choices ("download the file" or "email the file"), never "Option A" or "how should it work?". List every option you seriously considered, so the rejected ones stay on the record.
 3. **Your recommendation**: exactly one option, with one or two sentences of reasoning, so I can accept it in a word.
 
-Ask first the question whose answer prunes others. An answer outside your options is the answer; if I reject every option, ask again with new ones.
+Ask first the question whose answer prunes others. An answer outside your options is the answer.
 
 ## Two escapes
 

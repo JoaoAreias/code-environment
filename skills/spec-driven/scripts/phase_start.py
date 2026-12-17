@@ -43,6 +43,7 @@ FIRST_PIECE = {
     "design": "pieces/design-1-core.md",
     "tasks": "pieces/tasks-1-plan.md",
     "execute": "pieces/execute-1-start.md",
+    "task": "pieces/execute-2-task.md",
 }
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "graphify-out"}
 LINT_CONFIGS = [".eslintrc*", "eslint.config.*", "biome.json*", "ruff.toml", ".ruff.toml", "pyproject.toml",
@@ -278,7 +279,31 @@ def review_line(root, feature):
     return f"- Spec Review: `{os.path.relpath(review, root)}` · {total} Finding(s) · {state}"
 
 
+TASK_RULES = """### Rules for this Task
+
+1. State in chat, before you write: Assumptions, Files (only the ones `Where` names), Success (the `Done when` checks and the gate).
+2. Tests first, through the `tdd` skill: one Scenario at a time, red, then green. Each test carries its Scenario's ID and text.
+3. Run the Task's gate from `## Gate Check Commands`. For its `test` Scenarios also run `validate_scenarios.py {feature} --only <IDs> --since HEAD`.
+4. Tick the Task's `Done when` boxes. Then make one commit with the Task's `**Commit**` line, checked with `check_commit.py`: the Task's files and `tasks.md`, nothing else.
+5. Run this command again for the next Task."""
+
+
+def task_block(root, feature):
+    """The next unticked Task of `feature` and the per-Task rules in short, so each Task starts from them."""
+    path = os.path.join(features_dir(root), feature or "", "tasks.md")
+    if not feature or not os.path.isfile(path):
+        raise Stop("no tasks.md for that feature; the Tasks phase comes first")
+    text = open(path, encoding="utf-8").read()
+    for block in re.split(r"(?m)^(?=#### T\d+:)", text)[1:]:
+        block = re.split(r"(?m)^(?:---|###? )", block)[0].rstrip()
+        if "- [ ]" in block:
+            return [f"## Next Task ({feature})", "", block, "", TASK_RULES.format(feature=feature)]
+    return [f"## Next Task ({feature})", "", "Every Task is ticked.", f"- Open next: `{SKILL_DIR}/pieces/execute-3-verify.md`"]
+
+
 def phase_block(root, phase, feature, paths):
+    if phase == "task":
+        return task_block(root, feature)
     graph = refresh_graph(root)
     standards, lint = standard_sources(root)
     if not paths and feature:

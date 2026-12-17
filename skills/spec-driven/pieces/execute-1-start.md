@@ -32,4 +32,4 @@ Every `Binding Decision:` line and every legacy decision that sets a rule for th
 
 When `tasks.md` holds more than eight unticked Tasks, open [batch workers](../triggers/batch-workers.md) before the first Task.
 
-Next: [`execute-2-task.md`](execute-2-task.md) for the first unticked Task.
+Next: [`execute-2-task.md`](execute-2-task.md), then `phase_start.py task <feature>` for the first unticked Task.

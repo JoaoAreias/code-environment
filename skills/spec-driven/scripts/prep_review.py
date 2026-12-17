@@ -49,7 +49,7 @@ from phase_start import (SKILL_DIR, Stop, binding_decisions, disposition_status,
                          feature_records, features_dir, latest, legacy_sources, must_git, refresh_graph,
                          standard_sources, unreadable_records)
 from scenarios_lib import git, spec_is_native, spec_scope
-from validate_tasks import FILE_HINT_RE, parse_tasks
+from validate_tasks import FILE_HINT_RE, parse_tasks, parse_tickets
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER_HINT_RE = re.compile(r"`([\w./-]+/)`")  # a folder a Task's Where names, written as `path/`
@@ -309,7 +309,7 @@ def prep_spec(args, root):
     return "\n".join(out)
 
 
-def resolve_base(root, base):
+def resolve_base(root, base, fdir=None):
     if base:
         return must_git(root, "rev-parse", "--verify", base + "^{commit}"), base
     for ref in ("origin/HEAD", "origin/main", "origin/master", "main", "master"):
@@ -318,6 +318,10 @@ def resolve_base(root, base):
             rc, mb, _ = git(root, "merge-base", "HEAD", ref)
             if rc == 0 and mb.strip():
                 return mb.strip(), f"merge-base with {ref}"
+    if fdir:  # no default branch: the Change starts after the latest Spec Review report was committed
+        rc, out, _ = git(root, "log", "-1", "--format=%H", "--", os.path.join(os.path.relpath(fdir, root), "spec-review-*.md"))
+        if rc == 0 and out.strip():
+            return out.strip(), "the commit of the latest Spec Review report"
     raise Stop("cannot find a base for the Change; pass --base <ref>")
 
 
@@ -429,6 +433,26 @@ def prep_change(args, root):
     return "\n".join(out)
 
 
+def refix_lines(fdir, rel):
+    """The lines of a re-verification round: the feature has a report and its last Ticket is a fix Ticket (D-fit-smaller-models.59)."""
+    tpath, report = os.path.join(fdir, "tasks.md"), os.path.join(fdir, "validation.md")
+    if not (os.path.isfile(tpath) and os.path.isfile(report)):
+        return []
+    lines = open(tpath, encoding="utf-8").read().splitlines()
+    tasks, tickets = parse_tasks(lines), parse_tickets(lines)
+    if not tickets:
+        return []
+    kid, ticket = tickets[-1]
+    fixing = [tasks[t] for t in ticket["tasks"] if t in tasks]
+    if not fixing or not all(t.get("fixes") for t in fixing):
+        return []
+    out = [f"- Round: re-verification of fix Ticket {kid}, starting from the report at `{rel}/validation.md`"]
+    for tid in ticket["tasks"]:
+        t = tasks[tid]
+        out.append(f"- Fix Task: {tid} · fixes {t['fixes']} · Scenarios: {', '.join(sorted(t['scenarios'] or [])) or 'none'}")
+    return out
+
+
 def prep_verify(args, root):
     """The Verifier's context, so the author never writes the Verifier's prompt (D-fit-smaller-models.8)."""
     feature = pick_feature(root, args.feature)
@@ -438,8 +462,9 @@ def prep_verify(args, root):
     if "spec.md" not in present:
         raise Stop(f"{rel}/spec.md does not exist; there is nothing to verify against")
     records = feature_records(root, feature)
-    base_sha, base_label = resolve_base(root, args.base)
+    base_sha, base_label = resolve_base(root, args.base, fdir)
     script = os.path.join(SKILL_DIR, "scripts")
+    refix = refix_lines(fdir, rel)
     out = []
     header(out, "Verification", root)
     out += [
@@ -451,6 +476,7 @@ def prep_verify(args, root):
         f"- Diff: `git diff {base_sha[:12]}...HEAD`",
         f"- Report: write `{rel}/validation.md` and no other file",
         *decision_lines(root, plan_paths(root, feature)),
+        *refix,
         "",
         "### Commands",
         "",
@@ -459,7 +485,8 @@ def prep_verify(args, root):
         f"- `python3 {script}/validate_scenarios.py --all --root {root}`",
         f"- `python3 {script}/validate_state.py {feature} --root {root}`, after the report is written",
         "",
-        f"Faults to inject: {5 if args.critical else 3}",
+        ("Faults to inject: no new fault; re-plant only a surviving fault that the report lists as a failed item" if refix
+         else f"Faults to inject: {5 if args.critical else 3}"),
     ]
     return "\n".join(out)
 
