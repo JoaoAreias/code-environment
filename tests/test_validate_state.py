@@ -121,12 +121,12 @@ class ScenarioChecks(unittest.TestCase):
     def test_the_features_own_unproven_scenario_fails_the_gate(self):
         """
         Scenario: GATE-02.S2 the feature's own unproven Scenario fails the gate
-          Given a fixture repository with feature alpha, whose report says PASS and whose test Scenario ALPHA-01.S1 has no test
+          Given a fixture repository with feature alpha, whose report says PASS on its verdict line and marks its inspect Scenario ALPHA-01.S1 as GAP
           When validate_state.py runs for alpha
           Then it exits with a non-zero code
           And its output names ALPHA-01.S1
         """
-        repo = fixtures.build_repo(self, "state-alpha-untested", "state-alpha-pass")
+        repo = fixtures.build_repo(self, "state-alpha-inspect-gap")
         code, out = fixtures.run_script(repo, "validate_state.py", "alpha", "--root", repo)
         self.assertNotEqual(code, 0, out)
         self.assertRegex(out, r"ERROR .*ALPHA-01\.S1")

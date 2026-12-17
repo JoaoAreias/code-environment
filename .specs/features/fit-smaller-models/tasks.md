@@ -1337,15 +1337,15 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] GATE-02.S2 holds in its rewritten form, proven by one test that carries its ID and text
-- [ ] With the feature's own Scenario check taken out of `validate_state.py`, that test fails; checked by applying and reverting the change
-- [ ] Gate check passes: full, with `--only GATE-02.S2`
+- [x] GATE-02.S2 holds in its rewritten form, proven by one test that carries its ID and text
+- [x] With the feature's own Scenario check taken out of `validate_state.py`, that test fails; checked by applying and reverting the change
+- [x] Gate check passes: full, with `--only GATE-02.S2`
 
 **Tests**: integration
 **Scenarios**: GATE-02.S2
 **Gate**: full
 
-**Commit**: `test(scripts): prove the gate's own Scenario check with an inspect Scenario`
+**Commit**: `test(scripts): prove the gate's own check with an inspect Scenario`
 
 ---
 

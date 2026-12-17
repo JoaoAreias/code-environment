@@ -543,13 +543,15 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    ```gherkin
    Scenario: GATE-02.S2 the feature's own unproven Scenario fails the gate
-     Given a fixture repository with feature alpha, whose report says PASS and whose test Scenario ALPHA-01.S1 has no test
+     Given a fixture repository with feature alpha, whose report says PASS on its verdict line and marks its inspect Scenario ALPHA-01.S1 as GAP
      When validate_state.py runs for alpha
      Then it exits with a non-zero code
      And its output names ALPHA-01.S1
    ```
 
    **Proof**: test
+
+   **Changed**: 2026-12-17 by fit-smaller-models (verification round 1, VR1-1): the Given was a `test` Scenario with no test, which the check across every feature also reports. It is now the case that only the feature's own check catches.
 
 **Independent Test**: Run `validate_state.py` on the three report cases under `docs/research/skill-audit/validate-state-cases/`.
 
@@ -1009,7 +1011,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | Implementing |
 | AGENT-04 | P1: The agents that check the work have fixed instructions | T15 | Implementing |
 | GATE-01 | P1: The completion gate cannot be talked past | T5, T55 | In Tasks |
-| GATE-02 | P1: The completion gate cannot be talked past | T6, T54 | In Tasks |
+| GATE-02 | P1: The completion gate cannot be talked past | T6, T54 | Implementing |
 | FAIL-01 | P1: A failed verification goes to the user item by item | T15 | Implementing |
 | FAIL-02 | P1: A failed verification goes to the user item by item | T27 | Implementing |
 | REV-01 | P1: Reviews check every Outcome and can run without SonarQube | T17, T18 | Implementing |

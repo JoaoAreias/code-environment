@@ -31,7 +31,7 @@ none
      Then it lists both reviews
    ```
 
-   **Proof**: test
+   **Proof**: inspect
 
 ## Steps
 
