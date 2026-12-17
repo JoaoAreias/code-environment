@@ -1360,9 +1360,9 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] GATE-01.S4 holds, proven by one test that carries its ID and text
-- [ ] With the error for a missing verdict line taken out of `validate_state.py`, that test fails; checked by applying and reverting the change
-- [ ] Gate check passes: full, with `--only GATE-01.S4`
+- [x] GATE-01.S4 holds, proven by one test that carries its ID and text
+- [x] With the error for a missing verdict line taken out of `validate_state.py`, that test fails; checked by applying and reverting the change
+- [x] Gate check passes: full, with `--only GATE-01.S4`
 
 **Tests**: integration
 **Scenarios**: GATE-01.S4

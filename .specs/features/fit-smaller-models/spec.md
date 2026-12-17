@@ -1010,7 +1010,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | AGENT-02 | P1: The agents that check the work have fixed instructions | T10, T50 | Implementing |
 | AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | Implementing |
 | AGENT-04 | P1: The agents that check the work have fixed instructions | T15 | Implementing |
-| GATE-01 | P1: The completion gate cannot be talked past | T5, T55 | In Tasks |
+| GATE-01 | P1: The completion gate cannot be talked past | T5, T55 | Implementing |
 | GATE-02 | P1: The completion gate cannot be talked past | T6, T54 | Implementing |
 | FAIL-01 | P1: A failed verification goes to the user item by item | T15 | Implementing |
 | FAIL-02 | P1: A failed verification goes to the user item by item | T27 | Implementing |

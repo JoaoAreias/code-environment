@@ -88,6 +88,18 @@ class VerdictLine(unittest.TestCase):
         code, out = gate(self, "base", "state-test-scenario", "state-complete-pass")
         self.assertEqual(code, 0, out)
 
+    def test_a_report_with_no_verdict_line_fails(self):
+        """
+        Scenario: GATE-01.S4 a report with no verdict line fails
+          Given a feature whose validation.md has a sensor result line, the independent-Verifier line and file:line evidence, and neither a "**Verdict**:" line nor an "**Overall**:" line
+          When validate_state.py runs for that feature
+          Then it exits with a non-zero code
+          And its output says the report has no verdict line
+        """
+        code, out = gate(self, "base", "state-test-scenario", "state-no-verdict")
+        self.assertNotEqual(code, 0, out)
+        self.assertRegex(out, r"ERROR .*validation\.md has no '\*\*Verdict\*\*:' line")
+
 
 class OldReports(unittest.TestCase):
 
