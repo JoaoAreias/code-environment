@@ -27,7 +27,7 @@ Work found after the plan was built never goes into a finished Ticket. Each roun
 
 - Append it at the end of `## Tickets` with the next free `K` number. Other Tickets keep their numbers, Tasks and Tracker IDs.
 - `Blocked by` names the Tickets it repairs; `Covers` names the Scenarios it repairs.
-- Each fix Task is appended to the Task Breakdown in the usual shape, with a `**Fixes**` field naming what it fixes (`CR1-F1`, or the failed item), and is listed in the fix Ticket.
+- Each fix Task is appended to the Task Breakdown in the usual shape, with a `**Fixes**` field naming what it fixes (`CR1-F1`, or the failed item), and is listed in the fix Ticket. A fix Task that adds a Scenario comes first, so the gates of the Tasks after it find that Scenario proven.
 
 ## 3. Publishing
 

@@ -8,7 +8,7 @@ Finish the Grilling Record as `domain-modeling` says, with its row in `.specs/de
 
 ## 2. Write `.specs/features/<feature>/spec.md`
 
-Use the template in section 5. Its parts come from the grill:
+Use the template in section 5, not an older spec's layout. Its parts come from the grill:
 
 - The `**Grilling Record**:` line links the record. It marks the plan as native.
 - The Decisions stay in the record; the spec has no Decisions table. An answer about behavior also becomes an acceptance criterion.
@@ -63,7 +63,6 @@ Every criterion has at least one Gherkin Scenario. Scenarios, not tests, are the
 
 ## 5. The spec template
 
-One template for both scopes.
 
 ````markdown
 # [Feature Name] Specification
