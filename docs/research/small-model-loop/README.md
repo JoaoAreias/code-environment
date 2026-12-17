@@ -13,6 +13,10 @@ The baseline is [trial 2](../small-model-trial-2.md): run A (skills before `fit-
 | [3](iteration-3.md) | start a hidden agent anyway; never infer a waiver; no unasked Unchanged Behavior | E | Cut short: a harness message made GLM skip review and approval and build |
 | [4](iteration-4.md) | a harness message is never a go-ahead (and the trial denies the question tool) | F | Full flow, PASS, $1.03 |
 | [5](iteration-5.md) | literal scope question; commit after applying Findings; validator sub-headings; shorter risk check | G, H | Full flow twice, PASS, $0.45 and $0.67 |
-| [6](iteration-6.md) | an error in another feature cannot be deferred | I | see the file |
+| [6](iteration-6.md) | an error in another feature cannot be deferred | I | Full flow, PASS, $1.23; 34 failed items put one per turn |
+| [7](iteration-7.md) | failed items with one cause are one item | J | Full flow, PASS, $1.07; copied old spec layout; fix Task order |
+| [8](iteration-8.md) | the template, not an older spec's layout; a fix Task that adds a Scenario comes first | K | Full flow, PASS, $0.71 |
+
+Five consecutive runs (G to K) passed. [Iteration 8](iteration-8.md) ends with where the loop stands and what remains open.
 
 The longer write-ups of runs C to H are in [small-model-trial-3.md](../small-model-trial-3.md).
