@@ -519,6 +519,16 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: test
 
+   ```gherkin
+   Scenario: GATE-01.S4 a report with no verdict line fails
+     Given a feature whose validation.md has a sensor result line, the independent-Verifier line and file:line evidence, and neither a "**Verdict**:" line nor an "**Overall**:" line
+     When validate_state.py runs for that feature
+     Then it exits with a non-zero code
+     And its output says the report has no verdict line
+   ```
+
+   **Proof**: test
+
 2. **GATE-02**: WHEN `validate_state.py` checks a feature THEN it SHALL run the Scenario check for that feature and for every feature, and fail when either fails.
 
    ```gherkin
@@ -998,8 +1008,8 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | AGENT-02 | P1: The agents that check the work have fixed instructions | T10, T50 | Implementing |
 | AGENT-03 | P1: The agents that check the work have fixed instructions | T29 | Implementing |
 | AGENT-04 | P1: The agents that check the work have fixed instructions | T15 | Implementing |
-| GATE-01 | P1: The completion gate cannot be talked past | T5 | Implementing |
-| GATE-02 | P1: The completion gate cannot be talked past | T6 | Implementing |
+| GATE-01 | P1: The completion gate cannot be talked past | T5, T55 | In Tasks |
+| GATE-02 | P1: The completion gate cannot be talked past | T6, T54 | In Tasks |
 | FAIL-01 | P1: A failed verification goes to the user item by item | T15 | Implementing |
 | FAIL-02 | P1: A failed verification goes to the user item by item | T27 | Implementing |
 | REV-01 | P1: Reviews check every Outcome and can run without SonarQube | T17, T18 | Implementing |

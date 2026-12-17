@@ -112,6 +112,12 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs, plans and reports are fi
 **Blocked by**: K9, K11
 **Tasks**: T45, T43
 
+### K12: Fix verification round 1
+**Delivers**: fixes for VR1-1 (no test notices when the gate loses the feature's own Scenario check) and VR1-2 (no test notices when the gate stops failing a report with no verdict line)
+**Covers**: GATE-01, GATE-02 · GATE-01.S4, GATE-02.S2
+**Blocked by**: K10
+**Tasks**: T54, T55
+
 ---
 
 ## Execution Plan
@@ -182,6 +188,12 @@ T47 → T48 → T49 → T50 → T51 → T52 → T53
 
 ```
 T45 → T43
+```
+
+### Phase 12: K12 Fix verification round 1
+
+```
+T54 → T55
 ```
 
 At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 to K4 (10 Tasks), K5 (9), K6 (8), K7 (6), K8 (7), K9 and K10 (6). That is more than one batch, so the sub-agent offer is made first.
@@ -1309,5 +1321,53 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 **Gate**: build
 
 **Commit**: `docs(research): report the second trial with GLM 5.3 Flash`
+
+---
+
+### Phase 12: K12 Fix verification round 1
+
+#### T54: Prove the feature's own Scenario check with a case only it catches
+
+**What**: GATE-02.S2 is rewritten in place in `spec.md`, with a `**Changed**` line: its Given becomes a feature alpha whose report says PASS on its verdict line and marks its `inspect` Scenario ALPHA-01.S1 as GAP. The test of GATE-02.S2 carries the new text and builds its repository from a new fixture case; the fixture case it used before is removed when nothing else uses it. No production code changes.
+**Where**: `tests/test_validate_state.py` (fixture under `tests/fixtures/`; the Scenario in `.specs/features/fit-smaller-models/spec.md`)
+**Depends on**: None
+**Reuses**: `fixtures.build_repo`, the fixture cases `state-alpha-pass` and `base`
+**Requirement**: GATE-02
+**Fixes**: VR1-1
+
+**Done when**:
+
+- [ ] GATE-02.S2 holds in its rewritten form, proven by one test that carries its ID and text
+- [ ] With the feature's own Scenario check taken out of `validate_state.py`, that test fails; checked by applying and reverting the change
+- [ ] Gate check passes: full, with `--only GATE-02.S2`
+
+**Tests**: integration
+**Scenarios**: GATE-02.S2
+**Gate**: full
+
+**Commit**: `test(scripts): prove the gate's own Scenario check with an inspect Scenario`
+
+---
+
+#### T55: Prove that a report with no verdict line fails the gate
+
+**What**: One test proves GATE-01.S4: a report that has the sensor result line, the independent-Verifier line and `file:line` evidence, and no verdict line, fails the completion gate with the message that names the missing line. No production code changes.
+**Where**: `tests/test_validate_state.py` (fixture under `tests/fixtures/`)
+**Depends on**: T54
+**Reuses**: `fixtures.build_repo`, the fixture cases `base`, `state-test-scenario` and `state-complete-pass`
+**Requirement**: GATE-01
+**Fixes**: VR1-2
+
+**Done when**:
+
+- [ ] GATE-01.S4 holds, proven by one test that carries its ID and text
+- [ ] With the error for a missing verdict line taken out of `validate_state.py`, that test fails; checked by applying and reverting the change
+- [ ] Gate check passes: full, with `--only GATE-01.S4`
+
+**Tests**: integration
+**Scenarios**: GATE-01.S4
+**Gate**: full
+
+**Commit**: `test(scripts): prove that a report with no verdict line fails the gate`
 
 ---

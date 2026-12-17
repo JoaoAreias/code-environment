@@ -232,6 +232,22 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - The user approved running the two trial Tasks ("Yes, please."). The first isolation check failed: with `CLAUDE_CONFIG_DIR` and `OPENCODE_CONFIG_DIR` redirected, opencode still listed the user's real skills and not a probe skill. The agent changed its own Decision in the open and went on with a throwaway home and a clone outside the home tree. → D-fit-smaller-models.50
 - Both runs finished. The report is `docs/research/small-model-trial-2.md`; the sessions are in `~/Documents/sdd-trials/2026-12-16-glm-5.3-flash-opencode/`.
 
+### Verification round 1 (2026-12-17)
+- The Verifier ran after the last Task and reported FAIL: 63 of 63 Scenarios proven, 88 tests passing, both Scenario checks at 0 errors, and 3 injected faults that no test caught. Two of the three break behavior a criterion states and are failed items; the third breaks a default no criterion states and is listed as unproven. This session has no `verifier` agent type, because the new skills are not installed here, so the Verifier ran as a general-purpose sub-agent that received `agents/verifier.md` and the script's context as a file.
+
+#### VR1-1 · No test notices when the completion gate loses the feature's own Scenario check
+- **Item**: with the feature's own Scenario check removed from `validate_state.py`, all 88 tests pass. GATE-02.S2 uses a `test` Scenario with no test, which the check across every feature also reports. Only the feature's own check sees an `inspect` Scenario marked GAP under a PASS verdict.
+- **Options**: (a) Fix the Change: GATE-02.S2 stays, and a new Scenario under GATE-02 states the `inspect` case, with its test. (b) Change the Spec: GATE-02.S2 is rewritten in place to the `inspect` case and its test changes its sample data; nothing is added.
+- **Recommended**: (b). Both checks end up proven and the plan does not grow. The case of the feature's own `test` Scenario with no test is then proven only through the check across every feature.
+- **Answer**: (b), after the user asked for the question to be put again more clearly.
+
+#### VR1-2 · No test notices when the completion gate stops failing a report with no verdict line
+- **Item**: with the error for a report that has no verdict line removed from `validate_state.py`, all 88 tests pass. GATE-01 says the gate fails a report that does not state a pass on its verdict line, and D-fit-smaller-models.46 says a report with neither line fails. No test of the gate uses a report without a verdict line.
+- **Options**: (a) Fix the Change: a new Scenario under GATE-01 states that a report with no verdict line fails the gate, with its test. (b) Change the Spec: GATE-01.S1, the "Not Ready" case, is rewritten to the no-verdict case, and "Not Ready" loses its test.
+- **Recommended**: (a). No existing Scenario can give up its example: "Not Ready" is the defect that started the criterion, and no other test covers it.
+- **Answer**: (a).
+- With both items decided, the agent planned them as fix Ticket K12 (T54, T55) and committed the plan change. It is built only on the user's go-ahead.
+
 ## Decisions
 
 ### D-fit-smaller-models.1 · The skills shrink, and what is essential stays protected
