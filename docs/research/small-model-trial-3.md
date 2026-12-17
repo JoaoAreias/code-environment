@@ -121,7 +121,40 @@ What is still open after run G:
 
 - The spec again holds an `Unchanged Behavior` criterion that came from a listed default, not from a question.
 - The Spec Review found one Cosmetic Finding. Either the plan was clean or the reviewer looked less hard than in runs B and F; one run cannot tell.
-- Every result here is one run. A second run on the same skills is the next step, to see whether run G repeats.
+
+## Confirmation run: run H
+
+Run H used the same skills as run G, to see whether run G repeats.
+
+| | Run G | Run H |
+|---|---|---|
+| Feature built and correct | yes | yes |
+| Tests | 44 pass, 8 new | 46 pass, 10 new |
+| Plan | 8 Scenarios, 2 Tasks, then 1 fix Task | 10 Scenarios, 2 Tasks, then 3 fix Tasks |
+| Grill questions | 5, and 1 in Design | 4, and 1 in Design, and 1 from the review |
+| Spec Review Findings | 1 Cosmetic | 2 Major, 2 Minor |
+| Verifier | FAIL with 1 item, then PASS | FAIL with 2 items, then PASS |
+| Cost with sub-agents | $0.45 | $0.67 |
+
+What repeated:
+
+- Every question was asked in text, one per turn, with the scope question word for word.
+- The review's unasked question came to me; the tree was clean after the Dispositions.
+- The per-Task command ran before every Task; the reviewer and both Verifiers were the named agents; the re-verification checked only the fix Ticket.
+- The retire script was used for both earlier features.
+
+What run H added:
+
+- **The reviewer caught two real defects:** a Scenario whose Then its own criterion forbids, and a Given no public call can produce. These are mistakes 5 and 7 of the first trial, made again by the author and caught by the reviewer, as the workflow intends.
+- **The sensor caught a weakness the review fix introduced.** Fixing the first Finding, GLM changed the search text and lost the input that tells Title matching from content matching. A Title-only fault survived, the Verifier failed it, and GLM said plainly that its own review fix caused it.
+- **GLM recommended deferring the 34 old errors,** although the gate cannot pass while they stand. I answered to retire them. Iteration 5 adds one sentence: an error in another feature blocks the gate like any other, so "leave it for later" is not an option.
+- **A driving artifact of mine:** the user turn that held the Core question was cut off by an interruption, and my resent "go on with the design" was taken as the answer.
+
+## Where the loop stands
+
+Two consecutive runs (G and H) on the same skills went from the request to a passing Verifier with none of the first trial's 13 mistakes left uncaught. Two of them (5 and 7) were still made by the author, and the Spec Review caught both. The plan stayed at 8 to 10 Scenarios, and each run cost about half a dollar.
+
+The changes that made the difference were the ones that moved a rule out of prose and into a script or a literal text: the per-Task command, the literal scope question, the retire script and the re-verification context. The prose-only changes held where they were short and placed at the step that applies them.
 
 ## Limits
 
