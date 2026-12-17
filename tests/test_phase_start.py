@@ -139,6 +139,21 @@ class LegacySources(unittest.TestCase):
         self.assertEqual(legacy, ["- Legacy decision source: `docs/adr/`",
                                   "- Legacy decision source: `src/billing/docs/adr/`"], out)
 
+    def test_a_path_that_contains_a_nested_docs_adrs_folder_lists_it(self):
+        """
+        Scenario: CTX-05.S2 a path that contains a nested docs/adr's folder lists it
+          Given a fixture repository with docs/adr/0001-postgres.md, src/billing/docs/adr/0002-cents.md and tests/fixtures/case/docs/adr/0003-sample.md
+          When the phase-start command runs for the phase specify and the path src/
+          Then the block names docs/adr/ and src/billing/docs/adr/ as legacy decision sources
+          And it does not name tests/fixtures/case/docs/adr/
+        """
+        repo = fixtures.build_repo(self, "phase-start", "phase-start-nested-adr")
+        code, out = fixtures.run_script(repo, "phase_start.py", "specify", "--paths", "src/")
+        self.assertEqual(code, 0, out)
+        legacy = [line for line in out.splitlines() if line.startswith("- Legacy decision source:")]
+        self.assertEqual(legacy, ["- Legacy decision source: `docs/adr/`",
+                                  "- Legacy decision source: `src/billing/docs/adr/`"], out)
+
 
 class OwnDecisions(unittest.TestCase):
 

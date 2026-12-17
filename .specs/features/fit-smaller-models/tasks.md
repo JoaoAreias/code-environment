@@ -1397,9 +1397,9 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] CTX-05.S2 holds, proven by one test that carries its ID and text
-- [ ] With `or a.startswith(p + "/")` taken out of `_overlaps` in `phase_start.py`, that test fails; checked by applying and reverting the change
-- [ ] Gate check passes: full, with `--only CTX-05.S2`
+- [x] CTX-05.S2 holds, proven by one test that carries its ID and text
+- [x] With `or a.startswith(p + "/")` taken out of `_overlaps` in `phase_start.py`, that test fails; checked by applying and reverting the change
+- [x] Gate check passes: full, with `--only CTX-05.S2`
 
 **Tests**: integration
 **Scenarios**: CTX-05.S2
