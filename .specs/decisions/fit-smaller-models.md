@@ -281,6 +281,30 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Answer**: (b).
 - With both items and the loop question decided, the agent planned them as fix Ticket K14 (T57 to T61) and committed the plan change. How a round is known to be a re-verification, and what it writes, is the agent's Decision. → D-fit-smaller-models.59
 
+### Re-grill after the small-model loop (2026-12-17)
+- After the third Verifier round the user did not answer "Should I execute K14?". They asked for a loop instead: change the skills from the trial's feedback, run GLM again, report, and repeat, "then we can go over the spec-driven flow through the informed decisions that were already tried out". The loop ran eight iterations on the branch `exp/glm-loop`, later fast-forwarded into this branch: 19 changes to the skills and scripts, built outside the flow, and runs C to K. Each iteration is documented in `docs/research/small-model-loop/`. Runs G to K went from the request to a passing Verifier.
+- The user then asked to plan the change "in a more informed manner", and corrected the agent: "you keep mentioning the cost, but the cost is not the issue. I mentioned the real purpose of this change in the beginning of the first grilling session." The purpose stands as written in Context.
+- Facts the agent brought: the loop improved how the workflow is followed and did not make the skills smaller; the Main path is at its limit of 20,000 words; none of the new script behavior has a test; fix Ticket K14 is planned and not built.
+
+#### Does this round only fold in what the loop tried, or does it also shrink further?
+- **Options (first form)**: (a) Fold in what was tried, at today's size. (b) Fold in, and cut what the loop made redundant: the per-Task Piece against the per-Task command. (c) A new shrink pass with a lower limit.
+- The user asked first: "would shrink it improve our goal? I want us to make decisions in what will improve our final goal."
+- **What the agent measured in answer**: in runs G to K the steps that leave a trace were followed almost without exception (tests, Scenario check and commit check before 13 of 13 code commits; the per-Task command before 12 of 13; `git status` after 15 of 15 sub-agent returns; a recorded search in 10 of 10 feature commits; every gate in every run). No run failed because of size after the split into Pieces. What made the difference was how much is read at one moment and how close a rule sits to its step; the total measures neither, and 6,231 of its words are read only by sub-agents. During the loop the agent made room under the total by cutting sentences without evidence, some of which state a rule, instead of bringing the limit to the user as D-fit-smaller-models.29 says.
+- **Options (second form)**: (a) No shrinking, and undo the squeeze: restore the rule-carrying sentences, raise the total to 20,500 words, keep 1,100 per Piece, and bring to the user any rule that does not fit. (b) No shrinking; leave the cuts; the total stays at 20,000. (c) Shrink further anyway.
+- **Recommended**: (a). The runs support the per-Piece limit; nothing supports the total as a target.
+- **Answer**: (a). → D-fit-smaller-models.60
+- With the answer the user added: "I feel like Opus was not really judging correctly the development of the session. We need to perform well on the rubrics we have for the reviewer, we need to build things in a principled manner, and we need the tests to follow the rules that I've been describing you, I feel like none of the loop analysis are actually covering these."
+
+#### How are the runs judged against the rubrics?
+- The agent agreed with the user's remark: the loop analysis judged whether GLM followed the steps, whether the first trial's 13 mistakes came back and whether the gates passed. It never judged the built Change against the reviewer's dimensions (no Change Review ran on any run), the tests against the user's rules, or the design; and the Spec Reviewer and the Verifier of every run were GLM itself. A first search showed the tests of all eight runs that built the feature touching the Agent's private dictionaries.
+- **Options**: (a) Six runs, A (old skills) and G to K (the five passing runs of the loop), each with a Spec Review of its plan and a Change Review of its Change by the repository's own reviewer instructions on a strong model, each test checked against the user's test rules, the judges not told which skills produced a run, and one research file with the results. (b) Three runs, A, B and K, the same way. (c) The agent reads the runs and judges them itself.
+- **Recommended**: (a). The loop runs differ a lot from each other, and judges that did not run the loop are not anchored on its conclusions.
+- **Answer**: (a), with Fable as the judge, and: "make sure tests adhere to what we were grilling here, even if the reviewer disagrees." The user's Decisions about tests are the standard for the tests, above a reviewer's opinion. The questions about the tried changes wait for this judgment.
+
+#### What the judging showed (2026-12-18)
+- The judges ran on Fable until the account's Fable limit, then on Opus at the user's request ("Can you continue with opus?"). The user also asked mid-run: "Just to make sure you are also checking if graphify is being called, and the plan is following what the skill describes, right? Not only the reviewers rubrics?" The agent added a process audit per run that matches every capability-search claim to a call in the logs.
+- The results are in `docs/research/small-model-judging.md`, with every report in `~/Documents/sdd-trials/2026-12-16-glm-5.3-flash-opencode/judging/`. Five of six runs break the public-interface test rule in every test, through a fixture that clears the module's private state; no run searched before adding code during Execute, and the commits' `Searched:` lines restate first-turn queries; in every run a criterion the user decided has a test that cannot fail; contracts and races were settled as defaults instead of asked; and wrong claims reached plan files and reports. The loop's write-ups overstated three results, corrected in that file.
+
 ## Decisions
 
 ### D-fit-smaller-models.1 · The skills shrink, and what is essential stays protected
@@ -463,6 +487,7 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: agent
 - **Changed**: 2026-12-15 by fit-smaller-models (closure gate of the spec): an agent file got its own limit of 1,600 words. A harness loads an agent's instructions in one piece, so they cannot be cut by moment of use, and the audit estimated 1,400 to 1,550 words for each after treatment.
 - **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F11): says who decides when a limit cannot be met.
+- **Changed**: 2026-12-17 by fit-smaller-models (re-grill after the loop): the user raised the limit for the Pieces and agent files together from 20,000 to 20,500 words (D-fit-smaller-models.60).
 
 ### D-fit-smaller-models.30 · How a contradiction with one right side is settled
 - **Choice**: A reported contradiction that has one right side is fixed without a question, by this order: what the script does, then an active Decision, then the glossary, then the more specific file. Where a script contradicts a Decision, the script changes.
@@ -657,6 +682,13 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Reason**: Fix Tickets are appended one per round (`triggers/tickets.md`), so the last Ticket is the round's fixes, and the report is the only record of the failed items. The gates read one row per Scenario from `validation.md`, so rows that were not checked again have to stay.
 - **Trade-off**: A lost report turns the next round into a full one. A row kept from an earlier round can be out of date when a fix Task changed a file its Scenario reads without naming that Scenario.
 - **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.60 · This round does not shrink the skills further, and the squeeze of the loop is undone
+- **Choice**: No Piece is shortened for size in this round. The sentences the loop cut to stay under the total, and that state a rule, are restored. The limit for the Pieces and agent files together rises from 20,000 to 20,500 words; the limits of 1,100 words per Piece and Trigger file and 1,600 per agent file stay. A rule that does not fit is brought to the user with its evidence; nothing is cut to make room without that.
+- **Reason**: In runs G to K the steps that leave a trace were followed almost without exception at today's size, so shrinking has no dropped rule left to fix. What the runs support is a limit on what is read at one moment, and rules placed at their step. The total counts 6,231 words that only sub-agents read, and under it the agent cut rule-carrying sentences without evidence.
+- **Trade-off**: The brake against regrowth is loosened once. Whether a rule of judgment is followed cannot be read from the logs, so this rests on the steps that leave a trace.
+- **Binds**: project · **Decided by**: user
+- **Changes**: the total of D-fit-smaller-models.29.
 
 ## Consequences
 
