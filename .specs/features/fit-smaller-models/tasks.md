@@ -130,6 +130,48 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs, plans and reports are fi
 **Blocked by**: K13
 **Tasks**: T57, T58, T59, T60, T61
 
+### K15: The limits are raised and the loop's scripts are tested
+**Delivers**: the word limits of D-fit-smaller-models.79 in the layout check, tests for the script behaviour the small-model loop built outside the flow (the per-Task command, the retire script with its blank-line fix, the Verifier's fallback base, the spec gate reading across sub-headings), and a record of the loop's prose rules as built work
+**Covers**: PIECE-01, PIECE-03, LOOP-01 to LOOP-08 · PIECE-01.S1, PIECE-01.S2, PIECE-03.S2, PIECE-03.S3, LOOP-01.S1, LOOP-01.S2, LOOP-01.S3, LOOP-02.S1, LOOP-03.S1, LOOP-04.S1, LOOP-05.S1, LOOP-06.S1, LOOP-07.S1, LOOP-08.S1
+**Blocked by**: K14
+**Tasks**: T62, T63, T64, T65, T66, T67
+
+### K16: The grill works from the glossary
+**Delivers**: the glossary's Relationships and Rules printed at the start of Specify, the glossary pass before the first question about the feature, the two kinds of question that are never asked, and a `Glossary` line in every question entry of a record, written with the glossary itself before the next question
+**Covers**: CTX-07, DOM-01, DOM-02, ASK-01 · CTX-07.S1, CTX-07.S2, ASK-01.S1, DOM-02.S1, DOM-01.S1
+**Blocked by**: K15
+**Tasks**: T68, T69, T70, T71, T72
+
+### K17: Edge cases become Scenarios or questions
+**Delivers**: a `Boundaries` line per criterion that the spec gate checks, the Scenario rules in a Piece of their own with the seven kinds of boundary and the wording rule, and a presentation of the spec that lists the edge-case Scenarios the agent added
+**Covers**: EDGE-01, EDGE-02, EDGE-03 · EDGE-03.S1, EDGE-03.S2, EDGE-03.S3, EDGE-01.S1, EDGE-02.S1
+**Blocked by**: K16
+**Tasks**: T73, T74, T75
+
+### K18: The design is grilled and keeps business rules apart
+**Delivers**: the separation of business rules from communication infrastructure stated before the simplicity rules, the Core question as a table of business rules, modules and interfaces, and the approach and pattern questions
+**Covers**: SEP-01, DES-01 · SEP-01.S1, DES-01.S1
+**Blocked by**: K17
+**Tasks**: T76, T77
+
+### K19: Tests reach the code through the business rule, and code follows the repository
+**Delivers**: a test rule that covers setup and reset and forbids private state and assertions on a fake, a configuration or a declared shape, with one bad and one good example; and a per-Task block that names the convention documents and the nearest existing tests, which the agent reads first and follows
+**Covers**: TEST-01, CTX-08, CONV-01 · TEST-01.S1, CTX-08.S1, CTX-08.S2, CONV-01.S1
+**Blocked by**: K18
+**Tasks**: T78, T79, T80, T81
+
+### K20: The reviewers and the Verifier check each lens
+**Delivers**: one concrete check per lens in the rules both reviewers read, the same search of the test files in the Verifier's instructions, and the last of the rule text the loop cut
+**Covers**: LENS-01, LOOP-09 · LENS-01.S1, LOOP-09.S1
+**Blocked by**: K19
+**Tasks**: T82, T83
+
+### K21: The README matches, and the quality trial is run
+**Delivers**: a README that describes the workflow as this round leaves it, and the quality trial with its report
+**Covers**: DOC-01, TRIAL-02 · DOC-01.S1, TRIAL-02.S1
+**Blocked by**: K20
+**Tasks**: T84, T85
+
 ---
 
 ## Execution Plan
@@ -219,6 +261,50 @@ T56
 ```
 T57 → T58 → T59 → T60 → T61
 ```
+
+### Phase 15: K15 The limits are raised and the loop's scripts are tested
+
+```
+T62 → T63 → T64 → T65 → T66 → T67
+```
+
+### Phase 16: K16 The grill works from the glossary
+
+```
+T68 → T69 → T70 → T71 → T72
+```
+
+### Phase 17: K17 Edge cases become Scenarios or questions
+
+```
+T73 → T74 → T75
+```
+
+### Phase 18: K18 The design is grilled and keeps business rules apart
+
+```
+T76 → T77
+```
+
+### Phase 19: K19 Tests reach the code through the business rule, and code follows the repository
+
+```
+T78 → T79 → T80 → T81
+```
+
+### Phase 20: K20 The reviewers and the Verifier check each lens
+
+```
+T82 → T83
+```
+
+### Phase 21: K21 The README matches, and the quality trial is run
+
+```
+T84 → T85
+```
+
+The Tickets K15 to K21 hold the Tasks of the re-grill (24 Tasks, one of them already built). At Execute they pack into batches of whole phases: K15 and K16 (11 Tasks), K17 to K19 (9), K20 and K21 (4).
 
 At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 to K4 (10 Tasks), K5 (9), K6 (8), K7 (6), K8 (7), K9 and K10 (6). That is more than one batch, so the sub-agent offer is made first.
 
@@ -1532,5 +1618,526 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 **Gate**: build
 
 **Commit**: `docs(agents): have a re-verification round check only the fixes`
+
+---
+
+### Phase 15: K15 The limits are raised and the loop's scripts are tested
+
+#### T62: Raise the word limits in the layout check
+
+**What**: `tests/skill_layout.py` allows 1,200 words per Piece and Trigger file and 21,500 for the Pieces and agent files together; an agent file stays at 1,600. The tests of PIECE-01.S1 and PIECE-01.S2 carry the rewritten Scenario text, and the fixture tree's over-limit Piece holds 1,201 words.
+**Where**: `tests/skill_layout.py` (test in `tests/test_skill_layout.py`, fixture under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: `check`, the fixture tree of T1
+**Requirement**: PIECE-01
+
+**Done when**:
+
+- [ ] PIECE-01.S1, PIECE-01.S2 hold, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only PIECE-01.S1,PIECE-01.S2`
+
+**Tests**: integration
+**Scenarios**: PIECE-01.S1, PIECE-01.S2
+**Gate**: full
+
+**Commit**: `test(layout): raise the word limits to 1,200 and 21,500`
+
+---
+
+#### T63: Prove the per-Task command
+
+**What**: Two tests prove PIECE-03.S2 and PIECE-03.S3 against fixture plans: one with T1 ticked and T2 unticked, one with every Task ticked. No production code changes; `task_block` was built during the loop.
+**Where**: `tests/test_phase_start.py` (fixtures under `tests/fixtures/`)
+**Depends on**: T62
+**Reuses**: `run_script`, `build_repo`, `task_block` as built
+**Requirement**: PIECE-03
+
+**Done when**:
+
+- [ ] PIECE-03.S2, PIECE-03.S3 hold, each proven by one test that carries its ID and text
+- [ ] With `task_block` returning the first Task whatever its boxes say, the test of PIECE-03.S2 fails; checked by applying and reverting the change
+- [ ] Gate check passes: full, with `--only PIECE-03.S2,PIECE-03.S3`
+
+**Tests**: integration
+**Scenarios**: PIECE-03.S2, PIECE-03.S3
+**Gate**: full
+
+**Commit**: `test(scripts): prove the per-Task command`
+
+---
+
+#### T64: Keep a note apart from a retired Scenario
+
+**What**: `retire_scenarios.py` leaves a blank line between a retired Scenario's `Changed` line and a note that follows it. Three tests in a new `tests/test_retire_scenarios.py` prove LOOP-01.S1 to LOOP-01.S3 on fixture specs.
+**Where**: `skills/spec-driven/scripts/retire_scenarios.py` (test in `tests/test_retire_scenarios.py`, fixtures under `tests/fixtures/`)
+**Depends on**: T63
+**Reuses**: `build_repo`, `run_script`, the fixture case `same-id-alpha-tested` for a proven and an unproven Scenario
+**Requirement**: LOOP-01
+
+**Done when**:
+
+- [ ] LOOP-01.S1, LOOP-01.S2, LOOP-01.S3 hold, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only LOOP-01.S1,LOOP-01.S2,LOOP-01.S3`
+
+**Tests**: integration
+**Scenarios**: LOOP-01.S1, LOOP-01.S2, LOOP-01.S3
+**Gate**: full
+
+**Commit**: `fix(scripts): keep a note apart from a retired Scenario`
+
+---
+
+#### T65: Prove the Verifier's fallback base
+
+**What**: One test proves LOOP-02.S1: in a fixture repository with no `main` or `master` branch, `prep_review.py verify demo` takes the last commit that changed `spec-review-1.md` as its diff base. No production code changes.
+**Where**: `tests/test_prep_review.py`
+**Depends on**: T64
+**Reuses**: `commit_case`, the fixture case `base`
+**Requirement**: LOOP-02
+
+**Done when**:
+
+- [ ] LOOP-02.S1 holds, each proven by one test that carries its ID and text
+- [ ] With the fallback branch of `resolve_base` taken out, that test fails; checked by applying and reverting the change
+- [ ] Gate check passes: full, with `--only LOOP-02.S1`
+
+**Tests**: integration
+**Scenarios**: LOOP-02.S1
+**Gate**: full
+
+**Commit**: `test(scripts): prove the fallback base of the verification context`
+
+---
+
+#### T66: Prove that the spec gate reads across sub-headings
+
+**What**: One test proves LOOP-03.S1 on a fixture spec whose `## Acceptance Criteria` holds a `###` sub-heading with a criterion that has no Scenario. No production code changes.
+**Where**: `tests/test_validate_spec.py` (fixture under `tests/fixtures/`)
+**Depends on**: T65
+**Reuses**: `build_repo`, the fixture `spec-small-non-ears`
+**Requirement**: LOOP-03
+
+**Done when**:
+
+- [ ] LOOP-03.S1 holds, each proven by one test that carries its ID and text
+- [ ] With `section_bounds` ending a section at any deeper heading, that test fails; checked by applying and reverting the change
+- [ ] Gate check passes: full, with `--only LOOP-03.S1`
+
+**Tests**: integration
+**Scenarios**: LOOP-03.S1
+**Gate**: full
+
+**Commit**: `test(scripts): prove the spec gate reads across sub-headings`
+
+---
+
+#### T67: Record the loop's prose rules as built
+
+**What**: Already built, outside the flow, in the commits `eec4c26` to `7cd5a6d` of the small-model loop: every question in the reply's text and never answered by the agent, the scope question in fixed words, a harness message that is never a go-ahead, no waiver of the review read into a message, an unasked question in a Finding put to the user, plan edits committed after the Findings are applied, the spec template and not an older spec's layout, an `Unchanged Behavior` criterion only for a behaviour the user named, a fix Task that adds a Scenario first, and no option to defer an error in another feature. This Task records that work so that its Scenarios have a Task. It changes no file, and the later Tasks of this round keep those sentences.
+**Where**: `skills/grilling/SKILL.md`, `skills/spec-driven/SKILL.md`, `skills/spec-driven/pieces/specify-1-start.md`, `skills/spec-driven/pieces/specify-2-write.md`, `skills/spec-driven/pieces/execute-1-start.md`, `skills/spec-driven/pieces/review-1-dispositions.md`, `skills/spec-driven/pieces/execute-3-verify.md`, `skills/spec-driven/triggers/tickets.md`
+**Depends on**: T66
+**Reuses**: the loop's commits, documented in `docs/research/small-model-loop/`
+**Requirement**: LOOP-04, LOOP-05, LOOP-06, LOOP-07, LOOP-08
+
+**Done when**:
+
+- [x] LOOP-04.S1, LOOP-05.S1, LOOP-06.S1, LOOP-07.S1, LOOP-08.S1 hold in the final files, for the Verifier to confirm by reading them
+- [x] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: LOOP-04.S1, LOOP-05.S1, LOOP-06.S1, LOOP-07.S1, LOOP-08.S1
+**Gate**: build
+
+**Commit**: `chore(exp): iteration 1 to iteration 8 of the small-model loop`
+
+---
+
+### Phase 16: K16 The grill works from the glossary
+
+#### T68: Print the glossary's Relationships and Rules at the start of Specify
+
+**What**: `phase_start.py` gains `glossary_lines(root, paths)`, and the `specify` block prints its lines: one naming the terms, one per Relationship and one per Rule of the `CONTEXT.md` files that govern the paths, or one line saying that no glossary was found.
+**Where**: `skills/spec-driven/scripts/phase_start.py` (test in `tests/test_phase_start.py`, fixtures under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: `phase_block`, `_overlaps`, `run_script`, `build_repo`
+**Requirement**: CTX-07
+
+**Done when**:
+
+- [ ] CTX-07.S1, CTX-07.S2 hold, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only CTX-07.S1,CTX-07.S2`
+
+**Tests**: integration
+**Scenarios**: CTX-07.S1, CTX-07.S2
+**Gate**: full
+
+**Commit**: `feat(scripts): print the glossary at the start of Specify`
+
+---
+
+#### T69: Put the glossary pass and the unasked questions into the grill
+
+**What**: `skills/grilling/SKILL.md` says how the agent makes the glossary pass before its first question about the feature (D-fit-smaller-models.71), and that it asks nothing the request already answers and nothing about the code's shape while specifying. The "Two escapes" section moves to the new Trigger file `skills/grilling/triggers/escapes.md`, named by one line. The loop's rule that a choice later features must follow is asked goes (D-fit-smaller-models.67). Three clauses the loop cut return: one question per turn "even when two questions look independent", options that are never "Option A" or "how should it work?", and "if I reject every option, ask again with new ones".
+**Where**: `skills/grilling/SKILL.md` (also the new `skills/grilling/triggers/escapes.md`)
+**Depends on**: T68
+**Reuses**: the section "Model the domain", the trace formats of `design.md`
+**Requirement**: DOM-01, ASK-01, LOOP-09
+
+**Done when**:
+
+- [ ] ASK-01.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: ASK-01.S1
+**Gate**: build
+
+**Commit**: `docs(grilling): work from the glossary before the first question`
+
+---
+
+#### T70: Give every question entry a Glossary line
+
+**What**: `skills/domain-modeling/pieces/grilling-record.md` adds the `Glossary` line as the last line of a question entry, in its rules and in its template (D-fit-smaller-models.72), and a place in the Context for the glossary pass.
+**Where**: `skills/domain-modeling/pieces/grilling-record.md`
+**Depends on**: T69
+**Reuses**: the record template
+**Requirement**: DOM-02
+
+**Done when**:
+
+- [ ] The change is in place as described, and nothing else in the file changed
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Scenarios**: none
+**Gate**: build
+
+**Commit**: `docs(domain-modeling): add the Glossary line to a question entry`
+
+---
+
+#### T71: Write the glossary in the step after every answer
+
+**What**: `skills/domain-modeling/SKILL.md` states the step after every answer as one sequence: append the question entry with its `Glossary` line, write the glossary when that line is not `no change`, then ask the next question.
+**Where**: `skills/domain-modeling/SKILL.md`
+**Depends on**: T70
+**Reuses**: the section "The glossary, as the grill goes"
+**Requirement**: DOM-02
+
+**Done when**:
+
+- [ ] DOM-02.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: DOM-02.S1
+**Gate**: build
+
+**Commit**: `docs(domain-modeling): write the glossary before the next question`
+
+---
+
+#### T72: Start Specify from the block's glossary lines
+
+**What**: `skills/spec-driven/pieces/specify-1-start.md` says that the block's `Glossary` lines feed the glossary pass and that the first message shows the pass. The full list of the private risk check and the scope's reasoning "tied to the purpose and the domain model" return. `skills/spec-driven/SKILL.md` names the glossary lines among what the block holds.
+**Where**: `skills/spec-driven/pieces/specify-1-start.md` (also `skills/spec-driven/SKILL.md`, one sentence)
+**Depends on**: T71
+**Reuses**: the block of T68, the glossary pass of T69
+**Requirement**: DOM-01, LOOP-09
+
+**Done when**:
+
+- [ ] DOM-01.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: DOM-01.S1
+**Gate**: build
+
+**Commit**: `docs(specify): start the grill from the glossary lines of the block`
+
+---
+
+### Phase 17: K17 Edge cases become Scenarios or questions
+
+#### T73: Check the Boundaries line of each criterion
+
+**What**: Where a spec has a `**Boundaries**:` line on one criterion, `validate_spec.py` fails a criterion without one and a line that names an ID which is not a Scenario of its criterion. A spec with no such line is not failed for it.
+**Where**: `skills/spec-driven/scripts/validate_spec.py` (test in `tests/test_validate_spec.py`, fixtures under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: `parse_spec`, the per-criterion checks, `build_repo`
+**Requirement**: EDGE-03
+
+**Done when**:
+
+- [ ] EDGE-03.S1, EDGE-03.S2, EDGE-03.S3 hold, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only EDGE-03.S1,EDGE-03.S2,EDGE-03.S3`
+
+**Tests**: integration
+**Scenarios**: EDGE-03.S1, EDGE-03.S2, EDGE-03.S3
+**Gate**: full
+
+**Commit**: `feat(scripts): check the Boundaries line of each criterion`
+
+---
+
+#### T74: Rename the gate Piece and list the edge cases when the spec is presented
+
+**What**: `specify-3-gate.md` becomes `specify-4-gate.md` with `git mv`. Its presentation step lists the Scenarios that the `Boundaries` lines name without a question. The `Next:` line of `specify-2-write.md` names the new file.
+**Where**: `skills/spec-driven/pieces/specify-4-gate.md` (also the `Next:` line of `skills/spec-driven/pieces/specify-2-write.md`)
+**Depends on**: T73
+**Reuses**: the gate Piece as written
+**Requirement**: EDGE-01
+
+**Done when**:
+
+- [ ] The change is in place as described, and nothing else in the file changed
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Scenarios**: none
+**Gate**: build
+
+**Commit**: `docs(specify): list the edge cases when the spec is presented`
+
+---
+
+#### T75: Give the Scenarios a Piece of their own, with the boundary kinds
+
+**What**: A new `specify-3-scenarios.md` holds the Scenario rules that leave `specify-2-write.md`, the rule that a Scenario says what happens in the glossary's terms (D-fit-smaller-models.69), the seven kinds of boundary and the `Boundaries` line (D-fit-smaller-models.73): a boundary the criteria decide becomes a Scenario, one they do not decide is a question. `specify-2-write.md` keeps closing the record, the spec's parts, EARS and the template, shows the `Boundaries` line in the template, and its `Next:` line names the new Piece.
+**Where**: `skills/spec-driven/pieces/specify-3-scenarios.md` (also `skills/spec-driven/pieces/specify-2-write.md`)
+**Depends on**: T74
+**Reuses**: section 4 of `specify-2-write.md`, the trace formats of `design.md`
+**Requirement**: EDGE-01, EDGE-02
+
+**Done when**:
+
+- [ ] EDGE-01.S1, EDGE-02.S1 hold in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: EDGE-01.S1, EDGE-02.S1
+**Gate**: build
+
+**Commit**: `docs(specify): give the Scenarios their own Piece with the boundary kinds`
+
+---
+
+### Phase 18: K18 The design is grilled and keeps business rules apart
+
+#### T76: State the separation first and ask the Core as a table
+
+**What**: `design-1-core.md` states, before the simplicity rules, that business rules are kept apart from the communication infrastructure they are reached through, in the Core and in the Periphery, and that the simplicity rules never argue against it. The Core question becomes the table of D-fit-smaller-models.74. After it the Piece asks the approach when real alternatives exist, and proposes a pattern as a question that says what it removes.
+**Where**: `skills/spec-driven/pieces/design-1-core.md`
+**Depends on**: None
+**Reuses**: the Core question as written, the Rule in `CONTEXT.md`
+**Requirement**: SEP-01, DES-01
+
+**Done when**:
+
+- [ ] SEP-01.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: SEP-01.S1
+**Gate**: build
+
+**Commit**: `docs(design): state the separation first and ask the Core as a table`
+
+---
+
+#### T77: Open the design's Core section with the table
+
+**What**: `design-2-write.md` puts the table of business rules, modules and interfaces at the top of the Core section of its template, and says a peripheral part with logic of its own keeps that logic apart from its interface.
+**Where**: `skills/spec-driven/pieces/design-2-write.md`
+**Depends on**: T76
+**Reuses**: the design template
+**Requirement**: DES-01
+
+**Done when**:
+
+- [ ] DES-01.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: DES-01.S1
+**Gate**: build
+
+**Commit**: `docs(design): open the Core section with the table of business rules`
+
+---
+
+### Phase 19: K19 Tests reach the code through the business rule, and code follows the repository
+
+#### T78: Extend the test rule and show one bad and one good test
+
+**What**: `skills/tdd/SKILL.md` says a test builds its Given, resets state and asserts through the public interface of the module that holds the business rule, and forbids a test or fixture that names a private part of production code, a test that only asserts a configuration value or a declared shape, and a test that asserts what a fake received when the behaviour is not a message sent outside the system. One bad and one good example of the same Scenario move in from `skills/tdd/triggers/test-examples.md`, which keeps the others. The clause that a test passing before its code exists, because the behaviour was already there, is told to the user returns.
+**Where**: `skills/tdd/SKILL.md` (also `skills/tdd/triggers/test-examples.md`)
+**Depends on**: None
+**Reuses**: the section "The test rule", the examples of the Trigger file
+**Requirement**: TEST-01, LOOP-09
+
+**Done when**:
+
+- [ ] TEST-01.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: TEST-01.S1
+**Gate**: build
+
+**Commit**: `docs(tdd): cover setup and reset, and show one bad and one good test`
+
+---
+
+#### T79: Move the file-name pattern to the shared library
+
+**What**: `FILE_HINT_RE` moves from `validate_tasks.py` to `scenarios_lib.py`, and `validate_tasks.py` takes it from there. No behaviour changes.
+**Where**: `skills/spec-driven/scripts/scenarios_lib.py` (also `skills/spec-driven/scripts/validate_tasks.py`)
+**Depends on**: T78
+**Reuses**: `FILE_HINT_RE` as written
+**Requirement**: CTX-08
+
+**Done when**:
+
+- [ ] The change is in place as described, and nothing else in the file changed
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Scenarios**: none
+**Gate**: build
+
+**Commit**: `refactor(scripts): move the file-name pattern to the shared library`
+
+---
+
+#### T80: Name what to read first in the per-Task block
+
+**What**: `phase_start.py` gains `nearest_tests(root, where, limit=3)`, and the per-Task block prints a `Convention documents` line with the rule files of `standard_sources` and a `Nearest tests` line with up to three existing tests: the other tests in the folder of a test file the Task's `Where` names, then the tests that share the longest path with a code file it names. Each line says `none found` when there is nothing.
+**Where**: `skills/spec-driven/scripts/phase_start.py` (test in `tests/test_phase_start.py`, fixtures under `tests/fixtures/`)
+**Depends on**: T79
+**Reuses**: `task_block`, `standard_sources`, `is_test_path` and `FILE_HINT_RE` of `scenarios_lib.py`
+**Requirement**: CTX-08
+
+**Done when**:
+
+- [ ] CTX-08.S1, CTX-08.S2 hold, each proven by one test that carries its ID and text
+- [ ] Gate check passes: full, with `--only CTX-08.S1,CTX-08.S2`
+
+**Tests**: integration
+**Scenarios**: CTX-08.S1, CTX-08.S2
+**Gate**: full
+
+**Commit**: `feat(scripts): name what to read first in the per-Task block`
+
+---
+
+#### T81: Read first, then follow what was read
+
+**What**: `execute-2-task.md` adds a `Read first` line to the agent's statement before a Task: the convention documents and nearest tests the block printed, and the code beside the Task's file. It says the new code and tests follow their layout, naming and style.
+**Where**: `skills/spec-driven/pieces/execute-2-task.md`
+**Depends on**: T80
+**Reuses**: step 1 of the Piece, the block of T80
+**Requirement**: CONV-01
+
+**Done when**:
+
+- [ ] CONV-01.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: CONV-01.S1
+**Gate**: build
+
+**Commit**: `docs(execute): read the nearest code and tests before writing`
+
+---
+
+### Phase 20: K20 The reviewers and the Verifier check each lens
+
+#### T82: Give the reviewers one check per lens
+
+**What**: `review-rules.md` gains the checks of D-fit-smaller-models.77, each naming what to compare or which command to run: the glossary pass and the `Glossary` lines against `CONTEXT.md` and its diff; each question against the request and the three kinds; the design's table of business rules against the imports of the modules it names; each `Boundaries` line against its criterion and the code, and the test files searched for private names of production code and for assertions on a fake, a configuration or a declared shape; and the new tests' layout against the nearest tests the per-Task block printed.
+**Where**: `skills/spec-driven/pieces/review-rules.md`
+**Depends on**: None
+**Reuses**: the sections "Tests" and "Claims" of the Piece
+**Requirement**: LENS-01
+
+**Done when**:
+
+- [ ] The change is in place as described, and nothing else in the file changed
+- [ ] Gate check passes: build
+
+**Tests**: none
+**Scenarios**: none
+**Gate**: build
+
+**Commit**: `docs(review): give the reviewers one check per lens`
+
+---
+
+#### T83: Have the Verifier search the test files, and restore its cut clauses
+
+**What**: `agents/verifier.md` has the Verifier search the Change's test files for private names of production code and for assertions on a fake, a configuration or a declared shape, and count each as a failed item. Two clauses the loop cut return: a scratch copy made by copying the affected files when no worktree is possible, and "shift a bound by one" among the faults.
+**Where**: `agents/verifier.md`
+**Depends on**: T82
+**Reuses**: the Scenario-Anchored step and the sensor step of the file
+**Requirement**: LENS-01, LOOP-09
+
+**Done when**:
+
+- [ ] LENS-01.S1, LOOP-09.S1 hold in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: LENS-01.S1, LOOP-09.S1
+**Gate**: build
+
+**Commit**: `docs(agents): have the Verifier search the tests for private names`
+
+---
+
+### Phase 21: K21 The README matches, and the quality trial is run
+
+#### T84: Describe the round in the README
+
+**What**: `README.md` describes the glossary pass, the `Boundaries` line, the separation of business rules from infrastructure, the per-Task command, the retire script and the limits as this round leaves them.
+**Where**: `README.md`
+**Depends on**: None
+**Reuses**: the README as rewritten by T42
+**Requirement**: DOC-01
+
+**Done when**:
+
+- [ ] DOC-01.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: DOC-01.S1
+**Gate**: build
+
+**Commit**: `docs(readme): describe the workflow after the re-grill`
+
+---
+
+#### T85: Run the quality trial and report it
+
+**What**: GLM 5.3 Flash on opencode plans and builds "delete a Conversation from the Chat UI" in a fresh clone of `personal_assistant`, with this branch's skills installed into a throwaway home (D-fit-smaller-models.50, .66). The stand-in user answers as the user's Decisions require and challenges the model when it goes the wrong way (D-fit-smaller-models.65). `docs/research/small-model-quality-trial.md` judges the result by the five lenses (D-fit-smaller-models.64). The sessions are saved under `~/Documents/sdd-trials/`, outside this repository. If the trial cannot run, this Task stays open and the user is told (D-fit-smaller-models.39).
+**Where**: `docs/research/small-model-quality-trial.md`
+**Depends on**: T84
+**Reuses**: `bin/iso.sh`, `bin/turn.sh`, `bin/command.py` and `bin/save.sh` of the earlier trial folder; the lenses of `docs/research/small-model-quality-eval.md`
+**Requirement**: TRIAL-02
+
+**Done when**:
+
+- [ ] TRIAL-02.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: TRIAL-02.S1
+**Gate**: build
+
+**Commit**: `docs(research): report the quality trial`
 
 ---
