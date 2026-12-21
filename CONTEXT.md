@@ -185,6 +185,7 @@ _Avoid_: extension, appendix, optional reference
 ## Rules
 
 - Nothing is added to a **Spec** or a **Change** without a **Need**.
+- Business rules are kept apart from the communication infrastructure they are reached through, such as HTTP, a command line, a database client or a broker, with a clear boundary between the modules. This holds in the **Core** and in the **Periphery** alike, and it is part of keeping the code simple.
 - A test fakes only what lies outside its **Scenario**'s behaviour, never the behaviour itself.
 - A **Scenario** changes only in the **Spec** that owns it: a later feature rewrites it there or retires it, and a retired **Scenario** keeps its text.
 - After a failed verification, nothing is fixed until the user has decided each failed item: fix the **Change**, or change the **Spec**.

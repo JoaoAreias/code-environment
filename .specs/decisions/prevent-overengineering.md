@@ -274,10 +274,11 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Binds**: project · **Decided by**: user
 
 ### D-prevent-overengineering.2 · What counts as a need
-- **Choice**: a need is something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision already requires. A need the agent suspects but nobody stated is put to the user as a question; the agent never adds it to the plan as a default.
+- **Choice**: a need is something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision already requires. A need the agent suspects but nobody stated is put to the user as a question; the agent never adds it to the plan as a default. An edge-case Scenario has the criterion it belongs to as its need: the agent adds it without a question when that criterion already decides its outcome, and asks when it does not.
 - **Reason**: rules already decided keep their force, and the agent can still surface a real risk, but only the user turns it into scope.
 - **Trade-off**: a real production risk the agent does not think to ask about stays out of the plan; nothing adds it automatically.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-21 by fit-smaller-models (re-grill, D-fit-smaller-models.62): says what the need of an edge-case Scenario is. In six judged runs the tests restated the criteria and real edge cases went untested.
 
 ### D-prevent-overengineering.3 · The agent proposes simplifying patterns
 - **Choice**: the agent raises, as questions, design patterns that would simplify a part of the job in the feature at hand. The need test cuts additions; this rule looks for ways to remove work.
@@ -353,12 +354,13 @@ Each question was asked alone, with a recommendation, and answered before the ne
 - **Binds**: project · **Decided by**: user
 
 ### D-prevent-overengineering.15 · Middle Out: the core gets the architecture, the periphery stays simple
-- **Choice**: the core is the part of the feature that answers its purpose, named in the domain's terms; every feature has one, and when the feature touches the business's core domain the core usually lies there. The grill names it for every spec, Small included, and Design maps it to modules, confirming the mapping with the user as one grill question. The core gets typed public interfaces, explicit connectors and a deliberate coupling direction. Peripheral parts (I/O, glue, CRUD, adapters) get one typed line per module or function, wired the simplest way. For core and periphery alike, `design.md` records only the public side of each element; private implementation details are not design.
+- **Choice**: the core is the part of the feature that answers its purpose, named in the domain's terms; every feature has one, and when the feature touches the business's core domain the core usually lies there. The grill names it for every spec, Small included, and Design maps it to modules, confirming the mapping with the user as one grill question. The core gets typed public interfaces, explicit connectors and a deliberate coupling direction. Peripheral parts (I/O, glue, CRUD, adapters) get one typed line per module or function, wired the simplest way. For core and periphery alike, `design.md` records only the public side of each element; private implementation details are not design. A peripheral part that has logic of its own keeps that logic apart from the interface it talks through, as the core does.
 - **Reason**: the reference deck's Middle Out puts architectural effort where the purpose is and nowhere else; the other session spent core-level structure on peripheral parts and designed internals.
 - **Trade-off**: a peripheral part that later turns out to matter more gets its structure only when a later feature revisits it.
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F6): the core is named by the grill, not first by Design; Design maps it to modules.
 - **Changed**: 2026-11-29 by prevent-overengineering (spec-review-2 SR2-F4): the core is the part of the feature that answers its purpose, in the domain's terms, not necessarily the business's core domain.
+- **Changed**: 2026-12-21 by fit-smaller-models (re-grill, D-fit-smaller-models.63): business rules are kept apart from communication infrastructure in the periphery as in the core, and the simplicity rules never argue against that separation. In six judged runs every design put the core inside the HTTP route module.
 
 ### D-prevent-overengineering.16 · Follow Postel's law
 - **Choice**: designs and code follow Postel's law at connectors to the outside (external systems, files, user input). Outputs follow their contract exactly. Inputs tolerate what costs no extra code: unknown fields are ignored, documented optional fields may be absent, whitespace and field order do not matter. No handling is built for input variants nobody has seen; that needs a stated need (D-prevent-overengineering.2). Calls between the project's own modules stay strict and type-checked (D-prevent-overengineering.13).

@@ -6,7 +6,7 @@
 
 ## Problem Statement
 
-The workflow's skills have grown to 56,224 words in 28 files, and a smaller model cannot follow them: in a recorded run, GLM 5.3 Flash read about 33,000 words, never opened two files it was told to follow, and broke 13 rules that exist only as prose. The purpose is that the skills are small and simple enough for a smaller model to follow, while what serves the eleven **Outcomes** stays protected. The core is the **Main path**, cut into **Pieces**, together with the script that hands each phase its facts.
+The workflow's skills have grown to 56,224 words in 28 files, and a smaller model cannot follow them: in a recorded run, GLM 5.3 Flash read about 33,000 words, never opened two files it was told to follow, and broke 13 rules that exist only as prose. The purpose is that a smaller model does quality work the way the skills intend, judged by five lenses (domain modeling, the questions, the design, the tests, conventions; D-fit-smaller-models.64). Skills small and simple enough for it to follow are the means, and what serves the eleven **Outcomes** stays protected. The core is the **Main path**, cut into **Pieces**, together with the script that hands each phase its facts.
 
 ## Existing Capabilities
 
@@ -110,6 +110,19 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 | [D-fit-smaller-models.54](../../decisions/fit-smaller-models.md#d-fit-smaller-models54--coding-principlesmd-is-deleted-and-the-rules-kept-from-it-have-named-homes) | `coding-principles.md` is deleted, and the rules kept from it have named homes | `skills/spec-driven/references/coding-principles.md` is deleted. | D-fit-smaller-models.2 lets a part be deleted only by a Decision, and the design deleted this file without one and without placing its rules (spec-review-1 SR1-F7). | agent | project |
 | [D-fit-smaller-models.55](../../decisions/fit-smaller-models.md#d-fit-smaller-models55--task-order-is-checked-against-the-scenarios) | Task order is checked against the Scenarios | When Tasks are planned, the agent checks for every Scenario that the behavior its steps need is built by the Task that names it or by an earlier Task. | In the trial a Scenario of the delete Task ended with a search that a later Task built; the author, the script and the reviewer all … | user | project |
 | [D-fit-smaller-models.56](../../decisions/fit-smaller-models.md#d-fit-smaller-models56--what-counts-as-changed-outside-every-task) | What counts as changed outside every Task | In the Change Review's list of files changed outside every Task, files under `.specs/` are left out, and a file under a folder that a Task's `Where` names counts as named. | Every Task's commit ticks `tasks.md`, the Verifier writes its report and fixtures are named by folder, so the list would never be empty and the one … | agent | project |
+| [D-fit-smaller-models.57](../../decisions/fit-smaller-models.md#d-fit-smaller-models57--the-spec-gate-fails-a-spec-with-no-acceptance-criterion) | The spec gate fails a spec with no acceptance criterion | `validate_spec.py` requires the same four sections at both scopes (Problem Statement, Existing Capabilities, Standards, and Assumptions or the older Decisions & Assumptions), and fails a spec in which it parses no acceptance criterion with an ID. No heading is required for the criteria, so an older spec that keeps them under `## User Stories` still passes. Proven by SCOPE-01.S4, built by T46 before the spec template of T19. | Once Acceptance Criteria stopped being a required heading in T7, a spec with no criterion only drew a warning, and a smaller model reads past warnings. | user | project |
+| [D-fit-smaller-models.58](../../decisions/fit-smaller-models.md#d-fit-smaller-models58--a-re-verification-round-checks-only-the-fixes) | A re-verification round checks only the fixes | The first Verifier round of a feature is the full check: every Scenario, the gates and the discrimination sensor with its faults. A round that follows a fix Ticket checks only the failed items of the round before, the Scenarios the fix Tasks touched and the gates. It plants no new faults and does not judge again a Scenario the fix Tasks did not touch. | Three full rounds on this feature found five failed items, none repeated. | user | project |
+| [D-fit-smaller-models.59](../../decisions/fit-smaller-models.md#d-fit-smaller-models59--the-script-says-when-a-round-is-a-re-verification-and-the-round-edits-the-report-before-it) | The script says when a round is a re-verification, and the round edits the report before it | `prep_review.py verify` calls a round a re-verification when the feature already has a `validation.md` and every Task of the last Ticket in `tasks.md` carries a `**Fixes**` field. The context then names that Ticket, the report to start from, and each fix Task with what it fixes and the Scenarios it names, and its faults line says to plant no new fault. In every other case the context is the one of a first round. A re-verification round edits the report in place: it rewrites the rows it checked, keeps the others, and re-plants only a surviving fault that the report lists as a failed item. A failed report therefore stays in the working tree, uncommitted, until the next round. | Fix Tickets are appended one per round (`triggers/tickets.md`), so the last Ticket is the round's fixes, and the report is the only record of the failed items. | agent | project |
+| [D-fit-smaller-models.60](../../decisions/fit-smaller-models.md#d-fit-smaller-models60--this-round-does-not-shrink-the-skills-further-and-the-squeeze-of-the-loop-is-undone) | This round does not shrink the skills further, and the squeeze of the loop is undone | No Piece is shortened for size in this round. The sentences the loop cut to stay under the total, and that state a rule, are restored. The limit for the Pieces and agent files together rises from 20,000 to 20,500 words; the limits of 1,100 words per Piece and Trigger file and 1,600 per agent file stay. A rule that does not fit is brought to the user with its evidence; nothing is cut to make room without that. | In runs G to K the steps that leave a trace were followed almost without exception at today's size, so shrinking has no dropped rule left to fix. | user | project |
+| [D-fit-smaller-models.61](../../decisions/fit-smaller-models.md#d-fit-smaller-models61--at-work-every-agent-is-glm-the-checking-agents-included) | At work every agent is GLM, the checking agents included | The skills assume the Spec Reviewer, the Change Reviewer and the Verifier run on the same smaller model as the main agent. No rule relies on a stronger checking model. | The user's work setup offers only GLM 5.3 Flash. | user | project |
+| [D-fit-smaller-models.62](../../decisions/fit-smaller-models.md#d-fit-smaller-models62--the-agent-adds-an-edge-case-scenario-without-asking-when-a-criterion-already-decides-its-outcome) | The agent adds an edge-case Scenario without asking when a criterion already decides its outcome | An edge case is one more Scenario of an acceptance criterion the user agreed to, at a boundary of that criterion; it adds no behaviour. The agent writes such a Scenario without a question. When the criteria do not decide what happens at the boundary, the case is a grill question. When the agent presents the spec, it lists the edge-case Scenarios it added, so the user can strike any. | The user wants tests of real edge cases, not tests that simply make a requirement pass. | user | project |
+| [D-fit-smaller-models.63](../../decisions/fit-smaller-models.md#d-fit-smaller-models63--business-rules-are-kept-apart-from-communication-infrastructure-in-the-core-and-in-the-periphery) | Business rules are kept apart from communication infrastructure, in the Core and in the Periphery | Code that holds business rules is separate from the communication infrastructure it is reached through (HTTP routes, a command line, a database client, a broker), with clear boundaries between the modules. This holds for the Core and for the Periphery alike: wherever a part has logic of its own, that logic is separate from the interface it talks through. The separation is part of keeping the code simple. The simplicity rules never argue against it, and they decide everything else: no class where functions do, no extra layer. | The user's words: "We need to separate the business rules from communication infrastructure, and have clear boundaries between the modules, not only for Core and I/O, but even periphery will have similar structures; we separate the business logic from the interface that it talks through. | user | project |
+| [D-fit-smaller-models.64](../../decisions/fit-smaller-models.md#d-fit-smaller-models64--the-work-is-judged-by-five-lenses-of-quality) | The work is judged by five lenses of quality | The skills exist to make an agent do quality work the way the user intends, and a smaller model's work is judged by five lenses. (1) Domain modeling: the grill works from the glossary and models the domain, and the glossary is written during the grill. (2) The questions: they are the ones that matter (the purpose, hard-to-reverse decisions, ideas of improvement), and none is menial or already answered by the request. (3) The design: it is grilled with the user and keeps business rules apart from infrastructure, in modules, components, connectors and allocation. (4) The tests: they test real behaviour and real edge cases through real code, and none asserts a mock or a configuration. (5) Conventions: code and tests follow the repository's styles, conventions and documents. Whether steps were followed, whether questions came one per turn and what a run cost are not the measure. | The user's words: "the whole point of refactoring this skill [is] to make these models more adherent to my intention when writing the skill"; "the test is whether or not this is quality work". | user | project |
+| [D-fit-smaller-models.65](../../decisions/fit-smaller-models.md#d-fit-smaller-models65--in-a-trial-the-stand-in-user-answers-as-the-user-would-and-challenges-the-model) | In a trial the stand-in user answers as the user would, and challenges the model | Whoever plays the user in a trial answers each question as the user's Decisions and glossary require, never by accepting the model's recommendation, and disagrees with the model when it goes in the wrong direction: a wrong recommendation, a design, a test. The trial's report says where the model's recommendation departed from the answer given, and how the model took each challenge. | In every judged run the agent, playing the user, accepted GLM's recommendation, the design inside the HTTP module and the private-state fixture included, so no run tested GLM against what the user wants. | user | project |
+| [D-fit-smaller-models.66](../../decisions/fit-smaller-models.md#d-fit-smaller-models66--a-third-trial-uses-a-feature-that-can-show-all-five-lenses) | A third trial uses a feature that can show all five lenses | A third trial follows the build. Its feature has a business rule, a collaborator outside that rule and existing tests to follow: deleting a Conversation from the Chat UI of `personal_assistant`, where the Chat UI service forwards the delete to the Agent and an open page is told through the Broker. It runs like the second trial (D-fit-smaller-models.16, .50) with the stand-in of D-fit-smaller-models.65, and its report judges the result by the five lenses of D-fit-smaller-models.64. It is evidence and not a gate: what it finds is put to the user. | The feature of the earlier trials has almost no domain rule, nothing to fake and no convention to follow, so it cannot show three of the five lenses. | agent | feature |
+| [D-fit-smaller-models.67](../../decisions/fit-smaller-models.md#d-fit-smaller-models67--what-the-loop-tried-is-folded-in-and-its-script-changes-get-tests) | What the loop tried is folded in, and its script changes get tests | The changes of the loop's eight iterations stay and are specified: the scope question as literal text; a question asked in the reply's text, and never answered by the agent when it could not be asked; a harness message is never a go-ahead; plan edits committed after the accepted Findings are applied; an accepted Finding that says a question was never asked is put to the user; an `Unchanged Behavior` criterion only for a behaviour the user named; the spec template and not an older spec's layout; a fix Task that adds a Scenario comes first in its Ticket; an error in another feature cannot be deferred; the `retire_scenarios.py` script; the Verifier's base falling back to the commit of the latest Spec Review; and `validate_spec.py` reading a section across its sub-headings. Each change to a script gets a `test` Scenario. `retire_scenarios.py` leaves a blank line before a note that follows a retired Scenario. Fix Ticket K14 stands. | The loop built these outside the flow, and none of the new script behaviour has a test. | agent | feature |
+| [D-fit-smaller-models.68](../../decisions/fit-smaller-models.md#d-fit-smaller-models68--the-reviewers-and-the-verifier-get-a-concrete-check-for-each-lens) | The reviewers and the Verifier get a concrete check for each lens | Because at work the checking agents run on the same smaller model (D-fit-smaller-models.61), each of the five lenses has a concrete check in the instructions of the Spec Reviewer, the Change Reviewer or the Verifier: something to compare or to run, not a call for judgement. Which check sits where is settled in Design. | In the judged runs GLM's independent agents carried out what a fixed procedure told them and missed what was left to judgement. | agent | project |
+| [D-fit-smaller-models.69](../../decisions/fit-smaller-models.md#d-fit-smaller-models69--a-scenario-is-worded-in-the-glossarys-terms) | A Scenario is worded in the glossary's terms | A Scenario says what happens in the glossary's terms. It names a protocol detail, such as a status code, a route or a wire shape, only where another system depends on that detail as a contract. | The Scenarios of the six judged runs are HTTP calls and status codes, so their tests can only be written against the HTTP layer; with business rules kept apart from infrastructure (D-fit-smaller-models.63), a Scenario about a business rule is proven through the module that holds it. | agent | project |
 
 | Assumption | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
@@ -132,7 +145,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
 **Acceptance Criteria**:
 
-1. **PIECE-01**: The Pieces and the Trigger files SHALL each hold at most 1,100 words, an agent file SHALL hold at most 1,600 words, and the Pieces and agent files together SHALL hold at most 20,000 words.
+1. **PIECE-01**: The Pieces and the Trigger files SHALL each hold at most 1,100 words, an agent file SHALL hold at most 1,600 words, and the Pieces and agent files together SHALL hold at most 20,500 words.
 
    ```gherkin
    Scenario: PIECE-01.S1 the repository's skills fit the limits
@@ -140,7 +153,7 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
      When the word-budget test counts the words of every Piece, every Trigger file and every agent file
      Then no Piece and no Trigger file holds more than 1,100 words
      And no file under agents/ holds more than 1,600 words
-     And the Pieces and the agent files together hold at most 20,000 words
+     And the Pieces and the agent files together hold at most 20,500 words
    ```
 
    **Proof**: test
@@ -166,17 +179,39 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: test
 
-3. **PIECE-03**: WHEN Execute starts a Task THEN the Main path SHALL have the agent open the per-Task Piece again.
+3. **PIECE-03**: WHEN Execute starts a Task THEN the Main path SHALL have the agent run the per-Task command, and that command SHALL print the next unticked Task and the per-Task rules in short.
 
    ```gherkin
-   Scenario: PIECE-03.S1 the per-Task rules are re-read at every Task
+   Scenario: PIECE-03.S1 every Task starts from the per-Task command
      Given the final Pieces of Execute
      When a reader follows them from the start of Execute through two Tasks
      Then the instructions for working one Task are in one Piece
-     And the step that starts each Task tells the agent to open that Piece again
+     And the step that starts each Task tells the agent to run the per-Task command
    ```
 
    **Proof**: inspect
+
+   ```gherkin
+   Scenario: PIECE-03.S2 the command prints the next unticked Task
+     Given a fixture repository whose feature demo has a tasks.md in which every box of T1 is ticked and T2 has an unticked box
+     When the per-Task command runs for demo
+     Then it prints T2's block from tasks.md and the per-Task rules in short
+     And it does not print T1's block
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: PIECE-03.S3 with every Task ticked the command names the Piece that verifies
+     Given a fixture repository whose feature demo has a tasks.md in which every box of every Task is ticked
+     When the per-Task command runs for demo
+     Then it says every Task is ticked
+     And it names the Piece that verifies as the one to open next
+   ```
+
+   **Proof**: test
+
+   **Changed**: 2026-12-21 by fit-smaller-models (D-fit-smaller-models.6): a command before every Task replaces opening the per-Task Piece again.
 
 4. **PIECE-04**: Each template SHALL sit in the Piece that writes its artifact, and SHALL show only the sections every plan must have, with one line for each optional section saying when to add it.
 
@@ -462,17 +497,19 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: test
 
-3. **AGENT-03**: IF the harness offers no agent of the type a skill names THEN that skill SHALL tell the agent to stop and tell the user.
+3. **AGENT-03**: The skills that start a named agent type SHALL have the agent start it even when the harness does not list it, and stop and tell the user only when that start fails.
 
    ```gherkin
-   Scenario: AGENT-03.S1 a missing agent type stops the skill
+   Scenario: AGENT-03.S1 only a failed start stops the skill
      Given the final spec-review and code-review skills and the Piece that closes Execute
-     When a reader looks in each for what to do when the named agent type does not exist
-     Then each says to stop and tell the user
+     When a reader looks in each for what to do when the named agent type is not in the harness's list
+     Then each says to start it anyway, and to stop and tell the user only when that start fails
      And none allows another agent type or a prompt written by the main agent
    ```
 
    **Proof**: inspect
+
+   **Changed**: 2026-12-21 by fit-smaller-models (D-fit-smaller-models.8): a harness can hide an installed agent from its list.
 
 4. **AGENT-04**: The Verifier's instructions SHALL have it write its report and no other file, and SHALL hold no code-quality tick table.
 
@@ -587,13 +624,14 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: inspect
 
-2. **FAIL-02**: WHEN a verification fails THEN the Main path SHALL have the agent put the failed items to the user one per turn, record each decision in the Grilling Record, and plan a fix Ticket only after the last decision.
+2. **FAIL-02**: WHEN a verification fails THEN the Main path SHALL have the agent put the failed items to the user one per turn, with items that share one cause and one fix as one item, record each decision in the Grilling Record, and plan a fix Ticket only after the last decision.
 
    ```gherkin
    Scenario: FAIL-02.S1 no fix is planned before the user has decided every item
      Given the final Piece that follows verification
      When a reader follows it for a report with three failed items
      Then the agent asks about one item per turn, with the options "fix the Change" and "change the Spec"
+     And items that share one cause and one fix are put as one item
      And each decision is written into the Grilling Record's Session path
      And the fix Ticket is planned after the third decision and built only on the user's go-ahead
      And no instruction lets a fix round run without the user
@@ -953,6 +991,282 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
 ---
 
+### P1: A smaller model does quality work by the five lenses ⭐ MVP
+
+**User Story**: As the user, I want a smaller model to grill, model the domain, design, test and write code the way the skills intend, so that what it builds is quality work.
+
+**Why P1**: D-fit-smaller-models.64. Judged by these lenses, none of six runs was quality work (`docs/research/small-model-quality-eval.md`).
+
+**Acceptance Criteria**:
+
+1. **DOM-01**: WHEN a grill starts in a repository that has a glossary THEN the Main path SHALL have the agent state, before its first question about the feature, which terms, Relationships and Rules of the glossary the request touches and what the feature changes in each, and put each change, and each case the glossary does not decide, to the user as a question.
+
+   ```gherkin
+   Scenario: DOM-01.S1 the grill works from the glossary
+     Given the final grilling skill and the Piece that starts Specify
+     When a reader follows them for a request that touches a Rule of the glossary
+     Then the agent states the terms, Relationships and Rules the request touches before any other question about the feature
+     And a Rule the feature changes, and a case the glossary does not decide, are each a question to the user
+     And a Rule the feature leaves as it is leads to no question
+   ```
+
+   **Proof**: inspect
+
+2. **DOM-02**: WHEN an answer settles a term, a Relationship or a Rule THEN the Main path SHALL have the agent write it into `CONTEXT.md` before it asks the next question.
+
+   ```gherkin
+   Scenario: DOM-02.S1 the glossary is written during the grill
+     Given the final grilling and domain-modeling skills
+     When a reader follows the steps between an answer and the next question
+     Then a term, Relationship or Rule the answer settled is written into CONTEXT.md before the next question is asked
+     And no step leaves glossary changes for the end of the grill
+   ```
+
+   **Proof**: inspect
+
+3. **ASK-01**: The grill SHALL have the agent ask nothing that the request already answers and, in Specify, nothing about how the code is shaped.
+
+   ```gherkin
+   Scenario: ASK-01.S1 what the grill does not ask
+     Given the final grilling skill and the Piece that starts Specify
+     When a reader looks for the questions the agent may not ask
+     Then a question the request already answers is not asked
+     And a question about the code's shape, such as a route's name or a module, is left to Design
+   ```
+
+   **Proof**: inspect
+
+4. **EDGE-01**: WHEN the agent writes the Scenarios of a criterion THEN the Main path SHALL have it write a Scenario for each boundary of that criterion whose outcome the criteria already decide, put to the user a boundary whose outcome they do not decide, and list the edge-case Scenarios it added when it presents the spec.
+
+   ```gherkin
+   Scenario: EDGE-01.S1 edge cases become Scenarios or questions
+     Given the final Pieces that write and present the spec
+     When a reader follows them for a criterion that has a boundary
+     Then the Piece names the kinds of boundary the agent looks for in every criterion
+     And a boundary whose outcome the criteria decide becomes a Scenario without a question to the user
+     And a boundary whose outcome they do not decide is a question to the user
+     And the presentation of the spec lists the edge-case Scenarios the agent added
+   ```
+
+   **Proof**: inspect
+
+5. **EDGE-02**: A Scenario SHALL say what happens in the glossary's terms, and SHALL name a protocol detail, such as a status code or a route, only where another system depends on it.
+
+   ```gherkin
+   Scenario: EDGE-02.S1 Scenarios are worded in the domain's terms
+     Given the final Piece that writes Scenarios
+     When a reader looks for how a Scenario is worded
+     Then a Scenario states what happens in the glossary's terms
+     And a status code, a route or a wire shape appears only in a Scenario about a contract another system depends on
+   ```
+
+   **Proof**: inspect
+
+6. **SEP-01**: The Design Pieces SHALL state, before the simplicity rules, that business rules are kept apart from the communication infrastructure they are reached through, in the Core and in the Periphery, and that the simplicity rules never argue against that separation.
+
+   ```gherkin
+   Scenario: SEP-01.S1 the separation comes before the simplicity rules
+     Given the final Design Pieces
+     When a reader reads them from the top
+     Then the rule that business rules are kept apart from communication infrastructure is stated before the simplicity rules
+     And it holds for the Core and for the Periphery
+     And the Pieces say the simplicity rules never argue against it
+   ```
+
+   **Proof**: inspect
+
+7. **DES-01**: WHEN Design starts THEN the Main path SHALL have the agent put to the user the modules that hold the business rules together with the interfaces they are reached through, the approach when real alternatives exist, and a pattern when it removes lines, files, concepts or cases.
+
+   ```gherkin
+   Scenario: DES-01.S1 the design is grilled
+     Given the final Design Pieces
+     When a reader follows them from the start of Design to the written design
+     Then the module mapping is a question that names the modules of the business rules apart from the modules of the interfaces
+     And real alternatives for the approach are the options of one question
+     And a pattern is proposed as a question that says what it removes
+   ```
+
+   **Proof**: inspect
+
+8. **TEST-01**: The test rule SHALL have a test build its Given, reset state and assert through the public interface of the module that holds the business rule, and SHALL forbid a test that names a private part of production code, that only asserts a configuration value or a declared shape, or that asserts what a fake received when the behaviour is not a message sent outside the system.
+
+   ```gherkin
+   Scenario: TEST-01.S1 what a test may reach and assert
+     Given the final tdd skill
+     When a reader looks for how a test reaches the code and what it may assert
+     Then the Given, the reset and the assertions go through the public interface of the module that holds the business rule
+     And a test or a fixture that names a private part of production code is forbidden
+     And a test that only asserts a configuration value or a declared shape is forbidden
+     And a test asserts what a fake received only when the behaviour is a message sent outside the system
+   ```
+
+   **Proof**: inspect
+
+9. **CONV-01**: WHEN the agent is about to write code or tests for a Task THEN the Main path SHALL have it read first the repository's documents on conventions and the nearest existing code and tests, and follow their layout, naming and style.
+
+   ```gherkin
+   Scenario: CONV-01.S1 the agent reads what exists before it writes
+     Given the final Pieces of Tasks and Execute
+     When a reader follows them up to the first line of code or test of a Task
+     Then the agent has been told to read the repository's documents on conventions, the code next to the file it changes and the nearest existing tests
+     And to follow their layout, naming and style in what it writes
+   ```
+
+   **Proof**: inspect
+
+10. **LENS-01**: The instructions of the Spec Reviewer, the Change Reviewer and the Verifier SHALL together hold, for each of the five lenses of D-fit-smaller-models.64, a check that names what to compare or which command to run.
+
+   ```gherkin
+   Scenario: LENS-01.S1 each lens has a concrete check
+     Given the final agents/spec-reviewer.md, agents/change-reviewer.md and agents/verifier.md
+     When a reader looks in them for each of the five lenses
+     Then each lens has at least one check that names what to compare or which command to run
+   ```
+
+   **Proof**: inspect
+
+**Independent Test**: Run the quality trial and judge its artifacts by the five lenses.
+
+---
+
+### P1: What the loop tried is specified and tested ⭐ MVP
+
+**User Story**: As the user, I want the changes the small-model loop tried to be part of the plan, with tests for what its scripts do, so that the prototype becomes reviewed work.
+
+**Why P1**: D-fit-smaller-models.67.
+
+**Acceptance Criteria**:
+
+1. **LOOP-01**: WHEN `retire_scenarios.py` runs for the feature that owns the Scenarios THEN it SHALL mark each Scenario it is told to retire `**Proof**: retired`, keep its text, add a `Changed` line that names the retiring feature and the reason, and leave a blank line before a note that follows the Scenario.
+
+   ```gherkin
+   Scenario: LOOP-01.S1 the listed Scenarios are retired
+     Given a fixture repository whose feature alpha owns the test Scenarios ALPHA-01.S1 and ALPHA-01.S2
+     When the retire command runs for alpha, by beta, with a reason and the ID ALPHA-01.S1
+     Then ALPHA-01.S1 carries the proof type retired and a Changed line that names beta and the reason
+     And its Given, When and Then are unchanged
+     And ALPHA-01.S2 is unchanged
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: LOOP-01.S2 only the unproven Scenarios are retired
+     Given a fixture repository whose feature alpha owns ALPHA-01.S1, which a test proves, and ALPHA-01.S2, which no test claims
+     When the retire command runs for alpha, by beta, with a reason, for every unproven Scenario
+     Then ALPHA-01.S2 carries the proof type retired
+     And ALPHA-01.S1 is unchanged
+   ```
+
+   **Proof**: test
+
+   ```gherkin
+   Scenario: LOOP-01.S3 a note after a retired Scenario stays apart
+     Given a fixture spec in which a Superseded note follows the Scenario ALPHA-01.S1 directly
+     When the retire command retires ALPHA-01.S1
+     Then a blank line stands between the Scenario's Changed line and the Superseded note
+   ```
+
+   **Proof**: test
+
+2. **LOOP-02**: IF the repository has no default branch and no base is given WHEN the verification-context command runs THEN it SHALL take as the diff base the last commit that changed a Spec Review report of the feature.
+
+   ```gherkin
+   Scenario: LOOP-02.S1 the base falls back to the Spec Review's commit
+     Given a fixture repository with no main or master branch, whose feature demo has a committed spec-review-1.md and a later commit that changes code
+     When the verification-context command runs for demo with no base
+     Then its diff base is the last commit that changed spec-review-1.md
+   ```
+
+   **Proof**: test
+
+3. **LOOP-03**: The spec gate SHALL read the criteria of a section across the deeper sub-headings inside it.
+
+   ```gherkin
+   Scenario: LOOP-03.S1 a criterion under a sub-heading is checked
+     Given a spec whose Acceptance Criteria section holds a deeper sub-heading, and under it a criterion with no Scenario
+     When the spec gate checks the spec
+     Then it exits 1 and names that criterion
+   ```
+
+   **Proof**: test
+
+4. **LOOP-04**: The grill SHALL have the agent write every question in its reply's text as the last thing in the turn, never answer a question it could not ask, and ask the scope in fixed words whose two options build the same feature.
+
+   ```gherkin
+   Scenario: LOOP-04.S1 how a question reaches the user
+     Given the final grilling skill and the Piece that starts Specify
+     When a reader looks for how a question reaches the user
+     Then every question is written in the reply's text as the last thing in the turn
+     And a question the agent could not ask is never the agent's to answer
+     And the scope question is given as fixed words whose two options build the same feature
+   ```
+
+   **Proof**: inspect
+
+5. **LOOP-05**: The Main path SHALL state that a tool or harness message telling the agent to continue without the user is never Execution Approval, and that with no Spec Review no message is read as a waiver of the review.
+
+   ```gherkin
+   Scenario: LOOP-05.S1 no message stands in for the user's go-ahead
+     Given the final SKILL.md of spec-driven and the Piece that starts Execute
+     When a reader looks for what counts as the go-ahead to build
+     Then a tool or harness message that says to continue without the user is not a go-ahead
+     And with no Spec Review, no message is read as a waiver of the review
+   ```
+
+   **Proof**: inspect
+
+6. **LOOP-06**: WHEN accepted Findings are applied THEN the Main path SHALL have the agent put to the user a question that a Finding says was never asked, and commit the plan edits on their own before it ends the turn.
+
+   ```gherkin
+   Scenario: LOOP-06.S1 after the Dispositions
+     Given the final Piece that follows a review
+     When a reader follows it for an accepted Finding that says a question was never asked
+     Then the agent asks the user that question and never answers it itself
+     And the edits that apply the accepted Findings are committed on their own before the turn ends
+   ```
+
+   **Proof**: inspect
+
+7. **LOOP-07**: The Piece that writes the spec SHALL have the agent use the spec template and not an older spec's layout, and write an `## Unchanged Behavior` criterion only for a behaviour the user named.
+
+   ```gherkin
+   Scenario: LOOP-07.S1 the spec follows the template
+     Given the final Piece that writes the spec
+     When a reader looks for the layout a spec takes and for when Unchanged Behavior is written
+     Then the spec is written from the Piece's template and not from an older spec's layout
+     And an Unchanged Behavior criterion is written only for a behaviour the user named
+   ```
+
+   **Proof**: inspect
+
+8. **LOOP-08**: WHEN a verification fails THEN the Main path SHALL give no option to leave an error in another feature's Scenarios for later, and SHALL have a fix Task that adds a Scenario come first in its fix Ticket.
+
+   ```gherkin
+   Scenario: LOOP-08.S1 fixes after a failed verification
+     Given the final Piece that follows verification and the Trigger file on Tickets
+     When a reader follows them for a failed item in another feature's Scenarios and for a fix Task that adds a Scenario
+     Then the options for the failed item are to fix the Change or to change the Spec, with none to leave it for later
+     And the fix Task that adds a Scenario is listed first in its fix Ticket
+   ```
+
+   **Proof**: inspect
+
+9. **LOOP-09**: The Pieces SHALL state again each rule whose sentence the loop removed to stay under the word limit.
+
+   ```gherkin
+   Scenario: LOOP-09.S1 the rules the loop cut are back
+     Given the final Pieces and the list of removed sentences in design.md
+     When a reader looks in the Pieces for each rule on that list
+     Then each rule is stated in a Piece
+   ```
+
+   **Proof**: inspect
+
+**Independent Test**: Run the script tests, and read the Pieces against the loop's iteration notes in `docs/research/small-model-loop/`.
+
+---
+
 ### P1: The shrink is tried on the smaller model ⭐ MVP
 
 **User Story**: As the user, I want the rewritten skills run once by GLM 5.3 Flash on opencode, so that I see which of the first trial's mistakes came back.
@@ -984,6 +1298,21 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
      Then it names two scopes, Small and Full
      And it describes Pieces, Trigger files, the phase-start command and the Verifier agent
      And it does not describe a Lessons layer
+   ```
+
+   **Proof**: inspect
+
+3. **TRIAL-02**: WHEN the other Tasks of the re-grill are done THEN a quality trial SHALL be run with GLM 5.3 Flash on opencode on a feature that has a business rule, a collaborator outside that rule and existing tests, with a stand-in user who answers as the user's Decisions require and challenges the model, and a report SHALL judge the result by the five lenses.
+
+   ```gherkin
+   Scenario: TRIAL-02.S1 the quality trial is judged by the five lenses
+     Given docs/research/small-model-quality-trial.md
+     When a reader looks at how the run was made and what it found
+     Then it says the run used GLM 5.3 Flash on opencode, a fresh clone and a throwaway home, and names the feature and why it can show all five lenses
+     And it has one section for each of the five lenses, with a verdict and evidence from the run's own artifacts
+     And it lists each answer where the stand-in departed from the model's recommendation, and each challenge with how the model took it
+     And it names the folder where the run's sessions are saved
+     And it lists what fell short as items for the user to decide
    ```
 
    **Proof**: inspect
@@ -1096,9 +1425,29 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | DOC-01 | P1: The shrink is tried on the smaller model | T42 | Implementing |
 | KEEP-01 | Unchanged behavior | T5 | Implementing |
 | KEEP-02 | Unchanged behavior | T7, T9 | Implementing |
+| DOM-01 | P1: A smaller model does quality work by the five lenses | - | Pending |
+| DOM-02 | P1: A smaller model does quality work by the five lenses | - | Pending |
+| ASK-01 | P1: A smaller model does quality work by the five lenses | - | Pending |
+| EDGE-01 | P1: A smaller model does quality work by the five lenses | - | Pending |
+| EDGE-02 | P1: A smaller model does quality work by the five lenses | - | Pending |
+| SEP-01 | P1: A smaller model does quality work by the five lenses | - | Pending |
+| DES-01 | P1: A smaller model does quality work by the five lenses | - | Pending |
+| TEST-01 | P1: A smaller model does quality work by the five lenses | - | Pending |
+| CONV-01 | P1: A smaller model does quality work by the five lenses | - | Pending |
+| LENS-01 | P1: A smaller model does quality work by the five lenses | - | Pending |
+| LOOP-01 | P1: What the loop tried is specified and tested | - | Pending |
+| LOOP-02 | P1: What the loop tried is specified and tested | - | Pending |
+| LOOP-03 | P1: What the loop tried is specified and tested | - | Pending |
+| LOOP-04 | P1: What the loop tried is specified and tested | - | Pending |
+| LOOP-05 | P1: What the loop tried is specified and tested | - | Pending |
+| LOOP-06 | P1: What the loop tried is specified and tested | - | Pending |
+| LOOP-07 | P1: What the loop tried is specified and tested | - | Pending |
+| LOOP-08 | P1: What the loop tried is specified and tested | - | Pending |
+| LOOP-09 | P1: What the loop tried is specified and tested | - | Pending |
+| TRIAL-02 | P1: The shrink is tried on the smaller model | - | Pending |
 
-**ID format:** `[CATEGORY]-[NUMBER]` (`PIECE-NN`, `TRIG-NN`, `STOP-NN`, `SCOPE-NN`, `CTX-NN`, `DISC-NN`, `AGENT-NN`, `GATE-NN`, `FAIL-NN`, `REV-NN`, `SONAR-NN`, `GONE-NN`, `RETIRE-NN`, `RULE-NN`, `NEIGH-NN`, `ORDER-NN`, `TRIAL-NN`, `DOC-NN`, `KEEP-NN`)
+**ID format:** `[CATEGORY]-[NUMBER]` (`PIECE-NN`, `TRIG-NN`, `STOP-NN`, `SCOPE-NN`, `CTX-NN`, `DISC-NN`, `AGENT-NN`, `GATE-NN`, `FAIL-NN`, `REV-NN`, `SONAR-NN`, `GONE-NN`, `RETIRE-NN`, `RULE-NN`, `NEIGH-NN`, `ORDER-NN`, `TRIAL-NN`, `DOC-NN`, `KEEP-NN`, `DOM-NN`, `ASK-NN`, `EDGE-NN`, `SEP-NN`, `DES-NN`, `TEST-NN`, `CONV-NN`, `LENS-NN`, `LOOP-NN`)
 
 **Status values:** Pending → In Design → In Tasks → Implementing → Verified
 
-**Coverage:** 48 total, 48 mapped to tasks, 0 unmapped
+**Coverage:** 68 total, 48 mapped to tasks, 20 unmapped until the Tasks of the re-grill are planned
