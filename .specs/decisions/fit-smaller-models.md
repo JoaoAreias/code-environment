@@ -358,6 +358,24 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - The agent said it saw no branch left that needs the user's decision, and listed: the purpose, sharpened (a smaller model does quality work the way the skills intend, judged by the five lenses; small and simple skills are the means); the user's Decisions of this round (D-fit-smaller-models.60 to .63); what the spec will require for each lens; three loop changes that alter Decisions the user made (a command before every Task in place of reopening the per-Task Piece; an agent type missing from the harness's list is started anyway; failed items with one cause are one item); and its defaults (the rest of the loop is folded in and tested, K14 stays; the next trial uses a feature with a business rule, a collaborator and existing tests to follow; in that trial the agent answers as the user's Decisions require and judges by the five lenses; how each requirement is carried in the skill text is Design's to grill; same feature, record and scope).
 - The user's answer: "Also make sure you disagree with the model sometimes, you need to test challenging it when it's not going in the correct direction as well." The agent took "also" as agreement with the rest, the three changed Decisions included, and said so in its reply. When the agent presented the updated spec, the user confirmed: "Yes, we have a shared agreement". → D-fit-smaller-models.64 to .68, and the `Changed` lines of D-fit-smaller-models.6, .8, .23 and .45
 
+### Design of the re-grill (2026-12-21)
+
+#### Where does the Core of this round live, and what carries it?
+- **What Design found first**: the examples of good and bad tests sit in the Trigger file `skills/tdd/triggers/test-examples.md`, opened only "when a test is flagged"; no run of the loop opened it (D-fit-smaller-models.52, the agent's Decision, put it there). `skills/domain-modeling/SKILL.md` already says to write each term and Rule into the glossary "the moment the grill settles it"; every run wrote the Grilling Record after every answer, which is a fixed step, and skipped the glossary, which depends on judging whether an answer settled something. "Model the domain" is 107 words of principle in `skills/grilling/SKILL.md`, with no step that produces anything. The search for an existing equivalent (`graph_queries.py symbols --match glossary,context,relationship,rules,terms,domain` and `--match nearest,neighbour,sibling,convention,standard,is_test_path,test_path`, then `rg` for `CONTEXT.md` in the scripts) found no code that reads the glossary's Relationships and Rules; `standard_sources` in `phase_start.py` lists rule files and `is_test_path` in `scenarios_lib.py` tells a test file. The pattern of the runs: GLM does a fixed step that leaves something written, opens what a script names and copies literal text; it skips a principle and a conditional step.
+- **Options**: (a) A written trace at the step, with a script printing the inputs it can. Domain: `phase_start.py specify` prints each Relationship and Rule of the glossary on its own line, the agent writes for each "keeps", "changes" or "undecided" and asks about the last two, and every question entry of the record gets a `Glossary:` line saying what was written into `CONTEXT.md`, or "no change" (`skills/grilling/SKILL.md`, the record format). Questions: two rules beside the three kinds (`skills/grilling/SKILL.md`). Design: the separation first, and a short table of each business rule, its module and the interface it is reached through, put to the user as the Core question (`design-1-core.md`). Tests: a fixed list of boundary kinds with one line per criterion of the cases found (`specify-2-write.md`), and one bad and one good test example moved back into `skills/tdd/SKILL.md`. Conventions: `phase_start.py task` prints the repository's convention documents and the nearest existing tests for the Task's files, and the agent's Task statement names what it read (`execute-2-task.md`). Checks: the three agent files compare each trace with the artifact. (b) Rules and worked examples in the Pieces, with no written trace and no script change. (c) Both for every lens.
+- **Recommended**: (a), binds project. It uses what the runs show GLM does. The costs: two script changes to build and test, which add `test` Scenarios; a trace can be filled for form, though the user sees each one at a stop; and by the agent's estimate the additions come to about 100 to 300 words above the total limit of 20,500, with the Spec Reviewer's file already at its own limit of 1,600. The exact figures come with the drafted Pieces, and the limit is the user's to change (D-fit-smaller-models.29). To make room the agent would move the "Two escapes" section of `skills/grilling/SKILL.md` (163 words) to a Trigger file opened when the user says "you decide" or "decide the rest".
+- **Answer**: (a). → D-fit-smaller-models.70
+- With the answer settled, the agent recorded its own design choices as D-fit-smaller-models.71 to .78 and wrote them into `design.md` under "Re-grill: quality by the five lenses".
+
+#### What limits hold after this round?
+- **What Design found first**: the Pieces and agent files hold 19,829 words today, against a total of 20,500. With the targets of `design.md` they come to about 20,950: the round adds about 1,290 words (the glossary pass, the boundaries, the separation and the design grill, the test rule with its two examples, what to read first, one check per lens, and the rule text the loop cut) and moves 163 out. Four files are estimated at or just above 1,100 words: `grilling-record.md` 1,115, `specify-1-start.md` 1,130, `grilling/SKILL.md` 1,100 and `tdd/SKILL.md` 1,090. These are estimates made before the text is written. D-fit-smaller-models.60 forbids cutting rule text to make room.
+- **Options**: (a) Raise both limits: 1,200 words per Piece and Trigger file, 21,500 for the Pieces and agent files together; an agent file stays at 1,600. (b) Keep both limits: the agent names existing text to move behind triggers and brings each move to the user; beyond "Two escapes" it cannot name 450 words that a normal run does not need. (c) Keep 1,100 per Piece and drop the total: the Pieces above 1,100 are split, and nothing limits the number of Pieces.
+- **Recommended**: (a), binds project. The additions are the substance the skills lacked, and the runs give no sign that a Piece of 1,200 words is followed worse than one of 1,100: GLM followed `specify-1-start.md` at 1,082 words and `grilling` at 1,095. The cost is that the brake against regrowth is loosened a second time, from 20,000 to 20,500 and now to 21,500.
+- **Answer**: (a). → D-fit-smaller-models.79, with D-fit-smaller-models.6, .29 and .60 rewritten
+
+#### Tasks of the re-grill (2026-12-21)
+- The agent planned seven Tickets, K15 to K21, with 24 Tasks (T62 to T85). One of them, T67, records the prose rules the loop built outside the flow as already-built work, so that their Scenarios have a Task; it changes no file and is ticked. Fix Ticket K14 stays before them, unbuilt; the loop already built the code of its last two Tasks, which still lack their test and their ticks.
+
 ## Decisions
 
 ### D-fit-smaller-models.1 · The skills shrink, and what is essential stays protected
@@ -391,11 +409,12 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: user
 
 ### D-fit-smaller-models.6 · The main path is cut into pieces by moment of use
-- **Choice**: Each phase's instructions are cut into pieces where the moments of use differ, so that the model opens a piece when it reaches that moment. No piece is above about 1,100 words. Each piece ends by naming the next one, before every Task a command prints the next Task and the per-Task rules in short, a template sits in the piece that writes its artifact, and a piece never points sideways to another file: it carries the sentences its step needs.
+- **Choice**: Each phase's instructions are cut into pieces where the moments of use differ, so that the model opens a piece when it reaches that moment. No piece is above 1,200 words. Each piece ends by naming the next one, before every Task a command prints the next Task and the per-Task rules in short, a template sits in the piece that writes its artifact, and a piece never points sideways to another file: it carries the sentences its step needs.
 - **Reason**: In the trial the per-Task rules were read once and half lost 75 tool calls later, templates were read long before they were used, and a pointer to another file was never followed while the file named for the next phase always was.
 - **Trade-off**: There are more files to keep in step, and every hand-off line is a place where the model can stop following.
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-12-21 by fit-smaller-models (re-grill after the loop): a command (`phase_start.py task`) before every Task replaces opening the per-Task Piece again. In run B the Piece was reopened once in five Tasks; in runs G to K the command ran before 12 of 13 Tasks. The user agreed at the shared-understanding check of the re-grill.
+- **Changed**: 2026-12-21 by fit-smaller-models (Design of the re-grill, D-fit-smaller-models.79): the limit of a Piece rises from 1,100 to 1,200 words.
 
 ### D-fit-smaller-models.7 · A script prints the facts the author needs at the start of each phase
 - **Choice**: At the start of each phase the author runs one script command that prints a short block: whether graphify is installed and the graph is fresh, the project's rule files, one line for each Decision that binds the area (its ID and title, and the record that holds it), the legacy decision sources that exist, the skill's own path, and which piece to open next. The script reports and does not block a phase.
@@ -537,13 +556,14 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: feature · **Decided by**: agent
 
 ### D-fit-smaller-models.29 · The word limits
-- **Choice**: A Piece or a Trigger file holds at most 1,100 words, an agent file at most 1,600 words, and the whole Main path (the Pieces and the agent files together) at most 20,000 words. A limit the rewrite cannot meet is put to the user, who shortens the text or changes the limit; the agent does not raise it.
+- **Choice**: A Piece or a Trigger file holds at most 1,200 words, an agent file at most 1,600 words, and the whole Main path (the Pieces and the agent files together) at most 21,500 words. A limit the rewrite cannot meet is put to the user, who shortens the text or changes the limit; the agent does not raise it.
 - **Reason**: The first audit estimated about 19,300 words on the main paths after treatment, and no piece above about 1,100.
 - **Trade-off**: The numbers come from estimates and may need one correction after the rewrite, made by editing the test.
 - **Binds**: project · **Decided by**: agent
 - **Changed**: 2026-12-15 by fit-smaller-models (closure gate of the spec): an agent file got its own limit of 1,600 words. A harness loads an agent's instructions in one piece, so they cannot be cut by moment of use, and the audit estimated 1,400 to 1,550 words for each after treatment.
 - **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F11): says who decides when a limit cannot be met.
 - **Changed**: 2026-12-17 by fit-smaller-models (re-grill after the loop): the user raised the limit for the Pieces and agent files together from 20,000 to 20,500 words (D-fit-smaller-models.60).
+- **Changed**: 2026-12-21 by fit-smaller-models (Design of the re-grill, D-fit-smaller-models.79): a Piece or Trigger file may hold 1,200 words and the Main path 21,500. The re-grill adds about 1,290 words for the five lenses, and rule text is not cut to make room.
 
 ### D-fit-smaller-models.30 · How a contradiction with one right side is settled
 - **Choice**: A reported contradiction that has one right side is fixed without a question, by this order: what the script does, then an active Decision, then the glossary, then the more specific file. Where a script contradicts a Decision, the script changes.
@@ -690,6 +710,67 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-12-15 by fit-smaller-models (spec-review-1 SR1-F3, SR1-F4): the contexts carry the one-line list, not every Choice; and the Decision now says where discovery runs.
 
+### D-fit-smaller-models.70 · A judgement step is carried by a written trace, with a script printing the inputs it can
+- **Choice**: Each judgement the five lenses ask of the agent is carried by a short written trace at the step where it is made, which the user sees at the next stop and a reviewer compares with the artifact. Where a script can supply the inputs, it prints them: the glossary's Relationships and Rules at the start of Specify, and the convention documents and the nearest existing tests before a Task. Worked examples are kept for tests only.
+- **Reason**: In the runs GLM did the fixed steps that leave something written (the Grilling Record after every answer, in every run), opened what a script named and copied literal text; it skipped principles and conditional steps (the glossary "the moment the grill settles it", "the questions model the domain"). It copies an example's content as well as its pattern, so examples are kept where the failure is a pattern to recognize.
+- **Trade-off**: A trace can be filled for form. Two script changes have to be built and tested, and the additions do not fit the word limits of D-fit-smaller-models.29.
+- **Binds**: project · **Decided by**: user
+
+### D-fit-smaller-models.71 · The glossary pass
+- **Choice**: `phase_start.py specify` prints one line naming the glossary's terms and one line for each of its Relationships and Rules, from the `CONTEXT.md` files that govern the paths. Before its first question about the feature, the agent writes a table, the glossary pass, with one row for each of those lines that names a term the request touches, and one row for each term the request names or adds: the line, then `keeps`, `changes: <what>` or `undecided: <what the glossary does not say>`, then the question that asks about it. The pass is shown in the agent's first message and written into the record's Context when the record is created. A grill outside spec-driven takes the lines from `CONTEXT.md` itself. The rule lives in `skills/grilling/SKILL.md`.
+- **Reason**: The four questions the judged runs missed are each a Rule or a term of the project's glossary set beside the request (DOM-01).
+- **Trade-off**: Choosing which lines the request touches is still the agent's judgement, and in a large glossary the table is long.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.72 · Every question entry of a record carries a `Glossary` line
+- **Choice**: In a Grilling Record, each question's entry ends with `- **Glossary**:` followed by the term, Relationship or Rule that the answer settled and that was written into `CONTEXT.md` in the same step, quoted, or by `no change`. The step after every answer is: append the entry, write the glossary when the line is not `no change`, ask the next question.
+- **Reason**: Every run wrote the record after every answer and wrote the glossary late. The line turns the conditional step into a field of the fixed one (DOM-02).
+- **Trade-off**: One more line in every question entry, and `no change` can be written without thought; the Spec Reviewer compares the lines with the glossary's diff.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.73 · A `Boundaries` line per criterion, from seven kinds
+- **Choice**: After the Scenarios of a criterion, the spec carries one line, `**Boundaries**:`, that goes through seven kinds of boundary and gives for each the Scenario that covers it, the question that asked about it, or `none`: nothing, one and many; the limits the criterion or the code names; each kind of the thing the glossary or the code tells apart; text as people type it (letter case, accents, spaces, characters with a special meaning); order and repetition (twice, on something already gone); what the things it touched and did not touch look like afterwards; and the action while another that the glossary's Rules allow is under way. The Scenarios a line names without a question are the edge cases the agent added, and the presentation of the spec lists them. Where a spec has the line on one criterion, `validate_spec.py` fails a criterion without it, and a line that names an ID which is not a Scenario of its criterion.
+- **Reason**: D-fit-smaller-models.62 needs a step that makes the agent look for boundaries, and something the user and the Spec Reviewer can read (EDGE-01). Run against the first trial's feature, the seven kinds give the cases no run tested: text past the 40 characters a Title keeps, a word every Agent Message holds, accents and padded text, a second delete, a Message sent after a delete, and a delete while the Agent is writing.
+- **Trade-off**: Every criterion gains a line, also where most kinds are `none`. The gate checks that the line is there and names real Scenarios, not that the kinds were thought through.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.74 · The Core question is a table of business rules, modules and interfaces
+- **Choice**: `design-1-core.md` states the separation of D-fit-smaller-models.63 before the simplicity rules. The Core question, which Design always asks, is a table with one row per business rule the criteria state: the rule, the module that holds it, and the interface it is reached through. The same table opens the Core section of `design.md`. After it, Design asks the approach when real alternatives exist, and proposes a pattern as a question that says what it removes.
+- **Reason**: All six judged designs answered "which module" with the HTTP route file. A row that has to name the rule's module apart from its interface makes that answer visible (SEP-01, DES-01).
+- **Trade-off**: A feature with one business rule gets a one-row table.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.75 · The test rule covers setup and reset, and `tdd` shows one bad and one good test
+- **Choice**: `skills/tdd/SKILL.md` says that a test builds its Given, resets state and asserts through the public interface of the module that holds the business rule, and forbids a test or fixture that names a private part of production code, a test that only asserts a configuration value or a declared shape, and a test that asserts what a fake received when the behaviour is not a message sent outside the system. One bad and one good example of the same Scenario move from `skills/tdd/triggers/test-examples.md` into it. The Trigger file keeps the other examples. This changes D-fit-smaller-models.52, which put every test example behind a trigger.
+- **Reason**: The rule was written for assertions only, and five runs reset private state. No run opened the Trigger file, so no author saw an example of a bad test (TEST-01).
+- **Trade-off**: `tdd` grows to its word limit, and its example will be imitated closely.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.76 · The per-Task block names what to read first
+- **Choice**: `phase_start.py task` also prints the repository's convention documents (the rule files `standard_sources` finds) and up to three existing tests nearest to the files the Task's `Where` names: first the other tests in the folder of the Task's test file, then the tests that share the longest path with its code file. The agent's statement before a Task gains a `Read first` line that names those files and the code beside the Task's file, and `execute-2-task.md` says the new code and tests follow their layout, naming and style.
+- **Reason**: No run read an existing test before writing its own, and six runs put their tests at three different paths; the runs opened the files a script named (CONV-01).
+- **Trade-off**: "Nearest" is a rule of thumb about paths, and a repository whose conventions are in no rule file and no neighbouring test gives the block nothing to print.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.77 · The lens checks live in `review-rules.md` and in the Verifier's file
+- **Choice**: `skills/spec-driven/pieces/review-rules.md`, which both reviewers read first, gains one check per lens that names what to compare or which command to run: the glossary pass and the `Glossary` lines against `CONTEXT.md` and its diff; each question of the Session path against the request's text and the three kinds; the design's table of business rules against the imports of the modules it names; each `Boundaries` line against its criterion and the code, and the Change's test files searched for private names of production code and for assertions on a fake, a configuration or a declared shape; and the new tests' layout against the nearest tests the per-Task block printed. `agents/verifier.md` runs the same search of the test files.
+- **Reason**: Both reviewer files are at their word limit, and both already read `review-rules.md`. At work the checking agents are GLM, which followed fixed procedures and missed what was left to judgement (LENS-01, D-fit-smaller-models.68).
+- **Trade-off**: `review-rules.md` grows to its limit, and the search for private names follows the naming of the language the Change is written in.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.78 · Layout changes of the re-grill
+- **Choice**: The Scenario rules leave `specify-2-write.md` for a new Piece, `specify-3-scenarios.md`, which also holds the `Boundaries` line and the wording rule of D-fit-smaller-models.69; the gate becomes `specify-4-gate.md`. The "Two escapes" section of `skills/grilling/SKILL.md` becomes the Trigger file `skills/grilling/triggers/escapes.md`, opened when the user says "you decide" or "decide the rest". `FILE_HINT_RE` moves from `validate_tasks.py` to `scenarios_lib.py`, so that `phase_start.py` and `validate_tasks.py` both take it from there.
+- **Reason**: Writing the Scenarios is a moment of its own, after the criteria (D-fit-smaller-models.6), and with the boundaries it no longer fits beside the template. The escapes are used only when the user says so (D-fit-smaller-models.2). The Core does not import the Periphery (D-fit-smaller-models.43).
+- **Trade-off**: One Piece is renamed, and Specify has one more hand-off.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.79 · The limits after the re-grill: 1,200 words per Piece, 21,500 in all
+- **Choice**: A Piece or a Trigger file holds at most 1,200 words, and the Pieces and agent files together at most 21,500. An agent file stays at 1,600.
+- **Reason**: The re-grill adds about 1,290 words that carry the five lenses and moves 163 out, which brings the Main path to about 20,950 words and four files to 1,100 words or just above. D-fit-smaller-models.60 forbids cutting rule text to make room, and in the runs GLM followed two Pieces of about 1,090 words. The user chose this over moving more text behind triggers and over dropping the total.
+- **Trade-off**: The brake against regrowth is loosened a second time, from 20,000 to 20,500 and now to 21,500.
+- **Binds**: project · **Decided by**: user
+- **Changes**: the figures of D-fit-smaller-models.6, .29 and .60.
+
 ## Review
 
 ### D-fit-smaller-models.52 · The Trigger files
@@ -697,6 +778,7 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Reason**: It is the default of D-fit-smaller-models.2 for a part a normal run does not need. Split out of D-fit-smaller-models.32, which held two choices (spec-review-1 SR1-F19).
 - **Trade-off**: Each of these parts is reached only when the model notices its one-line trigger.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-21 by fit-smaller-models (Design of the re-grill, D-fit-smaller-models.75 and .78): one bad and one good test example move from the Trigger file into `skills/tdd/SKILL.md`, because no run opened the Trigger file; and the "Two escapes" of `grilling` become a Trigger file.
 
 ### D-fit-smaller-models.53 · The Verifier injects three faults, or five on a feature the user names critical
 - **Choice**: The Verifier's script-built context states the number of faults to inject: three, or five when the user named the feature critical while giving Execution Approval. `prep_review.py verify` takes `--critical` for that.
@@ -741,11 +823,12 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: agent
 
 ### D-fit-smaller-models.60 · This round does not shrink the skills further, and the squeeze of the loop is undone
-- **Choice**: No Piece is shortened for size in this round. The sentences the loop cut to stay under the total, and that state a rule, are restored. The limit for the Pieces and agent files together rises from 20,000 to 20,500 words; the limits of 1,100 words per Piece and Trigger file and 1,600 per agent file stay. A rule that does not fit is brought to the user with its evidence; nothing is cut to make room without that.
+- **Choice**: No Piece is shortened for size in this round. The sentences the loop cut to stay under the total, and that state a rule, are restored. The limit for the Pieces and agent files together rose from 20,000 to 20,500 words in this round, and to 21,500 in its Design (D-fit-smaller-models.79), where the limit per Piece and Trigger file rose from 1,100 to 1,200; an agent file stays at 1,600. A rule that does not fit is brought to the user with its evidence; nothing is cut to make room without that.
 - **Reason**: In runs G to K the steps that leave a trace were followed almost without exception at today's size, so shrinking has no dropped rule left to fix. What the runs support is a limit on what is read at one moment, and rules placed at their step. The total counts 6,231 words that only sub-agents read, and under it the agent cut rule-carrying sentences without evidence.
 - **Trade-off**: The brake against regrowth is loosened once. Whether a rule of judgment is followed cannot be read from the logs, so this rests on the steps that leave a trace.
 - **Binds**: project · **Decided by**: user
 - **Changes**: the total of D-fit-smaller-models.29.
+- **Changed**: 2026-12-21 by fit-smaller-models (Design of the re-grill, D-fit-smaller-models.79): the limits rose again once the additions for the five lenses were laid out.
 
 ### D-fit-smaller-models.61 · At work every agent is GLM, the checking agents included
 - **Choice**: The skills assume the Spec Reviewer, the Change Reviewer and the Verifier run on the same smaller model as the main agent. No rule relies on a stronger checking model.

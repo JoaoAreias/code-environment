@@ -1,7 +1,7 @@
 # Fit Smaller Models Design
 
 **Spec**: `.specs/features/fit-smaller-models/spec.md`
-**Grilling Record**: `.specs/decisions/fit-smaller-models.md` (Design section: D-fit-smaller-models.41 to D-fit-smaller-models.51; Review section: D-fit-smaller-models.52 to D-fit-smaller-models.56)
+**Grilling Record**: `.specs/decisions/fit-smaller-models.md` (Design section: D-fit-smaller-models.41 to .51, and .70 to .79 for the re-grill; Review section: D-fit-smaller-models.52 to .69)
 **Status**: Draft
 
 ---
@@ -162,6 +162,129 @@ The skills are plain files that `install.sh` copies into the Claude config folde
 | omp agent rendering | `rg -n "opencodeDir" render-adapters.js` | `render-adapters.js:68` (the opencode branch) | Extend | A third target in the same loop |
 | `tests/skill_layout.py` | `symbols --match budget,layout,words,count` | none | New | Nothing checks the skills' size or layout |
 | The Pieces and Trigger files | the section tables of `docs/research/skill-audit/` | the 28 workflow files | Extend | The text exists; it is cut, shortened and given one home per rule |
+
+## Re-grill: quality by the five lenses (2026-12-21)
+
+This section adds to the design above. Where the two differ, this section holds.
+
+### Core
+
+The core of this round is the text and the script output that make a smaller model do the judgement work of the five lenses (D-fit-smaller-models.64). It is carried by written traces at the step, with a script printing the inputs it can, as confirmed with the user (D-fit-smaller-models.70).
+
+| Business rule of this round | Module that holds it | Reached through |
+| --- | --- | --- |
+| The grill works from the glossary | `skills/grilling/SKILL.md`, with the record format in `skills/domain-modeling/pieces/grilling-record.md` | the `Glossary` lines of `phase_start.py specify` |
+| Nothing already answered, and no code shape, is asked in Specify | `skills/grilling/SKILL.md` | none |
+| Edge cases become Scenarios or questions | `skills/spec-driven/pieces/specify-3-scenarios.md` | the `Boundaries` check of `validate_spec.py` |
+| Business rules are kept apart from infrastructure, and the design is grilled | `skills/spec-driven/pieces/design-1-core.md` | none |
+| A test reaches the code through the business rule's public interface | `skills/tdd/SKILL.md` | none |
+| Code and tests follow what the repository has | `skills/spec-driven/pieces/execute-2-task.md` | the `Convention documents` and `Nearest tests` lines of `phase_start.py task` |
+
+### The traces
+
+Each is the public side of a rule: what the agent writes and where.
+
+- **Glossary lines**, printed by `phase_start.py specify`: `- Glossary terms: <names>`, then `- Glossary Relationship: <text>` and `- Glossary Rule: <text>`, one per line; `- Glossary: none found` when no `CONTEXT.md` governs the paths.
+- **The glossary pass**, in the agent's first message and in the record's Context:
+
+  ```markdown
+  **Glossary pass**
+
+  | Glossary line | This feature | Question |
+  | --- | --- | --- |
+  | Rule: [text] | keeps | - |
+  | Rule: [text] | changes: [what] | Q[n] |
+  | Term: [name] | undecided: [what the glossary does not say] | Q[n] |
+  ```
+
+- **The `Glossary` line**, last in every question entry of a record: `- **Glossary**: wrote "[the term, Relationship or Rule]"` or `- **Glossary**: no change`.
+- **The `Boundaries` line**, after the Scenarios of each criterion: `**Boundaries**: nothing, one, many: [ID, Q[n] or none]; limits: ...; kinds: ...; text: ...; order and repetition: ...; afterwards: ...; meanwhile: ...`.
+- **The Core table**, in the Core question and at the top of `design.md`'s Core section: `| Business rule | Module that holds it | Reached through |`.
+- **The `Read first` line**, in the agent's statement before a Task, beside Assumptions, Files and Success.
+- **The per-Task block's new lines**: `- Convention documents: <paths, or none found>` and `- Nearest tests: <up to three paths, or none found>`.
+
+### Pieces and Trigger files
+
+Word targets are estimates. The limits are 1,200 words per Piece and Trigger file, 1,600 per agent file and 21,500 for the Pieces and agent files together (D-fit-smaller-models.79).
+
+| File | Change | Words now | Target |
+| --- | --- | ---: | ---: |
+| `skills/grilling/SKILL.md` | the glossary pass; the two questions never asked; "Two escapes" leaves; four cut clauses return | 1,095 | 1,100 |
+| `skills/grilling/triggers/escapes.md` | new Trigger file: "you decide" and "decide the rest" | - | 200 |
+| `skills/domain-modeling/SKILL.md` | the step after every answer names the glossary | 548 | 580 |
+| `skills/domain-modeling/pieces/grilling-record.md` | the `Glossary` line in the question entry and its template | 1,091 | 1,115 |
+| `skills/spec-driven/pieces/specify-1-start.md` | the `Glossary` lines of the block; the risk list and the scope clause return | 1,082 | 1,130 |
+| `skills/spec-driven/pieces/specify-2-write.md` | the Scenario rules leave | 1,016 | 700 |
+| `skills/spec-driven/pieces/specify-3-scenarios.md` | new Piece: Scenarios, the wording rule, the seven kinds and the `Boundaries` line | - | 570 |
+| `skills/spec-driven/pieces/specify-4-gate.md` | renamed from `specify-3-gate.md`; the presentation lists the edge-case Scenarios | 376 | 410 |
+| `skills/spec-driven/pieces/design-1-core.md` | the separation before the simplicity rules; the Core table; the approach and pattern questions | 647 | 840 |
+| `skills/spec-driven/pieces/design-2-write.md` | the Core table in the template | 946 | 990 |
+| `skills/spec-driven/pieces/execute-2-task.md` | the `Read first` line; follow what was read | 912 | 965 |
+| `skills/tdd/SKILL.md` | setup and reset in the test rule; one bad and one good example; a cut clause returns | 898 | 1,090 |
+| `skills/tdd/triggers/test-examples.md` | loses the two examples that moved | 509 | 420 |
+| `skills/spec-driven/pieces/review-rules.md` | one check per lens | 844 | 1,070 |
+| `agents/verifier.md` | the search of the test files; two cut clauses return | 1,188 | 1,240 |
+
+The Pieces and agent files together are 19,829 words today. With these targets they come to about 20,950.
+
+### Scripts
+
+- `skills/spec-driven/scripts/phase_start.py`: `glossary_lines(root: str, paths: list[str]) -> list[str]` - the `Glossary` lines of the `CONTEXT.md` files that govern `paths`: the root one, and with a `CONTEXT-MAP.md` each context's whose folder overlaps the paths. `phase_block` adds them for `specify`.
+- `skills/spec-driven/scripts/phase_start.py`: `nearest_tests(root: str, where: list[str], limit: int = 3) -> list[str]` - up to `limit` existing test files: the other tests in the folder of a test file `where` names, then the tests that share the longest path with a code file it names. `task_block` prints them with the rule files of `standard_sources`.
+- `skills/spec-driven/scripts/validate_spec.py`: where a spec has a `**Boundaries**:` line on one criterion, a criterion without one fails, and so does a line naming an ID that is not a Scenario of its criterion.
+- `skills/spec-driven/scripts/scenarios_lib.py`: `FILE_HINT_RE` moves here from `validate_tasks.py`.
+- `skills/spec-driven/scripts/retire_scenarios.py`: leaves a blank line before a note that follows a retired Scenario.
+- `tests/test_phase_start.py`, `tests/test_validate_spec.py`, `tests/test_prep_review.py`, a new `tests/test_retire_scenarios.py`, and fixtures under `tests/fixtures/`: one test per `test` Scenario of the re-grill.
+
+### Components and connectors
+
+| Connector touching the core | Kinds of coupling | Direction | Abstraction |
+| --- | --- | --- | --- |
+| `skills/grilling/SKILL.md` → the `Glossary` lines of the block | semantic (three line names) | the Piece depends on the script's output | none |
+| `phase_start.py` → `CONTEXT.md` | semantic (the headings `Relationships` and `Rules`, and bold term names) | core reads the project's file; a glossary without those headings prints its terms only | none |
+| `specify-3-scenarios.md` → `validate_spec.py` (the `Boundaries` line) | semantic (the line's name and the IDs in it) | the gate depends on the spec's format | none |
+| `execute-2-task.md` → the per-Task block | semantic (two line names) | the Piece depends on the script's output | none |
+| `review-rules.md` → the traces | semantic (the names of the traces) | the reviewers depend on what the author wrote | none |
+
+### Allocation
+
+The quality trial runs like the second trial (D-fit-smaller-models.50): a throwaway home, a fresh clone of `personal_assistant` outside the home tree, opencode with GLM 5.3 Flash, `DOCKER_HOST` passed through for the browser tests. Its feature is deleting a Conversation from the Chat UI (D-fit-smaller-models.66). The stand-in user follows D-fit-smaller-models.65. Its report is `docs/research/small-model-quality-trial.md`.
+
+### Reuse
+
+| Planned module or component | Searched | Nearest existing equivalent | Decision | Why |
+| --- | --- | --- | --- | --- |
+| `glossary_lines` | `symbols --match glossary,context,relationship,rules,terms,domain`; `rg -n "CONTEXT\.md" skills/spec-driven/scripts` | `prep_review.py:102`, which only protects `CONTEXT.md` from edits | New | nothing reads the glossary's content |
+| `nearest_tests` | `symbols --match nearest,neighbour,sibling,convention,standard,is_test_path,test_path` | `scenarios_lib.py:79` `is_test_path`; `validate_tasks.py:56` `FILE_HINT_RE` | New, reusing both | nothing ranks tests by nearness |
+| Convention documents in the per-Task block | the same search | `phase_start.py:124` `standard_sources` | Reuse | it already finds the rule files |
+| The `Boundaries` check | `rg -n "Proof" skills/spec-driven/scripts/validate_spec.py` | the per-criterion checks of `validate_spec.py` | Extend | one more per-criterion check |
+| The Pieces and Trigger files | the files themselves | the existing Pieces | Extend | text is added and moved |
+
+### The rules the loop cut (LOOP-09)
+
+Each returns to the file it was cut from:
+
+- `agents/verifier.md`: a scratch copy by copying the affected files when no worktree is possible; "shift a bound by one" among the faults.
+- `skills/grilling/SKILL.md`: one question per turn "even when two questions look independent"; options are never "Option A" or "how should it work?"; "if I reject every option, ask again with new ones".
+- `skills/spec-driven/pieces/specify-1-start.md`: the full list of the private risk check (input validation and bounds; failure and partial failure; idempotency, retries and duplicates; auth boundaries and rate limits; concurrency and ordering; data lifecycle and expiry; observability; an outside dependency failing; state-transition integrity); the scope's reasoning "tied to the purpose and the domain model".
+- `skills/tdd/SKILL.md`: a test that passes before its code exists because the behaviour was already there is told to the user.
+
+The loop also cut the example "asking what a *Rate* is models the domain, a `Rate` class does not". The glossary pass takes its place.
+
+### Tech Decisions of the re-grill
+
+| Decision | See |
+| --- | --- |
+| A judgement step is carried by a written trace, with a script printing the inputs it can | D-fit-smaller-models.70 |
+| The glossary pass | D-fit-smaller-models.71 |
+| Every question entry of a record carries a `Glossary` line | D-fit-smaller-models.72 |
+| A `Boundaries` line per criterion, from seven kinds | D-fit-smaller-models.73 |
+| The Core question is a table of business rules, modules and interfaces | D-fit-smaller-models.74 |
+| The test rule covers setup and reset, and `tdd` shows one bad and one good test | D-fit-smaller-models.75 |
+| The per-Task block names what to read first | D-fit-smaller-models.76 |
+| The lens checks live in `review-rules.md` and in the Verifier's file | D-fit-smaller-models.77 |
+| Layout changes of the re-grill | D-fit-smaller-models.78 |
+| The limits after the re-grill: 1,200 words per Piece, 21,500 in all | D-fit-smaller-models.79 |
 
 ## Contradictions to settle
 
