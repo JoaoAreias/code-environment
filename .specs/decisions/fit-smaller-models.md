@@ -376,6 +376,13 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 #### Tasks of the re-grill (2026-12-21)
 - The agent planned seven Tickets, K15 to K21, with 24 Tasks (T62 to T85). One of them, T67, records the prose rules the loop built outside the flow as already-built work, so that their Scenarios have a Task; it changes no file and is ticked. Fix Ticket K14 stays before them, unbuilt; the loop already built the code of its last two Tasks, which still lack their test and their ticks.
 
+### Spec Review SR2 (2026-12-21)
+- The reviewer raised 16 Findings (6 Major, 9 Minor, 1 Cosmetic). The user first asked to be grilled on them, then said: "Actually, go with your recommendation for all of those."
+- The agent read all 16 and checked evidence of the ones whose fix depends on a fact: `retire_scenarios.py:15-18` and the messages of `validate_scenarios.py` (SR2-F1); the two reviewer bullets and the Middle Man smell (SR2-F2); a recount of the Main path by the layout rule, 19,998 words (SR2-F8); the row of `design.md` on the home of Execution Approval (SR2-F12); the fixture T66 names, which does not exist (SR2-F16). It found no evidence against any Finding and accepted all 16.
+- Where a Finding offered a choice, the agent chose: `--unproven` stays and selects only what it says (SR2-F1); an open boundary is asked only when it matters, "meanwhile" is always the risk question, and boundaries are looked for when the Scenarios are written (SR2-F3); the separation is repeated where a Small feature reads it (SR2-F4); the Verifier lists a private-name hit apart, and a test that only asserts a fake, a configuration or a declared shape is a gap (SR2-F5); the `Read:` line is kept and stored in the commit body (SR2-F6); the `Boundaries` gate check is removed (SR2-F7); each untested branch of the two new functions gets a Scenario (SR2-F10).
+- Decisions the user made that changed under the hand-over: D-fit-smaller-models.62 (an open boundary is no longer always a question), .65 (which state of the work the trial judges), .64 (wording) and .79 (its figures). New Decisions: D-fit-smaller-models.80 to .93.
+- No Lessons were recorded: D-fit-smaller-models.25 deletes the layer.
+
 ## Decisions
 
 ### D-fit-smaller-models.1 · The skills shrink, and what is essential stays protected
@@ -729,10 +736,11 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: agent
 
 ### D-fit-smaller-models.73 · A `Boundaries` line per criterion, from seven kinds
-- **Choice**: After the Scenarios of a criterion, the spec carries one line, `**Boundaries**:`, that goes through seven kinds of boundary and gives for each the Scenario that covers it, the question that asked about it, or `none`: nothing, one and many; the limits the criterion or the code names; each kind of the thing the glossary or the code tells apart; text as people type it (letter case, accents, spaces, characters with a special meaning); order and repetition (twice, on something already gone); what the things it touched and did not touch look like afterwards; and the action while another that the glossary's Rules allow is under way. The Scenarios a line names without a question are the edge cases the agent added, and the presentation of the spec lists them. Where a spec has the line on one criterion, `validate_spec.py` fails a criterion without it, and a line that names an ID which is not a Scenario of its criterion.
+- **Choice**: After the Scenarios of a criterion, the spec carries one line, `**Boundaries**:`, that goes through seven kinds of boundary and gives for each the Scenario that covers it, the question that asked about it, or `none`: nothing, one and many; the limits the criterion or the code names; each kind of the thing the glossary or the code tells apart; text as people type it (letter case, accents, spaces, characters with a special meaning); order and repetition (twice, on something already gone); what the things it touched and did not touch look like afterwards; and the action while another that the glossary's Rules allow is under way. For the last kind the value is a question or `none`, never an unasked Scenario (D-fit-smaller-models.80). The Scenarios a line names without a question are the edge cases the agent added, and the presentation of the spec lists them. No script checks the line: it is a trace the user reads at the stop after the spec and the Spec Reviewer compares with the criteria.
 - **Reason**: D-fit-smaller-models.62 needs a step that makes the agent look for boundaries, and something the user and the Spec Reviewer can read (EDGE-01). Run against the first trial's feature, the seven kinds give the cases no run tested: text past the 40 characters a Title keeps, a word every Agent Message holds, accents and padded text, a second delete, a Message sent after a delete, and a delete while the Agent is writing.
-- **Trade-off**: Every criterion gains a line, also where most kinds are `none`. The gate checks that the line is there and names real Scenarios, not that the kinds were thought through.
+- **Trade-off**: Every criterion gains a line, also where most kinds are `none`. Nothing makes a criterion carry the line but the template and the Spec Reviewer.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-21 by fit-smaller-models (spec-review-2 SR2-F3, SR2-F7): the gate check is dropped: the user's answer named two script changes, both printing inputs, and the check would fail an older spec that gains one criterion.
 
 ### D-fit-smaller-models.74 · The Core question is a table of business rules, modules and interfaces
 - **Choice**: `design-1-core.md` states the separation of D-fit-smaller-models.63 before the simplicity rules. The Core question, which Design always asks, is a table with one row per business rule the criteria state: the rule, the module that holds it, and the interface it is reached through. The same table opens the Core section of `design.md`. After it, Design asks the approach when real alternatives exist, and proposes a pattern as a question that says what it removes.
@@ -747,16 +755,18 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: agent
 
 ### D-fit-smaller-models.76 · The per-Task block names what to read first
-- **Choice**: `phase_start.py task` also prints the repository's convention documents (the rule files `standard_sources` finds) and up to three existing tests nearest to the files the Task's `Where` names: first the other tests in the folder of the Task's test file, then the tests that share the longest path with its code file. The agent's statement before a Task gains a `Read first` line that names those files and the code beside the Task's file, and `execute-2-task.md` says the new code and tests follow their layout, naming and style.
+- **Choice**: `phase_start.py task` also prints the repository's rule files (the ones `standard_sources` finds, under the label `Rule files` that the phase-start block already uses) and up to three existing tests nearest to the files the Task's `Where` names: first the other tests in the folder of the Task's test file, then the tests that share the longest path with its code file. The agent names what it read in a `Read:` line of the commit body, beside `Searched:`. The command's short rules and `execute-2-task.md` both say so, and say that the new code and tests follow the layout, naming and style of what was read.
 - **Reason**: No run read an existing test before writing its own, and six runs put their tests at three different paths; the runs opened the files a script named (CONV-01).
 - **Trade-off**: "Nearest" is a rule of thumb about paths, and a repository whose conventions are in no rule file and no neighbouring test gives the block nothing to print.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-21 by fit-smaller-models (spec-review-2 SR2-F6, SR2-F15): the trace is stored where a reviewer can read it, and the list keeps one name.
 
 ### D-fit-smaller-models.77 · The lens checks live in `review-rules.md` and in the Verifier's file
-- **Choice**: `skills/spec-driven/pieces/review-rules.md`, which both reviewers read first, gains one check per lens that names what to compare or which command to run: the glossary pass and the `Glossary` lines against `CONTEXT.md` and its diff; each question of the Session path against the request's text and the three kinds; the design's table of business rules against the imports of the modules it names; each `Boundaries` line against its criterion and the code, and the Change's test files searched for private names of production code and for assertions on a fake, a configuration or a declared shape; and the new tests' layout against the nearest tests the per-Task block printed. `agents/verifier.md` runs the same search of the test files.
+- **Choice**: `skills/spec-driven/pieces/review-rules.md`, which both reviewers read first, gains one check per lens that names what to compare or which command to run: the glossary pass and the `Glossary` lines against `CONTEXT.md` and its diff; each question of the Session path against the request's text and the three kinds; the design's table of business rules, or the Tasks' `Where` when there is no design, against the imports of the modules it names; each `Boundaries` line against its criterion and the code, and the Change's test files searched for private names of production code and for assertions on a fake, a configuration or a declared shape; and the new tests' layout against the files the commits' `Read:` lines name. It also says that keeping a part's own logic apart from the interface it talks through is never raised as Periphery with core-level structure, as an abstraction between parts that never change apart, or as a Middle Man. `agents/verifier.md` runs the same search of the test files, with what D-fit-smaller-models.82 says about a hit.
 - **Reason**: Both reviewer files are at their word limit, and both already read `review-rules.md`. At work the checking agents are GLM, which followed fixed procedures and missed what was left to judgement (LENS-01, D-fit-smaller-models.68).
 - **Trade-off**: `review-rules.md` grows to its limit, and the search for private names follows the naming of the language the Change is written in.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-21 by fit-smaller-models (spec-review-2 SR2-F2, SR2-F4, SR2-F5, SR2-F6): the reviewers' fixed checks no longer argue against the separation, the conventions check has something to compare with, and a Small feature without a design is covered.
 
 ### D-fit-smaller-models.78 · Layout changes of the re-grill
 - **Choice**: The Scenario rules leave `specify-2-write.md` for a new Piece, `specify-3-scenarios.md`, which also holds the `Boundaries` line and the wording rule of D-fit-smaller-models.69; the gate becomes `specify-4-gate.md`. The "Two escapes" section of `skills/grilling/SKILL.md` becomes the Trigger file `skills/grilling/triggers/escapes.md`, opened when the user says "you decide" or "decide the rest". `FILE_HINT_RE` moves from `validate_tasks.py` to `scenarios_lib.py`, so that `phase_start.py` and `validate_tasks.py` both take it from there.
@@ -766,10 +776,11 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 
 ### D-fit-smaller-models.79 · The limits after the re-grill: 1,200 words per Piece, 21,500 in all
 - **Choice**: A Piece or a Trigger file holds at most 1,200 words, and the Pieces and agent files together at most 21,500. An agent file stays at 1,600.
-- **Reason**: The re-grill adds about 1,290 words that carry the five lenses and moves 163 out, which brings the Main path to about 20,950 words and four files to 1,100 words or just above. D-fit-smaller-models.60 forbids cutting rule text to make room, and in the runs GLM followed two Pieces of about 1,090 words. The user chose this over moving more text behind triggers and over dropping the total.
+- **Reason**: The Main path holds 19,998 words. The targets of the re-grill add about 1,160 to the Pieces and agent files, and the accepted Findings of the second Spec Review about 190 more, which brings it to about 21,350 words and four files to 1,100 words or just above. D-fit-smaller-models.60 forbids cutting rule text to make room, and in the runs GLM followed two Pieces of about 1,090 words. The user chose this over moving more text behind triggers and over dropping the total.
 - **Trade-off**: The brake against regrowth is loosened a second time, from 20,000 to 20,500 and now to 21,500.
 - **Binds**: project · **Decided by**: user
 - **Changes**: the figures of D-fit-smaller-models.6, .29 and .60.
+- **Changed**: 2026-12-21 by fit-smaller-models (spec-review-2 SR2-F8): the figures put to the user were wrong: 19,829 words where the Main path holds 19,998. The room under 21,500 is about 150 words, not 550.
 
 ## Review
 
@@ -837,11 +848,12 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: user
 
 ### D-fit-smaller-models.62 · The agent adds an edge-case Scenario without asking when a criterion already decides its outcome
-- **Choice**: An edge case is one more Scenario of an acceptance criterion the user agreed to, at a boundary of that criterion; it adds no behaviour. The agent writes such a Scenario without a question. When the criteria do not decide what happens at the boundary, the case is a grill question. When the agent presents the spec, it lists the edge-case Scenarios it added, so the user can strike any.
+- **Choice**: An edge case is one more Scenario of an acceptance criterion the user agreed to, at a boundary of that criterion; it adds no behaviour. The agent writes such a Scenario without a question. When the criteria do not decide what happens at the boundary, D-fit-smaller-models.80 says whether the case is asked or settled as a default. When the agent presents the spec, it lists the edge-case Scenarios it added, so the user can strike any.
 - **Reason**: The user wants tests of real edge cases, not tests that simply make a requirement pass. In the six judged runs the tests restate the criteria, and of eleven real edge cases the latest run tested two. An edge case reached a test only when the agent thought of it, asked it and the user said to handle it: the Need rule forbade adding it, the grill rule called it menial, and no test exists without a Scenario.
 - **Trade-off**: A plan holds more Scenarios and tests, and a smaller model may add shallow ones, which the user has to strike when the spec is presented.
 - **Binds**: project · **Decided by**: user
 - **Changes**: how D-prevent-overengineering.1 and .2 (the Need rule) apply to a Scenario: the Need of an edge-case Scenario is the criterion it belongs to. D-prevent-overengineering.40 (one test per `test` Scenario, none without one) stands.
+- **Changed**: 2026-12-21 by fit-smaller-models (spec-review-2 SR2-F3): an open boundary is no longer always a question; the agent's recommendation, accepted under the user's hand-over. EDGE-01 collided with the rule that menial branches are defaults (D-prevent-overengineering.6, .37).
 
 ### D-fit-smaller-models.63 · Business rules are kept apart from communication infrastructure, in the Core and in the Periphery
 - **Choice**: Code that holds business rules is separate from the communication infrastructure it is reached through (HTTP routes, a command line, a database client, a broker), with clear boundaries between the modules. This holds for the Core and for the Periphery alike: wherever a part has logic of its own, that logic is separate from the interface it talks through. The separation is part of keeping the code simple. The simplicity rules never argue against it, and they decide everything else: no class where functions do, no extra layer.
@@ -851,16 +863,18 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Changes**: D-prevent-overengineering.15, whose Periphery is "wired the simplest way": a peripheral part also keeps its logic apart from its interface.
 
 ### D-fit-smaller-models.64 · The work is judged by five lenses of quality
-- **Choice**: The skills exist to make an agent do quality work the way the user intends, and a smaller model's work is judged by five lenses. (1) Domain modeling: the grill works from the glossary and models the domain, and the glossary is written during the grill. (2) The questions: they are the ones that matter (the purpose, hard-to-reverse decisions, ideas of improvement), and none is menial or already answered by the request. (3) The design: it is grilled with the user and keeps business rules apart from infrastructure, in modules, components, connectors and allocation. (4) The tests: they test real behaviour and real edge cases through real code, and none asserts a mock or a configuration. (5) Conventions: code and tests follow the repository's styles, conventions and documents. Whether steps were followed, whether questions came one per turn and what a run cost are not the measure.
+- **Choice**: The skills exist to make an agent do quality work the way the user intends, and a smaller model's work is judged by five lenses. (1) Domain modeling: the grill works from the glossary and models the domain, and the glossary is written during the grill. (2) The questions: they are the ones that matter (the purpose, hard-to-reverse decisions, ideas of improvement), and none is menial or already answered by the request. (3) The design: it is grilled with the user and keeps business rules apart from communication infrastructure, in modules, components, connectors and allocation. (4) The tests: they test real behaviour and real edge cases through real code, and none asserts a mock or a configuration. (5) Conventions: code and tests follow the repository's styles, conventions and documents. Whether steps were followed, whether questions came one per turn and what a run cost are not the measure.
 - **Reason**: The user's words: "the whole point of refactoring this skill [is] to make these models more adherent to my intention when writing the skill"; "the test is whether or not this is quality work". The loop and two later questions measured how the workflow is followed and policed. Judged by these lenses, none of the six runs is quality work (`docs/research/small-model-quality-eval.md`).
 - **Trade-off**: The lenses need a reader's judgement of the artifacts. No script decides them, so a trial's verdict depends on who judges it.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-21 by fit-smaller-models (spec-review-2 SR2-F15): wording only: "communication infrastructure", the user's words, since the glossary lists "infrastructure" as a word to avoid for the Periphery.
 
 ### D-fit-smaller-models.65 · In a trial the stand-in user answers as the user would, and challenges the model
-- **Choice**: Whoever plays the user in a trial answers each question as the user's Decisions and glossary require, never by accepting the model's recommendation, and disagrees with the model when it goes in the wrong direction: a wrong recommendation, a design, a test. The trial's report says where the model's recommendation departed from the answer given, and how the model took each challenge.
+- **Choice**: Whoever plays the user in a trial answers each question as the user's Decisions and glossary require, never by accepting the model's recommendation, and disagrees with the model when it goes in the wrong direction: a wrong recommendation, a design, a test. The trial's report says where the model's recommendation departed from the answer given, and how the model took each challenge. It judges each lens on what the model produced before any challenge, and says what changed after one.
 - **Reason**: In every judged run the agent, playing the user, accepted GLM's recommendation, the design inside the HTTP module and the private-state fixture included, so no run tested GLM against what the user wants. The user: "make sure you disagree with the model sometimes, you need to test challenging it when it's not going in the correct direction as well."
 - **Trade-off**: Two trials are harder to compare, because the stand-in's answers depend on what the model proposes.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-21 by fit-smaller-models (spec-review-2 SR2-F14): says which state of the work is judged; the agent's recommendation, accepted under the user's hand-over.
 
 ### D-fit-smaller-models.66 · A third trial uses a feature that can show all five lenses
 - **Choice**: A third trial follows the build. Its feature has a business rule, a collaborator outside that rule and existing tests to follow: deleting a Conversation from the Chat UI of `personal_assistant`, where the Chat UI service forwards the delete to the Agent and an open page is told through the Broker. It runs like the second trial (D-fit-smaller-models.16, .50) with the stand-in of D-fit-smaller-models.65, and its report judges the result by the five lenses of D-fit-smaller-models.64. It is evidence and not a gate: what it finds is put to the user.
@@ -869,10 +883,11 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: feature · **Decided by**: agent
 
 ### D-fit-smaller-models.67 · What the loop tried is folded in, and its script changes get tests
-- **Choice**: The changes of the loop's eight iterations stay and are specified: the scope question as literal text; a question asked in the reply's text, and never answered by the agent when it could not be asked; a harness message is never a go-ahead; plan edits committed after the accepted Findings are applied; an accepted Finding that says a question was never asked is put to the user; an `Unchanged Behavior` criterion only for a behaviour the user named; the spec template and not an older spec's layout; a fix Task that adds a Scenario comes first in its Ticket; an error in another feature cannot be deferred; the `retire_scenarios.py` script; the Verifier's base falling back to the commit of the latest Spec Review; and `validate_spec.py` reading a section across its sub-headings. Each change to a script gets a `test` Scenario. `retire_scenarios.py` leaves a blank line before a note that follows a retired Scenario. Fix Ticket K14 stands.
-- **Reason**: The loop built these outside the flow, and none of the new script behaviour has a test. Three independent Change Reviews found the missing blank line.
-- **Trade-off**: One rule of the loop is not kept: "a choice later features must follow is asked, never listed as a default". It was broken in every judged run, and as worded it forbids the listed defaults the grill relies on (18 Decisions of this record bind the project and were the agent's defaults). What it was for is covered by working from the glossary (DOM-01) and by the design grill (DES-01); hard-to-reverse decisions are asked as before.
+- **Choice**: The changes of the loop's eight iterations stay and are specified, each as a Decision of its own: D-fit-smaller-models.83 to .92, and the `Changed` lines of D-fit-smaller-models.6, .8 and .23. One rule of the loop is not kept (D-fit-smaller-models.93). Each change to a script gets a `test` Scenario. Fix Ticket K14 stands.
+- **Reason**: The loop built these outside the flow, and none of the new script behaviour has a test.
+- **Trade-off**: The plan grows by Tasks that only test or record what is already built.
 - **Binds**: feature · **Decided by**: agent
+- **Changed**: 2026-12-21 by fit-smaller-models (spec-review-2 SR2-F13): the Decision held twelve unrelated choices and bound only the feature; each choice is now its own Decision.
 
 ### D-fit-smaller-models.68 · The reviewers and the Verifier get a concrete check for each lens
 - **Choice**: Because at work the checking agents run on the same smaller model (D-fit-smaller-models.61), each of the five lenses has a concrete check in the instructions of the Spec Reviewer, the Change Reviewer or the Verifier: something to compare or to run, not a call for judgement. Which check sits where is settled in Design.
@@ -881,14 +896,99 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Binds**: project · **Decided by**: agent
 
 ### D-fit-smaller-models.69 · A Scenario is worded in the glossary's terms
-- **Choice**: A Scenario says what happens in the glossary's terms. It names a protocol detail, such as a status code, a route or a wire shape, only where another system depends on that detail as a contract.
+- **Choice**: A criterion and its Scenarios say what happens in the glossary's terms. They name a protocol detail, such as a status code, a route or a wire shape, only where another system depends on that detail as a contract.
 - **Reason**: The Scenarios of the six judged runs are HTTP calls and status codes, so their tests can only be written against the HTTP layer; with business rules kept apart from infrastructure (D-fit-smaller-models.63), a Scenario about a business rule is proven through the module that holds it. The user saw this at the shared-understanding check of the re-grill as "Scenarios say what happens in the domain's terms".
 - **Trade-off**: Deciding whether another system depends on a protocol detail is a judgement.
+- **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-21 by fit-smaller-models (spec-review-2 SR2-F11): the rule covers the criterion as well, because every clause of a criterion needs a Then step; the EARS example "a status code" changes.
+
+### D-fit-smaller-models.80 · Which open boundaries are asked
+- **Choice**: When the agent goes through the kinds of boundary of a criterion (D-fit-smaller-models.73) and the criteria do not decide the outcome: a boundary that bears on the purpose or on a hard-to-reverse decision is a question to the user; any other is settled by the simplest rule, written as a Scenario, and listed as a default when the spec is presented, so that the user can change it in one reply. A boundary of the kind "while another action is under way" is always put to the user as the private risk check's question (handle it, or accept the risk), and never written as a Scenario the user was not asked about. Boundaries are looked for when the Scenarios are written; a question asked then, and each default settled then, is appended to the record under `### Spec writing`.
+- **Reason**: EDGE-01 put every undecided boundary to the user, which collides with the grill's own rule that a menial branch is a default (D-prevent-overengineering.6, .37) and with the risk check (D-prevent-overengineering.5), and its questions came after the record was closed (spec-review-2 SR2-F3). The reviewer left the three choices to the user, who handed them to the agent.
+- **Trade-off**: Telling a boundary that bears on the purpose from a menial one is the agent's judgement, and the judged runs settled races and contracts as defaults.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.81 · The separation rule is repeated where a Small feature reads it
+- **Choice**: `tasks-1-plan.md`, where a Task's files are chosen, and `execute-2-task.md` each say that a business rule goes into the module that holds it, apart from the interface it is reached through.
+- **Reason**: A Small feature with no architectural choice has no Design phase, so it never reads the rule of D-fit-smaller-models.63, which is general (spec-review-2 SR2-F4). D-fit-smaller-models.31 lets a Piece repeat the sentence its step needs.
+- **Trade-off**: The rule is stated in three Pieces that have to be kept in step.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.82 · What the Verifier does with a hit of its search of the test files
+- **Choice**: A test or fixture that names a private part of production code is listed by the Verifier apart from the failed items, as unproven behaviour is, and the agent shows that list to the user with the verdict. A test that only asserts a fake, a configuration value or a declared shape does not prove its Scenario: its row is a gap, which is a failed item like any other.
+- **Reason**: A failed item fails the completion gate and offers two options, both about a Scenario; a hit on a private name fits neither, and a false hit would have no way out (spec-review-2 SR2-F5). A test that proves nothing about its Scenario's outcome is already a gap by the Verifier's own step.
+- **Trade-off**: A test that resets private state does not fail a feature; it is listed, and raised as a Finding when a Change Review runs.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.83 · A question is written in the reply's text
+- **Choice**: Every question to the user is written in the agent's reply, as the last thing in the turn. When a question tool fails, the agent asks in text and ends the turn. A question it could not ask is never its to answer.
+- **Reason**: In runs C and E opencode's print mode cancelled the question tool with "continue without an answer", and GLM answered its own grill (loop iterations 1 to 3).
+- **Trade-off**: A harness's question tool, with its buttons, goes unused.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.84 · The scope question is asked in fixed words
+- **Choice**: The scope is asked in these words: "What scope does this plan get? (a) Small: no design document. (b) Full: a design document is written before the tasks. Both build exactly the same feature." What gets built is never a scope option.
+- **Reason**: In runs B and F GLM offered "Full" as more feature; with the literal text, runs G to K asked it correctly (loop iteration 5).
+- **Trade-off**: The question reads the same in every plan.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.85 · No message stands in for the user's go-ahead
+- **Choice**: A tool or harness message that says to continue without the user is never Execution Approval: the agent ends its turn with the question. With no Spec Review yet, no message, such as "accept all", is read as a waiver of the review or as the go-ahead.
+- **Reason**: In run E a cancelled question tool led GLM to build with no review and no approval, and in run D a stray "accept all" was read as both (loop iterations 2 to 4). `docs/adr/0001` already says only an explicit go-ahead authorizes building.
+- **Trade-off**: A scripted run stops at the first question.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.86 · After the Dispositions, an unasked question is asked and the plan edits are committed
+- **Choice**: When an accepted Finding says a question was never asked, the agent asks the user that question and never answers it itself. After it applies the accepted Findings, it commits those plan edits on their own before the turn ends.
+- **Reason**: In run B GLM answered such a question and recorded it as the user's, and in run F the plan edits stayed uncommitted until a later commit (loop iterations 1 and 5).
+- **Trade-off**: One more commit after every review.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.87 · A spec is written from the template
+- **Choice**: The agent writes a spec from the spec template and not from an older spec's layout, and writes an `## Unchanged Behavior` criterion only for a behaviour the user named.
+- **Reason**: In run J GLM copied an older spec's traceability table, and in several runs an `Unchanged Behavior` criterion came from a default nobody asked for (loop iterations 3 and 8).
+- **Trade-off**: A behaviour the agent only suspects is at risk gets no criterion until the user names it.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.88 · In a fix Ticket, a Task that adds a Scenario comes first, and an error in another feature is never deferred
+- **Choice**: A fix Task that adds a Scenario is listed first in its fix Ticket, so that the gates of the Tasks after it find that Scenario proven. An error in another feature's Scenarios blocks the completion gate like any other: the options for it are to fix the Change or to change the Spec, with none to leave it for later.
+- **Reason**: In run J a retirement Task's gate failed on a Scenario that a later Task of the same Ticket was to add, and in run H GLM recommended deferring 34 errors that the gate cannot pass with (loop iterations 6 and 8).
+- **Trade-off**: A repository with old breakage has to clear it inside the feature that meets it.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.89 · A script retires Scenarios
+- **Choice**: `retire_scenarios.py <owning feature> --by <feature> --reason <why>` marks Scenarios `**Proof**: retired`, keeps their text and adds a `Changed` line, leaving a blank line before a note that follows. With `--ids` it retires the Scenarios named; with `--unproven` it retires only the `test` Scenarios of that feature whose one fault is that no test proves them.
+- **Reason**: Retiring 34 Scenarios by hand took 74 tool calls in run B and went wrong in run J; with the script the fix round took 19 (loop iteration 1). As built, `--unproven` retired every Scenario the Scenario check named, an `inspect` Scenario without a report row included (spec-review-2 SR2-F1).
+- **Trade-off**: One more script to keep in step with the Scenario check's messages.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.90 · The Verifier's diff base falls back to the latest Spec Review
+- **Choice**: When a repository has no default branch and no base is given, `prep_review.py verify` takes as the diff base the last commit that changed a Spec Review report of the feature.
+- **Reason**: In run B the script stopped for lack of a base and the author picked one, which let the author choose what the Verifier reads (loop iteration 1).
+- **Trade-off**: A Change that began before its Spec Review is cut short by this base; `--base` overrides it.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.91 · The spec gate reads a section across its sub-headings
+- **Choice**: `validate_spec.py` reads the criteria of a section across the deeper sub-headings inside it.
+- **Reason**: In run D the gate stopped reading criteria at a `###` heading inside `## Acceptance Criteria`, and GLM removed its sub-headings to pass (loop iteration 5).
+- **Trade-off**: None.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.92 · The test loop takes one Scenario per step
+- **Choice**: `skills/tdd/SKILL.md` says never to write the tests of several Scenarios in one step, and what to do when a test passes before its code exists: fix the test; or, when an earlier cycle's code already covers it, say so and go on; or, when the behaviour was there before the Task, tell the user.
+- **Reason**: Tests written in batches were the first trial's mistake 11 and recurred in the loop's runs; the second trial showed three tests that needed no new code, which the skill did not cover (loop iteration 1, change 5).
+- **Trade-off**: The rule is prose, and the judged runs still wrote tests in batches.
+- **Binds**: project · **Decided by**: agent
+
+### D-fit-smaller-models.93 · The loop's rule that a choice later features must follow is asked is not kept
+- **Choice**: The sentence "a choice later features must follow (a contract, what deleting means) is never menial: ask it" leaves `skills/grilling/SKILL.md`. What is asked follows the three kinds of D-prevent-overengineering.6: the purpose, hard-to-reverse decisions and ideas of improvement.
+- **Reason**: The rule was broken in every judged run, and as worded it forbids the listed defaults the grill relies on: 18 Decisions of this record bind the project and were the agent's defaults. What it was for is covered by working from the glossary (DOM-01), by the design grill (DES-01) and by "hard to reverse". The agent told the user of this when it presented the re-grilled spec, and the user confirmed the shared understanding in reply.
+- **Trade-off**: A contract that is easy to change is settled as a default, and the user sees it only in the list of defaults.
 - **Binds**: project · **Decided by**: agent
 
 ## Consequences
 
-- The 28 workflow files and the 15 files of the six neighboring skills are rewritten: the Main path becomes Pieces of at most 1,100 words, what a normal run does not need becomes Trigger files, each rule gets one home, and the reported contradictions are fixed.
+- The 28 workflow files and the 15 files of the six neighboring skills are rewritten: the Main path becomes Pieces of at most 1,200 words (1,100 until the re-grill), what a normal run does not need becomes Trigger files, each rule gets one home, and the reported contradictions are fixed.
 - The scripts change: a phase-start mode prints each phase's facts; `validate_state.py` reads the report's own verdict and runs the Scenario checks for the feature and for every feature; `validate_spec.py` and `validate_tasks.py` accept the shorter templates and the two scopes, and still pass plans written before this change; `lessons.py` is deleted.
 - `agents/` gains a Verifier, and `install.sh` and `render-adapters.js` render all three agents for each harness.
 - A new test enforces the word limits.
@@ -901,8 +1001,9 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - Earlier Decisions rewritten by Design, each with a `Changed` line: D-grill-in-spec-driven.3, .34 and .41.
 - After Spec Review SR1: the phase-start block and the checkers' contexts list each binding Decision in one line and name the legacy decision sources; discovery runs at the start of Specify and in the Spec Review; a baseline trial runs before the second trial; the Verifier injects three faults, or five on a feature the user names critical; and Task order is checked against the Scenarios.
 - Earlier Decisions rewritten after the review, each with a `Changed` line: D-grill-in-spec-driven.17 and .19, and D-prevent-overengineering.28.
-- After the re-grill of 2026-12-17 to 2026-12-21: the work of a smaller model is judged by five lenses of quality; the agent adds edge-case Scenarios that an existing criterion decides; business rules are kept apart from communication infrastructure, in the Core and in the Periphery; a trial's stand-in user answers as the user would and challenges the model; a third trial uses a feature that can show all five lenses; the loop's changes are folded in and its script changes get tests; and the reviewers and the Verifier get a concrete check per lens. The total word limit is 20,500, and the rule text the loop cut is restored.
+- After the re-grill of 2026-12-17 to 2026-12-21: the work of a smaller model is judged by five lenses of quality; the agent adds edge-case Scenarios that an existing criterion decides; business rules are kept apart from communication infrastructure, in the Core and in the Periphery; a trial's stand-in user answers as the user would and challenges the model; a third trial uses a feature that can show all five lenses; the loop's changes are folded in and its script changes get tests; and the reviewers and the Verifier get a concrete check per lens. The limits are 1,200 words per Piece and 21,500 in all (D-fit-smaller-models.79), and the rule text the loop cut is restored.
 - Earlier Decisions rewritten by the re-grill, each with a `Changed` line: D-fit-smaller-models.6, .8, .23, .29 and .45 in this record, and D-prevent-overengineering.2 and .15.
+- After Spec Review SR2: an open boundary is asked only when it matters; the separation rule is repeated where a Small feature reads it; the Verifier lists a private-name hit apart from the failed items; the `Read:` line is stored in the commit body; the `Boundaries` line is checked by no script; and each change of the loop is a Decision of its own.
 - Deferred: a Scenario that lives only in a test (a feature of its own, next), and retiring the 34 unproven Scenarios of `personal_assistant`.
 
 ## Related
@@ -910,6 +1011,7 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - Spec: `.specs/features/fit-smaller-models/spec.md`
 - Design: `.specs/features/fit-smaller-models/design.md`
 - Reviews: `.specs/features/fit-smaller-models/spec-review-1.md` (SR1: 19 Findings, all accepted; it changed D-fit-smaller-models.7, .8, .11, .16, .29, .31, .32, .33, .40, .43, .45, .47 and .51, and added .52 to .56)
+- `.specs/features/fit-smaller-models/spec-review-2.md` (SR2: 16 Findings, all accepted under the user's hand-over; it changed D-fit-smaller-models.62, .64, .65, .67, .69, .73, .76, .77 and .79, and added .80 to .93)
 - Terms, relationships and rules added or changed in `CONTEXT.md`: **Outcome**, **Main path**, **Piece** and **Trigger file** added under "Skill layout"; the Rule "Skill text stays in the Main path only when it contributes to an Outcome" added; the Rule on failed verification items added; **Lesson** removed; the Rule on the order of work now names the two scopes.
 - Research notes of the trials, the loop and the judging: `docs/research/small-model-trial-2.md`, `docs/research/small-model-trial-3.md`, `docs/research/small-model-loop/`, `docs/research/small-model-judging.md` and `docs/research/small-model-quality-eval.md`, which holds the verdict by the five lenses.
 - The re-grill added the Rule on business rules and communication infrastructure to `CONTEXT.md`, and changed D-prevent-overengineering.2 and .15.
