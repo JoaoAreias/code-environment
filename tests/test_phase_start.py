@@ -173,5 +173,63 @@ class OwnDecisions(unittest.TestCase):
         self.assertIn("money is stored as integer cents", demo[0])
 
 
+# T2's block as tests/fixtures/tasks-first-ticked/ writes it, up to the `---` that ends it.
+SECOND_TASK_BLOCK = """#### T2: Mention the rule in the README
+
+**What**: one line pointing at step 3.
+**Where**: `README.md`
+**Requirement**: none (documentation)
+
+**Done when**:
+
+- [ ] The README points at step 3
+- [ ] Gate check passes: build
+
+**Tests**: none (documentation)
+**Scenarios**: none - this task writes no tests
+**Gate**: build
+
+**Commit**: `docs(demo): point the README at the export rule`"""
+
+
+class NextTask(unittest.TestCase):
+
+    def test_the_command_prints_the_next_unticked_task(self):
+        """
+        Scenario: PIECE-03.S2 the command prints the next unticked Task
+          Given a fixture repository whose feature demo has a tasks.md in which every box of T1 is ticked and T2 has an unticked box
+          When the per-Task command runs for demo
+          Then it prints T2's block from tasks.md and the per-Task rules in short
+          And it does not print T1's block
+        """
+        repo = fixtures.build_repo(self, "tasks-first-ticked")
+        code, out = fixtures.run_script(repo, "phase_start.py", "task", "demo")
+        self.assertEqual(code, 0, out)
+        lines = out.splitlines()
+        self.assertEqual(lines[0], "## Next Task (demo)", out)
+        self.assertEqual(out.count(SECOND_TASK_BLOCK), 1, out)
+        self.assertEqual(lines.count("### Rules for this Task"), 1, out)
+        self.assertGreater(out.index("### Rules for this Task"), out.index(SECOND_TASK_BLOCK), out)
+        self.assertEqual(lines[-1], "5. Run this command again for the next Task.", out)
+        self.assertNotIn("#### T1:", out)
+        self.assertNotIn("add the rule to step 3.", out)
+
+    def test_with_every_task_ticked_the_command_names_the_piece_that_verifies(self):
+        """
+        Scenario: PIECE-03.S3 with every Task ticked the command names the Piece that verifies
+          Given a fixture repository whose feature demo has a tasks.md in which every box of every Task is ticked
+          When the per-Task command runs for demo
+          Then it says every Task is ticked
+          And it names the Piece that verifies as the one to open next
+        """
+        repo = fixtures.build_repo(self, "tasks-all-ticked")
+        code, out = fixtures.run_script(repo, "phase_start.py", "task", "demo")
+        self.assertEqual(code, 0, out)
+        lines = out.splitlines()
+        self.assertEqual(lines.count("Every Task is ticked."), 1, out)
+        self.assertEqual([line for line in lines if line.startswith("- Open next:")],
+                         [f"- Open next: `{SKILL_DIR}/pieces/execute-3-verify.md`"], out)
+
+
 if __name__ == "__main__":
     unittest.main()

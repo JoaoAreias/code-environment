@@ -1671,9 +1671,9 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] PIECE-03.S2, PIECE-03.S3 hold, each proven by one test that carries its ID and text
-- [ ] With `task_block` returning the first Task whatever its boxes say, the test of PIECE-03.S2 fails; checked by applying and reverting the change
-- [ ] Gate check passes: full, with `--only PIECE-03.S2,PIECE-03.S3`
+- [x] PIECE-03.S2, PIECE-03.S3 hold, each proven by one test that carries its ID and text
+- [x] With `task_block` returning the first Task whatever its boxes say, the test of PIECE-03.S2 fails; checked by applying and reverting the change
+- [x] Gate check passes: full, with `--only PIECE-03.S2,PIECE-03.S3`
 
 **Tests**: integration
 **Scenarios**: PIECE-03.S2, PIECE-03.S3
