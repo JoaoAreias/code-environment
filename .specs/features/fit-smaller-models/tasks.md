@@ -2018,8 +2018,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] CTX-10.S1, CTX-10.S2, CTX-10.S3 hold, each proven by one test that carries its ID and text
-- [ ] Gate check passes: full, with `--only CTX-10.S1,CTX-10.S2,CTX-10.S3`
+- [x] CTX-10.S1, CTX-10.S2, CTX-10.S3 hold, each proven by one test that carries its ID and text
+- [x] Gate check passes: full, with `--only CTX-10.S1,CTX-10.S2,CTX-10.S3`
 
 **Tests**: integration
 **Scenarios**: CTX-10.S1, CTX-10.S2, CTX-10.S3

@@ -5,12 +5,14 @@ phase_start.py - print the facts a phase needs, one per line (D-fit-smaller-mode
 Usage:
   python3 <skill-dir>/scripts/phase_start.py <specify|design|tasks|execute> [feature]
           [--paths PATH ...] [--root DIR]
+  python3 <skill-dir>/scripts/phase_start.py boundaries [feature] --paths PATH ... [--root DIR]
 
 The block names the repository, the skill's directory, graphify and the refreshed
 graph, the rule files, one line for each Decision that binds the paths, the
 feature's own Decisions with their Choice, the legacy decision sources that exist,
 and the Piece to open. For `specify` the author passes the paths; for the other
-phases they default to the Areas of the feature's Grilling Records.
+phases they default to the Areas of the feature's Grilling Records. `boundaries`
+prints only the Waiting points of the source files under the paths.
 
 This module also holds the functions that find those facts; prep_review.py
 imports them from here (D-fit-smaller-models.43).
@@ -324,6 +326,9 @@ IMPORT_LINE_RE = re.compile(r"^\s*(?:from\s+\S+\s+import\b|import\b|.*\brequire\
 INTERFACE_RE = re.compile(r"(?<![\w.-])(" + "|".join(re.escape(lib) for lib in INTERFACE_LIBRARIES) + r")(?![\w-])")
 # A line inside a Go import block: a quoted path, with or without an alias before it.
 GO_BLOCK_IMPORT_RE = re.compile(r'^\s*(?:[\w.]+\s+)?"[^"]+"\s*$')
+# The lines where the code waits for something else, so that another action can overlap (D-fit-smaller-models.106).
+WAITING_RE = re.compile(r"\bawait\b|\.then\(|new EventSource|setTimeout\(|setInterval\(|create_task\(|BackgroundTasks"
+                        r"|Thread\(|\bgo func\b")
 
 
 def source_files(root, paths):
@@ -357,6 +362,20 @@ def interface_lines(root, paths):
     return lines or ["- Interface files: none found in the paths"]
 
 
+def waiting_lines(root, paths, limit=30):
+    """One line for each Waiting point of the source files under `paths`, the first `limit` of them."""
+    hits = []
+    for rel in source_files(root, paths):
+        try:
+            text = open(os.path.join(root, rel), encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        hits += [f"- Waiting point: `{rel}:{n}` {line.strip()[:100]}"
+                 for n, line in enumerate(text.splitlines(), start=1) if WAITING_RE.search(line)]
+    more = [f"- Waiting points: {len(hits) - limit} more not shown"] if len(hits) > limit else []
+    return hits[:limit] + more or ["- Waiting points: none found in the paths"]
+
+
 def task_block(root, feature):
     """The next unticked Task of `feature` and the per-Task rules in short, so each Task starts from them."""
     path = os.path.join(features_dir(root), feature or "", "tasks.md")
@@ -373,6 +392,8 @@ def task_block(root, feature):
 def phase_block(root, phase, feature, paths):
     if phase == "task":
         return task_block(root, feature)
+    if phase == "boundaries":
+        return [f"## Boundaries ({feature or 'no feature'})", ""] + waiting_lines(root, paths)
     graph = refresh_graph(root)
     standards, lint = standard_sources(root)
     if not paths and feature:
@@ -410,7 +431,7 @@ def phase_block(root, phase, feature, paths):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="phase_start.py", description="Print the facts a phase needs.")
-    p.add_argument("phase", choices=sorted(FIRST_PIECE))
+    p.add_argument("phase", choices=sorted(FIRST_PIECE) + ["boundaries"])
     p.add_argument("feature", nargs="?", default=None)
     p.add_argument("--paths", nargs="*", default=[])
     p.add_argument("--root", default=".")

@@ -1863,7 +1863,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | DOUBT-01 | P1: A smaller model does quality work by the five lenses | T81 | In Tasks |
 | SCOPE-02 | P1: A smaller model does quality work by the five lenses | T72 | Implementing |
 | CTX-09 | P1: A script prints the facts of the judgements that varied between runs | T92 | Implementing |
-| CTX-10 | P1: A script prints the facts of the judgements that varied between runs | T93 | In Tasks |
+| CTX-10 | P1: A script prints the facts of the judgements that varied between runs | T93 | Implementing |
 | CTX-11 | P1: A script prints the facts of the judgements that varied between runs | T94 | In Tasks |
 | PROOF-01 | P1: A script prints the facts of the judgements that varied between runs | T87 | Implementing |
 

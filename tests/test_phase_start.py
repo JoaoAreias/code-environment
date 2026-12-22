@@ -356,5 +356,46 @@ class InterfaceFiles(unittest.TestCase):
         self.assertEqual(lines, [INTERFACE_FILE + "`src/app/routes.ts` (express)"], out)
 
 
+class WaitingPoints(unittest.TestCase):
+
+    def test_the_boundaries_command_prints_the_waiting_points(self):
+        """
+        Scenario: CTX-10.S1 the boundaries command prints the Waiting points
+          Given a fixture repository whose src/app/page.js awaits a fetch on its line 2
+          When the phase-start command runs for boundaries and the path src/app/
+          Then the output holds one Waiting point line that names src/app/page.js:2
+        """
+        repo = fixtures.build_repo(self, "waiting-page-script")
+        code, out = fixtures.run_script(repo, "phase_start.py", "boundaries", "--paths", "src/app/")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.splitlines(), ["## Boundaries (no feature)", "",
+                                            '- Waiting point: `src/app/page.js:2` const answer = await fetch("/orders");'])
+
+    def test_no_waiting_point_under_the_paths(self):
+        """
+        Scenario: CTX-10.S2 no Waiting point under the paths
+          Given a fixture repository whose src/app/orders.py waits for nothing
+          When the phase-start command runs for boundaries and the path src/app/orders.py
+          Then the output holds one line that says no Waiting point was found in the paths
+        """
+        repo = fixtures.build_repo(self, "plain-python-module")
+        code, out = fixtures.run_script(repo, "phase_start.py", "boundaries", "--paths", "src/app/orders.py")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.splitlines(), ["## Boundaries (no feature)", "", "- Waiting points: none found in the paths"])
+
+    def test_more_waiting_points_than_the_list_shows(self):
+        """
+        Scenario: CTX-10.S3 more Waiting points than the list shows
+          Given a fixture repository whose src/app/many.js holds 32 lines that each await a call
+          When the phase-start command runs for boundaries and the path src/app/many.js
+          Then the output holds 30 Waiting point lines and one line that says 2 more are not shown
+        """
+        repo = fixtures.build_repo(self, "waiting-many-calls")
+        code, out = fixtures.run_script(repo, "phase_start.py", "boundaries", "--paths", "src/app/many.js")
+        self.assertEqual(code, 0, out)
+        shown = [f"- Waiting point: `src/app/many.js:{n}` await save({n});" for n in range(1, 31)]
+        self.assertEqual(out.splitlines(), ["## Boundaries (no feature)", ""] + shown + ["- Waiting points: 2 more not shown"])
+
+
 if __name__ == "__main__":
     unittest.main()
