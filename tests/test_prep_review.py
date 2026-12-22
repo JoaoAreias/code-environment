@@ -413,6 +413,24 @@ class BindingDecisions(unittest.TestCase):
         self.assertNotIn("D-other.1", out)
         self.assertRegex(out, r"(?m)^- Legacy decision source: `docs/adr/`$")
 
+    def test_the_change_reviewer_is_handed_the_binding_decisions(self):
+        """
+        Scenario: REV-03.S2 the Change Reviewer is handed the binding Decisions
+          Given a fixture repository where the commits since the base changed src/a.py and src/b.py of feature demo, with an active Grilling Record that binds the project with Areas "src/" and holds D-rules.1 titled "Money is stored as integer cents", and another active record with Areas "docs/" that holds D-other.1
+          When prep_review.py change demo runs
+          Then the Review context holds one line with D-rules.1 and its title
+          And it does not hold D-other.1
+        """
+        repo = fixtures.build_repo(self, "base", "change-outside-base", "review-decisions")
+        base = git(repo, "rev-parse", "HEAD").strip()
+        commit_case(repo, "change-outside-edit")
+        code, out = fixtures.run_script(repo, "prep_review.py", "change", "demo", "--base", base)
+        self.assertEqual(code, 0, out)
+        rules = [line for line in out.splitlines() if "D-rules.1" in line]
+        self.assertEqual(len(rules), 1, out)
+        self.assertIn("Money is stored as integer cents", rules[0])
+        self.assertNotIn("D-other.1", out)
+
 
 if __name__ == "__main__":
     unittest.main()

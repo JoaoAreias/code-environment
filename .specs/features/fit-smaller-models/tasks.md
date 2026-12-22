@@ -1559,9 +1559,9 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] REV-03.S2 holds, proven by one test that carries its ID and text
-- [ ] With `*decision_lines(root, changed),` taken out of `prep_change`, that test fails; checked by applying and reverting the change
-- [ ] Gate check passes: full, with `--only REV-03.S2`
+- [x] REV-03.S2 holds, proven by one test that carries its ID and text
+- [x] With `*decision_lines(root, changed),` taken out of `prep_change`, that test fails; checked by applying and reverting the change
+- [x] Gate check passes: full, with `--only REV-03.S2`
 
 **Tests**: integration
 **Scenarios**: REV-03.S2
