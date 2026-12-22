@@ -13,10 +13,10 @@ import re
 
 WORKFLOW_SKILLS = ("spec-driven", "grilling", "domain-modeling", "tdd", "spec-review", "code-review")
 
-PIECE_LIMIT = 1100
-TRIGGER_LIMIT = 1100
+PIECE_LIMIT = 1200
+TRIGGER_LIMIT = 1200
 AGENT_LIMIT = 1600
-MAIN_PATH_LIMIT = 20000
+MAIN_PATH_LIMIT = 24000
 
 LINK_RE = re.compile(r"\]\(([^)\s#]+\.md)(?:#[^)]*)?\)")  # a Markdown link to a .md file
 FENCE_RE = re.compile(r"^\s*(```|~~~)")

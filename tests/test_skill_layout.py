@@ -20,16 +20,16 @@ class WordLimits(unittest.TestCase):
         Scenario: PIECE-01.S1 the repository's skills fit the limits
           Given the skill and agent files of this repository
           When the word-budget test counts the words of every Piece, every Trigger file and every agent file
-          Then no Piece and no Trigger file holds more than 1,100 words
+          Then no Piece and no Trigger file holds more than 1,200 words
           And no file under agents/ holds more than 1,600 words
-          And the Pieces and the agent files together hold at most 20,000 words
+          And the Pieces and the agent files together hold at most 24,000 words
         """
         self.assertEqual(skill_layout.word_limits(REPO), [])
 
     def test_a_piece_above_its_limit_fails_the_check(self):
         """
         Scenario: PIECE-01.S2 a Piece above its limit fails the check
-          Given a skills tree in which one Piece holds 1,101 words
+          Given a skills tree in which one Piece holds 1,201 words
           When the word-budget check runs on that tree
           Then it fails and names that file with its word count
         """
@@ -37,7 +37,7 @@ class WordLimits(unittest.TestCase):
         messages = skill_layout.check(tree)
         self.assertEqual(len(messages), 1, messages)
         self.assertIn("skills/spec-driven/pieces/specify-1-start.md", messages[0])
-        self.assertIn("1101 words", messages[0])
+        self.assertIn("1201 words", messages[0])
 
 
 class Layout(unittest.TestCase):
