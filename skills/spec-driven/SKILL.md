@@ -27,7 +27,7 @@ Both scopes get the same spec template and gate, a `tasks.md` with Tickets, a Sp
 python3 {{SPEC_DRIVEN_DIR}}/scripts/phase_start.py <specify|design|tasks|execute> [feature] [--paths PATH ...]
 ```
 
-For `specify`, pass the paths the feature will touch. The block it prints holds the phase's facts: graphify and the refreshed graph, the rule files, the Decisions that bind the work, the legacy decision sources, and the Piece to open. Open that Piece and follow it; each Piece names the one after it. A line that starts with `STOP:` is shown to the user, and the phase stops there.
+For `specify`, pass the paths the feature will touch. The block it prints holds the phase's facts: graphify and the refreshed graph, the rule files, the glossary's Relationships and Rules, the Decisions that bind the work, the legacy decision sources, and the Piece to open. Open that Piece and follow it; each Piece names the one after it. A line that starts with `STOP:` is shown to the user, and the phase stops there.
 
 ## Rules that hold in every phase
 

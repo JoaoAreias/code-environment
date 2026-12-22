@@ -7,6 +7,7 @@ Specify is the grill: one question per turn until you and the user share an unde
 **The phase-start block.** You ran `python3 {{SPEC_DRIVEN_DIR}}/scripts/phase_start.py specify <feature> --paths <the paths the feature will touch>`. On a `STOP:` line, show it to the user and stop; for a missing graphify, ask them to install it. Everything the block lists is given:
 
 - A `Binding Decision:` line is a rule the feature follows. Open its record when its title bears on the feature. Never ask the user to decide again what an active Decision decides. If the feature has to contradict one, that conflict is a grill question that names the Decision ID.
+- The `Glossary` lines are the glossary's terms, Relationships and Rules. They feed the glossary pass of the `grilling` skill: the table that sets the request beside each of them.
 - A `Legacy decision source:` line names older decisions. Read the parts that touch the feature's paths.
 - An `Unreadable Grilling Record:` line, or no block at all, sends you to [the read rule](../triggers/decisions.md).
 
@@ -42,7 +43,7 @@ A capability the codebase already provides is a **Redundant Feature**, the costl
 1. If `fd` is missing, the message asks for it and holds nothing else.
 2. Outside material that bears on the feature is named first, by path: "I found `.kiro/specs/payments/`, which covers payments."
 3. A Redundant Feature is named by path ("`src/export/csv.py` already exports orders to CSV"), and the message's one question is what the user needs beyond it.
-4. Otherwise the message ends with the first grill question, or the next unanswered branch of a draft.
+4. Otherwise the message shows the glossary pass, and ends with the first grill question, or the next unanswered branch of a draft.
 
 ## 3. The grill
 
@@ -50,9 +51,10 @@ Run the interview by the `grilling` rules, in this order:
 
 1. The Redundant Feature question, when there is one.
 2. The purpose.
-3. The domain and the other questions, with the private risk check.
-4. The scope, as the last question.
-5. The shared-understanding check, right after the scope question.
+3. The rows of the glossary pass that say `changes` or `undecided`.
+4. The domain and the other questions, with the risk check.
+5. The scope, as the last question.
+6. The shared-understanding check, right after the scope question.
 
 **What the grill settles.** Ask until you can write every acceptance criterion without guessing: the purpose, and the core (the part of the feature that answers the purpose, in the glossary's terms); what is in scope and what is out; and the behavior that bears on the purpose or is hard to reverse. Any other branch is a menial default.
 
@@ -60,13 +62,13 @@ Run the interview by the `grilling` rules, in this order:
 
 **A fixed boundary.** The grill adds no capability. An idea that belongs to another feature becomes an Out of Scope row with reason `deferred`. A product the user points at ("like X") goes into `## References`.
 
-**The private risk check.** Read the feature, silently, against these risks: input bounds; partial failure; retries and duplicates; auth and rate limits; concurrency; data lifecycle; observability; an outside dependency failing; state transitions. Ask about one only when you can name a concrete case in this feature: who or what triggers it, and what goes wrong. A named case is one question with two options: "handle it", with the simplest handling, which becomes a criterion with a Scenario for the failure mode; or "accept the risk", which becomes a Decision and no criterion.
+**The risk check.** Check these risks one by one against the feature: input validation and bounds; failure and partial failure; idempotency, retries and duplicates; auth boundaries and rate limits; concurrency and ordering; data lifecycle and expiry; copies that go stale (another open page, a cache, a subscriber); observability; an outside dependency failing; state-transition integrity. For each, write one line into the record's Context under `Risks`, never into the spec: the concrete case (who or what triggers it, what goes wrong), `no case`, or `settled by D-<slug>.N` when an active Decision settles it. Every unsettled case is one question with two options: "handle it", with the simplest handling, which becomes a criterion with a Scenario for the failure mode; or "accept the risk", which becomes a Decision and no criterion.
 
-**The scope.** Ask it in these words, adding one line of reasoning to your recommendation:
+**The scope.** Ask it in these words, adding to your recommendation one line of reasoning tied to the purpose and the domain model:
 
 > What scope does this plan get? (a) **Small**: no design document. (b) **Full**: a design document is written before the tasks. Both build exactly the same feature.
 
-Recommend Small for a change you can state in one sentence that touches about three files and holds no architectural choice; otherwise Full. What gets built is never a scope option: it is settled by the questions before this one. The user confirms or corrects it. After that you never change the scope without asking.
+Recommend Small for a change you can state in one sentence that touches about three files and holds no architectural choice; otherwise Full. A business rule that has no module of its own yet is an architectural choice; an Interface file the block lists is no home for one. What gets built is never a scope option: it is settled by the questions before this one. The user confirms or corrects it. After that you never change the scope without asking.
 
 **After "decide the rest".** Write nothing to `spec.md` until the user replies to your list of defaults. The scope question and the shared-understanding check are still asked after it.
 
