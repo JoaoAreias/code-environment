@@ -433,7 +433,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="phase_start.py", description="Print the facts a phase needs.")
     p.add_argument("phase", choices=sorted(FIRST_PIECE) + ["boundaries"])
     p.add_argument("feature", nargs="?", default=None)
-    p.add_argument("--paths", nargs="*", default=[])
+    p.add_argument("--paths", nargs="*", action="extend", default=[])  # the flag may be repeated
     p.add_argument("--root", default=".")
     args = p.parse_args(argv)
     rc, top, _ = git(os.path.abspath(args.root), "rev-parse", "--show-toplevel")

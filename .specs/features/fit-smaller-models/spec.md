@@ -1864,7 +1864,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | SCOPE-02 | P1: A smaller model does quality work by the five lenses | T72 | Implementing |
 | CTX-09 | P1: A script prints the facts of the judgements that varied between runs | T92 | Implementing |
 | CTX-10 | P1: A script prints the facts of the judgements that varied between runs | T93 | Implementing |
-| CTX-11 | P1: A script prints the facts of the judgements that varied between runs | T94 | In Tasks |
+| CTX-11 | P1: A script prints the facts of the judgements that varied between runs | T94 | Implementing |
 | PROOF-01 | P1: A script prints the facts of the judgements that varied between runs | T87 | Implementing |
 
 **ID format:** `[CATEGORY]-[NUMBER]` (`PIECE-NN`, `TRIG-NN`, `STOP-NN`, `SCOPE-NN`, `CTX-NN`, `DISC-NN`, `AGENT-NN`, `GATE-NN`, `FAIL-NN`, `REV-NN`, `SONAR-NN`, `GONE-NN`, `RETIRE-NN`, `RULE-NN`, `NEIGH-NN`, `ORDER-NN`, `TRIAL-NN`, `DOC-NN`, `KEEP-NN`, `DOM-NN`, `ASK-NN`, `EDGE-NN`, `SEP-NN`, `DES-NN`, `TEST-NN`, `CONV-NN`, `LENS-NN`, `LOOP-NN`, `RISK-NN`, `OWN-NN`, `STATE-NN`, `MOVE-NN`, `DOUBT-NN`, `PROOF-NN`)

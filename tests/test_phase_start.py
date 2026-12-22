@@ -397,5 +397,24 @@ class WaitingPoints(unittest.TestCase):
         self.assertEqual(out.splitlines(), ["## Boundaries (no feature)", ""] + shown + ["- Waiting points: 2 more not shown"])
 
 
+class RepeatedPathsFlag(unittest.TestCase):
+
+    def test_a_repeated_paths_flag_keeps_every_path(self):
+        """
+        Scenario: CTX-11.S1 a repeated paths flag keeps every path
+          Given a fixture repository whose src/app/page.js awaits a fetch on its line 2 and whose src/app/list.js awaits a fetch on its line 2
+          When the phase-start command runs for boundaries with "--paths src/app/page.js --paths src/app/list.js"
+          Then the output holds the Waiting point line of src/app/page.js
+          And it holds the Waiting point line of src/app/list.js
+        """
+        repo = fixtures.build_repo(self, "waiting-page-script", "waiting-list-script")
+        code, out = fixtures.run_script(repo, "phase_start.py", "boundaries",
+                                        "--paths", "src/app/page.js", "--paths", "src/app/list.js")
+        self.assertEqual(code, 0, out)
+        waiting = [line for line in out.splitlines() if line.startswith("- Waiting point")]
+        self.assertCountEqual(waiting, ['- Waiting point: `src/app/page.js:2` const answer = await fetch("/orders");',
+                                        '- Waiting point: `src/app/list.js:2` const answer = await fetch("/lists");'], out)
+
+
 if __name__ == "__main__":
     unittest.main()
