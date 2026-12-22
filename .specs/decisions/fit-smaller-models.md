@@ -508,8 +508,9 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - The reviewer raised 13 Findings (4 Major, 9 Minor). The user asked for the agent's recommendation on each and then said: "I'll go with your recommendations". All 13 are accepted.
 - SR3-F1: the agent checked the commits of `exp/quality-loop` and found the reviewer right: the stop was built for iteration 4 (`cd37316`), and iteration 5 (`e03cab7`) added only the sentence in the Interface file line. The agent told the user that its own account in the re-grill had been wrong, and recommended dropping the stop: in four runs it had fired three times on right plans and never on its case, and the user sees the table at the Core question while the reviewers check it. The user agreed. SR3-F6, SR3-F8 and SR3-F9 concern the stop and are resolved by its removal.
 - Choices under the other Findings, each on the agent's recommendation: the rules a Task moves are asked before they are pinned (SR3-F3, option b); a contract choice is asked in Specify (SR3-F4, option a); D-fit-smaller-models.11 holds and the `inspect` steps are merged (SR3-F11, option a); CTX-08.S3 is reworded to what the function does (SR3-F7).
-- SR3-F2 needs a fact only the user has: which of Python, JavaScript or TypeScript, Go and Java their work uses. The agent asked; the list of D-fit-smaller-models.95 and CTX-09 change when the user answers.
+- SR3-F2 needed a fact only the user has: which of Python, JavaScript or TypeScript, Go and Java their work uses. The user answered: "All but Java". The Java entries left the list of D-fit-smaller-models.95 and the patterns of D-fit-smaller-models.106, an import inside a Go import block is seen, and CTX-09 gained one Scenario for Go and one for TypeScript.
 - Decisions changed: D-fit-smaller-models.7, .29, .45, .67, .74, .80, .93, .94, .95, .96, .97, .98, .99, .100, .102, .104 and .105 in this record; the wording "private risk check" in D-grill-in-spec-driven.14 and .29, D-adopt-sdd-ideas.21 and D-prevent-overengineering.32. New Decisions: D-fit-smaller-models.107 to .114.
+- The accepted Findings were applied to the plan: the spec has 88 criteria and 123 Scenarios, and the 31 `inspect` Scenarios of the two re-grills hold 50 steps where they held 107; `design.md`'s section of 2026-12-22 has no rule module; `tasks.md` has 28 Tasks in eight Tickets for the two re-grills, without Ticket K22. Both gates pass with no error.
 - No Lessons were recorded: D-fit-smaller-models.25 deletes the layer.
 
 ## Decisions
@@ -952,10 +953,11 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Changed**: 2026-12-22 by fit-smaller-models (spec-review-3 SR3-F1): no table is checked by a script.
 
 ### D-fit-smaller-models.106 · What counts as a Waiting point
-- **Choice**: A Waiting point is a line of a source file, test files left out, that matches one of these: `await`, `.then(`, `new EventSource`, `setTimeout(`, `setInterval(`, `create_task(`, `BackgroundTasks`, `Thread(`, `go func`, `CompletableFuture`, `@Async`. The command prints at most 30 and then says how many more there are.
+- **Choice**: A Waiting point is a line of a source file, test files left out, that matches one of these: `await`, `.then(`, `new EventSource`, `setTimeout(`, `setInterval(`, `create_task(`, `BackgroundTasks`, `Thread(`, `go func`. The command prints at most 30 and then says how many more there are.
 - **Reason**: These are the forms in which the code of the judged runs waited, and the forms of the languages on the list of D-fit-smaller-models.95. In run Q4 the list of fourteen lines led GLM to three races no earlier run had found.
 - **Trade-off**: A pattern over text misses a waiting point written another way and shows a line that only mentions one of the words.
 - **Binds**: project · **Decided by**: agent
+- **Changed**: 2026-12-22 by fit-smaller-models (spec-review-3 SR3-F2): the two Java forms left the patterns with the Java entries of D-fit-smaller-models.95.
 
 ## Review
 
@@ -1179,11 +1181,12 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Changed**: 2026-12-22 by fit-smaller-models (spec-review-3 SR3-F1): the Decision had a script stop Tasks and Execute on a plan that keeps a business rule in an Interface file, with a Decision of the user as the way past. The stop is not built.
 
 ### D-fit-smaller-models.95 · The libraries that mark an Interface file are a list inside the script
-- **Choice**: `phase_start.py` holds the list of libraries whose import marks an Interface file, as the prototype has it: for Python fastapi, flask, django, starlette, aiohttp, click, typer, argparse, requests, httpx, sqlalchemy, psycopg, psycopg2, pymongo, redis, boto3 and pika; for JavaScript and TypeScript express, fastify, koa, axios, mongoose and kafkajs; for Go net/http and database/sql; for Java springframework, javax.servlet, jakarta.ws and java.sql. No repository keeps a list of its own.
+- **Choice**: `phase_start.py` holds the list of libraries whose import marks an Interface file: for Python fastapi, flask, django, starlette, aiohttp, click, typer, argparse, requests, httpx, sqlalchemy, psycopg, psycopg2, pymongo, redis, boto3 and pika; for JavaScript and TypeScript express, fastify, koa, axios, mongoose and kafkajs; for Go net/http and database/sql. An import inside a Go import block counts like one on a line of its own. No repository keeps a list of its own.
 - **Reason**: The user said the list covers their work. A list in the script is the simplest form, and a missing name is one word to add.
-- **Trade-off**: A library that is not on the list is not seen, and the stop of D-fit-smaller-models.94 never fires for it.
+- **Trade-off**: A library that is not on the list is not seen, and neither is a language the list leaves out, such as Java.
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-12-22 by fit-smaller-models (spec-review-3 SR3-F13): `psycopg2`, which the prototype's list holds, was missing from the Choice. SR3-F2 found that the pattern does not see `springframework` or the imports inside a Go import block; which languages keep their entries waits for the user's answer.
+- **Changed**: 2026-12-22 by fit-smaller-models (spec-review-3 SR3-F2): the pattern did not see `springframework` behind a dotted package path or an import inside a Go import block. The user's work uses Python, JavaScript or TypeScript and Go, and no Java: the Java entries left the list, and an import inside a Go import block is seen.
 
 ### D-fit-smaller-models.96 · A detail of a Given that cannot be built is reworded without a stop
 - **Choice**: While building, a detail of a Scenario's Given that the interface cannot build, and that no Then of that Scenario depends on, is reworded in the spec to what the interface builds, and the commit body says what was reworded. The reworded `spec.md` goes into the Task's commit. A Given whose substance cannot be built, anything that shows the plan itself is wrong, and every line of `tasks.md` still stop the Task and go to the user.
