@@ -41,7 +41,7 @@ The record format `domain-modeling` owns says how a Decision is rewritten in pla
 
 ## 6. The next step
 
-- **A Spec Review.** Apply the accepted Findings to `spec.md`, `design.md` or `tasks.md`, and run `validate_spec.py` and `validate_tasks.py` again. Commit those edits on their own (`docs(spec): apply SR1 findings`), then wait for Execution Approval.
+- **A Spec Review.** Apply the accepted Findings to `spec.md`, `design.md` or `tasks.md`, and run `validate_spec.py` and `validate_tasks.py` again. A Scenario you add here follows the Scenario step's rules: read the code first, and its Given is a state the interface builds. Commit those edits on their own (`docs(spec): apply SR1 findings`), then wait for Execution Approval.
 - **A Spec Review of a foreign plan.** The report and its Dispositions stay under `.specs/reviews/<plan slug>/`. Never edit the plan; list the accepted Findings for its author.
 - **A Change Review.** The accepted Findings become fix Tasks in one fix Ticket for this review, as [tickets](../triggers/tickets.md) says. A fix that changes behavior changes the spec and its Scenarios first. Then wait for Execution Approval.
 - **A `--no-spec` Change Review.** List the accepted Findings as a fix plan in chat; the user decides how to go on.
