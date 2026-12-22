@@ -357,6 +357,28 @@ class VerifierContext(unittest.TestCase):
         self.assertRegex(commands, rf"(?m)^- `python3 \S+/validate_scenarios\.py demo --root \S+ --since {base[:12]}`$")
         self.assertRegex(commands, r"(?m)^- `python3 \S+/validate_scenarios\.py --all --root \S+`$")
 
+    def test_the_context_says_a_round_is_a_re_verification(self):
+        """
+        Scenario: FAIL-03.S1 the context says a round is a re-verification
+          Given a fixture repository with a feature demo that has a validation.md, and whose last Ticket K2 lists one Task T3 with the fields "Fixes: CR1-F1" and "Scenarios: DEMO-01.S1"
+          When the verification-context command runs for demo
+          Then its output holds a line that says the round is a re-verification of K2 and names the report .specs/features/demo/validation.md
+          And it holds a line that names T3, CR1-F1 and DEMO-01.S1
+          And its faults line says to plant no new fault
+        """
+        repo = fixtures.build_repo(self, "base", "tasks-fix-ticket")
+        code, out = fixtures.run_script(repo, "prep_review.py", "verify", "demo")
+        self.assertEqual(code, 0, out)
+        lines = out.splitlines()
+        rounds = [line for line in lines if "re-verification" in line and "K2" in line]
+        self.assertEqual(len(rounds), 1, out)
+        self.assertIn("`.specs/features/demo/validation.md`", rounds[0])
+        fixes = [line for line in lines if "T3" in line and "CR1-F1" in line and "DEMO-01.S1" in line]
+        self.assertEqual(len(fixes), 1, out)
+        faults = [line for line in lines if line.startswith("Faults to inject:")]
+        self.assertEqual(len(faults), 1, out)
+        self.assertIn("no new fault", faults[0])
+
 
 class OutsideEveryTask(unittest.TestCase):
 

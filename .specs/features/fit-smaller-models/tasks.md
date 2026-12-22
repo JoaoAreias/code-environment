@@ -1605,8 +1605,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] FAIL-03.S1 holds, proven by one test that carries its ID and text
-- [ ] Gate check passes: full, with `--only FAIL-03.S1`
+- [x] FAIL-03.S1 holds, proven by one test that carries its ID and text
+- [x] Gate check passes: full, with `--only FAIL-03.S1`
 
 **Tests**: integration
 **Scenarios**: FAIL-03.S1
