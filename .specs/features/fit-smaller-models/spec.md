@@ -1825,7 +1825,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | KEEP-01 | Unchanged behavior | T5 | Implementing |
 | KEEP-02 | Unchanged behavior | T7, T9 | Implementing |
 | DOM-01 | P1: A smaller model does quality work by the five lenses | T69, T72 | Implementing |
-| DOM-02 | P1: A smaller model does quality work by the five lenses | T70, T71 | In Tasks |
+| DOM-02 | P1: A smaller model does quality work by the five lenses | T70, T71 | Implementing |
 | ASK-01 | P1: A smaller model does quality work by the five lenses | T69 | Implementing |
 | EDGE-01 | P1: A smaller model does quality work by the five lenses | T74, T75 | In Tasks |
 | EDGE-02 | P1: A smaller model does quality work by the five lenses | T75 | In Tasks |

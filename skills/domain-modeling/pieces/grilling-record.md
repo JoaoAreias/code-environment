@@ -9,8 +9,8 @@ A Grilling Record is the complete account of one grilling session. A reader who 
 
 ## When it is written
 
-1. **The first answer** creates the file: the header with `Status: draft`, the Context so far, and the first question's block, with the Decision it settles (at least Choice, Binds and Decided by). A heading filled later holds `_(written when the grill closes)_`.
-2. **Every later answer** is appended, with the Decision it settles, before the next question is shown.
+1. **The first answer** creates the file: the header with `Status: draft`, the Context so far with the glossary pass, and the first question's block, with the Decision it settles (at least Choice, Binds and Decided by). A heading filled later holds `_(written when the grill closes)_`.
+2. **Every later answer** is appended, with the Decision it settles and its `Glossary` line, before the next question is shown. A `Glossary` line that is not `no change` is written into `CONTEXT.md` in the same step.
 3. **A draft** is an unfinished session. Any session that finds its own subject's draft (for a feature, one whose `Specs` names it) continues it, takes every answer there as given, and starts no second record.
 4. **Shared understanding** finishes it: every Decision complete, Context current, Consequences and Related written, `Status: active`, a row in `summary.md`.
 
@@ -36,12 +36,19 @@ Every section is required in a finished record. `## Design` and `## Review` are 
 
 <The problem in the user's terms. What the repository showed, one bullet per fact with `file:line`. Constraints and earlier Decisions by ID. Outside sources used, by path with commit or date, or "none".>
 
+<The glossary pass: the table from the first message, or "no glossary".>
+
+**Risks**
+
+<The risk list, when the session ran a risk check: one line per risk with its case, `no case`, or `settled by D-<slug>.N`.>
+
 ## Session path
 
 ### Q1 · <the question as asked>
 - **Options**: (a) <option>. (b) <option>.
 - **Recommended**: (a). <the reasoning given>
-- **Answer**: <the answer in the user's terms>. → D-<slug>.1
+- **Answer**: <the answer in the user's terms; never an option the user did not pick: what you chose yourself is a default, `Decided by: agent`>. → D-<slug>.1
+- **Glossary**: <wrote "the term, relationship or rule, quoted" | no change>
 
 ### Shared-understanding check
 - <the defaults listed, which the user corrected, and the confirmation>
