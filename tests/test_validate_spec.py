@@ -148,5 +148,34 @@ class OldSpecs(unittest.TestCase):
         self.assertIn("validate_spec: 0 error(s)", out)
 
 
+class ProofLines(unittest.TestCase):
+
+    def test_a_proof_line_that_names_scenarios_fails_the_spec_gate(self):
+        """
+        Scenario: PROOF-01.S1 a Proof line that names Scenarios fails the spec gate
+          Given a spec.md whose criterion DEMO-01 has two Scenarios, DEMO-01.S1 and DEMO-01.S2, and one Proof line that reads "test (DEMO-01.S1); inspect (DEMO-01.S2)"
+          When validate_spec.py runs on it
+          Then it exits 1
+          And its output says to give each fence its own Proof line
+        """
+        code, out = validate(self, "base", "spec-proof-two-scenarios")
+        self.assertEqual(code, 1, out)
+        errors = [line for line in out.splitlines() if line.startswith("  ERROR ")]
+        self.assertEqual(len(errors), 1, out)
+        self.assertRegex(errors[0], r"^  ERROR L\d+: .*give each fence its own Proof line$")
+
+    def test_a_proof_line_with_a_note_and_no_scenario_id_passes(self):
+        """
+        Scenario: PROOF-01.S2 a Proof line with a note and no Scenario ID passes
+          Given a spec.md whose Proof line reads "inspect (no test can exercise a prompt)"
+          When validate_spec.py runs on it
+          Then it exits 0 with no error
+        """
+        code, out = validate(self, "base", "spec-proof-note")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("ERROR", out)
+        self.assertIn("validate_spec: 0 error(s)", out)
+
+
 if __name__ == "__main__":
     unittest.main()

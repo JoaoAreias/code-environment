@@ -122,6 +122,9 @@ def parse_spec(text):
             continue
         if not in_fence and fence_scens and s:
             pm = PROOF_RE.match(s)
+            if pm and SCEN_ID_RE.search(s):
+                problems.append((idx, "a Proof line gives the proof of the Scenario fence just before it and names "
+                                      "no Scenario ID; give each fence its own Proof line"))
             for sc in fence_scens if pm else ():
                 sc["proof"] = pm.group(1).lower()
             fence_scens = []
