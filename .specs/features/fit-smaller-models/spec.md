@@ -1776,9 +1776,9 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ------ | ------- |
-| PIECE-01 | P1: A smaller model reads the Main path one Piece at a time | T1, T23, T31 | Implementing |
+| PIECE-01 | P1: A smaller model reads the Main path one Piece at a time | T1, T23, T31, T62 | Implementing |
 | PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | T31 | Implementing |
-| PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | T26 | Implementing |
+| PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | T26, T63 | Implementing |
 | PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | T20, T21 | Implementing |
 | PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | T14, T25, T28, T31, T57 | Implementing |
 | TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | T31 | Implementing |
@@ -1812,7 +1812,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | RETIRE-01 | P1: What serves no Outcome is gone | T39, T40, T41 | Implementing |
 | RULE-01 | P1: The rules the audits found in conflict say one thing | T24 | Implementing |
 | RULE-02 | P1: The rules the audits found in conflict say one thing | T32 | Implementing |
-| RULE-03 | P1: The rules the audits found in conflict say one thing | T33, T34, T35, T36, T37 | Implementing |
+| RULE-03 | P1: The rules the audits found in conflict say one thing | T33, T34, T35, T36, T37, T53 | Implementing |
 | RULE-04 | P1: The rules the audits found in conflict say one thing | T38 | Implementing |
 | RULE-05 | P1: The rules the audits found in conflict say one thing | T31 | Implementing |
 | RULE-06 | P1: The rules the audits found in conflict say one thing | T9 | Implementing |
@@ -1821,7 +1821,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | RULE-08 | P1: The rules the audits found in conflict say one thing | T52 | Implementing |
 | ORDER-01 | P1: The rules the audits found in conflict say one thing | T21 | Implementing |
 | TRIAL-01 | P1: The shrink is tried on the smaller model | T45, T43 | Implementing |
-| DOC-01 | P1: The shrink is tried on the smaller model | T42 | Implementing |
+| DOC-01 | P1: The shrink is tried on the smaller model | T42, T84 | Implementing |
 | KEEP-01 | Unchanged behavior | T5 | Implementing |
 | KEEP-02 | Unchanged behavior | T7, T9 | Implementing |
 | DOM-01 | P1: A smaller model does quality work by the five lenses | T69, T72 | In Tasks |
