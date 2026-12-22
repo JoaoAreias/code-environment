@@ -88,6 +88,10 @@ _Avoid_: domain layer, business logic (alone), main module
 Every part of a feature outside its Core: I/O, glue, adapters, CRUD. It depends on the Core, never the reverse, and gets the simplest structure that works.
 _Avoid_: infrastructure, utils, support code
 
+**Interface file**:
+A source file that holds the code a business rule is reached through: it imports a web framework, a command-line library, a client library or a database library. A business rule does not live in one.
+_Avoid_: adapter file, route file, controller
+
 ## Duplication
 
 **Redundant Feature**:
@@ -111,6 +115,14 @@ _Avoid_: requirement (alone), AC rule
 **Scenario**:
 One concrete Given/When/Then example of an Acceptance Criterion, identified within its Spec. Scenarios, not tests, are the contract a Change must honor.
 _Avoid_: test case, example, user story
+
+**Edge case**:
+A case at a boundary of an Acceptance Criterion where the behaviour could break: nothing, one or many; a limit; a kind of the thing; text as people type it; the same action repeated or out of order; what things look like afterwards; and what else is under way meanwhile. Each Edge case the criteria decide gets a Scenario.
+_Avoid_: corner case, negative test
+
+**Waiting point**:
+A place where code waits for something else to finish, so that another action can overlap it. The Edge cases of the kind "meanwhile" are found from them.
+_Avoid_: race, async point
 
 **Proof type**:
 How a Scenario is proven: `test`, by a Behavior Test, or `inspect`, by the Verifier reading the final files and recording its evidence. `inspect` is for changes a test cannot exercise, such as prompts, infrastructure code or configuration. `retired` marks a Scenario a later feature withdrew: it keeps its text and needs no proof.
@@ -164,6 +176,10 @@ _Avoid_: reviewer (alone), code-review skill, critic, auditor
 One of the eleven results the workflow exists to produce: no bugs, low coupling, a Change that respects the design, reuse of libraries, frameworks and existing code, useful tests, simplicity, honesty about what was done, true edge cases, minimal change, a Change that is what the user asked for, and a readable trail. A part of the skills is essential only when it contributes to one.
 _Avoid_: goal, rubric, quality attribute
 
+**Lens**:
+One of the five views by which a model's work is judged: how it models the domain, the questions it asks, the design, the tests, and whether it follows the repository's conventions. A Lens is judged on what the model produced before anyone corrected it.
+_Avoid_: rubric, dimension, score
+
 **Main path**:
 The skill text an agent reads on a normal run of the workflow, from the first grill question to the Change Review, with nothing unusual happening.
 _Avoid_: core flow, happy path, default path
@@ -185,8 +201,10 @@ _Avoid_: extension, appendix, optional reference
 ## Rules
 
 - Nothing is added to a **Spec** or a **Change** without a **Need**.
-- Business rules are kept apart from the communication infrastructure they are reached through, such as HTTP, a command line, a database client or a broker, with a clear boundary between the modules. This holds in the **Core** and in the **Periphery** alike, and it is part of keeping the code simple.
-- A test fakes only what lies outside its **Scenario**'s behaviour, never the behaviour itself.
+- Business rules are kept apart from the communication infrastructure they are reached through, such as HTTP, a command line, a database client or a broker, with a clear boundary between the modules. This holds in the **Core** and in the **Periphery** alike, and it is part of keeping the code simple. A plan that keeps a business rule in an **Interface file** needs a **Decision** made by the user.
+- A test fakes only what lies outside its **Scenario**'s behaviour, never the behaviour itself. A fake holds no business rule: it answers what the test tells it to.
+- A business rule is proven by a **Behavior Test** that calls the module that holds it; the code it is reached through gets a test only for what another system depends on.
+- A rule or a fact about a term of the domain belongs to the part that owns the term, whoever calls.
 - A **Scenario** changes only in the **Spec** that owns it: a later feature rewrites it there or retires it, and a retired **Scenario** keeps its text.
 - After a failed verification, nothing is fixed until the user has decided each failed item: fix the **Change**, or change the **Spec**.
 - Skill text stays in the **Main path** only when it contributes to an **Outcome**; what does not moves to a **Trigger file**, and is deleted only by a **Decision**.
