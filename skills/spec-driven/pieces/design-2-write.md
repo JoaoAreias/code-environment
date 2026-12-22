@@ -18,7 +18,7 @@ Name modules and public functions in the terms of `CONTEXT.md`. Record only the 
 
 ## 3. Coupling, and Postel's law at the edge
 
-**Coupling.** For each connector that touches the core, state the kinds of coupling it creates (operational, development, semantic, functional) and its direction: the periphery depends on the core, never the reverse. Add an abstraction in exactly two cases: where the core would otherwise depend on an outside system or volatile periphery, and where a Scenario's test must fake the dependency. That abstraction is a small structural `Protocol` listing only the methods the caller uses. Add none anywhere else.
+**Coupling.** For each connector that touches the core, state the kinds of coupling it creates (operational, development, semantic, functional) and its direction: the periphery depends on the core, never the reverse. Add an abstraction in exactly two cases: where the core would otherwise depend on an outside system or volatile periphery, and where a Scenario's test must fake the dependency. That abstraction is a small structural `Protocol` listing only the methods the caller uses. A fake behind it holds no rule: a Scenario whose rule lives behind a fake is proven where the rule lives. Add none anywhere else.
 
 **Postel's law.** At connectors to the outside (outside systems, files, user input), outputs follow their contract exactly. Inputs tolerate only what costs no extra code: unknown fields are ignored, documented optional fields may be absent, whitespace and field order do not matter. Calls between the project's own modules stay strict.
 
