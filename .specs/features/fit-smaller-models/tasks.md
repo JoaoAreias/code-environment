@@ -2083,8 +2083,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] The change is in place as described, and nothing else in the file changed
-- [ ] Gate check passes: build
+- [x] The change is in place as described, and nothing else in the file changed
+- [x] Gate check passes: build
 
 **Tests**: none
 **Scenarios**: none

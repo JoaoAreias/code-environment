@@ -47,13 +47,12 @@ import os
 import re
 import sys
 
-from scenarios_lib import SCEN_ID_RE, is_test_path, parse_spec, spec_is_native
+from scenarios_lib import FILE_HINT_RE, SCEN_ID_RE, is_test_path, parse_spec, spec_is_native
 
 REQUIRED_SECTIONS = ["Test Coverage Matrix", "Gate Check Commands", "Tickets", "Task Breakdown"]
 TASK_RE = re.compile(r"^#{2,4}\s+(T\d+)\s*:", re.IGNORECASE)
 TICKET_RE = re.compile(r"^#{2,4}\s+(K\d+)\s*:", re.IGNORECASE)
 EDGE_RE = re.compile(r"\bT\d+\b")
-FILE_HINT_RE = re.compile(r"[\w./-]+\.\w{1,6}\b")
 
 
 def resolve_tasks(target, root):

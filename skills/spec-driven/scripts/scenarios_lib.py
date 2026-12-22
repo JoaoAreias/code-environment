@@ -49,6 +49,7 @@ TEST_PATH_RE = re.compile(
     r"|(Test|Tests|Spec|IT)\.(java|kt|cs|scala|swift)$|Test\.php$"
 )
 CODE_EXT_RE = re.compile(r"\.(py|[cm]?[jt]sx?|go|rb|exs?|java|kt|cs|scala|swift|php|rs)$")
+FILE_HINT_RE = re.compile(r"[\w./-]+\.\w{1,6}\b")
 
 # Test definition heuristics, one per family. Group "name" is the test name.
 TEST_DEF_RES = [

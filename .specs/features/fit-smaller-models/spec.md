@@ -1847,7 +1847,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | LOOP-09 | P1: What the loop tried is specified and tested | T69, T72, T78, T83 | Implementing |
 | TRIAL-02 | P1: The shrink is tried on the smaller model | T85 | In Tasks |
 | CTX-07 | P1: The author gets each phase's facts from a script | T68 | Implementing |
-| CTX-08 | P1: The author gets each phase's facts from a script | T79, T80 | In Tasks |
+| CTX-08 | P1: The author gets each phase's facts from a script | T79, T80 | Implementing |
 | SEP-02 | P1: A smaller model does quality work by the five lenses | T86, T81 | Implementing |
 | EDGE-04 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
 | EDGE-05 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
