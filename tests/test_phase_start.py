@@ -289,5 +289,72 @@ class NextTask(unittest.TestCase):
                          [f"- Open next: `{SKILL_DIR}/pieces/execute-3-verify.md`"], out)
 
 
+INTERFACE_FILE = ("- Interface file (a business rule never lives in one, "
+                  "and keeping one there is never offered as an option): ")
+
+
+class InterfaceFiles(unittest.TestCase):
+
+    def interface_lines(self, repo, *paths):
+        code, out = fixtures.run_script(repo, "phase_start.py", "design", "--paths", *paths)
+        self.assertEqual(code, 0, out)
+        return [line for line in out.splitlines() if line.startswith("- Interface file")], out
+
+    def test_the_design_block_lists_the_interface_files(self):
+        """
+        Scenario: CTX-09.S1 the design block lists the Interface files
+          Given a fixture repository whose src/app/api.py imports fastapi
+          When the phase-start command runs for the phase design and the path src/app/
+          Then the block holds one Interface file line that names src/app/api.py and fastapi
+        """
+        repo = fixtures.build_repo(self, "interface-python-route")
+        lines, out = self.interface_lines(repo, "src/app/")
+        self.assertEqual(lines, [INTERFACE_FILE + "`src/app/api.py` (fastapi)"], out)
+
+    def test_no_interface_file_under_the_paths(self):
+        """
+        Scenario: CTX-09.S2 no Interface file under the paths
+          Given a fixture repository whose src/app/orders.py imports no library that marks an Interface file
+          When the phase-start command runs for the phase design and the path src/app/
+          Then the block holds one line that says no Interface file was found in the paths
+        """
+        repo = fixtures.build_repo(self, "plain-python-module")
+        lines, out = self.interface_lines(repo, "src/app/")
+        self.assertEqual(lines, ["- Interface files: none found in the paths"], out)
+
+    def test_a_test_file_is_not_listed(self):
+        """
+        Scenario: CTX-09.S3 a test file is not listed
+          Given a fixture repository whose tests/test_api.py imports fastapi and whose src/app/orders.py imports no library that marks an Interface file
+          When the phase-start command runs for the phase design and the paths src/app/ and tests/
+          Then the block holds no Interface file line that names tests/test_api.py
+        """
+        repo = fixtures.build_repo(self, "plain-python-module", "fastapi-test-file")
+        lines, out = self.interface_lines(repo, "src/app/", "tests/")
+        self.assertEqual(lines, ["- Interface files: none found in the paths"], out)
+
+    def test_an_import_inside_a_go_import_block(self):
+        """
+        Scenario: CTX-09.S4 an import inside a Go import block
+          Given a fixture repository whose src/app/handler.go imports "fmt" and "net/http" inside one import block
+          When the phase-start command runs for the phase design and the path src/app/
+          Then the block holds one Interface file line that names src/app/handler.go and net/http
+        """
+        repo = fixtures.build_repo(self, "interface-go-import-block")
+        lines, out = self.interface_lines(repo, "src/app/")
+        self.assertEqual(lines, [INTERFACE_FILE + "`src/app/handler.go` (net/http)"], out)
+
+    def test_a_typescript_import(self):
+        """
+        Scenario: CTX-09.S5 a TypeScript import
+          Given a fixture repository whose src/app/routes.ts holds the line import express from "express"
+          When the phase-start command runs for the phase design and the path src/app/
+          Then the block holds one Interface file line that names src/app/routes.ts and express
+        """
+        repo = fixtures.build_repo(self, "interface-typescript-import")
+        lines, out = self.interface_lines(repo, "src/app/")
+        self.assertEqual(lines, [INTERFACE_FILE + "`src/app/routes.ts` (express)"], out)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -27,7 +27,7 @@ import shutil
 import subprocess
 import sys
 
-from scenarios_lib import find_tables, git
+from scenarios_lib import find_tables, git, is_test_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL_DIR = os.path.dirname(HERE)
@@ -312,6 +312,51 @@ def glossary_lines(root, paths):
     return lines or ["- Glossary: none found"]
 
 
+SOURCE_EXTENSIONS = (".py", ".js", ".mjs", ".ts", ".tsx", ".jsx", ".go")
+# The web, command-line, client and database libraries whose import marks an Interface file (D-fit-smaller-models.95).
+INTERFACE_LIBRARIES = (
+    "fastapi", "flask", "django", "starlette", "aiohttp", "click", "typer", "argparse", "requests", "httpx",
+    "sqlalchemy", "psycopg", "psycopg2", "pymongo", "redis", "boto3", "pika",  # Python
+    "express", "fastify", "koa", "axios", "mongoose", "kafkajs",  # JavaScript and TypeScript
+    "net/http", "database/sql",  # Go
+)
+IMPORT_LINE_RE = re.compile(r"^\s*(?:from\s+\S+\s+import\b|import\b|.*\brequire\(|.*\bfrom\s+['\"])")
+INTERFACE_RE = re.compile(r"(?<![\w.-])(" + "|".join(re.escape(lib) for lib in INTERFACE_LIBRARIES) + r")(?![\w-])")
+# A line inside a Go import block: a quoted path, with or without an alias before it.
+GO_BLOCK_IMPORT_RE = re.compile(r'^\s*(?:[\w.]+\s+)?"[^"]+"\s*$')
+
+
+def source_files(root, paths):
+    """The source files under `paths` (files or folders), repo-relative and sorted, test files left out."""
+    found = []
+    for path in paths:
+        full = os.path.join(root, path)
+        if os.path.isfile(full):
+            found.append(os.path.relpath(full, root))
+        for dirpath, dirs, files in os.walk(full):
+            dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")]
+            found += [os.path.relpath(os.path.join(dirpath, f), root) for f in files]
+    return sorted({f for f in found if f.endswith(SOURCE_EXTENSIONS) and not is_test_path(f)})
+
+
+def interface_libraries(root, path):
+    """The libraries of INTERFACE_LIBRARIES that the file imports, in the order found."""
+    try:
+        lines = open(os.path.join(root, path), encoding="utf-8").read().splitlines()
+    except (OSError, UnicodeDecodeError):
+        return []
+    go = path.endswith(".go")
+    found = [lib for line in lines if IMPORT_LINE_RE.match(line) or (go and GO_BLOCK_IMPORT_RE.match(line))
+             for lib in INTERFACE_RE.findall(line)]
+    return list(dict.fromkeys(found))  # one line may name a library twice: import express from "express"
+
+
+def interface_lines(root, paths):
+    lines = [f"- Interface file (a business rule never lives in one, and keeping one there is never offered as an option): `{rel}` ({', '.join(libs)})"
+             for rel in source_files(root, paths) for libs in [interface_libraries(root, rel)] if libs]
+    return lines or ["- Interface files: none found in the paths"]
+
+
 def task_block(root, feature):
     """The next unticked Task of `feature` and the per-Task rules in short, so each Task starts from them."""
     path = os.path.join(features_dir(root), feature or "", "tasks.md")
@@ -341,7 +386,9 @@ def phase_block(root, phase, feature, paths):
              f"- Paths: {', '.join('`' + p + '`' for p in paths) or 'none given'}"]
     if phase == "specify":
         lines += glossary_lines(root, paths)
-    own = feature_records(root, feature) if feature else []
+    if phase in ("specify", "design") and paths:
+        lines += interface_lines(root, paths)
+    own =feature_records(root, feature) if feature else []
     binding = [d for d in binding_decisions(root, paths) if d[2] not in own]  # its own record is printed in full below
     lines += [f"- Binding Decision: {did} · {title} (`{rel}`)" for did, title, rel in binding] or ["- Binding Decisions: none"]
     lines += [f"- Unreadable Grilling Record: `{rel}` (no Status or Areas line)" for rel in unreadable_records(root)]

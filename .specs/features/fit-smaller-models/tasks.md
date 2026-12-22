@@ -1997,8 +1997,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] CTX-09.S1, CTX-09.S2, CTX-09.S3, CTX-09.S4, CTX-09.S5 hold, each proven by one test that carries its ID and text
-- [ ] Gate check passes: full, with `--only CTX-09.S1,CTX-09.S2,CTX-09.S3,CTX-09.S4,CTX-09.S5`
+- [x] CTX-09.S1, CTX-09.S2, CTX-09.S3, CTX-09.S4, CTX-09.S5 hold, each proven by one test that carries its ID and text
+- [x] Gate check passes: full, with `--only CTX-09.S1,CTX-09.S2,CTX-09.S3,CTX-09.S4,CTX-09.S5`
 
 **Tests**: integration
 **Scenarios**: CTX-09.S1, CTX-09.S2, CTX-09.S3, CTX-09.S4, CTX-09.S5
