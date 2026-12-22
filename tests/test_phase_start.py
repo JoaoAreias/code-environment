@@ -1,6 +1,7 @@
 """Scenario tests for phase_start.py. Fixtures: tests/fixtures/phase-start/ and the cases laid over it."""
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -287,6 +288,61 @@ class NextTask(unittest.TestCase):
         self.assertEqual(lines.count("Every Task is ticked."), 1, out)
         self.assertEqual([line for line in lines if line.startswith("- Open next:")],
                          [f"- Open next: `{SKILL_DIR}/pieces/execute-3-verify.md`"], out)
+
+
+BILLING_TESTS = ["tests/billing/test_credit_note.py", "tests/billing/test_discount.py",
+                 "tests/billing/test_refund.py", "tests/billing/test_tax.py"]
+
+
+class ReadFirst(unittest.TestCase):
+
+    def read_lines(self, repo):
+        code, out = fixtures.run_script(repo, "phase_start.py", "task", "demo")
+        self.assertEqual(code, 0, out)
+        lines = out.splitlines()
+        return ([line for line in lines if line.startswith("- Rule files:")],
+                [line for line in lines if line.startswith("- Nearest tests:")], out)
+
+    def test_the_block_names_what_to_read_first(self):
+        """
+        Scenario: CTX-08.S1 the block names what to read first
+          Given a fixture repository with an AGENTS.md, a folder tests/billing holding four test files besides test_invoice.py, and a feature demo whose next Task names src/billing/invoice.py and tests/billing/test_invoice.py in its Where
+          When the per-Task command runs for demo
+          Then it prints a line that names AGENTS.md as a rule file
+          And a line that names three of those four test files, and not test_invoice.py
+        """
+        repo = fixtures.build_repo(self, "task-rule-file-and-billing-tests")
+        rules, nearest, out = self.read_lines(repo)
+        self.assertEqual(rules, ["- Rule files: `AGENTS.md`"], out)
+        self.assertEqual(len(nearest), 1, out)
+        named = re.findall(r"`([^`]+)`", nearest[0])
+        self.assertEqual(nearest[0], "- Nearest tests: " + ", ".join(f"`{name}`" for name in named), out)
+        self.assertEqual(len(set(named)), 3, out)
+        self.assertLessEqual(set(named), set(BILLING_TESTS), out)
+        self.assertNotIn("tests/billing/test_invoice.py", named, out)
+
+    def test_nothing_to_read(self):
+        """
+        Scenario: CTX-08.S2 nothing to read
+          Given a fixture repository with no rule file and no test file, and a feature demo with an unticked Task
+          When the per-Task command runs for demo
+          Then its rule-files line and its nearest-tests line each say that none was found
+        """
+        repo = fixtures.build_repo(self, "task-no-rule-file-no-test")
+        rules, nearest, out = self.read_lines(repo)
+        self.assertEqual(rules, ["- Rule files: none found"], out)
+        self.assertEqual(nearest, ["- Nearest tests: none found"], out)
+
+    def test_a_code_file_with_no_tests_in_its_own_folder(self):
+        """
+        Scenario: CTX-08.S3 a code file with no tests in its own folder
+          Given a fixture repository whose only tests are tests/billing/test_tax.py and tests/shipping/test_route.py, and a feature demo whose next Task names src/billing/invoice.py and a new tests/invoices/test_invoice.py in its Where
+          When the per-Task command runs for demo
+          Then its nearest-tests line names tests/billing/test_tax.py and not tests/shipping/test_route.py
+        """
+        repo = fixtures.build_repo(self, "task-tests-in-other-folders")
+        _, nearest, out = self.read_lines(repo)
+        self.assertEqual(nearest, ["- Nearest tests: `tests/billing/test_tax.py`"], out)
 
 
 INTERFACE_FILE = ("- Interface file (a business rule never lives in one, "

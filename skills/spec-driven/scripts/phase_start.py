@@ -29,7 +29,7 @@ import shutil
 import subprocess
 import sys
 
-from scenarios_lib import find_tables, git, is_test_path
+from scenarios_lib import FILE_HINT_RE, find_tables, git, is_test_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL_DIR = os.path.dirname(HERE)
@@ -283,11 +283,16 @@ def review_line(root, feature):
 
 TASK_RULES = """### Rules for this Task
 
-1. State in chat, before you write: Assumptions, Files (only the ones `Where` names), Success (the `Done when` checks and the gate).
-2. Tests first, through the `tdd` skill: one Scenario at a time, red, then green. Each test carries its Scenario's ID and text.
-3. Run the Task's gate from `## Gate Check Commands`. For its `test` Scenarios also run `validate_scenarios.py {feature} --only <IDs> --since HEAD`.
-4. Tick the Task's `Done when` boxes. Then make one commit with the Task's `**Commit**` line, checked with `check_commit.py`: the Task's files and `tasks.md`, nothing else.
-5. Run this command again for the next Task."""
+1. Read first: the rule files and the nearest tests named above, and the code beside the file you change. What you write follows their layout, naming and style.
+2. State in chat, before you write: Assumptions, Files (only the ones `Where` names), Success (the `Done when` checks and the gate).
+3. A business rule goes into the module that holds it, apart from the interface it is reached through (a route, a command line, a database client). State changes only when the call it depends on has succeeded, or is undone when that call fails.
+4. Tests first, through the `tdd` skill: one Scenario at a time, red, then green. Each test carries its Scenario's ID and text, reaches the code through the public interface of the module that holds the rule, and asserts the outcome: never a fake's calls, a configuration value, a declared shape or private state.
+5. Run the Task's gate from `## Gate Check Commands`. For its `test` Scenarios also run `validate_scenarios.py {feature} --only <IDs> --since HEAD`.
+6. Tick the Task's `Done when` boxes. Then make one commit with the Task's `**Commit**` line, checked with `check_commit.py`: the Task's files and `tasks.md`, and `spec.md` when you reworded a Given; nothing else. Its body holds `Searched: <command> -> <result>` only for a search you ran in this Task; otherwise `Reuse: <the design's reuse row>`. Never claim a search or a read you did not do.
+7. Run this command again for the next Task."""
+
+
+WHERE_RE = re.compile(r"(?m)^\*\*Where\*\*:\s*(.*)$")
 
 
 def glossary_lines(root, paths):
@@ -376,6 +381,36 @@ def waiting_lines(root, paths, limit=30):
     return hits[:limit] + more or ["- Waiting points: none found in the paths"]
 
 
+def nearest_tests(root, where, limit=3, words=()):
+    """Up to `limit` existing tests nearest to the files a Task's `Where` names."""
+    named = set(where)
+    tests = []
+    for dirpath, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")]
+        for f in files:
+            rel = os.path.relpath(os.path.join(dirpath, f), root)
+            if rel not in named and is_test_path(rel):
+                tests.append(rel)
+    test_dirs = {os.path.dirname(w) for w in where if is_test_path(w)}
+    code = [w for w in where if not is_test_path(w)]
+
+    def score(rel):
+        s = 1000 if os.path.dirname(rel) in test_dirs else 0
+        s += 20 * sum(1 for w in words if w in os.path.basename(rel).lower())
+        parts = set(rel.split("/")[:-1])
+        for c in code:
+            s += 10 * len(parts & set(c.split("/")[:-1]))
+            stem = os.path.splitext(os.path.basename(c))[0]
+            try:
+                s += min(open(os.path.join(root, rel), encoding="utf-8", errors="ignore").read().count(stem), 9)
+            except OSError:
+                pass
+        return s
+
+    ranked = sorted(tests, key=lambda r: (-score(r), r))
+    return [r for r in ranked if score(r) > 0][:limit] or ranked[:limit]
+
+
 def task_block(root, feature):
     """The next unticked Task of `feature` and the per-Task rules in short, so each Task starts from them."""
     path = os.path.join(features_dir(root), feature or "", "tasks.md")
@@ -385,7 +420,14 @@ def task_block(root, feature):
     for block in re.split(r"(?m)^(?=#### T\d+:)", text)[1:]:
         block = re.split(r"(?m)^(?:---|###? )", block)[0].rstrip()
         if "- [ ]" in block:
-            return [f"## Next Task ({feature})", "", block, "", TASK_RULES.format(feature=feature)]
+            m = WHERE_RE.search(block)
+            where = [w for w in FILE_HINT_RE.findall(m.group(1) if m else "")]
+            standards, _ = standard_sources(root)
+            words = {w.lower() for w in re.findall(r"[A-Za-z]{5,}", block.split("**Where**")[0])}
+            near = nearest_tests(root, where, words=words)
+            read = [f"- Rule files: {', '.join('`' + s + '`' for s in standards) or 'none found'}",
+                    f"- Nearest tests: {', '.join('`' + s + '`' for s in near) or 'none found'}"]
+            return [f"## Next Task ({feature})", "", block, "", *read, "", TASK_RULES.format(feature=feature)]
     return [f"## Next Task ({feature})", "", "Every Task is ticked.", f"- Open next: `{SKILL_DIR}/pieces/execute-3-verify.md`"]
 
 
