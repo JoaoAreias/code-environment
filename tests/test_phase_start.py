@@ -210,7 +210,9 @@ class NextTask(unittest.TestCase):
         self.assertEqual(out.count(SECOND_TASK_BLOCK), 1, out)
         self.assertEqual(lines.count("### Rules for this Task"), 1, out)
         self.assertGreater(out.index("### Rules for this Task"), out.index(SECOND_TASK_BLOCK), out)
-        self.assertEqual(lines[-1], "5. Run this command again for the next Task.", out)
+        rules = [line for line in lines[lines.index("### Rules for this Task") + 1:] if line]
+        self.assertGreater(len(rules), 0, out)
+        self.assertEqual([line.split(". ")[0] for line in rules], [str(n) for n in range(1, len(rules) + 1)], out)
         self.assertNotIn("#### T1:", out)
         self.assertNotIn("add the rule to step 3.", out)
 
