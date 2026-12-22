@@ -36,6 +36,10 @@ _Avoid_: plan review, spec validation
 One assessment of a Change by the Change Reviewer, started by a human, producing Findings.
 _Avoid_: code review (alone), PR review
 
+**Re-verification round**:
+The Verifier's next check of a Change after a failed verification, once the Ticket that fixes its failed items is built. It starts from the failed report and checks only the fixes: each failed item, the Scenarios the fix Tasks name, the Tasks and the gates. It plants no new fault, and every row of the report it does not check stays as it was.
+_Avoid_: re-run, second verification, retry
+
 **Execution Approval**:
 The human's explicit go-ahead to execute planned work. For a new Spec it comes only after a Spec Review whose Findings all have Dispositions; for fixes, only after the Findings they address have Dispositions. Agreeing to a Spec, design or task plan along the way is provisional and never authorizes building, and neither does accepting a Finding.
 _Avoid_: spec approval, sign-off

@@ -1800,7 +1800,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | FAIL-01 | P1: A failed verification goes to the user item by item | T15 | Implementing |
 | FAIL-02 | P1: A failed verification goes to the user item by item | T27 | Implementing |
 | FAIL-03 | P1: A failed verification goes to the user item by item | T60 | Implementing |
-| FAIL-04 | P1: A failed verification goes to the user item by item | T61 | In Tasks |
+| FAIL-04 | P1: A failed verification goes to the user item by item | T61 | Implementing |
 | REV-01 | P1: Reviews check every Outcome and can run without SonarQube | T17, T18 | Implementing |
 | REV-02 | P1: Reviews check every Outcome and can run without SonarQube | T11 | Implementing |
 | REV-03 | P1: Reviews check every Outcome and can run without SonarQube | T13, T58, T59 | Implementing |

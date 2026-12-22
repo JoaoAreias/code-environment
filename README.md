@@ -176,7 +176,12 @@ limit.
    another feature's proof unnoticed. A failed verification goes to the
    user one item per turn: for each, the user decides whether the Change
    or the Spec is wrong. Only after the last decision do the fixes become
-   Tasks in one fix Ticket for the round, built after a new go-ahead.
+   Tasks in one fix Ticket for the round, built after a new go-ahead. The
+   failed report stays in place, and `prep_review.py verify` then says the
+   round is a re-verification and names each fix Task. The new Verifier
+   checks only the failed items, the Scenarios the fix Tasks name and the
+   gates, plants no new fault, and keeps every row of the report it does
+   not check.
 10. **The human runs `/code-review`.** The `change-reviewer` agent judges
     the built Change like a staff engineer, with graphify and SonarQube
     evidence, checks it against the active Decisions, and, in its Simplicity
