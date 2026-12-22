@@ -2169,8 +2169,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] LENS-01.S1, LOOP-09.S1 hold in the final files, for the Verifier to confirm by reading them
-- [ ] Gate check passes: build
+- [x] LENS-01.S1, LOOP-09.S1 hold in the final files, for the Verifier to confirm by reading them
+- [x] Gate check passes: build
 
 **Tests**: inspect
 **Scenarios**: LENS-01.S1, LOOP-09.S1

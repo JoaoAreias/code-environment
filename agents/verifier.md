@@ -39,10 +39,12 @@ Write one row per `test` and `inspect` Scenario, in one table. A `retired` Scena
 
 For each Scenario, take the outcome its Then steps name. Then:
 
-- **`test`**: find the test that carries the Scenario's ID and text. Confirm that its assertion targets that outcome, not merely that an assertion exists. The evidence cell holds the test's `file:line` and the assertion expression.
+- **`test`**: find the test that carries the Scenario's ID and text. Confirm that its assertion targets that outcome, not merely that an assertion exists, and that the test makes the Scenario's When happen as written (an answer that arrives, a call that fails, a Message that is published): a test that reaches its Then by another path is `GAP`. Write what the test's code does into the table's third column first, from the code and not from the Scenario, then compare the two. The evidence cell holds the test's `file:line` and the assertion expression.
 - **`inspect`**: read the final files the Scenario is about and decide whether they produce that outcome. The evidence cell holds the `file:line` you read and a one-sentence reason.
 
 Result is `PASS` or `GAP`. Where the Spec does not define a precise outcome, write `Spec-precision gap` and count it as a failed item; never pass a vague assertion silently.
+
+Then search the test files the Change added or changed. A test whose only assertions are on a fake's calls, a configuration value or a declared shape does not prove its Scenario: its row is `GAP`. A test or a fixture that names a private part of production code, and any production code that only tests use (a `reset()`, a test-only parameter), is listed under **Test-rule hits** in the report; it is not a failed item.
 
 Write the table into `validation.md` first. Then run the two `validate_scenarios.py` commands the context lists under `### Commands`, exactly as written: the feature's check with `--since`, and the check with `--all`.
 
@@ -53,8 +55,8 @@ The first reads your table by its `Scenario` and `Result` columns: keep them, an
 Inject exactly the number of faults the context's `Faults to inject:` line gives.
 
 1. Record `git status --porcelain` of the real working tree.
-2. Make a scratch copy: `git worktree add <scratch path> HEAD`.
-3. In the scratch copy, plant one behavior-level fault in the code this Change added: flip a condition, change a return value, or remove a side effect the Spec requires. Choose the code with the highest risk.
+2. Make a scratch copy: `git worktree add <scratch path> HEAD`, or copy the affected files to a temporary folder when no worktree is possible.
+3. In the scratch copy, plant one behavior-level fault in the code this Change added: flip a condition, change a return value, shift a bound by one, or remove a side effect the Spec requires. Choose the code with the highest risk.
 4. Run the tests that cover it, in the scratch copy. The fault is killed when they fail.
 5. Undo the fault and plant the next one, until all are done. Then remove the scratch copy.
 6. Run `git status --porcelain` again. If it differs from step 1, restore the real tree, say so in the report, and count the sensor run as invalid: a failed item.
@@ -88,10 +90,10 @@ Plant no new fault. Edit that report in place: rewrite the rows you checked, the
 
 ## Scenario-Anchored Check
 
-| Scenario | Spec-defined outcome (Then) | `file:line` + assertion | Result |
-| --- | --- | --- | --- |
-| PAY-01.S1 | <the outcome the Then steps name> | `tests/test_pay.py:42` - `assertEqual(resp.status, 402)` | PASS |
-| PAY-02.S1 | <the rule the prompt must state> | `skills/pay/SKILL.md:12` - step 3 states the rule | PASS |
+| Scenario | Spec-defined outcome (Then) | How the test makes the When happen | `file:line` + assertion | Result |
+| --- | --- | --- | --- | --- |
+| PAY-01.S1 | <the outcome the Then steps name> | <what the test's code does, in your words> | `tests/test_pay.py:42` - `assertEqual(resp.status, 402)` | PASS |
+| PAY-02.S1 | <the rule the prompt must state> | - (inspect) | `skills/pay/SKILL.md:12` - step 3 states the rule | PASS |
 
 `validate_scenarios.py <feature> --since <base>`: <0 errors | the errors>
 `validate_scenarios.py --all`: <0 errors | the errors>
@@ -109,6 +111,7 @@ Plant no new fault. Edit that report in place: rewrite the rows you checked, the
 
 **Sensor result**: <killed>/<injected> killed · tree unchanged after the run: <yes | no>
 **Unproven behavior**: <none | one line per survivor on behavior no criterion states>
+**Test-rule hits**: <none | one line per test or fixture that names a private part of production code, and per piece of production code only tests use, with `file:line`>
 
 ## Failed items
 

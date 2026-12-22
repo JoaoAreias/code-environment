@@ -21,7 +21,7 @@ The feature passes only when the report's verdict is PASS and `validate_state.py
 
 ## 4. A pass
 
-Commit the report on its own: `docs(spec): record Verifier PASS for <feature>`. Then tell the user, leading with the verdict: PASS, the path of `validation.md`, and one sentence saying that a Change Review is available when they want one, through `/code-review`.
+Commit the report on its own: `docs(spec): record Verifier PASS for <feature>`. Then tell the user, leading with the verdict: PASS, the path of `validation.md`, the report's **Test-rule hits** when it lists any, and one sentence saying that a Change Review is available when they want one, through `/code-review`.
 
 `/code-review` is the user's to run. Never run it, never start the `change-reviewer` agent, and write no review Findings of your own. Do not push, open a pull request or publish Tickets; each needs its own go-ahead. Execute is finished.
 
