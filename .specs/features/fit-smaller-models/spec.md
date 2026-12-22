@@ -1833,7 +1833,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | EDGE-02 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
 | SEP-01 | P1: A smaller model does quality work by the five lenses | T76, T82 | Implementing |
 | DES-01 | P1: A smaller model does quality work by the five lenses | T76, T77 | Implementing |
-| TEST-01 | P1: A smaller model does quality work by the five lenses | T78 | In Tasks |
+| TEST-01 | P1: A smaller model does quality work by the five lenses | T78 | Implementing |
 | CONV-01 | P1: A smaller model does quality work by the five lenses | T81 | In Tasks |
 | LENS-01 | P1: A smaller model does quality work by the five lenses | T82, T83 | In Tasks |
 | LOOP-01 | P1: What the loop tried is specified and tested | T64 | Implementing |
@@ -1851,13 +1851,13 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | SEP-02 | P1: A smaller model does quality work by the five lenses | T86, T81 | Implementing |
 | EDGE-04 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
 | EDGE-05 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
-| LOOP-10 | P1: What the loop tried is specified and tested | T78 | In Tasks |
+| LOOP-10 | P1: What the loop tried is specified and tested | T78 | Implementing |
 | RISK-01 | P1: A smaller model does quality work by the five lenses | T72 | Implementing |
 | EDGE-06 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
 | EDGE-07 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
 | OWN-01 | P1: A smaller model does quality work by the five lenses | T76 | Implementing |
 | SEP-03 | P1: A smaller model does quality work by the five lenses | T76 | Implementing |
-| TEST-02 | P1: A smaller model does quality work by the five lenses | T78 | In Tasks |
+| TEST-02 | P1: A smaller model does quality work by the five lenses | T78 | Implementing |
 | STATE-01 | P1: A smaller model does quality work by the five lenses | T81 | In Tasks |
 | MOVE-01 | P1: A smaller model does quality work by the five lenses | T86 | Implementing |
 | DOUBT-01 | P1: A smaller model does quality work by the five lenses | T81 | In Tasks |
