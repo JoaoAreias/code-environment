@@ -288,6 +288,30 @@ TASK_RULES = """### Rules for this Task
 5. Run this command again for the next Task."""
 
 
+def glossary_lines(root, paths):
+    """One line naming the terms, and one per Relationship and Rule, of each `CONTEXT.md` that governs `paths`."""
+    found = []
+    for dirpath, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")]
+        if "CONTEXT.md" in files:
+            rel = os.path.relpath(dirpath, root)
+            if rel == "." or not paths or _overlaps([rel], paths):
+                found.append(os.path.join(dirpath, "CONTEXT.md"))
+    lines = []
+    for path in sorted(found):
+        text = open(path, encoding="utf-8").read()
+        rel = os.path.relpath(path, root)
+        tag = f" (`{rel}`)" if len(found) > 1 else ""
+        terms = re.findall(r"(?m)^\*\*([^*\n]+)\*\*:\s*$", text)
+        if terms:
+            lines.append(f"- Glossary terms{tag}: {', '.join(terms)}")
+        for head, label in (("Relationships", "Relationship"), ("Rules", "Rule")):
+            m = re.search(rf"(?ms)^## {head}\s*\n(.*?)(?=^## |\Z)", text)
+            for item in re.findall(r"(?m)^- (.+)$", m.group(1)) if m else []:
+                lines.append(f"- Glossary {label}{tag}: {item.strip()}")
+    return lines or ["- Glossary: none found"]
+
+
 def task_block(root, feature):
     """The next unticked Task of `feature` and the per-Task rules in short, so each Task starts from them."""
     path = os.path.join(features_dir(root), feature or "", "tasks.md")
@@ -315,6 +339,8 @@ def phase_block(root, phase, feature, paths):
              f"- Rule files: {', '.join('`' + s + '`' for s in standards) or 'none found'}",
              f"- Lint/format configs: {', '.join('`' + s + '`' for s in lint) or 'none found'}",
              f"- Paths: {', '.join('`' + p + '`' for p in paths) or 'none given'}"]
+    if phase == "specify":
+        lines += glossary_lines(root, paths)
     own = feature_records(root, feature) if feature else []
     binding = [d for d in binding_decisions(root, paths) if d[2] not in own]  # its own record is printed in full below
     lines += [f"- Binding Decision: {did} · {title} (`{rel}`)" for did, title, rel in binding] or ["- Binding Decisions: none"]

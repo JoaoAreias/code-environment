@@ -173,6 +173,62 @@ class OwnDecisions(unittest.TestCase):
         self.assertIn("money is stored as integer cents", demo[0])
 
 
+class Glossary(unittest.TestCase):
+
+    def test_the_block_prints_the_glossarys_relationships_and_rules(self):
+        """
+        Scenario: CTX-07.S1 the block prints the glossary's Relationships and Rules
+          Given a fixture repository whose CONTEXT.md defines the terms "Order" and "Invoice", one Relationship and two Rules
+          When the phase-start command runs for specify with a path in that repository
+          Then the block holds one line that names "Order" and "Invoice"
+          And one line with the Relationship's text
+          And one line for each of the two Rules, with its text
+        """
+        repo = fixtures.build_repo(self, "phase-start-glossary")
+        code, out = fixtures.run_script(repo, "phase_start.py", "specify", "--paths", "src/orders/")
+        self.assertEqual(code, 0, out)
+        lines = out.splitlines()
+        terms = [line for line in lines if "Order" in line and "Invoice" in line]
+        self.assertEqual(len(terms), 1, out)
+        relationship = [line for line in lines
+                        if "A customer places many **Orders**; each **Order** belongs to exactly one customer." in line]
+        self.assertEqual(len(relationship), 1, out)
+        first_rule = [line for line in lines if "An **Order** total is stored in integer cents." in line]
+        second_rule = [line for line in lines if "An **Invoice** is never changed once it is sent." in line]
+        self.assertEqual(len(first_rule), 1, out)
+        self.assertEqual(len(second_rule), 1, out)
+        self.assertEqual(len({relationship[0], first_rule[0], second_rule[0]}), 3, out)
+
+    def test_a_repository_without_a_glossary(self):
+        """
+        Scenario: CTX-07.S2 a repository without a glossary
+          Given a fixture repository with no CONTEXT.md
+          When the phase-start command runs for specify
+          Then the block holds one line saying that no glossary was found
+        """
+        repo = fixtures.build_repo(self, "phase-start-no-glossary")
+        code, out = fixtures.run_script(repo, "phase_start.py", "specify")
+        self.assertEqual(code, 0, out)
+        glossary = [line for line in out.splitlines() if line.startswith("- Glossary")]
+        self.assertEqual(glossary, ["- Glossary: none found"], out)
+
+    def test_only_the_glossary_that_governs_the_paths_is_printed(self):
+        """
+        Scenario: CTX-07.S3 only the glossary that governs the paths is printed
+          Given a fixture repository with a CONTEXT-MAP.md that points to one CONTEXT.md under src/billing and one under src/shipping, each with a Rule of its own
+          When the phase-start command runs for specify with the path src/billing
+          Then the block holds the Rule of the billing glossary
+          And it does not hold the Rule of the shipping glossary
+        """
+        repo = fixtures.build_repo(self, "phase-start-context-map")
+        code, out = fixtures.run_script(repo, "phase_start.py", "specify", "--paths", "src/billing")
+        self.assertEqual(code, 0, out)
+        billing = [line for line in out.splitlines()
+                   if "An **Invoice** is numbered in the order it is issued, with no gaps." in line]
+        self.assertEqual(len(billing), 1, out)
+        self.assertNotIn("A **Parcel** weighs at most 30 kg.", out)
+
+
 # T2's block as tests/fixtures/tasks-first-ticked/ writes it, up to the `---` that ends it.
 SECOND_TASK_BLOCK = """#### T2: Mention the rule in the README
 
