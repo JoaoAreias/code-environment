@@ -85,10 +85,18 @@ The skill is cut so that an agent reads only what the moment needs:
   `python3 skills/spec-driven/scripts/phase_start.py <specify|design|tasks|execute> [feature]`
   ([`phase_start.py`](skills/spec-driven/scripts/phase_start.py)), starts
   every phase. It prints the phase's facts in one block: whether graphify is
-  installed (it stops when it is not) and the refreshed graph, the
-  project's rule files, the Decisions that bind the paths, the legacy
-  decision sources, the skill's directory and the Piece to open. A line
-  that starts with `STOP:` stops the phase.
+  installed (it stops when it is not) and the refreshed graph, the project's
+  rule files, the Decisions that bind the paths, the legacy decision
+  sources, the skill's directory and the Piece to open. A line that starts
+  with `STOP:` stops the phase. For Specify the block also holds the
+  glossary's terms, Relationships and Rules. For Specify and Design it lists
+  the Interface files under the paths: the files that import a web,
+  command-line, client or database library, where a business rule never
+  lives. Two more words take the place of a phase: `boundaries --paths
+  <files>` prints the Waiting points of those files, the lines where the
+  code waits for something else, and `task <feature>` prints the next
+  unticked Task with the rule files and the nearest existing tests to read
+  first.
 - **Pieces** ([`skills/spec-driven/pieces/`](skills/spec-driven/pieces/))
   are the Main path: one file per moment of use, such as writing the spec
   or working one Task. Each Piece ends by naming the next one.
@@ -97,7 +105,10 @@ The skill is cut so that an agent reads only what the moment needs:
   teammate's plan as input, a change to an earlier spec, pausing and
   resuming, and the like.
 
-A test ([`tests/skill_layout.py`](tests/skill_layout.py)) holds every
+A test ([`tests/skill_layout.py`](tests/skill_layout.py)) holds every Piece
+and Trigger file to 1,200 words, every agent file to 1,600, and the Pieces
+and agent files together to 24,000.
+
 Piece, Trigger file and agent file, and the Main path as a whole, to a word
 limit.
 
@@ -105,33 +116,52 @@ limit.
    [`grilling`](skills/grilling/SKILL.md). Before the first question the
    agent reads `CONTEXT.md`, the domain model, and the Decisions and Repo
    Standards that bind the work, and searches the codebase with graphify for
-   an existing equivalent. The grill settles the purpose first, then asks
-   only what matters: what bears on the purpose, hard-to-reverse decisions,
-   and ideas that serve the purpose at the same or lower cost. Its questions
-   model the domain; menial branches become one-line defaults the user can
-   override. It asks one question per turn, each with concrete options and
-   the simplest option recommended ("you decide" and "decide the rest" are
-   the two shortcuts). Every answer goes into a Grilling Record as it goes,
-   and every settled term, relationship or rule into `CONTEXT.md`. The last
-   question is the scope, Small or Full: the agent proposes it and the user
-   confirms it. Small is a change stated in one sentence that touches about
-   three files; Full is anything larger. A plan written under the old
-   scopes (Medium, Large or Complex) is read as Full. At shared
-   understanding it writes `spec.md`: the purpose and the core in the
-   Problem Statement, and acceptance criteria with Gherkin Scenarios.
-   Scenarios, not tests, are the contract.
-2. **Design** runs for every Full feature, and for a Small one only when
-   the change holds an architectural choice. It maps the core, the part of
-   the feature that answers its purpose, to modules with the user,
-   and describes the feature through three structures: modules, components
-   and connectors, and allocation. The weight is Middle Out: the core gets
-   typed public interfaces, explicit connectors and a stated coupling
-   direction, and each peripheral part gets one typed line. Its Decisions go
-   into the feature's Grilling Record, and `design.md` links to them.
+   an existing equivalent. The grill settles the purpose first. Then it
+   shows the glossary pass: a table that sets the request beside each
+   Relationship and Rule of the glossary it touches, marked `keeps`,
+   `changes` or `undecided`. Every row that changes or is undecided is a
+   question. After that it asks only what matters: what bears on the
+   purpose, hard-to-reverse decisions (a route or a payload another system
+   follows is one), and ideas that serve the purpose at the same or lower
+   cost. Its questions model the domain; menial branches become one-line
+   defaults the user can override. A risk check goes through a fixed list of
+   risks and writes one line per risk into the record: its concrete case,
+   `no case`, or the Decision that settles it. Only an unsettled case is
+   asked. The grill asks one question per turn, each with concrete options
+   and the simplest option recommended ("you decide" and "decide the rest"
+   are the two shortcuts). Every answer goes into a Grilling Record as it
+   goes, and every settled term, relationship or rule into `CONTEXT.md`
+   before the next question. The last question is the scope, Small or Full:
+   the agent proposes it and the user confirms it. Small is a change stated
+   in one sentence that touches about three files; Full is anything larger.
+   A plan written under the old scopes (Medium, Large or Complex) is read as
+   Full. At shared understanding it writes `spec.md`: the purpose and the
+   core in the Problem Statement, and acceptance criteria with Gherkin
+   Scenarios. Scenarios, not tests, are the contract. For each criterion the
+   agent then looks for boundaries of seven kinds (nothing, one, many;
+   limits; kinds; text as people type it; order and repetition; afterwards;
+   meanwhile) and gives each kind a Scenario, a question or `none` on the
+   criterion's `Boundaries` line. A case of the kind "meanwhile", found from
+   the code's Waiting points, is always asked as a risk and never written
+   unasked.
+2. **Design** runs for every Full feature, and for a Small one only when the
+   change holds an architectural choice; a business rule with no module of
+   its own yet is one. It puts the Core question to the user as a table of
+   the business rules the criteria state: for each rule, the module that
+   holds it, the interface it is reached through, and the module its
+   Scenarios are tested by calling. A business rule never lives in an
+   Interface file, in the core or in the periphery, and the simplicity rules
+   never argue against that separation. Design then describes the feature
+   through three structures: modules, components and connectors, and
+   allocation. The weight is Middle Out: the core gets typed public
+   interfaces, explicit connectors and a stated coupling direction, and each
+   peripheral part gets one typed line. Its Decisions go into the feature's
+   Grilling Record, and `design.md` links to them.
 3. **Tasks and Tickets, at every scope.** `tasks.md` is always written. The
    Spec is sliced into Tickets of about one day each, demoable on their own,
    and each Ticket is cut into atomic Tasks, one commit per Task. A Small
-   change gets one Ticket.
+   change gets one Ticket, and a feature without a design gets the table of
+   business rules at the start of Tasks.
 4. **The human runs `/spec-review`.** The `spec-reviewer` agent judges the
    finished plan before anything is built: Redundant Features, risky
    approaches, weak proposed tests, whether the spec matches its Grilling
@@ -149,12 +179,17 @@ limit.
 7. **Execution Approval.** Nothing is built until the human explicitly says
    to execute. Agreeing to a spec, a design or a task list along the way
    authorizes nothing.
-8. **Execute runs the `tdd` loop per Task.** For each Scenario proven by a
-   test: write the test, see it fail, then write the code that makes it
-   pass. Every test proves the behaviour one Scenario names through real
-   code and fakes only what lies outside that behaviour
-   ([`fakes.md`](skills/tdd/triggers/fakes.md)). Each Task passes its gate and
-   gets one atomic Conventional Commit.
+8. **Execute runs the `tdd` loop per Task.** Each Task starts from the
+   per-Task command, and the agent reads the rule files, the nearest tests
+   and the code beside the file it changes before it writes, and follows
+   their layout, naming and style. For each Scenario proven by a test: write
+   the test, see it fail, then write the code that makes it pass. Every test
+   proves the behaviour one Scenario names through real code and fakes only
+   what lies outside that behaviour
+   ([`fakes.md`](skills/tdd/triggers/fakes.md)). A business rule is tested
+   by calling the module that holds it, a fake holds no rule, and no
+   production code exists only for tests. Each Task passes its gate and gets
+   one atomic Conventional Commit.
 9. **The Verifier runs automatically after the last Task.** It is the
    `verifier` agent ([`agents/verifier.md`](agents/verifier.md)), rendered
    for Claude Code, opencode and omp like the two reviewers, so its
