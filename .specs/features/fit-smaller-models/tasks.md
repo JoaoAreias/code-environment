@@ -1582,9 +1582,9 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] REV-03.S3 holds, proven by one test that carries its ID and text
-- [ ] With `decision_lines(root, files)` replaced by an empty list in the foreign-plan branch, that test fails; checked by applying and reverting the change
-- [ ] Gate check passes: full, with `--only REV-03.S3`
+- [x] REV-03.S3 holds, proven by one test that carries its ID and text
+- [x] With `decision_lines(root, files)` replaced by an empty list in the foreign-plan branch, that test fails; checked by applying and reverting the change
+- [x] Gate check passes: full, with `--only REV-03.S3`
 
 **Tests**: integration
 **Scenarios**: REV-03.S3

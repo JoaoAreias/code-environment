@@ -431,6 +431,22 @@ class BindingDecisions(unittest.TestCase):
         self.assertIn("Money is stored as integer cents", rules[0])
         self.assertNotIn("D-other.1", out)
 
+    def test_the_review_of_a_teammates_plan_is_handed_the_binding_decisions(self):
+        """
+        Scenario: REV-03.S3 the review of a teammate's plan is handed the binding Decisions
+          Given a fixture repository with a committed docs/rfcs/042-billing.md, an active Grilling Record that binds the project with Areas "docs/" and holds D-other.1 titled "Docs use short sentences", and another active record with Areas "src/" that holds D-rules.1
+          When prep_review.py spec docs/rfcs/042-billing.md runs
+          Then the Review context holds one line with D-other.1 and its title
+          And it does not hold D-rules.1
+        """
+        repo = fixtures.build_repo(self, "foreign-rfc", "review-decisions")
+        code, out = prep(repo, "docs/rfcs/042-billing.md")
+        self.assertEqual(code, 0, out)
+        other = [line for line in out.splitlines() if "D-other.1" in line]
+        self.assertEqual(len(other), 1, out)
+        self.assertIn("Docs use short sentences", other[0])
+        self.assertNotIn("D-rules.1", out)
+
 
 if __name__ == "__main__":
     unittest.main()
