@@ -331,11 +331,12 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Binds**: project · **Decided by**: agent (listed at the shared-understanding check, not objected to)
 
 ### D-adopt-sdd-ideas.21 · Implicit-requirement sweep for this feature (no longer applies)
-- **Choice**: this Decision no longer applies. The implicit-requirement dimensions are a private risk check (D-prevent-overengineering.5), so the spec carries no sweep table and no `N/A` rows. The outcomes that are Decisions of their own stand where they are: D-adopt-sdd-ideas.16 to .20.
+- **Choice**: this Decision no longer applies. The implicit-requirement dimensions are a written risk check (D-prevent-overengineering.5), so the spec carries no sweep table and no `N/A` rows. The outcomes that are Decisions of their own stand where they are: D-adopt-sdd-ideas.16 to .20.
 - **Reason**: the form this Decision filled in was removed.
 - **Trade-off**: none: nothing it listed is lost.
 - **Binds**: feature · **Decided by**: agent (listed in the re-grill assessment of 2026-12-03, not objected to)
 - **Changed**: 2026-12-03 by adopt-sdd-ideas (re-grill after prevent-overengineering): the sweep table was replaced by the private risk check.
+- **Changed**: 2026-12-22 by fit-smaller-models (spec-review-3 SR3-F13): the risk check is written into the Grilling Record (D-prevent-overengineering.5) and is no longer called private.
 
 ### D-adopt-sdd-ideas.22 · The Core is keeping Scenarios true and proven
 - **Choice**: the Core of this feature is the part that keeps Scenarios true and proven: a later feature changes or retires an earlier Scenario, every feature's `test` Scenarios are checked on every Change, and only an independent Verifier passes a Change (items 4, 5 and 2). Every other item is Periphery and is still built.

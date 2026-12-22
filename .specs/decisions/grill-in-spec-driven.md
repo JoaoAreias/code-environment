@@ -318,11 +318,12 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Binds**: project · **Decided by**: user
 
 ### D-grill-in-spec-driven.14 · Vendored `grilling` is the one source of grill rules
-- **Choice**: `skills/grilling/` is vendored into this repo and gains the escapes (D-grill-in-spec-driven.2) and the Binds-in-recommendation rule (D-grill-in-spec-driven.10). domain-modeling owns the `CONTEXT.md` format, the Grilling Record format and the `summary.md` format; `ADR-FORMAT.md` is replaced. `specify.md` calls the Skill tool for `grilling` and `domain-modeling` and adds only spec-specific steps: capability search, Standards, the private risk check (D-prevent-overengineering.5), criteria and Scenarios, and the gate. Where a harness cannot load skills by name, Specify reads `../grilling/SKILL.md` and `../domain-modeling/SKILL.md` next to its own directory.
+- **Choice**: `skills/grilling/` is vendored into this repo and gains the escapes (D-grill-in-spec-driven.2) and the Binds-in-recommendation rule (D-grill-in-spec-driven.10). domain-modeling owns the `CONTEXT.md` format, the Grilling Record format and the `summary.md` format; `ADR-FORMAT.md` is replaced. `specify.md` calls the Skill tool for `grilling` and `domain-modeling` and adds only spec-specific steps: capability search, Standards, the risk check (D-prevent-overengineering.5), criteria and Scenarios, and the gate. Where a harness cannot load skills by name, Specify reads `../grilling/SKILL.md` and `../domain-modeling/SKILL.md` next to its own directory.
 - **Reason**: one source per rule, and four other callers stop failing in opencode.
 - **Trade-off**: Specify depends on two sibling skills being installed.
 - **Binds**: project · **Decided by**: user
-- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F1): "the dimensions sweep as closing branches" became the private risk check.
+- **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F1): "the dimensions sweep as closing branches" became the risk check.
+- **Changed**: 2026-12-22 by fit-smaller-models (spec-review-3 SR3-F13): the risk check is written into the Grilling Record (D-prevent-overengineering.5) and is no longer called private.
 
 ### D-grill-in-spec-driven.15 · Changed Decisions are rewritten in place
 - **Choice**: when a review Disposition, a later phase or a later feature changes a Decision, the Decision's text is rewritten in its original record and gains one line: `Changed: <date> by <feature> (<source, e.g. spec-review-1 SR1-F3>): <what changed>`. Git keeps the old text. New Decisions that a review adds go into the record's `## Review` section with the next ID. The Session path is never rewritten; a review grill appends its own subsection to it. A Finding that changes no Decision leaves only its Disposition line. The `summary.md` row is updated when the record's summary or Areas change.
@@ -423,12 +424,13 @@ The user ran `/spec-review integrate-skills` again on the reworked plan (report 
 - **Changed**: 2026-12-15 by fit-smaller-models (grill Q18): the four scopes became two, Small and Full (D-fit-smaller-models.21). "Medium, Large and Complex" became "Full".
 
 ### D-grill-in-spec-driven.29 · The sweep closes the grill (no longer applies)
-- **Choice**: this Decision no longer applies. The implicit-requirement dimensions are a private risk check (D-prevent-overengineering.5): the agent asks about a dimension only when it can name a concrete case, "handle it" becomes a criterion and "accept the risk" becomes a Decision, and the spec carries no sweep table and no `N/A` rows.
+- **Choice**: this Decision no longer applies. The implicit-requirement dimensions are a written risk check (D-prevent-overengineering.5): the agent asks about a dimension only when it can name a concrete case, "handle it" becomes a criterion and "accept the risk" becomes a Decision, and the spec carries no sweep table and no `N/A` rows.
 - **Reason**: as a form, the sweep turned every dimension into a question and every row into a requirement, which made small requests into large plans.
-- **Trade-off**: nothing on disk proves every dimension was considered; the reviewers check failure modes against the Grilling Records instead (D-prevent-overengineering.34).
+- **Trade-off**: the Grilling Record holds one line per dimension; the reviewers check failure modes against the Grilling Records (D-prevent-overengineering.34).
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-11-14 by integrate-skills (spec-review-1 SR1-F11): split out of a bundle of nine defaults.
 - **Changed**: 2026-11-29 by prevent-overengineering (spec-review-1 SR1-F1): the sweep as closing branches was replaced by the private risk check of D-prevent-overengineering.5.
+- **Changed**: 2026-12-22 by fit-smaller-models (spec-review-3 SR3-F13): the risk check is written into the Grilling Record (D-prevent-overengineering.5) and is no longer called private.
 
 ### D-grill-in-spec-driven.30 · Record names and sections
 - **Choice**: Grilling Records are named `<slug>.md` with Decision IDs `D-<slug>.k` (D-grill-in-spec-driven.7). A feature's record grows `## Design` and `## Review` sections.
