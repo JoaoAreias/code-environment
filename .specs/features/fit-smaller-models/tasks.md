@@ -1693,8 +1693,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] LOOP-01.S1, LOOP-01.S2, LOOP-01.S3 hold, each proven by one test that carries its ID and text
-- [ ] Gate check passes: full, with `--only LOOP-01.S1,LOOP-01.S2,LOOP-01.S3`
+- [x] LOOP-01.S1, LOOP-01.S2, LOOP-01.S3 hold, each proven by one test that carries its ID and text
+- [x] Gate check passes: full, with `--only LOOP-01.S1,LOOP-01.S2,LOOP-01.S3`
 
 **Tests**: integration
 **Scenarios**: LOOP-01.S1, LOOP-01.S2, LOOP-01.S3

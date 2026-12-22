@@ -3,8 +3,9 @@
 
 Usage: python3 <skill-dir>/scripts/retire_scenarios.py <owning feature> --by <feature> --reason "<why>" [--ids A-01.S1,B-02.S1 | --unproven] [--root .]
 
-`--unproven` retires every `test` Scenario of the owning feature that no test proves.
-A Scenario that shares one Proof line with others gets a Proof line of its own.
+`--unproven` retires only the `test` Scenarios of the owning feature whose one fault is that no test proves them.
+A Scenario that shares one Proof line with others gets a Proof line of its own, and a note that follows it
+stays apart after a blank line.
 """
 import argparse, datetime, os, re, subprocess, sys
 
@@ -13,9 +14,10 @@ SCEN = re.compile(r"^\s*Scenario:\s*([A-Z][A-Z0-9]*-\d+\.S\d+)\b")
 
 
 def unproven(root, feature):
+    """The `test` Scenarios the Scenario check fails only because no test proves them; its other messages are left alone."""
     out = subprocess.run([sys.executable, os.path.join(HERE, "validate_scenarios.py"), feature, "--root", root],
                          capture_output=True, text=True).stdout
-    return set(re.findall(r"Scenario ([A-Z][A-Z0-9]*-\d+\.S\d+)", out))
+    return set(re.findall(r"(?m)^\s*ERROR Scenario ([A-Z][A-Z0-9]*-\d+\.S\d+) has no test proving it$", out))
 
 
 def main():
@@ -42,8 +44,8 @@ def main():
         out += lines[i:j + 1] + ["", f"{indent}**Proof**: retired", "", f"{indent}{changed}"]
         if k < len(lines) and lines[k].strip().startswith("**Proof**:"):
             k += 1   # replace its own Proof line
-        elif k < len(lines) and lines[k].strip().startswith("```"):
-            out.append("")   # the next Scenario shared the Proof line: it keeps it
+        if k < len(lines) and lines[k].strip():
+            out.append("")   # a note, or the next Scenario that shared the Proof line, stays apart
         i = k; done.append(sid)
     open(path, "w", encoding="utf-8").write("\n".join(out))
     missing = sorted(ids - set(done))
