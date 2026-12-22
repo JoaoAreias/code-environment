@@ -20,9 +20,14 @@ When you are about to write a term and no `CONTEXT.md` exists yet, or the reposi
 
 They are given, not asked again. A phase-start block or a review context lists them. When neither exists, as in a grill outside a feature, find them by the read rule in spec-driven's `triggers/decisions.md`. A conflict with one is a question that names the Decision ID.
 
-## The glossary, as the grill goes
+## After every answer, in this order
 
-Write each term, relationship and rule into `CONTEXT.md` the moment the grill settles it, not in a batch at the end:
+1. Append the question's entry to the Grilling Record. Its last line is `- **Glossary**:`.
+2. On that line, quote the term, relationship or rule the answer settled, or write `no change`. An answer about what a thing is, how things relate, what always holds or which states a thing goes through settles one.
+3. When the line is not `no change`, write it into `CONTEXT.md` now, and correct a Rule the answer changed.
+4. Only then ask the next question. The glossary is never written in a batch at the end.
+
+What goes into `CONTEXT.md`:
 
 - a **term**, with a one- or two-sentence definition and the words to avoid;
 - a **relationship** between terms: how many, and which belongs to which;
@@ -35,7 +40,7 @@ Write each term, relationship and rule into `CONTEXT.md` the moment the grill se
 Every grilling session that puts a decision to the user writes one Grilling Record, whatever started it: spec-driven's Specify, `/grill-with-docs`, an architecture review. Design and the reviews add their Decisions to the feature's existing record; they never start a new one. The record is the complete account of the session, so every decision the session makes goes into it, and no shorter kind of decision file exists. A conversation that only sharpens glossary terms writes no record.
 
 - **At the first answer**, create the record as a `draft`.
-- **After every answer**, append the question, every option offered, the recommendation and the answer, and the Decision it settles, before you ask the next question.
+- **After every answer**, append the question, every option offered, the recommendation, the answer, the Decision it settles and the `Glossary` line, before you ask the next question.
 - **When a draft for this subject already exists**, continue it instead of starting another.
 - **At shared understanding**, finish the record, set it `active`, and add its row to `summary.md`.
 - **When a Decision changes later**, rewrite it in place by the one rule in the record format.
