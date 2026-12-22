@@ -15,7 +15,9 @@ Slice the spec into Tickets before you write a Task; never group a flat task lis
 
 Then cut each Ticket into Tasks, numbered `T1`, `T2`, ... across the file, and add each Task's ID to its Ticket's `**Tasks**` field as you write it. A Task that seems to belong to two Tickets is two Tasks, or the Tickets are sliced wrong.
 
-**One deliverable per Task.** "Decline an expired card in PaymentService" is a Task; "implement user management" is not. A Task's `Where` names one code file, and its test file when it has one.
+**Ask, then pin, before you move.** At the start of Tasks, list the rules that a Task would move and that no test covers, and put them to the user as one question. The ones the user confirms become Scenarios under `## Unchanged Behavior`, proven through the module they move to.
+
+**One deliverable per Task.** "Decline an expired card in PaymentService" is a Task; "implement user management" is not. A Task's `Where` names one code file, and its test file when it has one. A business rule goes into the module that holds it, apart from the interface it is reached through: the Task that builds a rule names that module, never a route or an adapter, and a feature without a design first puts the Core question to the user as one table (`| Business rule | Module that holds it | Reached through | Its Scenarios are tested by calling |`, where the module is never an Interface file and the last column names the same module), writes it under `## Core` at the top of `tasks.md` (or one line there that says the change holds no business rule), and creates that module when there is none.
 
 **Scenarios and tests.** A Task claims only the Scenarios its own change delivers, from its Ticket's `Covers`, and names them in `**Scenarios**`. Its `**Tests**` field follows those Scenarios, never the code layer it touches:
 

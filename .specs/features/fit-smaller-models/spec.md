@@ -1848,7 +1848,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | TRIAL-02 | P1: The shrink is tried on the smaller model | T85 | In Tasks |
 | CTX-07 | P1: The author gets each phase's facts from a script | T68 | Implementing |
 | CTX-08 | P1: The author gets each phase's facts from a script | T79, T80 | In Tasks |
-| SEP-02 | P1: A smaller model does quality work by the five lenses | T86, T81 | In Tasks |
+| SEP-02 | P1: A smaller model does quality work by the five lenses | T86, T81 | Implementing |
 | EDGE-04 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
 | EDGE-05 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
 | LOOP-10 | P1: What the loop tried is specified and tested | T78 | In Tasks |
@@ -1859,7 +1859,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | SEP-03 | P1: A smaller model does quality work by the five lenses | T76 | Implementing |
 | TEST-02 | P1: A smaller model does quality work by the five lenses | T78 | In Tasks |
 | STATE-01 | P1: A smaller model does quality work by the five lenses | T81 | In Tasks |
-| MOVE-01 | P1: A smaller model does quality work by the five lenses | T86 | In Tasks |
+| MOVE-01 | P1: A smaller model does quality work by the five lenses | T86 | Implementing |
 | DOUBT-01 | P1: A smaller model does quality work by the five lenses | T81 | In Tasks |
 | SCOPE-02 | P1: A smaller model does quality work by the five lenses | T72 | Implementing |
 | CTX-09 | P1: A script prints the facts of the judgements that varied between runs | T92 | In Tasks |
