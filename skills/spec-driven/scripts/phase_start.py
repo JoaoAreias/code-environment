@@ -409,7 +409,7 @@ def phase_block(root, phase, feature, paths):
         lines += glossary_lines(root, paths)
     if phase in ("specify", "design") and paths:
         lines += interface_lines(root, paths)
-    own =feature_records(root, feature) if feature else []
+    own = feature_records(root, feature) if feature else []
     binding = [d for d in binding_decisions(root, paths) if d[2] not in own]  # its own record is printed in full below
     lines += [f"- Binding Decision: {did} · {title} (`{rel}`)" for did, title, rel in binding] or ["- Binding Decisions: none"]
     lines += [f"- Unreadable Grilling Record: `{rel}` (no Status or Areas line)" for rel in unreadable_records(root)]
