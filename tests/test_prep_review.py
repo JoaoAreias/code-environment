@@ -379,6 +379,25 @@ class VerifierContext(unittest.TestCase):
         self.assertEqual(len(faults), 1, out)
         self.assertIn("no new fault", faults[0])
 
+    def test_the_base_falls_back_to_the_spec_reviews_commit(self):
+        """
+        Scenario: LOOP-02.S1 the base falls back to the Spec Review's commit
+          Given a fixture repository with no main or master branch, whose feature demo has a committed spec-review-1.md and a later commit that changes code
+          When the verification-context command runs for demo with no base
+          Then its diff base is the last commit that changed spec-review-1.md
+        """
+        repo = fixtures.build_repo(self, "base")
+        git(repo, "branch", "-m", "work")
+        commit_case(repo, "review-decided")
+        review = git(repo, "rev-parse", "HEAD").strip()
+        commit_case(repo, "change-after-review")
+        self.assertEqual(git(repo, "branch", "--list", "main", "master"), "")
+        self.assertEqual(head_paths(repo), ["src/export.py"])
+        code, out = fixtures.run_script(repo, "prep_review.py", "verify", "demo")
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, rf"(?m)^- Base: `{review[:12]}` ")
+        self.assertRegex(out, rf"(?m)^- Diff: `git diff {review[:12]}\.\.\.HEAD`$")
+
 
 class OutsideEveryTask(unittest.TestCase):
 

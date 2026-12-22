@@ -1714,9 +1714,9 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] LOOP-02.S1 holds, each proven by one test that carries its ID and text
-- [ ] With the fallback branch of `resolve_base` taken out, that test fails; checked by applying and reverting the change
-- [ ] Gate check passes: full, with `--only LOOP-02.S1`
+- [x] LOOP-02.S1 holds, each proven by one test that carries its ID and text
+- [x] With the fallback branch of `resolve_base` taken out, that test fails; checked by applying and reverting the change
+- [x] Gate check passes: full, with `--only LOOP-02.S1`
 
 **Tests**: integration
 **Scenarios**: LOOP-02.S1
