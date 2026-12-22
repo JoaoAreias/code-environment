@@ -1726,25 +1726,25 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 ---
 
-#### T66: Prove that the spec gate reads across sub-headings
+#### T66: Read the criteria under a sub-heading
 
-**What**: One test proves LOOP-03.S1 on a fixture spec whose `## Acceptance Criteria` holds a `###` sub-heading with a criterion that has no Scenario. No production code changes.
-**Where**: `tests/test_validate_spec.py` (fixture under `tests/fixtures/`)
+**What**: One test proves LOOP-03.S1 on a fixture spec whose `## Acceptance Criteria` holds a `###` sub-heading with a criterion that has no Scenario. `parse_spec` in `scenarios_lib.py` keeps a list of criteria open under a heading deeper than the one the list sits under, and closes it at a heading of the same level or above. Found at Execute (2026-12-22): the loop had changed only `section_bounds`, which the criteria are not read through, so the gate still did not read a criterion under a sub-heading.
+**Where**: `skills/spec-driven/scripts/scenarios_lib.py` (test in `tests/test_validate_spec.py`, fixture under `tests/fixtures/`)
 **Depends on**: T65
 **Reuses**: `build_repo`, a new fixture spec
 **Requirement**: LOOP-03
 
 **Done when**:
 
-- [ ] LOOP-03.S1 holds, each proven by one test that carries its ID and text
-- [ ] With `section_bounds` ending a section at any deeper heading, that test fails; checked by applying and reverting the change
+- [ ] LOOP-03.S1 holds, proven by one test that carries its ID and text and that failed before `parse_spec` changed
+- [ ] The spec gate still reports no error on the four specs under `.specs/features/`
 - [ ] Gate check passes: full, with `--only LOOP-03.S1`
 
 **Tests**: integration
 **Scenarios**: LOOP-03.S1
 **Gate**: full
 
-**Commit**: `test(scripts): prove the spec gate reads across sub-headings`
+**Commit**: `fix(scripts): read the criteria under a sub-heading`
 
 ---
 
