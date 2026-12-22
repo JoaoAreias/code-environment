@@ -8,7 +8,7 @@ Before you design a component as new, search for an existing equivalent and reus
 
 ## 2. The three structures, Middle Out
 
-The core gets the best architecture you can give it; the periphery (I/O, glue, CRUD, adapters) stays as simple as it can.
+The core gets the best architecture you can give it; the periphery (I/O, glue, CRUD, adapters) stays as simple as it can. In both, a business rule sits in a module apart from the interface it is reached through.
 
 - **Modules**: the units of code and what each is responsible for. A core module gets typed public interfaces. A peripheral module or function gets one typed line, such as `load_rates(client: httpx.Client, start: date, end: date) -> pd.DataFrame` downloads the daily rates.
 - **Components and connectors**: the parts that run and how they talk. Each connector that touches the core is explicit, with its coupling (section 3). Peripheral parts are wired the simplest way. Draw a mermaid diagram when it helps.
@@ -44,7 +44,11 @@ Every choice Design makes is a Decision in the feature's Grilling Record, writte
 
 ## Core
 
-[The core the Problem Statement names, and the modules that hold it, as confirmed with the user.]
+[The core the Problem Statement names, as confirmed with the user.]
+
+| Business rule | Module that holds it | Reached through | Its Scenarios are tested by calling |
+| --- | --- | --- | --- |
+| [the rule, in the glossary's terms] | [`path/module.py`] | [the route, command or adapter that calls it] | [`path/module.py`] |
 
 ## Modules
 

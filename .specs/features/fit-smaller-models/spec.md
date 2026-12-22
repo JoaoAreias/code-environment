@@ -1832,7 +1832,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | EDGE-01 | P1: A smaller model does quality work by the five lenses | T74, T75 | Implementing |
 | EDGE-02 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
 | SEP-01 | P1: A smaller model does quality work by the five lenses | T76, T82 | Implementing |
-| DES-01 | P1: A smaller model does quality work by the five lenses | T76, T77 | In Tasks |
+| DES-01 | P1: A smaller model does quality work by the five lenses | T76, T77 | Implementing |
 | TEST-01 | P1: A smaller model does quality work by the five lenses | T78 | In Tasks |
 | CONV-01 | P1: A smaller model does quality work by the five lenses | T81 | In Tasks |
 | LENS-01 | P1: A smaller model does quality work by the five lenses | T82, T83 | In Tasks |
