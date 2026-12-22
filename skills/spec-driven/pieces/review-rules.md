@@ -1,6 +1,6 @@
 # Review Rules
 
-The rules a reviewer judges a plan or a Change by. The author follows the same rules while building; their full statement lives where the author applies them.
+The rules a reviewer judges a plan or a Change by.
 
 ## Repo Standards
 
@@ -20,7 +20,7 @@ Each smell is a **judgment call**: write "possible Feature Envy", say why, and n
 - **Divergent Change**: one module is edited for several unrelated reasons. Fix: split it.
 - **Speculative Generality**: abstractions, parameters or hooks for needs the Spec does not have. Fix: delete them.
 - **Message Chains**: long `a.b().c().d()` navigation. Fix: hide the walk behind one method.
-- **Middle Man**: a class or function that mostly delegates onward. Fix: call the real target. An adapter that implements a core `Protocol` for a third-party client is not a Middle Man.
+- **Middle Man**: a class or function that mostly delegates onward. Fix: call the real target. An adapter that implements a core `Protocol` for a third-party client is not a Middle Man, and neither is a route or adapter that only hands on to the module that holds the business rule.
 - **Refused Bequest**: a subclass that ignores most of what it inherits. Fix: use composition.
 - **Legacy Path**: an older implementation kept beside its replacement only because a test still exercises it. Fix: delete the old path; claim or drop the test.
 - **Semantic Duplicate**: new code that re-implements behavior existing code already provides, under other names. Fix: reuse or extend the existing code.
@@ -41,6 +41,16 @@ Failure modes (partial failure, rollback, retries and idempotency, concurrency, 
 ## Needs
 
 Every addition names the need it serves: a requirement, a Scenario, a type, a parameter, a module, a guard or a step. A need is something the user stated, or something an existing Acceptance Criterion, Repo Standard or active Decision already requires. An addition with no need is a Simplicity Finding. A need the author only suspects belongs in a question to the user, never in the plan as a default. Type annotations never count as additions. A Finding of yours that adds something follows the same rule.
+
+## The five lenses
+
+One check each, and each names what to compare. A miss is a Finding. The report's `## Lens checks` table gets one row per lens, saying what you compared.
+
+- **Domain.** Set the record's glossary pass beside `CONTEXT.md`: a Relationship or Rule that the criteria change or extend, and that the pass marks `keeps` or leaves out, is a Finding. Run `git diff <base> -- '*CONTEXT.md'` and compare it with the record's `Glossary` lines: a line that quotes something the diff does not hold is a Finding.
+- **Questions.** For each question in the Session path, name its kind: the purpose, a hard-to-reverse decision, or an idea of improvement. A question the request's own text answers, or one about the code's shape asked while specifying, is a Finding.
+- **Design.** Take the design's table of business rules, or the Tasks' `Where` when there is no design. A business rule whose module is also its interface (a route, a command, an adapter) is a Finding; for a built Change, read the imports of that module: a web framework or a database client there is a Finding. Keeping a part's own logic apart from the interface it talks through is never raised as Periphery with core-level structure, as an abstraction between parts that never change apart, or as a Middle Man.
+- **Tests.** Read each criterion's `Boundaries` line against the criterion and the code it runs through: a kind marked `none` that has a case is a Finding. For `meanwhile`, list the Waiting points of that code (an `await`, a subscription, a timer, a background task): one that can overlap the action and has no Scenario is a Finding. In the test files of a Change, search for private names of production code and for assertions on a fake's calls, a configuration value or a declared shape; each is a Finding.
+- **Repo Standards.** Compare the new code and tests with the existing files beside them and with the rule files: a different layout, naming or style with no reason given is a Finding.
 
 ## Claims
 

@@ -38,6 +38,16 @@ Both reviewers write one new file per run, at the path the Review context names.
 
 <!-- Status is one of: assessed · not assessable (<why>) · unverified (<why>) -->
 
+## Lens checks
+
+| Lens | What I compared | Result |
+| --- | --- | --- |
+| Domain | the record's glossary pass and `Glossary` lines against `CONTEXT.md` and its diff | 1 Finding |
+| Questions | each question of the Session path against the request's text and the three kinds | none |
+| Design | each business rule's module against its interface and its imports | none |
+| Tests | each `Boundaries` line against its criterion and the code; the test files for private names and assertions on a fake | none |
+| Repo Standards | the new code and tests against the files beside them | not assessable (nothing built yet) |
+
 ## Previous run
 
 | Finding | Disposition | Now |
