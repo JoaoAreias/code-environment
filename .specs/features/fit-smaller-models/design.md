@@ -71,7 +71,8 @@ Trigger files, each at most 1,100 words and named by one line in the Piece where
 | The simplicity rules Design reads | `design-1-core.md` | none |
 | The doubt rule with `SPEC_DEVIATION`; touch only what the Task needs; every changed line traces to the Task; the check for overcomplication | `execute-2-task.md` | none |
 | Never weaken a Scenario-proving test; what a test fakes | `skills/tdd/SKILL.md` | `review-rules.md` |
-| Execution Approval; only the human runs a review | `skills/spec-driven/SKILL.md` | `review-1-dispositions.md`, `execute-1-start.md` |
+| Execution Approval | `execute-1-start.md`, and `skills/spec-driven/SKILL.md` states it in full as well | `review-1-dispositions.md` |
+| Only the human runs a review | `review-1-dispositions.md`, and `skills/spec-driven/SKILL.md` states it in full as well | `tasks-2-write.md`, `execute-1-start.md`, `execute-3-verify.md` |
 
 #### `skills/spec-driven/scripts/phase_start.py`
 

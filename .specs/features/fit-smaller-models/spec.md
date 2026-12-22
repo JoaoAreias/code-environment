@@ -282,12 +282,14 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
    Scenario: PIECE-05.S1 five rules that used to be repeated have one home each
      Given the final skill and agent files of the workflow
      When the Verifier searches them for the Need rule, search before adding, Execution Approval, "only the human runs a review" and the rule on what a test fakes
-     Then each of the five is stated in full in exactly one file, its home
+     Then each of the five is stated in full in its home, and in no other file except SKILL.md
      And any other file that repeats one of them holds only the sentences its own step acts on
      And every rule SKILL.md states applies in every phase
    ```
 
    **Proof**: inspect
+
+   **Changed**: 2026-12-22 by fit-smaller-models: verification round 3 (VR3-1) found Execution Approval and "only the human runs a review" stated in full both in SKILL.md and in the Piece whose step acts on each. The Then said "in exactly one file"; the user chose to keep both statements and to say so in the Scenario.
 
 6. **TRIG-01**: The parts a normal run does not need SHALL be Trigger files, and the Main path SHALL name each one in a single line that states its trigger.
 
@@ -1778,7 +1780,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | PIECE-02 | P1: A smaller model reads the Main path one Piece at a time | T31 | Implementing |
 | PIECE-03 | P1: A smaller model reads the Main path one Piece at a time | T26 | Implementing |
 | PIECE-04 | P1: A smaller model reads the Main path one Piece at a time | T20, T21 | Implementing |
-| PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | T14, T25, T28, T31, T57 | In Tasks |
+| PIECE-05 | P1: A smaller model reads the Main path one Piece at a time | T14, T25, T28, T31, T57 | Implementing |
 | TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | T31 | Implementing |
 | STOP-01 | P1: A smaller model reads the Main path one Piece at a time | T21 | Implementing |
 | SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | T7, T8, T46, T31 | Implementing |
