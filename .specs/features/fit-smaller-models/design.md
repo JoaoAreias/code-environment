@@ -1,7 +1,7 @@
 # Fit Smaller Models Design
 
 **Spec**: `.specs/features/fit-smaller-models/spec.md`
-**Grilling Record**: `.specs/decisions/fit-smaller-models.md` (Design section: D-fit-smaller-models.41 to .51, and .70 to .79 for the re-grill; Review section: D-fit-smaller-models.52 to .69)
+**Grilling Record**: `.specs/decisions/fit-smaller-models.md` (Design section: D-fit-smaller-models.41 to .51, .70 to .79 for the re-grill of 2026-12-21, and .102 to .106 for the one of 2026-12-22; Review section: D-fit-smaller-models.52 to .69, .80 to .93 and .107 to .114; the Decisions of the re-grill of 2026-12-22 are .94 to .101)
 **Status**: Draft
 
 ---
@@ -167,9 +167,9 @@ The skills are plain files that `install.sh` copies into the Claude config folde
 
 This section adds to the design above. Where the two differ, this section holds.
 
-### Core
+### The part of the Core this round changes
 
-The core of this round is the text and the script output that make a smaller model do the judgement work of the five lenses (D-fit-smaller-models.64). It is carried by written traces at the step, with a script printing the inputs it can, as confirmed with the user (D-fit-smaller-models.70).
+The feature has one Core, named at the top of this document: the Main path cut into Pieces, with the script that hands each phase its facts. This round changes the text and the script output that make a smaller model do the judgement work of the five lenses (D-fit-smaller-models.64). That work is carried by written traces at the step, with a script printing the inputs it can, as confirmed with the user (D-fit-smaller-models.70).
 
 | Business rule of this round | Module that holds it | Reached through |
 | --- | --- | --- |
@@ -284,37 +284,24 @@ The loop also cut the example "asking what a *Rate* is models the domain, a `Rat
 
 ## Re-grill: the quality loop (2026-12-22)
 
-This section adds to the design above and to the section of 2026-12-21. Where they differ, this section holds.
+This section adds to the design above and to the section of 2026-12-21. Where they differ, this section holds. It was rewritten after the third Spec Review, which removed the stop on the plan's table of business rules (D-fit-smaller-models.94).
 
-### Core
+### The part of the Core this round changes
 
-The core of this round is the rule that refuses a plan which breaks the separation of D-fit-smaller-models.63. Seven runs showed that text and printed facts were not enough for that judgement (D-fit-smaller-models.94). It lives in a module without a command line, as confirmed with the user (D-fit-smaller-models.102).
+This round adds facts that the phase-start script prints and traces that the Pieces have the agent fill in. It builds no business rule of its own, so it has no table of business rules: every change is in the script that hands each phase its facts, in the spec parser, or in the text of the Pieces and agent files.
 
-| Business rule | Module that holds it | Reached through | Its Scenarios are tested by calling |
-| --- | --- | --- | --- |
-| A plan that keeps a business rule in an Interface file, or proves a rule outside its module, is refused, unless its row names a Decision of the user (CORE-01, CORE-02, CORE-03) | `skills/spec-driven/scripts/separation.py` | `skills/spec-driven/scripts/phase_start.py`: the start of Tasks and Execute (CORE-04), and the Interface file lines of its block (CTX-09) | `skills/spec-driven/scripts/separation.py` |
+### Scripts
 
-Everything else of this round is periphery: facts that `phase_start.py` prints, one error of the spec parser, and text in the Pieces and agent files.
-
-### Modules
-
-#### Core module: `skills/spec-driven/scripts/separation.py`
-
-It imports only the standard library's `os` and `re`, and `is_test_path` from `scenarios_lib.py`.
-
-- `INTERFACE_LIBRARIES: tuple[str, ...]` - the list of D-fit-smaller-models.95.
-- `source_files(root: str, paths: list[str]) -> list[str]` - the source files under `paths` (files or folders), test files left out, as paths relative to `root`.
-- `interface_libraries(root: str, path: str) -> list[str]` - the libraries of the list that the file imports, in the order found; empty for a file that imports none or that cannot be read.
-- `refusals(root: str, feature: str) -> list[str]` - one sentence for each row of the plan's table of business rules that the workflow refuses (D-fit-smaller-models.105); empty when the plan has no such table or every row is accepted.
-
-#### Peripheral modules
-
+- `skills/spec-driven/scripts/phase_start.py`: `INTERFACE_LIBRARIES: tuple[str, ...]` - the list of D-fit-smaller-models.95.
+- `skills/spec-driven/scripts/phase_start.py`: `source_files(root: str, paths: list[str]) -> list[str]` - the source files under `paths` (files or folders), test files left out by `is_test_path`, as paths relative to `root`.
+- `skills/spec-driven/scripts/phase_start.py`: `interface_libraries(root: str, path: str) -> list[str]` - the libraries of the list that the file imports; empty for a file that imports none or cannot be read.
 - `skills/spec-driven/scripts/phase_start.py`: `interface_lines(root: str, paths: list[str]) -> list[str]` - one `- Interface file (...)` line per Interface file under the paths, or one line that says none was found. `phase_block` adds them for `specify` and `design` when paths are given.
-- `skills/spec-driven/scripts/phase_start.py`: `waiting_lines(root: str, paths: list[str], limit: int = 30) -> list[str]` - one `- Waiting point: ` line per line of the source files that awaits, subscribes, sets a timer or starts a background task; past `limit`, one line that says how many more are not shown; with none, one line that says so (D-fit-smaller-models.106).
-- `skills/spec-driven/scripts/phase_start.py`: `phase_block` raises `Stop` for `tasks` and `execute` when `separation.refusals` returns anything, with the message `fix the design first, with the user.` followed by the refusals; the word `boundaries` in place of a phase prints the Waiting points and the Interface file lines; `--paths` takes `action="extend"`.
-- `skills/spec-driven/scripts/phase_start.py`: `nearest_tests(root: str, where: list[str], limit: int = 3, words: Iterable[str] = ()) -> list[str]` - also ranks by the words of the Task; `TASK_RULES` gains the sentence on state (STATE-01) and the commit lines of CONV-01.
+- `skills/spec-driven/scripts/phase_start.py`: `waiting_lines(root: str, paths: list[str], limit: int = 30) -> list[str]` - one `- Waiting point: ` line per line of the source files that matches a pattern of D-fit-smaller-models.106; past `limit`, one line that says how many more are not shown; with none, one line that says so. The word `boundaries` in place of a phase prints these lines and nothing else.
+- `skills/spec-driven/scripts/phase_start.py`: `--paths` takes `action="extend"`; `nearest_tests(root: str, where: list[str], limit: int = 3, words: Iterable[str] = ()) -> list[str]` also ranks by the words of the Task and names only tests that are related to the Task's files when any is; `TASK_RULES` gains the sentence on state (STATE-01), the commit lines of CONV-01 and, in its rule on the commit, that a reworded `spec.md` goes into the Task's commit (DOUBT-01).
 - `skills/spec-driven/scripts/scenarios_lib.py`: `parse_spec` reports a `**Proof**:` line that names a Scenario ID as a problem (PROOF-01).
 - `tests/skill_layout.py`: the total becomes 24,000; the fixture of a Piece above its limit holds 1,201 words.
+
+The prototype's pattern for an import line is corrected in one point: a quoted path inside a Go import block counts like an import on a line of its own (CTX-09.S4). The Java entries of the prototype's list and its two Java forms of a Waiting point are not taken, because the user's work has no Java (D-fit-smaller-models.95, .106).
 
 ### The traces of this round
 
@@ -330,7 +317,7 @@ It imports only the standard library's `os` and `re`, and `is_test_path` from `s
   ```
 
 - **The Meanwhile pass**, under `### Spec writing` in the record: `| Waiting point | Can the action overlap it? | What the user sees when it finishes afterwards | Scenario or question |`.
-- **The Core table**: four columns, business rules only; a row may name the Decision of the user that lets it through.
+- **The table of business rules**: four columns, business rules only. The user confirms it at the Core question and the reviewers compare it with the imports of the modules it names; no script reads it.
 - **The lines of the block**: `- Interface file (a business rule never lives in one, and keeping one there is never offered as an option): <path> (<libraries>)`, `- Interface files: none found in the paths`, `- Waiting point: <path>:<line> <text>`, `- Waiting points: none found in the paths`, `- Waiting points: <n> more not shown`.
 - **The commit body**: `Searched: <command> -> <result>` for a search run in that Task, `Reuse: <the design's reuse row>` otherwise.
 - **The `Lens checks` table** of a reviewer's report: `| Lens | What I compared | Result |`, one row per Lens.
@@ -342,21 +329,21 @@ Each file is taken from `exp/quality-loop` as it stands (D-fit-smaller-models.10
 
 | File | What the loop changed | Words | Still to change |
 | --- | --- | ---: | --- |
-| `skills/grilling/SKILL.md` | the glossary pass with its three words; no question the request answers or about the code's shape | 1,200 | - |
+| `skills/grilling/SKILL.md` | the glossary pass with its three words; no question the request answers or about the code's shape | 1,200 | the example of a question about the code's shape names a module and a pattern, no route (SR3-F4) |
 | `skills/grilling/triggers/escapes.md` | new Trigger file | 176 | - |
 | `skills/domain-modeling/SKILL.md`, `pieces/grilling-record.md` | the step after every answer; the `Glossary` line; the Answer line holds only what the user picked | 625 and 1,157 | - |
 | `skills/spec-driven/SKILL.md` | one sentence on the glossary lines | 1,005 | - |
 | `skills/spec-driven/pieces/specify-1-start.md` | the written risk list, the risk of stale copies, `settled by`; the scope reasoning | 1,200 | - |
-| `skills/spec-driven/pieces/specify-2-write.md` | a rule's criterion apart from its wire contract; the owner of a term | 824 | - |
+| `skills/spec-driven/pieces/specify-2-write.md` | a rule's criterion apart from its wire contract; the owner of a term | 824 | a choice another system will have to follow is asked before its criterion is written (SR3-F4) |
 | `skills/spec-driven/pieces/specify-3-scenarios.md` | new Piece: the Scenario rules, the seven kinds, the `boundaries` command and the Meanwhile pass, the Scenario after a failure | 941 | - |
 | `skills/spec-driven/pieces/specify-4-gate.md` | renamed; lists the edge-case Scenarios | 416 | - |
-| `skills/spec-driven/pieces/design-1-core.md` | the separation, the four-column table, Interface files, errors, state, the contract question | 1,125 | the user's way past the stop (D-fit-smaller-models.94) |
+| `skills/spec-driven/pieces/design-1-core.md` | the separation, the four-column table, Interface files, errors, state | 1,125 | the sentence about a stop and the contract question leave (SR3-F1, SR3-F4) |
 | `skills/spec-driven/pieces/design-2-write.md` | the table in the template | 1,006 | - |
-| `skills/spec-driven/pieces/tasks-1-plan.md` | the table for a feature without a design; pin before you move | 1,040 | the user's way past the stop |
-| `skills/spec-driven/pieces/execute-2-task.md` | read first; `Searched:` or `Reuse:`; the reworded Given | 1,057 | - |
+| `skills/spec-driven/pieces/tasks-1-plan.md` | the table for a feature without a design; pin before you move | 1,040 | the rules a Task moves are asked before they are pinned (SR3-F3) |
+| `skills/spec-driven/pieces/execute-2-task.md` | read first; `Searched:` or `Reuse:`; the reworded Given | 1,057 | a reworded `spec.md` goes into the Task's commit (SR3-F10) |
 | `skills/spec-driven/pieces/execute-3-verify.md` | the Test-rule hits in the PASS message | 769 | - |
 | `skills/spec-driven/pieces/review-1-dispositions.md` | a Scenario added while applying Findings | 1,096 | - |
-| `skills/spec-driven/pieces/review-rules.md`, `report-format.md` | one check per Lens; the `Lens checks` table | 1,192 and 1,157 | the Findings of SR2 on the two reviewer bullets (SR2-F2) |
+| `skills/spec-driven/pieces/review-rules.md`, `report-format.md` | one check per Lens; the `Lens checks` table | 1,192 and 1,157 | - |
 | `skills/tdd/SKILL.md` | the test rules of D-fit-smaller-models.75 and one bad and one good test | 1,200 | - |
 | `agents/verifier.md` | the search of the test files, the When column, production code only tests use | 1,393 | - |
 
@@ -366,28 +353,23 @@ The Pieces and agent files together hold 22,982 words in the prototype, under th
 
 | Connector touching the core | Kinds of coupling | Direction | Abstraction |
 | --- | --- | --- | --- |
-| `phase_start.py` → `separation.py` | development (an import), semantic (three function names) | the periphery depends on the core | none |
-| `separation.py` → the plan's table in `design.md` or `tasks.md` | semantic (the header `| Business rule |` and the order of the columns) | the core reads the plan's format; a plan without the table is not checked, so plans written before this change pass (KEEP-02) | none |
-| `separation.py` → the Grilling Records | semantic (the heading `### D-<slug>.<n> ·` and its `Decided by` line) | the core reads the record's format; a Decision it cannot find lets nothing through | none |
-| `design-1-core.md`, `tasks-1-plan.md` → the Interface file lines and the stop | semantic (the line's name, the stop's message) | the Pieces depend on the script's output | none |
+| `design-1-core.md`, `specify-1-start.md` → the Interface file lines | semantic (the line's name and its sentence) | the Pieces depend on the script's output | none |
 | `specify-3-scenarios.md`, `review-rules.md` → the Waiting point lines | semantic (the line's name) | the Pieces depend on the script's output | none |
-
-The stop's message follows its contract exactly: a line that starts with `STOP: fix the design first, with the user.` and exit code 1 (CORE-04). The table is read leniently where it costs no code: extra columns and extra text in a cell are ignored.
+| `phase_start.py` → the source files of the paths | semantic (the form of an import line, the patterns of D-fit-smaller-models.106) | the script reads the project's code; a form it does not know is not listed | none |
 
 ### Allocation
 
-- **Tests.** `tests/test_separation.py` imports `separation` after putting the scripts' folder on the path, and proves CORE-01 to CORE-03 by calling `refusals` on fixture repositories; the tests of CORE-04, CTX-09, CTX-10 and CTX-11 stay in `tests/test_phase_start.py` and run the command; PROOF-01 goes into `tests/test_validate_spec.py`. The prototype's tests for these carry placeholder IDs and run the command; each is taken over under its Scenario's ID and text.
+- **Tests.** Every `test` Scenario of this round is proven by running the command: CTX-09, CTX-10 and CTX-11 in `tests/test_phase_start.py`, PROOF-01 in `tests/test_validate_spec.py`. The prototype's tests for these carry placeholder IDs; each is taken over under its Scenario's ID and text. The prototype's tests of the stop are not taken.
 - **The run after the build** (D-fit-smaller-models.66) is set up as the loop's runs were: a throwaway home with the skills installed from this branch, a fresh clone of `personal_assistant` outside the home tree, opencode with GLM 5.3 Flash, the question tool denied (D-fit-smaller-models.101). Its request has not been used by any run. Its report is `docs/research/small-model-quality-loop/after-the-build.md`.
-- **The loop's reports** come from the prototype branch into `docs/research/small-model-quality-loop/`.
+- **The loop's reports** are in `docs/research/small-model-quality-loop/`.
 
 ### Reuse
 
 | Planned module or component | Searched | Nearest existing equivalent | Decision | Why |
 | --- | --- | --- | --- | --- |
-| `separation.py`: `refusals`, `interface_libraries` | `graph_queries.py symbols --match interface,separation,refusal,refuse,waiting,boundaries,overlap`; `rg -n "Business rule\|Waiting point\|Interface file" skills/spec-driven/scripts` | none on this branch (the graph found only `_overlaps`); `core_problems` and `interface_libs` of `phase_start.py` on `exp/quality-loop` | New, taken from the prototype | nothing checks a plan's table |
+| `interface_lines`, `interface_libraries` | `graph_queries.py symbols --match interface,separation,refusal,refuse,waiting,boundaries,overlap`; `rg -n "Business rule\|Waiting point\|Interface file" skills/spec-driven/scripts` | none on this branch (the graph found only `_overlaps`); `interface_lines` and `interface_libs` of `phase_start.py` on `exp/quality-loop` | New, taken from the prototype | nothing reads what a file imports |
 | `source_files` | the same search; `rg -n "def is_test_path" skills/spec-driven/scripts` | `scenarios_lib.py:79` `is_test_path` | New, reusing it | it already tells a test path from a source path; the prototype's own pattern for test paths is dropped |
-| Reading a Decision's `Decided by` | `rg -n "def read_record\|def own_decisions\|Decided by" skills/spec-driven/scripts/phase_start.py` | `phase_start.py:158` `read_record`, `:223` `own_decisions` | New, a few lines | both live in `phase_start.py`, which the core does not import |
-| `waiting_lines`, `interface_lines` | the first search | none; `waiting_lines` and `interface_lines` on `exp/quality-loop` | New, taken from the prototype | - |
+| `waiting_lines` | the first search | none; `waiting_lines` on `exp/quality-loop` | New, taken from the prototype | - |
 | The Proof-line problem | `rg -n "PROOF_RE" skills/spec-driven/scripts` | `scenarios_lib.py:37` `PROOF_RE` and the problems of `parse_spec` | Extend | one more problem of the same parser |
 | The Pieces and agent files | `git diff --stat fix/simplify-skill-for-smaller-agents exp/quality-loop -- skills agents` | the same files on `exp/quality-loop` | Reuse | D-fit-smaller-models.103 |
 
@@ -395,19 +377,17 @@ The stop's message follows its contract exactly: a line that starts with `STOP: 
 
 | Decision | See |
 | --- | --- |
-| A script stops a phase on a plan that breaks the separation, and only a Decision of the user lets it through | D-fit-smaller-models.94 |
+| No script stops a phase on the plan's table of business rules | D-fit-smaller-models.94 |
 | The libraries that mark an Interface file are a list inside the script | D-fit-smaller-models.95 |
 | A detail of a Given that cannot be built is reworded without a stop | D-fit-smaller-models.96 |
-| Nine rulings of the stand-in are the user's rules | D-fit-smaller-models.97 |
+| A business rule is tested by calling the module that holds it | D-fit-smaller-models.97 |
 | A Task pins what it moves before it moves it | D-fit-smaller-models.98 |
 | The spec gate rejects a Proof line that names Scenarios | D-fit-smaller-models.99 |
 | The phase-start script prints Interface files and Waiting points, and keeps every path | D-fit-smaller-models.100 |
 | A trial's setup denies opencode's question tool | D-fit-smaller-models.101 |
-| The rule that refuses a plan lives in a module without a command line | D-fit-smaller-models.102 |
 | The prototype is ported Task by Task | D-fit-smaller-models.103 |
-| The tests of the rule import its module | D-fit-smaller-models.104 |
-| Which table is checked, and how a row names the user's Decision | D-fit-smaller-models.105 |
 | What counts as a Waiting point | D-fit-smaller-models.106 |
+| The eight other rulings of the stand-in | D-fit-smaller-models.107 to .114 |
 | The risk check is written into the Grilling Record | D-prevent-overengineering.5 |
 | The limits: 1,200 words per Piece, 24,000 in all | D-fit-smaller-models.79 |
 

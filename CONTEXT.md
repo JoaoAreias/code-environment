@@ -88,6 +88,10 @@ _Avoid_: domain layer, business logic (alone), main module
 Every part of a feature outside its Core: I/O, glue, adapters, CRUD. It depends on the Core, never the reverse, and gets the simplest structure that works.
 _Avoid_: infrastructure, utils, support code
 
+**Business rule**:
+What an Acceptance Criterion says must be true of the domain's terms, whoever calls and however the call arrives. It is not the wire contract that carries it: a status code or the shape of a payload that another system depends on is a contract, stated apart.
+_Avoid_: business logic (alone), validation, domain logic
+
 **Interface file**:
 A source file that holds the code a business rule is reached through: it imports a web framework, a command-line library, a client library or a database library. A business rule does not live in one.
 _Avoid_: adapter file, route file, controller
@@ -201,7 +205,7 @@ _Avoid_: extension, appendix, optional reference
 ## Rules
 
 - Nothing is added to a **Spec** or a **Change** without a **Need**.
-- Business rules are kept apart from the communication infrastructure they are reached through, such as HTTP, a command line, a database client or a broker, with a clear boundary between the modules. This holds in the **Core** and in the **Periphery** alike, and it is part of keeping the code simple. A plan that keeps a business rule in an **Interface file** needs a **Decision** made by the user.
+- Business rules are kept apart from the communication infrastructure they are reached through, such as HTTP, a command line, a database client or a broker, with a clear boundary between the modules. This holds in the **Core** and in the **Periphery** alike, and it is part of keeping the code simple.
 - A test fakes only what lies outside its **Scenario**'s behaviour, never the behaviour itself. A fake holds no business rule: it answers what the test tells it to.
 - A business rule is proven by a **Behavior Test** that calls the module that holds it; the code it is reached through gets a test only for what another system depends on.
 - A rule or a fact about a term of the domain belongs to the part that owns the term, whoever calls.
