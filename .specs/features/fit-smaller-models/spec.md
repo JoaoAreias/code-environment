@@ -1839,11 +1839,11 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | LOOP-01 | P1: What the loop tried is specified and tested | T64 | Implementing |
 | LOOP-02 | P1: What the loop tried is specified and tested | T65 | Implementing |
 | LOOP-03 | P1: What the loop tried is specified and tested | T66 | Implementing |
-| LOOP-04 | P1: What the loop tried is specified and tested | T67 | In Tasks |
-| LOOP-05 | P1: What the loop tried is specified and tested | T67 | In Tasks |
+| LOOP-04 | P1: What the loop tried is specified and tested | T67 | Implementing |
+| LOOP-05 | P1: What the loop tried is specified and tested | T67 | Implementing |
 | LOOP-06 | P1: What the loop tried is specified and tested | T67, T95 | Implementing |
-| LOOP-07 | P1: What the loop tried is specified and tested | T67 | In Tasks |
-| LOOP-08 | P1: What the loop tried is specified and tested | T67 | In Tasks |
+| LOOP-07 | P1: What the loop tried is specified and tested | T67 | Implementing |
+| LOOP-08 | P1: What the loop tried is specified and tested | T67 | Implementing |
 | LOOP-09 | P1: What the loop tried is specified and tested | T69, T72, T78, T83 | Implementing |
 | TRIAL-02 | P1: The shrink is tried on the smaller model | T85 | Implementing |
 | CTX-07 | P1: The author gets each phase's facts from a script | T68 | Implementing |
