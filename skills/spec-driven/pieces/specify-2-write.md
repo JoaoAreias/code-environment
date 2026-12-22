@@ -8,7 +8,7 @@ Finish the Grilling Record as `domain-modeling` says, with its row in `.specs/de
 
 ## 2. Write `.specs/features/<feature>/spec.md`
 
-Use the template in section 5, not an older spec's layout. Its parts come from the grill:
+Use the template in section 4, not an older spec's layout. Its parts come from the grill:
 
 - The `**Grilling Record**:` line links the record. It marks the plan as native.
 - The Decisions stay in the record; the spec has no Decisions table. An answer about behavior also becomes an acceptance criterion.
@@ -29,39 +29,13 @@ Each criterion has an ID (`<CAT>-<NN>`, such as `PAY-01`), contains SHALL, and r
 | Unwanted behavior | IF [condition] THEN the [system] SHALL [response] | errors, invalid input, timeouts |
 | Complex | WHILE [state], WHEN [trigger] the [system] SHALL [response] | the above combined |
 
-One requirement per criterion. Use concrete values (a status code, a message, a bound), never "quickly" or "gracefully".
+One requirement per criterion. Use concrete values in the glossary's terms (a named outcome, a message, a bound), never "quickly" or "gracefully". A criterion that states a business rule says who does what to which glossary term, and what is then true ("WHEN the Agent deletes a Conversation"); it never names a method, a route, a status code or a function. Where another system depends on the wire (a status code, a payload shape), that contract is a criterion of its own, never joined to the rule with "and". A contract the grill did not settle (a route, a payload) is a question to the user before its criterion is written, appended to the record under `### Spec writing`. A rule about a glossary term is a criterion for the part that owns the term, whoever calls; a caller may repeat the check and never holds it alone. A fact about a glossary term is kept by the part that owns the term: never recommend keeping it elsewhere (a browser's storage, a cache).
 
 A behavior that already works and that the grill settled this feature must keep goes under `## Unchanged Behavior` (never one the user did not name), as "WHEN [condition] THE system SHALL CONTINUE TO [existing behavior]", with an ID and Scenarios like any criterion. A behavior you only suspect is at risk is a grill question, not a criterion.
 
 When the feature changes or retires a criterion or Scenario that an earlier feature's spec owns, open [changes to earlier specs](../triggers/earlier-specs.md).
 
-## 4. Scenarios: the test contract
-
-Every criterion has at least one Gherkin Scenario. Scenarios, not tests, are the contract: each test written later proves exactly one Scenario and copies its ID and text.
-
-````markdown
-1. **PAY-01**: IF the card is expired THEN the system SHALL decline the payment with error `card_expired`.
-
-   ```gherkin
-   Scenario: PAY-01.S1 expired card
-     Given a card that expired last month
-     When the customer pays 10.00
-     Then the payment is declined with "card_expired"
-     And no charge is created
-   ```
-
-   **Proof**: test
-````
-
-- Scenario IDs are the criterion's ID with `.S1`, `.S2`, and so on.
-- Every clause of a criterion gets a Then step in some Scenario. A criterion that says "declines the payment and creates no charge" needs both outcomes asserted.
-- Use concrete values and one observable outcome, reached through the public interface. A Scenario that says how ("calls the gateway client") is a future Implementation-Coupled Test; rewrite it as what happens.
-- A Given names a state the system can actually be in. An expected value comes from the code or from the user, never from memory.
-- Risks follow the record. A risk the record says to handle has a Scenario that covers its failure mode. A risk the record accepts gets none. An applicable risk the record does not address is a grill question, not a Scenario.
-- The `**Proof**:` line after the fence is `test` (the default, assumed when the line is absent) when a Behavior Test proves it, or `inspect` when no test can exercise it (a prompt, infrastructure code, configuration) and the Verifier proves it by reading the final files. Never mark a Scenario `inspect` to avoid a test that could be written. `retired` marks a Scenario a later feature withdrew.
-- A property-based test may prove a Scenario whose Given ranges over many inputs, with a fixed seed and the project's own property-testing library.
-
-## 5. The spec template
+## 4. The spec template
 
 
 ````markdown
@@ -104,12 +78,13 @@ Every criterion has at least one Gherkin Scenario. Scenarios, not tests, are the
 
    **Proof**: test
 
+   **Boundaries**: nothing, one, many: [ID, Q[n] or none]; limits: ...; kinds: ...; text: ...; order and repetition: ...; afterwards: ...; meanwhile: ...
+
 [Out of Scope: add a table of Feature and Reason only when the grill excluded something or deferred an idea.]
-[Edge Cases: add only for a failure the record says to handle that reads better apart; each is a criterion as above.]
 [Unchanged Behavior: add only when the grill settled a behavior this feature must keep.]
 [Changes to Earlier Specs: add only when this feature changes or retires an earlier spec's criterion or Scenario.]
 [Goals, Success Criteria: add only when the grill settled measurable goals.]
 [References: add only when the user pointed at a product, screen or behavior.]
 ````
 
-Next: [`specify-3-gate.md`](specify-3-gate.md)
+Next: [`specify-3-scenarios.md`](specify-3-scenarios.md)

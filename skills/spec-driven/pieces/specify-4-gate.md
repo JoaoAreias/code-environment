@@ -1,4 +1,4 @@
-# Specify 3: The Closure Gate
+# Specify 4: The Closure Gate
 
 The spec is written. Before you present it, run the gate. It is the same at both scopes.
 
@@ -18,6 +18,6 @@ Run `python3 {{SPEC_DRIVEN_DIR}}/scripts/validate_spec.py <feature>`. It checks 
 
 ## 3. Present the spec
 
-Show the user the spec's path, the purpose and core in one line, and the criteria by ID with one line each. Their agreement is provisional: it means "continue planning", never "build".
+Show the user the spec's path, the purpose and core in one line, and the criteria by ID with one line each. Then list the edge-case Scenarios you added (the IDs the `Boundaries` lines name without a question), and the defaults you settled while writing Scenarios, one line each, so the user can strike or change any of them in one reply. Their agreement is provisional: it means "continue planning", never "build".
 
 Next: end the turn. After the user replies, run the phase-start command for `design`, or for `tasks` when the feature is Small and holds no architectural choice.

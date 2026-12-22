@@ -271,10 +271,12 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
      Given the final Pieces that write spec.md, design.md and tasks.md
      When a reader looks at each template
      Then each template is in the Piece whose step writes that file
-     And Unchanged Behavior, Changes to Earlier Specs, Edge Cases, Goals, Success Criteria and References each appear as one line that says when to add the section
+     And Unchanged Behavior, Changes to Earlier Specs, Goals, Success Criteria and References each appear as one line that says when to add the section
    ```
 
    **Proof**: inspect
+
+   **Changed**: 2026-12-22 by fit-smaller-models: the spec template no longer has an Edge Cases line; a criterion's boundaries are named on its Boundaries line (Spec Review 3, SR3-F7).
 
 5. **PIECE-05**: The workflow SHALL give each rule one home, a file that states it in full, and `SKILL.md` SHALL state only rules that apply in every phase.
 
@@ -1827,8 +1829,8 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | DOM-01 | P1: A smaller model does quality work by the five lenses | T69, T72 | Implementing |
 | DOM-02 | P1: A smaller model does quality work by the five lenses | T70, T71 | Implementing |
 | ASK-01 | P1: A smaller model does quality work by the five lenses | T69 | Implementing |
-| EDGE-01 | P1: A smaller model does quality work by the five lenses | T74, T75 | In Tasks |
-| EDGE-02 | P1: A smaller model does quality work by the five lenses | T75 | In Tasks |
+| EDGE-01 | P1: A smaller model does quality work by the five lenses | T74, T75 | Implementing |
+| EDGE-02 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
 | SEP-01 | P1: A smaller model does quality work by the five lenses | T76, T82 | In Tasks |
 | DES-01 | P1: A smaller model does quality work by the five lenses | T76, T77 | In Tasks |
 | TEST-01 | P1: A smaller model does quality work by the five lenses | T78 | In Tasks |
@@ -1847,12 +1849,12 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | CTX-07 | P1: The author gets each phase's facts from a script | T68 | Implementing |
 | CTX-08 | P1: The author gets each phase's facts from a script | T79, T80 | In Tasks |
 | SEP-02 | P1: A smaller model does quality work by the five lenses | T86, T81 | In Tasks |
-| EDGE-04 | P1: A smaller model does quality work by the five lenses | T75 | In Tasks |
-| EDGE-05 | P1: A smaller model does quality work by the five lenses | T75 | In Tasks |
+| EDGE-04 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
+| EDGE-05 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
 | LOOP-10 | P1: What the loop tried is specified and tested | T78 | In Tasks |
 | RISK-01 | P1: A smaller model does quality work by the five lenses | T72 | Implementing |
-| EDGE-06 | P1: A smaller model does quality work by the five lenses | T75 | In Tasks |
-| EDGE-07 | P1: A smaller model does quality work by the five lenses | T75 | In Tasks |
+| EDGE-06 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
+| EDGE-07 | P1: A smaller model does quality work by the five lenses | T75 | Implementing |
 | OWN-01 | P1: A smaller model does quality work by the five lenses | T76 | In Tasks |
 | SEP-03 | P1: A smaller model does quality work by the five lenses | T76 | In Tasks |
 | TEST-02 | P1: A smaller model does quality work by the five lenses | T78 | In Tasks |
