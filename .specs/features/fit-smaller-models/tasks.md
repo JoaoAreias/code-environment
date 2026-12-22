@@ -2125,8 +2125,8 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] CONV-01.S1, SEP-02.S1, STATE-01.S1, DOUBT-01.S1 hold in the final files, for the Verifier to confirm by reading them
-- [ ] Gate check passes: build
+- [x] CONV-01.S1, SEP-02.S1, STATE-01.S1, DOUBT-01.S1 hold in the final files, for the Verifier to confirm by reading them
+- [x] Gate check passes: build
 
 **Tests**: inspect
 **Scenarios**: CONV-01.S1, SEP-02.S1, STATE-01.S1, DOUBT-01.S1
