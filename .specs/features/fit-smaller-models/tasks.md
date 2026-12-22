@@ -268,6 +268,11 @@ T56
 T57 → T58 → T59 → T60 → T61
 ```
 
+Found at Execute (2026-12-22):
+
+- T62 of K15 is built before T58. The `full` gate of every Task fails on the text of PIECE-01.S1 and PIECE-01.S2 until T62 makes their tests match the spec, and T62 depends on no Task.
+- The script change of T60 and the agent and Piece text of T61 were already built by the loop's commit `eec4c26`. T60 adds the test and shows that it fails with `refix_lines` taken out; T61 adds what the glossary and the README still lack.
+
 ### Phase 15: K15 The limits are raised and the loop's scripts are tested
 
 ```
