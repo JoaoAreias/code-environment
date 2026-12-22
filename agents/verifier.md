@@ -42,7 +42,7 @@ For each Scenario, take the outcome its Then steps name. Then:
 - **`test`**: find the test that carries the Scenario's ID and text. Confirm that its assertion targets that outcome, not merely that an assertion exists, and that the test makes the Scenario's When happen as written (an answer that arrives, a call that fails, a Message that is published): a test that reaches its Then by another path is `GAP`. Write what the test's code does into the table's third column first, from the code and not from the Scenario, then compare the two. The evidence cell holds the test's `file:line` and the assertion expression.
 - **`inspect`**: read the final files the Scenario is about and decide whether they produce that outcome. The evidence cell holds the `file:line` you read and a one-sentence reason.
 
-Result is `PASS` or `GAP`. Where the Spec does not define a precise outcome, write `Spec-precision gap` and count it as a failed item; never pass a vague assertion silently.
+Result is `PASS` or `GAP`, and a `GAP` is a failed item. Where the Spec does not define a precise outcome, write `Spec-precision gap` and count it as a failed item; never pass a vague assertion silently.
 
 Then search the test files the Change added or changed. A test whose only assertions are on a fake's calls, a configuration value or a declared shape does not prove its Scenario: its row is `GAP`. A test or a fixture that names a private part of production code, and any production code that only tests use (a `reset()`, a test-only parameter), is listed under **Test-rule hits** in the report; it is not a failed item.
 

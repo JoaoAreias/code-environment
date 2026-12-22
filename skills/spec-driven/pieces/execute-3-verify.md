@@ -29,7 +29,7 @@ Commit the report on its own: `docs(spec): record Verifier PASS for <feature>`. 
 
 The failed items are the entries under the report's `## Failed items`, plus each error `validate_state.py` printed that the report does not list. Nothing is fixed and nothing is planned yet: the code and the plan disagree, and which of them is wrong is the user's call.
 
-1. **One item per turn.** Items with one cause and one fix (34 Scenarios a later feature superseded) are one item. Show the first failed item: what failed, its evidence, and the Scenario it concerns. Offer the two options:
+1. **One item per turn.** Items with one cause and one fix (34 Scenarios a later feature superseded) are one item. Lead with the verdict, FAIL, and the report's **Test-rule hits** when it lists any. Then show the first failed item: what failed, its evidence, and the Scenario it concerns. Offer the two options:
    - **fix the Change**: the code or the tests are wrong, and the Scenario stands;
    - **change the Spec**: the Scenario is wrong, and it is rewritten or retired.
 
