@@ -133,6 +133,20 @@ class TwoScopes(unittest.TestCase):
         self.assertRegex(out, r"ERROR no acceptance criteria with IDs parsed")
 
 
+class SubHeadings(unittest.TestCase):
+
+    def test_a_criterion_under_a_sub_heading_is_checked(self):
+        """
+        Scenario: LOOP-03.S1 a criterion under a sub-heading is checked
+          Given a spec whose Acceptance Criteria section holds a deeper sub-heading, and under it a criterion with no Scenario
+          When the spec gate checks the spec
+          Then it exits 1 and names that criterion
+        """
+        code, out = validate(self, "base", "spec-sub-heading")
+        self.assertEqual(code, 1, out)
+        self.assertRegex(out, r"(?m)^  ERROR L\d+: DEMO-01 has no Scenario")
+
+
 class OldSpecs(unittest.TestCase):
 
     def test_an_old_spec_still_passes_the_spec_gate(self):

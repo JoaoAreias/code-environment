@@ -1836,7 +1836,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | LENS-01 | P1: A smaller model does quality work by the five lenses | T82, T83 | In Tasks |
 | LOOP-01 | P1: What the loop tried is specified and tested | T64 | Implementing |
 | LOOP-02 | P1: What the loop tried is specified and tested | T65 | Implementing |
-| LOOP-03 | P1: What the loop tried is specified and tested | T66 | In Tasks |
+| LOOP-03 | P1: What the loop tried is specified and tested | T66 | Implementing |
 | LOOP-04 | P1: What the loop tried is specified and tested | T67 | In Tasks |
 | LOOP-05 | P1: What the loop tried is specified and tested | T67 | In Tasks |
 | LOOP-06 | P1: What the loop tried is specified and tested | T67, T95 | In Tasks |

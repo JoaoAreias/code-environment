@@ -1736,9 +1736,9 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] LOOP-03.S1 holds, proven by one test that carries its ID and text and that failed before `parse_spec` changed
-- [ ] The spec gate still reports no error on the four specs under `.specs/features/`
-- [ ] Gate check passes: full, with `--only LOOP-03.S1`
+- [x] LOOP-03.S1 holds, proven by one test that carries its ID and text and that failed before `parse_spec` changed
+- [x] The spec gate still reports no error on the four specs under `.specs/features/`
+- [x] Gate check passes: full, with `--only LOOP-03.S1`
 
 **Tests**: integration
 **Scenarios**: LOOP-03.S1

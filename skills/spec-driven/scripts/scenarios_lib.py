@@ -107,6 +107,8 @@ def parse_spec(text):
     lines = text.splitlines()
     acs, scenarios, problems = [], {}, []
     in_list = False      # inside an Acceptance Criteria / Edge Cases / Unchanged Behavior list
+    heading_level = 0    # the level of the last heading read
+    list_level = 0       # the level of the heading the open list sits under
     current_ac = None
     in_fence = False
     current_scen = None
@@ -151,11 +153,16 @@ def parse_spec(text):
                 current_scen["steps"].append(norm_step(s))
             continue
 
+        head = re.match(r"^(#{1,4})\s", s)
+        if head:
+            heading_level = len(head.group(1))
         if re.match(r"^\*{0,2}Acceptance Criteria\*{0,2}", s) or re.match(r"^#{1,4}\s+(Acceptance Criteria|Edge Cases|Unchanged Behavior)\b", s):
-            in_list, current_ac = True, None
+            in_list, current_ac, list_level = True, None, heading_level
             continue
-        if re.match(r"^#{1,4}\s", s):
-            in_list, current_ac = False, None
+        if head:
+            if heading_level <= list_level:   # a deeper sub-heading stays inside the list
+                in_list = False
+            current_ac = None
             continue
         if not in_list:
             continue
