@@ -529,6 +529,7 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Recommended**: (a). The Decision is the user's and came from run Q7, where GLM stopped twice over a detail no outcome depended on.
 - **Answer**: (a).
 - With both items decided, the agent planned them as fix Ticket K24 (T96 and T97). CTX-01.S2 is written into the spec with the plan; T97 rewrites DOUBT-01.S1 so that it also names the tdd skill. The failed report stays in place for the re-verification round.
+- The user approved fix Ticket K24 ("Yes"), and T96 and T97 were built. The re-verification round checked only the two fixes, planted the surviving fault again and saw it killed, and reported PASS on 2026-12-23: 126 of 126 Scenarios proven, 118 tests passing.
 
 ## Decisions
 
