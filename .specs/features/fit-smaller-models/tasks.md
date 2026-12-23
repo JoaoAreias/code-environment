@@ -2270,9 +2270,9 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 
 **Done when**:
 
-- [ ] CTX-01.S2 holds, proven by one test that carries its ID and text
-- [ ] With `fields["status"] != "active" or ` taken out of `binding_decisions` in `phase_start.py`, that test fails; checked by applying and reverting the change
-- [ ] Gate check passes: full, with `--only CTX-01.S2`
+- [x] CTX-01.S2 holds, proven by one test that carries its ID and text
+- [x] With `fields["status"] != "active" or ` taken out of `binding_decisions` in `phase_start.py`, that test fails; checked by applying and reverting the change
+- [x] Gate check passes: full, with `--only CTX-01.S2`
 
 **Tests**: integration
 **Scenarios**: CTX-01.S2

@@ -43,6 +43,21 @@ class PhaseBlock(unittest.TestCase):
         self.assertIn(f"- spec-driven skill: `{SKILL_DIR}`", lines)
         self.assertIn(f"- Open next: `{SKILL_DIR}/pieces/specify-1-start.md`", lines)
 
+    def test_a_draft_records_decisions_are_not_listed_as_binding(self):
+        """
+        Scenario: CTX-01.S2 a draft record's Decisions are not listed as binding
+          Given a fixture repository with an active Grilling Record that binds the project with Areas "src/" and holds D-demo.1, and a draft Grilling Record that binds the project with Areas "src/" and holds D-ledger.1
+          When the phase-start command runs for the phase specify and the path src/billing/
+          Then the block holds one Binding Decision line with D-demo.1
+          And it holds no line with D-ledger.1
+        """
+        repo = fixtures.build_repo(self, "binding-active-and-draft")
+        code, out = fixtures.run_script(repo, "phase_start.py", "specify", "--paths", "src/billing/")
+        self.assertEqual(code, 0, out)
+        binding = [line for line in out.splitlines() if line.startswith("- Binding Decision")]
+        self.assertEqual(binding, ["- Binding Decision: D-demo.1 · Money is stored as integer cents (`.specs/decisions/demo.md`)"], out)
+        self.assertNotIn("D-ledger.1", out)
+
 
 class MissingGraphify(unittest.TestCase):
 
