@@ -32,16 +32,6 @@ Vale pra quase qualquer texto em português que uma pessoa vai ler: post, artigo
 
 Não vale pra código, dado bruto ou texto técnico em que a fidelidade literal pesa mais que a fluência. Nesses casos, traduzir mais perto do original é a escolha certa.
 
-## Como instalar
-
-Clone o repositório ou baixe e descompacte o ZIP:
-
-```bash
-git clone https://github.com/JoaoAreias/escrita-natural.git
-```
-
-A skill é a pasta `escrita-natural/`, com o `SKILL.md` e a pasta `references/` dentro. Copie essa pasta pro diretório de skills do Claude (o caminho exato depende do cliente que você usa) e ela passa a valer nas suas conversas, mesmo sem você citar "deixa mais natural" ou "tira a cara de tradução".
-
 ## Exemplo
 
 Antes (traduzido e com cara de IA):

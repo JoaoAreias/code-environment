@@ -1,6 +1,6 @@
 """Scenario tests for install.sh. Fixtures: tests/fixtures/installed-*/ mirror a Claude config directory.
 
-install.sh runs with CLAUDE_CONFIG_DIR, OPENCODE_CONFIG_DIR and HOME all pointing into one temp
+install.sh runs with CLAUDE_CONFIG_DIR, OPENCODE_CONFIG_DIR, PI_CODING_AGENT_DIR and HOME all pointing into one temp
 directory, so it cannot reach the real configuration of the machine running the tests.
 """
 
@@ -34,7 +34,8 @@ def install(tmp, claude):
     """Run install.sh against the sandbox; return (exit code, stdout + stderr)."""
     home = os.path.join(tmp, "home")
     os.makedirs(home, exist_ok=True)
-    env = {**os.environ, "CLAUDE_CONFIG_DIR": claude, "OPENCODE_CONFIG_DIR": os.path.join(tmp, "opencode"), "HOME": home}
+    env = {**os.environ, "CLAUDE_CONFIG_DIR": claude, "OPENCODE_CONFIG_DIR": os.path.join(tmp, "opencode"),
+           "PI_CODING_AGENT_DIR": os.path.join(tmp, "omp"), "HOME": home}
     r = subprocess.run(["bash", os.path.join(fixtures.REPO_ROOT, "install.sh")], cwd=tmp, env=env, capture_output=True, text=True)
     return r.returncode, r.stdout + r.stderr
 
@@ -171,6 +172,57 @@ class ReviewerTools(unittest.TestCase):
             rules = permission_rules(frontmatter(tmp, "opencode", "agents", f"{name}.md"))
             self.assertIn({"action": "subagent", "resource": "*", "effect": "deny"}, rules, name)
             self.assertNotIn("edit", [rule.get("action") for rule in rules if rule.get("effect") == "deny"], name)
+
+
+class VerifierAgent(unittest.TestCase):
+
+    def test_the_verifier_is_rendered_for_both_harnesses(self):
+        """
+        Scenario: AGENT-01.S1 the Verifier is rendered for both harnesses
+          Given an empty Claude config folder and an existing OPENCODE_CONFIG_DIR
+          When install.sh runs
+          Then agents/verifier.md exists in both config folders
+          And the Claude Code file's disallowedTools line holds Edit, NotebookEdit and Agent
+          And the opencode file holds the permissions rule that denies subagent
+        """
+        tmp, claude = sandbox(self)
+        os.makedirs(os.path.join(tmp, "opencode"))
+        code, out = install(tmp, claude)
+        self.assertEqual(code, 0, out)
+        self.assertTrue(os.path.isfile(os.path.join(claude, "agents", "verifier.md")), out)
+        self.assertTrue(os.path.isfile(os.path.join(tmp, "opencode", "agents", "verifier.md")), out)
+        disallowed = [line.split(":", 1)[1] for line in frontmatter(claude, "agents", "verifier.md")
+                      if line.startswith("disallowedTools:")]
+        self.assertEqual(len(disallowed), 1)
+        self.assertEqual([tool.strip() for tool in disallowed[0].split(",")], ["Edit", "NotebookEdit", "Agent"])
+        rules = permission_rules(frontmatter(tmp, "opencode", "agents", "verifier.md"))
+        self.assertIn({"action": "subagent", "resource": "*", "effect": "deny"}, rules)
+
+
+class OmpAgents(unittest.TestCase):
+
+    def test_omp_gets_the_three_agents(self):
+        """
+        Scenario: AGENT-01.S2 omp gets the three agents
+          Given an empty Claude config folder and an existing omp agent folder named by PI_CODING_AGENT_DIR
+          When install.sh runs
+          Then agents/spec-reviewer.md, agents/change-reviewer.md and agents/verifier.md exist in the omp agent folder
+          And each starts with a header that holds name, description and a tools list with no editing tool, and no spawns line
+        """
+        tmp, claude = sandbox(self)
+        os.makedirs(os.path.join(tmp, "omp"))
+        code, out = install(tmp, claude)
+        self.assertEqual(code, 0, out)
+        for name in ("spec-reviewer", "change-reviewer", "verifier"):
+            self.assertTrue(read(tmp, "omp", "agents", f"{name}.md").startswith(b"---\n"), name)
+            lines = frontmatter(tmp, "omp", "agents", f"{name}.md")
+            keys = [line.split(":", 1)[0] for line in lines]
+            self.assertEqual(keys, ["name", "description", "tools"], name)
+            self.assertEqual(lines[0].split(":", 1)[1].strip().strip('"'), name)
+            self.assertTrue(lines[1].split(":", 1)[1].strip(), name)
+            tools = [tool.strip() for tool in lines[2].split(":", 1)[1].split(",")]
+            self.assertTrue({"read", "bash", "write"} <= set(tools), tools)
+            self.assertFalse({"edit", "ast_edit", "task"} & set(tools), tools)
 
 
 if __name__ == "__main__":

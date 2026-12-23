@@ -2,36 +2,41 @@
 // Render per-harness adapters from this repo's harness-neutral sources
 // (docs/adr/0003). Called by install.sh after skills are copied.
 //
-//   node render-adapters.js <repo-dir> <claude-dir> <opencode-dir|"">
+//   node render-adapters.js <repo-dir> <claude-dir> <opencode-dir|""> [omp-dir]
 //
 // - {{SPEC_DRIVEN_DIR}} in installed skills and agents becomes the installed
 //   spec-driven skill path.
-// - agents/<name>.md -> <claude-dir>/agents/<name>.md (Claude Code; omp reads it too)
+// - agents/<name>.md -> <claude-dir>/agents/<name>.md (Claude Code)
 //                    -> <opencode-dir>/agents/<name>.md (mode: subagent, hidden)
+//                    -> <omp-dir>/agents/<name>.md (name, description, tools)
 // - COMMAND_SKILLS are human-only triggers (`disable-model-invocation: true`).
 //   opencode ignores that key, so they become opencode commands and
 //   opencode.json denies the model loading them as skills. Only skills whose
 //   body is self-contained belong here: a command has no skill directory to
 //   resolve relative files against.
-// An empty <opencode-dir> skips everything opencode.
+// An empty <opencode-dir> skips everything opencode; a missing [omp-dir] skips omp.
 
 const fs = require('fs');
 const path = require('path');
 
-const [repoDir, claudeDir, opencodeDir] = process.argv.slice(2);
+const [repoDir, claudeDir, opencodeDir, ompDir] = process.argv.slice(2);
 if (!repoDir || !claudeDir) {
-  console.error('usage: render-adapters.js <repo-dir> <claude-dir> [opencode-dir]');
+  console.error('usage: render-adapters.js <repo-dir> <claude-dir> [opencode-dir] [omp-dir]');
   process.exit(2);
 }
 const TOKEN = /\{\{SPEC_DRIVEN_DIR\}\}/g;
 const COMMAND_SKILLS = ['spec-review', 'code-review'];
 const specDriven = path.join(claudeDir, 'skills', 'spec-driven');
-// Every agent in agents/ is a reviewer: it writes one report and edits nothing
-// else, and it starts no sub-agents (D-adopt-sdd-ideas.29).
+// Every agent in agents/ (the two reviewers and the Verifier) writes one report
+// and edits nothing else, and it starts no sub-agents (D-adopt-sdd-ideas.29).
 const CLAUDE_TOOL_LIMIT = 'disallowedTools: Edit, NotebookEdit, Agent';
 // opencode's `edit` action also covers writing the report, so only sub-agents
 // are denied there (D-adopt-sdd-ideas.30).
 const OPENCODE_TOOL_LIMIT = 'permissions:\n  - action: subagent\n    resource: "*"\n    effect: deny';
+// omp gives an agent only the tools its list names: reading, searching, shell and
+// writing, with no editing tool and no `task`; with no `spawns` line it starts no
+// sub-agent (D-fit-smaller-models.47).
+const OMP_TOOL_LIMIT = 'tools: read, grep, glob, lsp, ast_grep, bash, write';
 
 function split(text) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
@@ -77,6 +82,10 @@ for (const f of fs.existsSync(agentsDir) ? fs.readdirSync(agentsDir).filter((x) 
   if (opencodeDir) {
     write(path.join(opencodeDir, 'agents', `${name}.md`),
       frontmatter([['description', meta.description], ['mode', 'subagent'], ['hidden', true]], [OPENCODE_TOOL_LIMIT]) + text);
+  }
+  if (ompDir) {
+    write(path.join(ompDir, 'agents', `${name}.md`),
+      frontmatter([['name', name], ['description', meta.description]], [OMP_TOOL_LIMIT]) + text);
   }
   console.log(`  agent ${name}`);
 }

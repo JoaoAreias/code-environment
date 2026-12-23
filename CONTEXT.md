@@ -36,6 +36,10 @@ _Avoid_: plan review, spec validation
 One assessment of a Change by the Change Reviewer, started by a human, producing Findings.
 _Avoid_: code review (alone), PR review
 
+**Re-verification round**:
+The Verifier's next check of a Change after a failed verification, once the Ticket that fixes its failed items is built. It starts from the failed report and checks only the fixes: each failed item, the Scenarios the fix Tasks name, the Tasks and the gates. It plants no new fault, and every row of the report it does not check stays as it was.
+_Avoid_: re-run, second verification, retry
+
 **Execution Approval**:
 The human's explicit go-ahead to execute planned work. For a new Spec it comes only after a Spec Review whose Findings all have Dispositions; for fixes, only after the Findings they address have Dispositions. Agreeing to a Spec, design or task plan along the way is provisional and never authorizes building, and neither does accepting a Finding.
 _Avoid_: spec approval, sign-off
@@ -88,6 +92,14 @@ _Avoid_: domain layer, business logic (alone), main module
 Every part of a feature outside its Core: I/O, glue, adapters, CRUD. It depends on the Core, never the reverse, and gets the simplest structure that works.
 _Avoid_: infrastructure, utils, support code
 
+**Business rule**:
+What an Acceptance Criterion says must be true of the domain's terms, whoever calls and however the call arrives. It is not the wire contract that carries it: a status code or the shape of a payload that another system depends on is a contract, stated apart.
+_Avoid_: business logic (alone), validation, domain logic
+
+**Interface file**:
+A source file that holds the code a business rule is reached through: it imports a web framework, a command-line library, a client library or a database library. A business rule does not live in one.
+_Avoid_: adapter file, route file, controller
+
 ## Duplication
 
 **Redundant Feature**:
@@ -112,6 +124,14 @@ _Avoid_: requirement (alone), AC rule
 One concrete Given/When/Then example of an Acceptance Criterion, identified within its Spec. Scenarios, not tests, are the contract a Change must honor.
 _Avoid_: test case, example, user story
 
+**Edge case**:
+A case at a boundary of an Acceptance Criterion where the behaviour could break: nothing, one or many; a limit; a kind of the thing; text as people type it; the same action repeated or out of order; what things look like afterwards; and what else is under way meanwhile. Each Edge case the criteria decide gets a Scenario.
+_Avoid_: corner case, negative test
+
+**Waiting point**:
+A place where code waits for something else to finish, so that another action can overlap it. The Edge cases of the kind "meanwhile" are found from them.
+_Avoid_: race, async point
+
 **Proof type**:
 How a Scenario is proven: `test`, by a Behavior Test, or `inspect`, by the Verifier reading the final files and recording its evidence. `inspect` is for changes a test cannot exercise, such as prompts, infrastructure code or configuration. `retired` marks a Scenario a later feature withdrew: it keeps its text and needs no proof.
 _Avoid_: UAT, manual test, test layer
@@ -129,7 +149,7 @@ A test that asserts how the code works (internal calls, private state, structure
 _Avoid_: unit test (as a pejorative), brittle test, mock test
 
 **Grandfathered Test**:
-A test written before Scenarios existed that no Change has yet modified or broken. It keeps its protection until a Change touches it; then it must be claimed by a back-filled Scenario or treated as an Unclaimed Test. A touched one that breaks the test rule is removed instead, never claimed (`skills/spec-driven/references/standards.md` section 3).
+A test written before Scenarios existed that no Change has yet modified or broken. It keeps its protection until a Change touches it; then it must be claimed by a back-filled Scenario or treated as an Unclaimed Test. A touched one that breaks the test rule is removed instead, never claimed.
 _Avoid_: legacy test, old test
 
 **Legacy Path**:
@@ -137,18 +157,12 @@ An older implementation kept alive beside its replacement only because some test
 _Avoid_: dead code, old version, compat layer
 
 **Collaborator**:
-An object the project or a third party provides, with behaviour of its own, such as a repository, a gateway, an HTTP client or other core functionality. It is passed in as a typed dependency; `skills/tdd/mocking.md` says when and how a test fakes it.
+An object the project or a third party provides, with behaviour of its own, such as a repository, a gateway, an HTTP client or other core functionality. It is passed in as a typed dependency, and a test fakes it when it lies outside the behaviour the Scenario names.
 _Avoid_: dependency (alone), helper
 
 **Runtime facility**:
 Part of the language itself, such as the clock, sleeping, randomness or environment variables. Code reads it directly, never as a parameter, and a test mocks it with the test framework.
 _Avoid_: test hook, injected clock
-
-## Learning
-
-**Lesson**:
-A one-sentence, project-local rule distilled from a grounded signal (a verification failure or a Finding's Disposition), trusted only once it recurs across distinct features. Author Lessons teach whoever plans and builds; Reviewer Lessons teach the reviewers what not to raise again.
-_Avoid_: rule, learning, memory, tip
 
 ## Roles
 
@@ -164,6 +178,28 @@ _Avoid_: spec validator, planner
 The independent judge that runs after the Verifier and assesses a Change the way a staff engineer would: judgment, production risk, design fit, and whether the Claims about it hold.
 _Avoid_: reviewer (alone), code-review skill, critic, auditor
 
+## Skill layout
+
+**Outcome**:
+One of the eleven results the workflow exists to produce: no bugs, low coupling, a Change that respects the design, reuse of libraries, frameworks and existing code, useful tests, simplicity, honesty about what was done, true edge cases, minimal change, a Change that is what the user asked for, and a readable trail. A part of the skills is essential only when it contributes to one.
+_Avoid_: goal, rubric, quality attribute
+
+**Lens**:
+One of the five views by which a model's work is judged: how it models the domain, the questions it asks, the design, the tests, and whether it follows the repository's conventions. A Lens is judged on what the model produced before anyone corrected it.
+_Avoid_: rubric, dimension, score
+
+**Main path**:
+The skill text an agent reads on a normal run of the workflow, from the first grill question to the Change Review, with nothing unusual happening.
+_Avoid_: core flow, happy path, default path
+
+**Piece**:
+One file of the Main path, holding the instructions for one moment of use, such as writing the Spec or working one Task. It ends by naming the next Piece and never points sideways to another file.
+_Avoid_: reference, chunk, module, step file
+
+**Trigger file**:
+A skill file outside the Main path, opened only when its named trigger occurs, such as "publish tickets" or a teammate's plan as input.
+_Avoid_: extension, appendix, optional reference
+
 ## Relationships
 
 - A **Spec** has many **Tickets**; a **Ticket** has many **Tasks**, and each **Task** belongs to exactly one **Ticket** and is finished by exactly one commit.
@@ -173,6 +209,11 @@ _Avoid_: reviewer (alone), code-review skill, critic, auditor
 ## Rules
 
 - Nothing is added to a **Spec** or a **Change** without a **Need**.
-- A test fakes only what lies outside its **Scenario**'s behaviour, never the behaviour itself.
+- Business rules are kept apart from the communication infrastructure they are reached through, such as HTTP, a command line, a database client or a broker, with a clear boundary between the modules. This holds in the **Core** and in the **Periphery** alike, and it is part of keeping the code simple.
+- A test fakes only what lies outside its **Scenario**'s behaviour, never the behaviour itself. A fake holds no business rule: it answers what the test tells it to.
+- A business rule is proven by a **Behavior Test** that calls the module that holds it; the code it is reached through gets a test only for what another system depends on.
+- A rule or a fact about a term of the domain belongs to the part that owns the term, whoever calls.
 - A **Scenario** changes only in the **Spec** that owns it: a later feature rewrites it there or retires it, and a retired **Scenario** keeps its text.
-- Work goes Specify, Design (Medium scope and above), Tasks, **Spec Review**, **Execution Approval**, Execute, **Verifier**, **Change Review**, in that order; nothing is built before **Execution Approval**.
+- After a failed verification, nothing is fixed until the user has decided each failed item: fix the **Change**, or change the **Spec**.
+- Skill text stays in the **Main path** only when it contributes to an **Outcome**; what does not moves to a **Trigger file**, and is deleted only by a **Decision**.
+- Work goes Specify, Design (for a Full feature, or a Small change with an architectural choice), Tasks, **Spec Review**, **Execution Approval**, Execute, **Verifier**, **Change Review**, in that order; nothing is built before **Execution Approval**.

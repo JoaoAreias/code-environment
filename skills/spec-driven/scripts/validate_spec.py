@@ -9,18 +9,22 @@ on the spec.md markdown artifact - never on the target codebase - so it stays
 stack-agnostic and tool-agnostic.
 
 What it checks (heuristic markdown inspection, not a full parser):
-  ERROR  - a required section is missing (Small scope has a shorter list)
+  ERROR  - a required section is missing (the same list at both scopes, Small and Full;
+           a native spec needs `Assumptions` or the older `Decisions & Assumptions`)
   ERROR  - `Existing Capabilities` or `Standards` is empty or still a placeholder
+  ERROR  - no acceptance criterion with an ID is parsed, at either scope (no heading is required)
   ERROR  - an acceptance criterion has no requirement ID or no SHALL (not EARS-shaped)
   ERROR  - an acceptance criterion has no Scenario, or a Scenario lacks Given/When/Then,
            sits under the wrong criterion, or reuses an ID
-  ERROR  - in `Decisions & Assumptions`, a Decisions row has an empty "Choice" or
-           "Rationale" cell, or an Assumptions row has an empty "Chosen default" or
-           "Rationale" cell (tables are found by header name; a body of `none` is accepted)
-  ERROR  - a Requirement Traceability row has a malformed ID, or a criterion ID is missing from it
+  ERROR  - in `Assumptions` (or `Decisions & Assumptions`), a Decisions row has an empty
+           "Choice" or "Rationale" cell, or an Assumptions row has an empty "Chosen default"
+           or "Rationale" cell (tables are found by header name; a body of `none` is accepted;
+           a Decisions table is checked only where an older spec has one)
+  ERROR  - where a spec has a Requirement Traceability table: a row has a malformed ID,
+           or a criterion ID is missing from it
   WARN   - a legacy spec (no `**Grilling Record**:` line) has no `Decisions & Assumptions`
            section; its old `Assumptions & Open Questions` table is checked instead
-  WARN   - no `**Scope**:` line (Medium+ rules applied)
+  WARN   - no `**Scope**:` line (Full rules applied; Medium, Large and Complex read as Full)
   WARN   - an AC has SHALL but no recognizable EARS lead keyword
   WARN   - template placeholder rows are still present (spec not filled in)
   WARN   - open questions are not explicitly resolved
@@ -44,25 +48,17 @@ import sys
 
 from scenarios_lib import find_tables, parse_spec, spec_is_native, spec_scope
 
+ASSUMPTIONS = "Assumptions"
 DECISIONS = "Decisions & Assumptions"
 LEGACY_ASSUMPTIONS = "Assumptions & Open Questions"
 
+# One spec template for both scopes, so one list (D-fit-smaller-models.21). It holds what
+# specs of every scope written before that Decision also have, so they keep passing
+# (D-fit-smaller-models.17). The Assumptions section is checked on its own.
 REQUIRED_SECTIONS = [
     "Problem Statement",
     "Existing Capabilities",
     "Standards",
-    "Out of Scope",
-    DECISIONS,
-    "User Stories",
-    "Requirement Traceability",
-]
-REQUIRED_SECTIONS_SMALL = [
-    "Problem Statement",
-    "Existing Capabilities",
-    "Standards",
-    DECISIONS,
-    "Acceptance Criteria",
-    "Steps",
 ]
 
 ID_RE = re.compile(r"^[A-Z][A-Z0-9]*-\d+$")
@@ -112,14 +108,15 @@ def section_bounds(lines, name):
     """Return (start, end) line indices for a `## name` section body."""
     start = None
     for i, ln in enumerate(lines):
-        if re.match(r"^#{1,3}\s+" + re.escape(name) + r"\s*$", ln.strip()):
-            start = i + 1
+        m = re.match(r"^(#{1,3})\s+" + re.escape(name) + r"\s*$", ln.strip())
+        if m:
+            start, level = i + 1, len(m.group(1))
             break
     if start is None:
         return None
     end = len(lines)
     for j in range(start, len(lines)):
-        if re.match(r"^#{1,3}\s+\S", lines[j]):
+        if re.match(r"^#{1,%d}\s+\S" % level, lines[j]):  # a deeper sub-heading stays inside the section
             end = j
             break
     return (start, end)
@@ -163,17 +160,19 @@ def check(spec_path):
     errors, warnings = [], []
     scope = spec_scope(text)
     if scope is None:
-        warnings.append("no '**Scope**: Small|Medium|Large|Complex' line - Medium+ rules applied")
+        warnings.append("no '**Scope**: Small|Full' line - Full rules applied")
     small = scope == "Small"
     native = spec_is_native(text)
 
     # 1. Required sections.
-    for name in (REQUIRED_SECTIONS_SMALL if small else REQUIRED_SECTIONS):
+    for name in REQUIRED_SECTIONS:
         if section_bounds(lines, name) is None:
-            if name == DECISIONS and not native:
-                warnings.append(f"legacy spec (no **Grilling Record** line): missing section ## {name}")
-            else:
-                errors.append(f"missing required section: ## {name}")
+            errors.append(f"missing required section: ## {name}")
+    if section_bounds(lines, ASSUMPTIONS) is None and section_bounds(lines, DECISIONS) is None:
+        if native:
+            errors.append(f"missing required section: ## {ASSUMPTIONS} (or the older ## {DECISIONS})")
+        else:
+            warnings.append(f"legacy spec (no **Grilling Record** line): missing section ## {DECISIONS}")
     for name in ("Existing Capabilities", "Standards"):
         b = section_bounds(lines, name)
         if b:
@@ -192,12 +191,12 @@ def check(spec_path):
         elif note.startswith("warn"):
             warnings.append(f"L{ac['line']}: {ac['id']} has SHALL but no EARS keyword (WHEN/WHILE/WHERE/IF or ubiquitous 'The … shall'): {ac['text'][:60]}")
     if not parsed["acs"]:
-        warnings.append("no acceptance criteria with IDs parsed - is the spec filled in?")
+        errors.append("no acceptance criteria with IDs parsed - is the spec filled in?")
 
-    # 3. Decisions & Assumptions: table cells filled. Tables are found by header name.
+    # 3. Assumptions (or Decisions & Assumptions): table cells filled. Tables are found by header name.
     #    A legacy spec keeps its old section, checked at the scopes that always had it.
-    title = DECISIONS
-    b = section_bounds(lines, DECISIONS)
+    title = ASSUMPTIONS if section_bounds(lines, ASSUMPTIONS) else DECISIONS
+    b = section_bounds(lines, title)
     if b is None and not native and not small:
         title = LEGACY_ASSUMPTIONS
         b = section_bounds(lines, LEGACY_ASSUMPTIONS)
@@ -207,7 +206,7 @@ def check(spec_path):
         template_seen = False
         for kind, headers, required in (
             ("decision", ("ID", "Choice"), ("Choice", "Rationale")),
-            ("assumption", ("Assumption", "Chosen default") if title == DECISIONS else ("Chosen default",),
+            ("assumption", ("Assumption", "Chosen default") if title != LEGACY_ASSUMPTIONS else ("Chosen default",),
              ("Chosen default", "Rationale")),
         ):
             for row in (r for t in find_tables(section, *headers) for r in t):
@@ -230,10 +229,7 @@ def check(spec_path):
             elif not re.search(r"open questions.*:\s*none", oq_clean):
                 warnings.append("open questions do not read as resolved ('Open questions: none')")
 
-    if small:
-        return errors, warnings
-
-    # 4. Requirement traceability IDs.
+    # 4. Requirement traceability IDs, where the spec has the table (D-fit-smaller-models.42).
     b = section_bounds(lines, "Requirement Traceability")
     if b:
         section = lines[b[0]:b[1]]

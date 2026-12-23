@@ -32,7 +32,7 @@ Translationese and AI speech both pull toward stiff, over-correct, statistically
 
 | Context | Register |
 | :-- | :-- |
-| Blog / content / tech writing | Polished but energetic, the register of mainstream Brazilian tech journalism (think TecMundo/Voxel). Clean, medium-length sentences with real flair in word choice (*começa quente*, *uma enxurrada de novidades*), light reader address and the occasional rhetorical aside (*Quem diria, não?*), English tech/game terms kept as-is. Have a point of view, but write it as engaging journalism, not as loose spoken text (avoid *tava, te salva, modinha* and other text-message syntax). |
+| Blog / content / tech journalism | Polished but energetic, the register of mainstream Brazilian tech journalism (think TecMundo/Voxel). Clean, medium-length sentences with real flair in word choice (*começa quente*, *uma enxurrada de novidades*), light reader address and the occasional rhetorical aside (*Quem diria, não?*), English tech/game terms kept as-is. Have a point of view, but write it as engaging journalism, not as loose spoken text (avoid *tava, te salva, modinha* and other text-message syntax). |
 | Slack / WhatsApp / chat | Casual, direct, lean. Drop ceremony. Imperatives are fine. |
 | Email / professional | Cordial but human. Polite ≠ stiff; an internal email rarely needs "Prezado(a) Senhor(a)." |
 | Academic / master's | Precise and formal — but still native. Formality is rigor and clarity, not archaic constructions or passive-voice fog. |

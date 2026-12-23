@@ -12,11 +12,12 @@ silently.
 Usage:
   python3 <skill-dir>/scripts/prep_review.py spec   [feature | path] [--root DIR]
   python3 <skill-dir>/scripts/prep_review.py change [feature] [--root DIR]
-          [--base REF] [--no-spec] [--unverified]
+          [--base REF] [--no-spec] [--unverified] [--no-sonar]
+  python3 <skill-dir>/scripts/prep_review.py verify feature [--root DIR] [--base REF] [--critical]
 
-spec:   requires tasks.md at every scope and design.md at Medium, Large or Complex;
+spec:   requires tasks.md at every scope and design.md at Full (or the older Medium, Large or Complex);
         commits the plan (.specs/features/<feature>/ plus .specs/decisions/,
-        .specs/STATE.md, the lessons store, CONTEXT-MAP.md and every CONTEXT.md)
+        .specs/STATE.md, CONTEXT-MAP.md and every CONTEXT.md)
         so a reviewer's stray edit can always be undone, refusing when other
         uncommitted changes exist.
         A path to a file or folder outside .specs/features/ is a foreign plan
@@ -25,57 +26,36 @@ spec:   requires tasks.md at every scope and design.md at Medium, Large or Compl
         .specs/reviews/<slug of the path>/spec-review-<n>.md.
 change: requires a clean tree, a non-empty Change, a Spec (unless --no-spec), and
         a PASS validation.md (unless --unverified). A FAIL verdict always stops.
-Both:   refresh the graphify graph (graphify-out/ is kept out of git through
+        --no-sonar adds a line saying the SonarQube evidence is missing by the
+        user's choice, so the reviewer reviews without it (D-fit-smaller-models.24).
+verify: prints the Verifier's context: the feature, its plan files and record, the
+        diff base, the commands to run, the report path and the number of faults to
+        inject, 3, or 5 with --critical (D-fit-smaller-models.53).
+spec, change: refresh the graphify graph (graphify-out/ is kept out of git through
         .git/info/exclude) and pick the next run number for the report file.
 
 Exit codes: 0 ready, 1 precondition failed (message says what to do), 2 usage error.
 """
 
 import argparse
-import datetime as _dt
 import glob
 import hashlib
 import os
 import re
-import shutil
 import subprocess
 import sys
 
-from scenarios_lib import find_tables, git, spec_is_native, spec_scope
+from phase_start import (SKILL_DIR, Stop, binding_decisions, disposition_status, ensure_graphify, feature_areas,
+                         feature_records, features_dir, latest, legacy_sources, must_git, refresh_graph,
+                         standard_sources, unreadable_records)
+from scenarios_lib import git, spec_is_native, spec_scope
+from validate_tasks import FILE_HINT_RE, parse_tasks, parse_tickets
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKILL_DIR = os.path.dirname(HERE)
-STANDARD_SOURCES = [
-    "AGENTS.md", "CLAUDE.md", "CONTRIBUTING.md", "CODING_STANDARDS.md", "STYLEGUIDE.md",
-    "docs/CONTRIBUTING.md", ".editorconfig", ".github/copilot-instructions.md", "openspec/config.yaml",
-]
-STANDARD_GLOBS = ["docs/**/*standard*.md", "docs/**/*style*.md", "docs/**/*convention*.md",
-                  "docs/**/*guideline*.md", ".cursor/rules/*", ".claude/rules/*", ".kiro/steering/*.md"]
+FOLDER_HINT_RE = re.compile(r"`([\w./-]+/)`")  # a folder a Task's Where names, written as `path/`
 # Shared planning files the pre-review commit protects next to the feature folder.
 # Every file named CONTEXT.md is protected too (see in_plan).
-SHARED_PLAN_PATHS = [".specs/decisions/", ".specs/STATE.md", ".specs/LESSONS.md", ".specs/lessons.json", "CONTEXT-MAP.md"]
-LINT_CONFIGS = [".eslintrc*", "eslint.config.*", "biome.json*", "ruff.toml", ".ruff.toml", "pyproject.toml",
-                ".golangci.y*ml", ".rubocop.yml", "detekt.yml", ".pre-commit-config.yaml", "tsconfig.json"]
-
-
-class Stop(Exception):
-    pass
-
-
-def run(cmd, cwd):
-    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
-    return r.returncode, r.stdout.strip(), r.stderr.strip()
-
-
-def must_git(root, *args):
-    rc, out, err = git(root, *args)
-    if rc != 0:
-        raise Stop(f"`git {' '.join(args)}` failed:\n{err or out}")
-    return out.strip()
-
-
-def features_dir(root):
-    return os.path.join(root, ".specs", "features")
+SHARED_PLAN_PATHS = [".specs/decisions/", ".specs/STATE.md", "CONTEXT-MAP.md"]
 
 
 def list_features(root):
@@ -109,72 +89,6 @@ def next_run(fdir, prefix):
     return n, os.path.join(fdir, f"{prefix}-{n}.md"), prev
 
 
-def disposition_status(path):
-    """Return (findings, undisposed IDs) for a review file."""
-    if not path or not os.path.isfile(path):
-        return 0, []
-    text = open(path, encoding="utf-8", errors="replace").read()
-    ids = re.findall(r"^#{2,4}\s+((?:SR|CR)\d+-F\d+)\b", text, re.MULTILINE)
-    open_ids = []
-    blocks = re.split(r"^(?=#{2,4}\s+(?:SR|CR)\d+-F\d+\b)", text, flags=re.MULTILINE)
-    for b in blocks:
-        m = re.match(r"^#{2,4}\s+((?:SR|CR)\d+-F\d+)\b", b)
-        if not m:
-            continue
-        d = re.search(r"\*\*Disposition\*\*\s*:\s*(.*)", b)
-        val = (d.group(1).strip().lower() if d else "")
-        if not (val.startswith("accept") or val.startswith("reject")):
-            open_ids.append(m.group(1))
-    return len(ids), open_ids
-
-
-def latest(fdir, prefix):
-    if not os.path.isdir(fdir):
-        return None
-    nums = sorted(int(m.group(1)) for f in os.listdir(fdir) for m in [re.match(prefix + r"-(\d+)\.md$", f)] if m)
-    return os.path.join(fdir, f"{prefix}-{nums[-1]}.md") if nums else None
-
-
-def ensure_graphify(root):
-    """Fail early when graphify is missing; keep graphify-out/ out of git without touching .gitignore."""
-    exe = shutil.which("graphify")
-    if not exe:
-        raise Stop("graphify is not installed, so duplicate detection has no evidence.\n"
-                   "Install it with `uv tool install graphifyy` (or re-run code-environment's install.sh), then retry.")
-    exclude = os.path.join(must_git(root, "rev-parse", "--absolute-git-dir"), "info", "exclude")
-    os.makedirs(os.path.dirname(exclude), exist_ok=True)
-    current = open(exclude, encoding="utf-8").read() if os.path.exists(exclude) else ""
-    if "graphify-out/" not in current.split():
-        with open(exclude, "a", encoding="utf-8") as f:
-            f.write(("" if current.endswith("\n") or not current else "\n") + "graphify-out/\n")
-    return exe
-
-
-def refresh_graph(root):
-    exe = ensure_graphify(root)
-    rc, out, err = run([exe, "update", "."], root)
-    if rc != 0:
-        raise Stop(f"`graphify update .` failed:\n{err or out}")
-    stats = re.search(r"(\d+ nodes, \d+ edges)", out + err)
-    return f"`graphify-out/graph.json` refreshed {_dt.datetime.now().strftime('%Y-%m-%d %H:%M')}" + (f" ({stats.group(1)})" if stats else "")
-
-
-def standard_sources(root):
-    found = [p for p in STANDARD_SOURCES if os.path.isfile(os.path.join(root, p))]
-    for g in STANDARD_GLOBS:
-        found += [os.path.relpath(p, root) for p in glob.glob(os.path.join(root, g), recursive=True) if os.path.isfile(p)]
-    lint = [os.path.relpath(p, root) for g in LINT_CONFIGS for p in glob.glob(os.path.join(root, g))]
-    return sorted(set(found)), sorted(set(lint))
-
-
-def reviewer_lessons(root):
-    if not os.path.isfile(os.path.join(root, ".specs", "lessons.json")):
-        return "(no lessons store)"
-    rc, out, err = run([sys.executable, os.path.join(HERE, "lessons.py"), "--root", root, "list",
-                        "--status", "confirmed", "--audience", "reviewer"], root)
-    return out or err
-
-
 def script_summary(root, *args, keep=25):
     r = subprocess.run([sys.executable, *args], cwd=root, capture_output=True, text=True)
     rc, lines = r.returncode, (r.stdout + r.stderr).splitlines()
@@ -186,22 +100,6 @@ def script_summary(root, *args, keep=25):
 
 def in_plan(path, plan):
     return os.path.basename(path) == "CONTEXT.md" or any(path == x or path.startswith(x) for x in plan)
-
-
-def feature_records(root, feature):
-    """Repo-relative paths of the Grilling Records whose summary.md row names `feature` in its Specs cell."""
-    path = os.path.join(root, ".specs", "decisions", "summary.md")
-    if not os.path.isfile(path):
-        return []
-    records = []
-    for table in find_tables(open(path, encoding="utf-8", errors="replace").read().splitlines(), "File", "Specs"):
-        for row in table:
-            if feature not in re.findall(r"[\w.-]+", row.get("specs", "")):
-                continue
-            link = re.search(r"\]\(([^)]+)\)", row.get("file", ""))
-            name = link.group(1) if link else row.get("file", "").strip("` ")
-            records.append(os.path.normpath(os.path.join(".specs", "decisions", name)))
-    return records
 
 
 def pick_feature(root, feature, changed=None):
@@ -230,7 +128,7 @@ def header(lines, title, root):
     lines.append(f"## Review context ({title})")
     lines.append("")
     lines.append(f"- Repository: `{root}`")
-    lines.append(f"- spec-driven skill: `{SKILL_DIR}` (scripts in `scripts/`, references in `references/`)")
+    lines.append(f"- spec-driven skill: `{SKILL_DIR}` (scripts in `scripts/`, Pieces in `pieces/`, Trigger files in `triggers/`)")
 
 
 def feature_in_path(root, target):
@@ -283,6 +181,25 @@ def snapshot(root, plan, name):
     return f"- Reviewed commit: `{must_git(root, 'rev-parse', '--short', 'HEAD')}` ({snap})"
 
 
+def plan_paths(root, feature):
+    """The paths a feature's plan touches: the Areas of its Grilling Records and the files and folders its Tasks name."""
+    path = os.path.join(features_dir(root), feature, "tasks.md")
+    tasks = parse_tasks(open(path, encoding="utf-8").read().splitlines()) if os.path.isfile(path) else {}
+    named = [p for t in tasks.values() for p in FILE_HINT_RE.findall(t["where"]) + FOLDER_HINT_RE.findall(t["where"])]
+    return list(dict.fromkeys(feature_areas(root, feature) + named))
+
+
+def decision_lines(root, paths):
+    """One line per Decision that binds `paths`, and the legacy decision sources that govern them (D-fit-smaller-models.45, .51)."""
+    if paths:
+        lines = [f"- Binding Decision: {did} · {title} (`{rel}`)" for did, title, rel in binding_decisions(root, paths)]
+        lines = lines or ["- Binding Decisions: none for the paths under review"]
+    else:
+        lines = ["- Binding Decisions: no paths under review to match against Areas; read `.specs/decisions/summary.md`"]
+    lines += [f"- Unreadable Grilling Record: `{rel}` (no Status or Areas line)" for rel in unreadable_records(root)]
+    return lines + [f"- Legacy decision source: {src}" for src in legacy_sources(root, paths)]
+
+
 def feature_target(root, feature):
     """Return (name, report dir, intro lines, decision lines, structural check lines) for a feature's plan."""
     fdir = os.path.join(features_dir(root), feature)
@@ -293,7 +210,7 @@ def feature_target(root, feature):
     scope = spec_scope(spec_text) or "unknown"
     if not os.path.isfile(os.path.join(fdir, "tasks.md")):
         raise Stop(f"{rel}/tasks.md does not exist; every feature needs Tasks and Tickets before a Spec Review. Run the Tasks phase first")
-    if scope in ("Medium", "Large", "Complex") and not os.path.isfile(os.path.join(fdir, "design.md")):
+    if scope in ("Full", "Medium", "Large", "Complex") and not os.path.isfile(os.path.join(fdir, "design.md")):
         raise Stop(f"{rel}/design.md does not exist; a {scope} feature needs a Design before a Spec Review. Run the Design phase first")
     present = [f for f in ("spec.md", "design.md", "tasks.md") if os.path.isfile(os.path.join(fdir, f))]
     intro = [f"- Feature: `{feature}` · scope: {scope}",
@@ -305,6 +222,7 @@ def feature_target(root, feature):
         decisions.append(f"- Legacy decision source: `{rel}/context.md`")
     if not spec_is_native(spec_text):
         decisions.append("- Decisions log: `.specs/STATE.md`" if os.path.isfile(os.path.join(root, ".specs", "STATE.md")) else "- Decisions log: none")
+    decisions += decision_lines(root, plan_paths(root, feature))
     checks = []
     for script in ("validate_spec.py", "validate_tasks.py"):
         rc, text = script_summary(root, os.path.join(HERE, script), feature, "--root", root)
@@ -360,7 +278,7 @@ def foreign_target(root, rel):
                          else f"- New capability `{cap}`: no current spec")
     checks = ["Skipped: the plan is foreign (not written by spec-driven), so `validate_spec.py` and `validate_tasks.py`, "
               "which check spec-driven's own file format, do not apply."]
-    return slug, os.path.join(root, ".specs", "reviews", slug), intro, [], checks
+    return slug, os.path.join(root, ".specs", "reviews", slug), intro, decision_lines(root, files), checks
 
 
 def prep_spec(args, root):
@@ -384,10 +302,6 @@ def prep_spec(args, root):
         f"- Lint/format configs: {', '.join('`' + s + '`' for s in lint) or 'none found'}",
         f"- Graph: {graph}",
         "",
-        "### Reviewer Lessons (confirmed)",
-        "",
-        reviewer_lessons(root),
-        "",
         "### Structural checks",
         "",
         *checks,
@@ -395,7 +309,7 @@ def prep_spec(args, root):
     return "\n".join(out)
 
 
-def resolve_base(root, base):
+def resolve_base(root, base, fdir=None):
     if base:
         return must_git(root, "rev-parse", "--verify", base + "^{commit}"), base
     for ref in ("origin/HEAD", "origin/main", "origin/master", "main", "master"):
@@ -404,7 +318,25 @@ def resolve_base(root, base):
             rc, mb, _ = git(root, "merge-base", "HEAD", ref)
             if rc == 0 and mb.strip():
                 return mb.strip(), f"merge-base with {ref}"
+    if fdir:  # no default branch: the Change starts after the latest Spec Review report was committed
+        rc, out, _ = git(root, "log", "-1", "--format=%H", "--", os.path.join(os.path.relpath(fdir, root), "spec-review-*.md"))
+        if rc == 0 and out.strip():
+            return out.strip(), "the commit of the latest Spec Review report"
     raise Stop("cannot find a base for the Change; pass --base <ref>")
+
+
+def outside_tasks(root, feature, changed):
+    """The changed files that no Task's Where names (D-fit-smaller-models.56).
+
+    Files under .specs/ are left out, and a file under a folder that a Where names counts as named.
+    """
+    path = os.path.join(features_dir(root), feature, "tasks.md")
+    tasks = parse_tasks(open(path, encoding="utf-8").read().splitlines()) if os.path.isfile(path) else {}
+    wheres = [t["where"] for t in tasks.values()]
+    files = {f for w in wheres for f in FILE_HINT_RE.findall(w)}
+    folders = {d for w in wheres for d in FOLDER_HINT_RE.findall(w)}
+    return [p for p in changed
+            if not p.startswith(".specs/") and p not in files and not any(p.startswith(d) for d in folders)]
 
 
 def prep_change(args, root):
@@ -468,7 +400,10 @@ def prep_change(args, root):
         f"- Base: `{base_sha[:12]}` ({base_label}) · Head: `{head[:12]}` · {stat}",
         f"- Diff: `git diff {base_sha[:12]}...HEAD`",
         f"- Verifier: {verifier}",
+        *decision_lines(root, changed),
     ]
+    if args.no_sonar:
+        out.append("- SonarQube: the evidence is missing by the user's choice; review without it and say so in the report")
     if fdir:
         sr = latest(fdir, "spec-review")
         if not sr:
@@ -477,6 +412,8 @@ def prep_change(args, root):
             total, open_ids = disposition_status(sr)
             out.append(f"- Spec Review: `{os.path.relpath(sr, root)}` · {total} Finding(s)"
                        + (f" · WITHOUT Disposition: {', '.join(open_ids)} (flag it)" if open_ids else " · all have Dispositions"))
+        outside = outside_tasks(root, feature, changed)
+        out.append("- Changed outside every Task: " + (", ".join(f"`{p}`" for p in outside) or "none"))
     out += [
         f"- Run: CR{n} · write the report to `{report if not fdir else os.path.relpath(report, root)}` · Finding IDs `CR{n}-F1`, ...",
         f"- Previous run: `{prev if not fdir else os.path.relpath(prev, root)}`" if prev else "- Previous run: none",
@@ -489,10 +426,6 @@ def prep_change(args, root):
         "```",
         commits,
         "```",
-        "",
-        "### Reviewer Lessons (confirmed)",
-        "",
-        reviewer_lessons(root),
     ]
     if feature:
         rc, text = script_summary(root, os.path.join(HERE, "validate_scenarios.py"), feature, "--root", root, "--since", base_sha)
@@ -500,14 +433,74 @@ def prep_change(args, root):
     return "\n".join(out)
 
 
+def refix_lines(fdir, rel):
+    """The lines of a re-verification round: the feature has a report and its last Ticket is a fix Ticket (D-fit-smaller-models.59)."""
+    tpath, report = os.path.join(fdir, "tasks.md"), os.path.join(fdir, "validation.md")
+    if not (os.path.isfile(tpath) and os.path.isfile(report)):
+        return []
+    lines = open(tpath, encoding="utf-8").read().splitlines()
+    tasks, tickets = parse_tasks(lines), parse_tickets(lines)
+    if not tickets:
+        return []
+    kid, ticket = tickets[-1]
+    fixing = [tasks[t] for t in ticket["tasks"] if t in tasks]
+    if not fixing or not all(t.get("fixes") for t in fixing):
+        return []
+    out = [f"- Round: re-verification of fix Ticket {kid}, starting from the report at `{rel}/validation.md`"]
+    for tid in ticket["tasks"]:
+        t = tasks[tid]
+        out.append(f"- Fix Task: {tid} · fixes {t['fixes']} · Scenarios: {', '.join(sorted(t['scenarios'] or [])) or 'none'}")
+    return out
+
+
+def prep_verify(args, root):
+    """The Verifier's context, so the author never writes the Verifier's prompt (D-fit-smaller-models.8)."""
+    feature = pick_feature(root, args.feature)
+    fdir = os.path.join(features_dir(root), feature)
+    rel = os.path.relpath(fdir, root)
+    present = [f for f in ("spec.md", "design.md", "tasks.md") if os.path.isfile(os.path.join(fdir, f))]
+    if "spec.md" not in present:
+        raise Stop(f"{rel}/spec.md does not exist; there is nothing to verify against")
+    records = feature_records(root, feature)
+    base_sha, base_label = resolve_base(root, args.base, fdir)
+    script = os.path.join(SKILL_DIR, "scripts")
+    refix = refix_lines(fdir, rel)
+    out = []
+    header(out, "Verification", root)
+    out += [
+        f"- Feature: `{feature}`",
+        f"- Plan files: {', '.join('`' + rel + '/' + f + '`' for f in present)}",
+        "- Grilling Records: " + (", ".join(f"`{r}`" for r in records)
+                                  or "none named for this feature in `.specs/decisions/summary.md`"),
+        f"- Base: `{base_sha[:12]}` ({base_label}) · Head: `{must_git(root, 'rev-parse', '--short=12', 'HEAD')}`",
+        f"- Diff: `git diff {base_sha[:12]}...HEAD`",
+        f"- Report: write `{rel}/validation.md` and no other file",
+        *decision_lines(root, plan_paths(root, feature)),
+        *refix,
+        "",
+        "### Commands",
+        "",
+        "- The gate commands in the `## Gate Check Commands` section of `tasks.md`",
+        f"- `python3 {script}/validate_scenarios.py {feature} --root {root} --since {base_sha[:12]}`",
+        f"- `python3 {script}/validate_scenarios.py --all --root {root}`",
+        f"- `python3 {script}/validate_state.py {feature} --root {root}`, after the report is written",
+        "",
+        ("Faults to inject: no new fault; re-plant only a surviving fault that the report lists as a failed item" if refix
+         else f"Faults to inject: {5 if args.critical else 3}"),
+    ]
+    return "\n".join(out)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="prep_review.py", description="Preconditions and context for a review run.")
-    p.add_argument("mode", choices=["spec", "change"])
+    p.add_argument("mode", choices=["spec", "change", "verify"])
     p.add_argument("feature", nargs="?", default=None)
     p.add_argument("--root", default=".")
     p.add_argument("--base", default=None)
     p.add_argument("--no-spec", action="store_true")
     p.add_argument("--unverified", action="store_true")
+    p.add_argument("--no-sonar", action="store_true")
+    p.add_argument("--critical", action="store_true")
     args = p.parse_args(argv)
     root = os.path.abspath(args.root)
     rc, top, _ = git(root, "rev-parse", "--show-toplevel")
@@ -517,7 +510,7 @@ def main(argv=None):
     root = top.strip()
     try:
         ensure_graphify(root)
-        text = prep_spec(args, root) if args.mode == "spec" else prep_change(args, root)
+        text = {"spec": prep_spec, "change": prep_change, "verify": prep_verify}[args.mode](args, root)
     except Stop as e:
         print(f"STOP: {e}")
         return 1
