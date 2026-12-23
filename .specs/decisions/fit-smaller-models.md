@@ -513,6 +513,23 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - The accepted Findings were applied to the plan: the spec has 88 criteria and 123 Scenarios, and the 31 `inspect` Scenarios of the two re-grills hold 50 steps where they held 107; `design.md`'s section of 2026-12-22 has no rule module; `tasks.md` has 28 Tasks in eight Tickets for the two re-grills, without Ticket K22. Both gates pass with no error.
 - No Lessons were recorded: D-fit-smaller-models.25 deletes the layer.
 
+### Verification round 4 (2026-12-22)
+- The user gave Execution Approval ("Execute") and chose Opus workers checked by the agent. The 32 open Tasks were built: fix Ticket K14 and Tickets K15 to K21 and K23. Two plan errors showed at Execute and the agent corrected them, each in its own commit: T62 was built before the tests of K14, whose gates failed until it was; and T66 named a parser fix, because the loop had not built what D-fit-smaller-models.91 says. The run after the build was made and reported (`docs/research/small-model-quality-loop/after-the-build.md`).
+- The fourth Verifier ran as a full round, because the last Ticket is no fix Ticket. It reported FAIL: 125 of 125 Scenarios proven, 117 tests passing, 2 of 3 injected faults caught, and two failed items.
+
+#### VR4-1 · Nothing proves that a draft record's Decisions do not bind
+- **Item**: with the check for `active` taken out of `binding_decisions` in `phase_start.py`, all 117 tests pass. A draft record's Decisions are then printed as `Binding Decision:` lines in every phase-start block and, through `decision_lines`, in every review context. CTX-01 and REV-03 promise "every Decision that binds those paths", and the read rule says a draft binds nobody; every fixture behind their Scenarios holds only active records. The code is right; the proof is missing.
+- **Options**: (a) Add the proof: one Scenario under CTX-01, a draft record's Decisions are not listed as binding, with one test on a fixture that holds a draft record. The review contexts call the same function, so one Scenario covers both. (b) Leave it unproven: the survivor is recorded as accepted.
+- **Recommended**: (a). A draft that binds would hand a phase the Decisions of a grill that is still running, and the fix is one Scenario and one test with no code change.
+- **Answer**: (a).
+
+#### VR4-2 · The test skill contradicts the Decision on a Given that cannot be built
+- **Item**: `skills/tdd/SKILL.md` says "A Given the interface cannot produce is a wrong Scenario: stop and ask." D-fit-smaller-models.96 replaced that rule: a detail of a Given that no Then depends on is reworded without a stop, and only a Given whose substance cannot be built stops the Task. The Piece that works a Task follows the Decision and loads the test skill for every test, so an agent reads opposite instructions for the same case. The sentence came with the prototype's file in T78; the agent had compared that file with its Scenarios and did not see the conflict.
+- **Options**: (a) Fix the skill: the sentence becomes "When the interface cannot produce a Given's substance, stop and ask." (b) Change the Decision: D-fit-smaller-models.96 is withdrawn and every Given the interface cannot build stops the Task.
+- **Recommended**: (a). The Decision is the user's and came from run Q7, where GLM stopped twice over a detail no outcome depended on.
+- **Answer**: (a).
+- With both items decided, the agent planned them as fix Ticket K24 (T96 and T97). CTX-01.S2 is written into the spec with the plan; T97 rewrites DOUBT-01.S1 so that it also names the tdd skill. The failed report stays in place for the re-verification round.
+
 ## Decisions
 
 ### D-fit-smaller-models.1 · The skills shrink, and what is essential stays protected

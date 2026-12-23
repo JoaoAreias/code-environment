@@ -178,6 +178,12 @@ Fixture rule (D-grill-in-spec-driven.38): sample specs, plans and reports are fi
 **Blocked by**: K20
 **Tasks**: T84, T85
 
+### K24: Fix verification round 4
+**Delivers**: fixes for VR4-1 (nothing proves that a draft record's Decisions do not bind) and VR4-2 (the test skill contradicts D-fit-smaller-models.96 on a Given that cannot be built)
+**Covers**: CTX-01, DOUBT-01 · CTX-01.S2, DOUBT-01.S1
+**Blocked by**: K2, K19
+**Tasks**: T96, T97
+
 ---
 
 ## Execution Plan
@@ -319,6 +325,12 @@ T82 → T83 → T95
 
 ```
 T84 → T85
+```
+
+### Phase 23: K24 Fix verification round 4
+
+```
+T96 → T97
 ```
 
 The Tickets K15 to K21 and K23 hold the Tasks of the two re-grills (28 Tasks, one of them already built). At Execute they pack into batches of whole phases: K15 and K16 (12 Tasks), K17, K18 and K23 (7), K19, K20 and K21 (9).
@@ -2242,5 +2254,52 @@ At Execute the Tasks pack into batches of whole phases of about seven Tasks: K1 
 **Gate**: build
 
 **Commit**: `docs(research): report the run after the build`
+
+---
+
+### Phase 23: K24 Fix verification round 4
+
+#### T96: Prove that a draft record's Decisions do not bind
+
+**What**: One test proves CTX-01.S2, the Scenario this fix Ticket adds: with an active record and a draft record that both bind the project for `src/`, the phase-start block lists the active record's Decision and no line of the draft's. No production code changes: the review contexts call the same function.
+**Where**: `tests/test_phase_start.py` (one new fixture case under `tests/fixtures/`)
+**Depends on**: None
+**Reuses**: `fixtures.build_repo`, the fixture case `phase-start`, and one new case that holds a draft record
+**Requirement**: CTX-01
+**Fixes**: VR4-1
+
+**Done when**:
+
+- [ ] CTX-01.S2 holds, proven by one test that carries its ID and text
+- [ ] With `fields["status"] != "active" or ` taken out of `binding_decisions` in `phase_start.py`, that test fails; checked by applying and reverting the change
+- [ ] Gate check passes: full, with `--only CTX-01.S2`
+
+**Tests**: integration
+**Scenarios**: CTX-01.S2
+**Gate**: full
+
+**Commit**: `test(scripts): prove that a draft record's Decisions do not bind`
+
+---
+
+#### T97: Stop in the test skill only for a Given whose substance cannot be built
+
+**What**: In `skills/tdd/SKILL.md` the sentence "A Given the interface cannot produce is a wrong Scenario: stop and ask." becomes "When the interface cannot produce a Given's substance, stop and ask.", so that the detail case is ruled only by the Piece that works a Task (D-fit-smaller-models.96). DOUBT-01.S1 is rewritten in place in `spec.md`, with a `**Changed**` line: its Given also names the tdd skill, and one more step says that the skill stops only for a Given whose substance the interface cannot produce. The word limits still hold.
+**Where**: `skills/tdd/SKILL.md` (also `.specs/features/fit-smaller-models/spec.md` for DOUBT-01.S1)
+**Depends on**: T96
+**Reuses**: the rule as `execute-2-task.md` states it
+**Requirement**: DOUBT-01
+**Fixes**: VR4-2
+
+**Done when**:
+
+- [ ] DOUBT-01.S1 holds in the final files, for the Verifier to confirm by reading them
+- [ ] Gate check passes: build
+
+**Tests**: inspect
+**Scenarios**: DOUBT-01.S1
+**Gate**: build
+
+**Commit**: `docs(tdd): stop only for a Given whose substance cannot be built`
 
 ---

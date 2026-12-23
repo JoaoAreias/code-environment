@@ -385,6 +385,16 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    **Proof**: test
 
+   ```gherkin
+   Scenario: CTX-01.S2 a draft record's Decisions are not listed as binding
+     Given a fixture repository with an active Grilling Record that binds the project with Areas "src/" and holds D-demo.1, and a draft Grilling Record that binds the project with Areas "src/" and holds D-ledger.1
+     When the phase-start command runs for the phase specify and the path src/billing/
+     Then the block holds one Binding Decision line with D-demo.1
+     And it holds no line with D-ledger.1
+   ```
+
+   **Proof**: test
+
 2. **CTX-02**: IF graphify is not installed THEN the phase-start command SHALL print a line that starts with `STOP: graphify is not installed`, tell the agent to ask the user to install it, and exit with a non-zero code.
 
    ```gherkin
@@ -1786,7 +1796,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | TRIG-01 | P1: A smaller model reads the Main path one Piece at a time | T31 | Implementing |
 | STOP-01 | P1: A smaller model reads the Main path one Piece at a time | T21 | Implementing |
 | SCOPE-01 | P1: A smaller model reads the Main path one Piece at a time | T7, T8, T46, T31 | Implementing |
-| CTX-01 | P1: The author gets each phase's facts from a script | T2, T3 | Implementing |
+| CTX-01 | P1: The author gets each phase's facts from a script | T2, T3, T96 | Implementing |
 | CTX-02 | P1: The author gets each phase's facts from a script | T4 | Implementing |
 | CTX-03 | P1: The author gets each phase's facts from a script | T44 | Implementing |
 | DISC-01 | P1: The author gets each phase's facts from a script | T19 | Implementing |
@@ -1860,7 +1870,7 @@ Each Acceptance Criterion's ID gets a row, tracked across design, tasks, and val
 | TEST-02 | P1: A smaller model does quality work by the five lenses | T78 | Implementing |
 | STATE-01 | P1: A smaller model does quality work by the five lenses | T81 | Implementing |
 | MOVE-01 | P1: A smaller model does quality work by the five lenses | T86 | Implementing |
-| DOUBT-01 | P1: A smaller model does quality work by the five lenses | T81 | Implementing |
+| DOUBT-01 | P1: A smaller model does quality work by the five lenses | T81, T97 | Implementing |
 | SCOPE-02 | P1: A smaller model does quality work by the five lenses | T72 | Implementing |
 | CTX-09 | P1: A script prints the facts of the judgements that varied between runs | T92 | Implementing |
 | CTX-10 | P1: A script prints the facts of the judgements that varied between runs | T93 | Implementing |
