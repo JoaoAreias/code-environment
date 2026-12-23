@@ -39,7 +39,7 @@ def test_rejects_expired_card():
 
 **What it runs.** Everything the Scenario's behavior includes runs for real, in the core or in the periphery code a Scenario names. When that behavior includes a database query, the real repository runs against a local stand-in database such as in-memory SQLite. Everything outside the behavior is a simple fake. When a test needs a fake, open [fakes](triggers/fakes.md).
 
-**How it reaches the code.** Through the public interface of the module that holds the business rule, for everything: it builds its Given, resets state and asserts through that interface. A test or a fixture never names a private part of production code (a private variable, a private function, a table read behind the interface), and never sets a field on an object the code returned. A Given the interface cannot produce is a wrong Scenario: stop and ask.
+**How it reaches the code.** Through the public interface of the module that holds the business rule, for everything: it builds its Given, resets state and asserts through that interface. A test or a fixture never names a private part of production code (a private variable, a private function, a table read behind the interface), and never sets a field on an object the code returned. When the interface cannot produce a Given's substance, stop and ask.
 
 **Nothing in production code exists for tests.** No `reset()`, no test-only parameter, flag or hook. A test starts from a fresh object; when it cannot, the design is wrong: stop and say so.
 

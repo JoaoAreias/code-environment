@@ -1388,13 +1388,16 @@ Full text, reasons and trade-offs live in the Grilling Record. Every ambiguity i
 
    ```gherkin
    Scenario: DOUBT-01.S1 an unbuildable detail of a Given does not stop the Task
-     Given the final Piece that works one Task
-     When a reader follows its doubt rule for a Given that names a detail the interface cannot build and that no Then depends on
+     Given the final Piece that works one Task and the final tdd skill
+     When a reader follows the doubt rule for a Given that names a detail the interface cannot build and that no Then depends on
      Then the agent rewords the detail in the spec to what the interface builds, notes it in the commit body, puts the reworded spec.md into the Task's commit, and goes on
      And a Given whose substance cannot be built, anything that shows the plan itself is wrong, and every line of tasks.md still stop the Task and go to the user
+     And the tdd skill stops only for a Given whose substance the interface cannot produce
    ```
 
    **Proof**: inspect
+
+   **Changed**: 2026-12-23 by fit-smaller-models: verification round 4 (VR4-2) found that the tdd skill, which the Piece loads for every test, still told the agent to stop for any Given the interface cannot produce. The Scenario read only the Piece; it now names the skill too.
 
 23. **SCOPE-02**: The Piece that starts Specify SHALL have the scope reasoning count a business rule with no module of its own as an architectural choice.
 
