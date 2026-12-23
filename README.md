@@ -56,7 +56,7 @@ CONTEXT.md               domain model of the spec-driven workflow: terms, relati
 .specs/decisions/        Grilling Records: the Decisions behind it, with summary.md as index
 .specs/features/         this repo's own specs, designs, tasks and review reports
 docs/adr/                legacy decisions (0001-0003): still read, never written again
-docs/research/           research notes, the skill audit and the small-model trial reports
+docs/research/           research notes; local only (gitignored), except sdd-comparison.md
 install.sh
 ```
 

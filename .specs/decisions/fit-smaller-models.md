@@ -531,6 +531,9 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - With both items decided, the agent planned them as fix Ticket K24 (T96 and T97). CTX-01.S2 is written into the spec with the plan; T97 rewrites DOUBT-01.S1 so that it also names the tdd skill. The failed report stays in place for the re-verification round.
 - The user approved fix Ticket K24 ("Yes"), and T96 and T97 were built. The re-verification round checked only the two fixes, planted the surviving fault again and saw it killed, and reported PASS on 2026-12-23: 126 of 126 Scenarios proven, 118 tests passing.
 
+### After the pull request (2026-12-23)
+- The user asked to push the branch and open the pull request. On reading it they said: "The research docs were useful, but they can be gitignored." → D-fit-smaller-models.115
+
 ## Decisions
 
 ### D-fit-smaller-models.1 · The skills shrink, and what is essential stays protected
@@ -1295,6 +1298,12 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - **Trade-off**: One more question in the grill of a feature that adds or changes a contract.
 - **Binds**: project · **Decided by**: user
 
+### D-fit-smaller-models.115 · Research notes are kept out of git
+- **Choice**: The notes under `docs/research/` are not tracked. The folder is in `.gitignore`, and the 136 notes this feature added are removed from the index and stay in the author's checkout. The plan files of this feature keep naming them by path. The agent kept one file tracked, `docs/research/sdd-comparison.md`: it is on `main`, and the plan of `adopt-sdd-ideas` links it.
+- **Reason**: The user, on the pull request: "The research docs were useful, but they can be gitignored." They are working notes: the skill audit with its 104 per-file reports, the trial reports and the loop reports.
+- **Trade-off**: A reader of the repository cannot open the notes the plan names. The two `inspect` Scenarios about a trial report, TRIAL-01.S1 and TRIAL-02.S1, can be read only where the notes exist.
+- **Binds**: project · **Decided by**: user
+
 ## Consequences
 
 - The 28 workflow files and the 15 files of the six neighboring skills are rewritten: the Main path becomes Pieces of at most 1,200 words (1,100 until the re-grill), what a normal run does not need becomes Trigger files, each rule gets one home, and the reported contradictions are fixed.
@@ -1326,6 +1335,7 @@ Outside sources used: `docs/research/small-model-trial-glm.md` (uncommitted, wri
 - `.specs/features/fit-smaller-models/spec-review-2.md` (SR2: 16 Findings, all accepted under the user's hand-over; it changed D-fit-smaller-models.62, .64, .65, .67, .69, .73, .76, .77 and .79, and added .80 to .93)
 - `.specs/features/fit-smaller-models/spec-review-3.md` (SR3: 13 Findings, all accepted on the agent's recommendations; it changed D-fit-smaller-models.7, .29, .45, .67, .74, .80, .93 to .100, .102, .104 and .105, and added .107 to .114)
 - Terms, relationships and rules added or changed in `CONTEXT.md`: **Outcome**, **Main path**, **Piece** and **Trigger file** added under "Skill layout"; the Rule "Skill text stays in the Main path only when it contributes to an Outcome" added; the Rule on failed verification items added; **Lesson** removed; the Rule on the order of work now names the two scopes.
+- The notes under `docs/research/` named below are kept out of git (D-fit-smaller-models.115); they exist in the author's checkout.
 - Reports of the quality loop, one per iteration, with a table of all seven runs: `docs/research/small-model-quality-loop/`. Its prototype is the branch `exp/quality-loop`.
 - The re-grill of 2026-12-22 added to `CONTEXT.md` the terms **Interface file**, **Waiting point**, **Lens** and **Edge case**, three Rules (a business rule is proven by calling its module; a fake holds no business rule; a rule or a fact about a term belongs to the part that owns the term). After SR3 it also holds **Business rule**.
 - Research notes of the trials, the loop and the judging: `docs/research/small-model-trial-2.md`, `docs/research/small-model-trial-3.md`, `docs/research/small-model-loop/`, `docs/research/small-model-judging.md` and `docs/research/small-model-quality-eval.md`, which holds the verdict by the five lenses.
