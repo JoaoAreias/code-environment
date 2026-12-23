@@ -1,6 +1,6 @@
 # Brief: audit of one skill file
 
-You audit exactly one file of the repository `/home/joaoareias/code-environment`. Your task message names it, and names the two files you write. Do not edit, move or delete anything else in the repository.
+You audit exactly one file of the repository `~/code-environment`. Your task message names it, and names the two files you write. Do not edit, move or delete anything else in the repository.
 
 You work alone. Other agents audit the other files at the same time; do not read their reports. Form your own judgment from the files themselves.
 

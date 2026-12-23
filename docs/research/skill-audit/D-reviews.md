@@ -543,7 +543,7 @@ The reviewer received prep's 122-word context plus 160 words the main agent wrot
 | 6 | Other planning material and other records | "Read first" step 3 (L22-L27): `decisions.md`, the `fd` listings, `summary.md` | None of the three. The header says "Outside sources: none" with nothing behind it. It read the right two records because the main agent named them |
 | 7 | Nothing is built | L34: Functional Correctness is `not assessable (nothing built yet)` | "assessed, 1 Finding", following `finding-format.md` L29. F1 is a Verification Finding by L45 |
 | 8 | Six criteria read as a set | L56: the two requirement-set checks | Not run; `specify.md` was never opened. I cannot say they would have found something |
-| 9 | The reviewer's own conduct | L13 (one file), L14 (read-only shell) | It was told neither. It had `bash`, `task` and IDE tools, and tried to create `.specs/tmp-probe.txt` through `mcp__pycharm_create_new_file` (events 72-77). The IDE refused because it had `/home/joaoareias/code-environment` open |
+| 9 | The reviewer's own conduct | L13 (one file), L14 (read-only shell) | It was told neither. It had `bash`, `task` and IDE tools, and tried to create `.specs/tmp-probe.txt` through `mcp__pycharm_create_new_file` (events 72-77). The IDE refused because it had `~/code-environment` open |
 | 10 | The scope of the review | `spec-review/SKILL.md` L13: "Add nothing" | The main agent's seven concerns replaced the nine-dimension checklist. The author framed its own review |
 
 ### Missed, and the agent file would probably not have helped

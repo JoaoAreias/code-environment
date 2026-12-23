@@ -1,6 +1,6 @@
 # Audit C: Execute and verify
 
-Files audited (14,489 words), all under `/home/joaoareias/code-environment/skills/`:
+Files audited (14,489 words), all under `~/code-environment/skills/`:
 
 | File | Words | Who read it in the trial |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Scripts are named in full and live in `skills/spec-driven/scripts/`. "Main path"
 
 Trial evidence, with the names used below:
 
-- **turn-10**: `/home/joaoareias/Documents/sdd-trials/2026-12-11-glm-5.3-flash-omp/transcripts/turn-10.txt` (line numbers of that file).
+- **turn-10**: `~/Documents/sdd-trials/2026-12-11-glm-5.3-flash-omp/transcripts/turn-10.txt` (line numbers of that file).
 - **main session entry N**: line N (counted from 0) of the main agent's `.jsonl` session file. I used it where the transcript is shortened.
 - **Verifier session entry N**: line N of `sessions/.../Verifier.jsonl`. `Verifier.md` holds only the final JSON verdict; the `.jsonl` holds every call and the reasoning.
 - **Report**: `project/.specs/features/conversation-delete-search/validation.md`.
