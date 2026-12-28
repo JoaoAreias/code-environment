@@ -49,6 +49,7 @@ TEST_PATH_RE = re.compile(
     r"|(Test|Tests|Spec|IT)\.(java|kt|cs|scala|swift)$|Test\.php$"
 )
 CODE_EXT_RE = re.compile(r"\.(py|[cm]?[jt]sx?|go|rb|exs?|java|kt|cs|scala|swift|php|rs)$")
+FILE_HINT_RE = re.compile(r"[\w./-]+\.\w{1,6}\b")
 
 # Test definition heuristics, one per family. Group "name" is the test name.
 TEST_DEF_RES = [
@@ -88,7 +89,7 @@ def is_placeholder(text):
 # ----------------------------- spec parsing -----------------------------
 
 def spec_scope(text):
-    m = re.search(r"^\*{0,2}Scope\*{0,2}\s*:\s*\**\s*(Small|Medium|Large|Complex)", text, re.IGNORECASE | re.MULTILINE)
+    m = re.search(r"^\*{0,2}Scope\*{0,2}\s*:\s*\**\s*(Small|Full|Medium|Large|Complex)", text, re.IGNORECASE | re.MULTILINE)
     return m.group(1).capitalize() if m else None
 
 
@@ -107,6 +108,8 @@ def parse_spec(text):
     lines = text.splitlines()
     acs, scenarios, problems = [], {}, []
     in_list = False      # inside an Acceptance Criteria / Edge Cases / Unchanged Behavior list
+    heading_level = 0    # the level of the last heading read
+    list_level = 0       # the level of the heading the open list sits under
     current_ac = None
     in_fence = False
     current_scen = None
@@ -122,6 +125,9 @@ def parse_spec(text):
             continue
         if not in_fence and fence_scens and s:
             pm = PROOF_RE.match(s)
+            if pm and SCEN_ID_RE.search(s):
+                problems.append((idx, "a Proof line gives the proof of the Scenario fence just before it and names "
+                                      "no Scenario ID; give each fence its own Proof line"))
             for sc in fence_scens if pm else ():
                 sc["proof"] = pm.group(1).lower()
             fence_scens = []
@@ -148,11 +154,16 @@ def parse_spec(text):
                 current_scen["steps"].append(norm_step(s))
             continue
 
+        head = re.match(r"^(#{1,4})\s", s)
+        if head:
+            heading_level = len(head.group(1))
         if re.match(r"^\*{0,2}Acceptance Criteria\*{0,2}", s) or re.match(r"^#{1,4}\s+(Acceptance Criteria|Edge Cases|Unchanged Behavior)\b", s):
-            in_list, current_ac = True, None
+            in_list, current_ac, list_level = True, None, heading_level
             continue
-        if re.match(r"^#{1,4}\s", s):
-            in_list, current_ac = False, None
+        if head:
+            if heading_level <= list_level:   # a deeper sub-heading stays inside the list
+                in_list = False
+            current_ac = None
             continue
         if not in_list:
             continue

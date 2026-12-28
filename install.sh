@@ -1,13 +1,14 @@
 #!/bin/bash
 # Install this repo's skills, agents and caveman hooks into Claude Code, and
-# render the matching agents and commands for opencode (omp reads the Claude
-# files). Safe to re-run after every `git pull` — always overwrites the copied
+# render the matching agents and commands for opencode and the agents for omp.
+# Safe to re-run after every `git pull` — always overwrites the copied
 # files, only adds to settings.json / opencode.json what isn't already there.
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 OPENCODE_DIR="${OPENCODE_CONFIG_DIR:-$HOME/.config/opencode}"
+OMP_DIR="${PI_CODING_AGENT_DIR:-$HOME/.omp/agent}"
 SETTINGS="$CLAUDE_DIR/settings.json"
 # Skills this repo no longer ships, one per line as `name|phrase`. The phrase is
 # text from the SKILL.md this repo shipped under that name (for tlc-spec-driven,
@@ -64,14 +65,18 @@ for dir in "$SCRIPT_DIR"/skills/*/; do
 done
 
 # 2. Agents and opencode adapters — one harness-neutral source per agent in
-#    agents/, rendered per harness (docs/adr/0003-*). opencode is rendered only
-#    when it is installed or its config dir exists.
+#    agents/, rendered per harness (docs/adr/0003-*). opencode and omp are each
+#    rendered only when the tool is installed or its config dir exists.
 echo "Rendering agents and commands..."
 OPENCODE_TARGET=""
 if command -v opencode >/dev/null 2>&1 || [ -d "$OPENCODE_DIR" ]; then
   OPENCODE_TARGET="$OPENCODE_DIR"
 fi
-node "$SCRIPT_DIR/render-adapters.js" "$SCRIPT_DIR" "$CLAUDE_DIR" "$OPENCODE_TARGET"
+OMP_TARGET=""
+if command -v omp >/dev/null 2>&1 || [ -d "$OMP_DIR" ]; then
+  OMP_TARGET="$OMP_DIR"
+fi
+node "$SCRIPT_DIR/render-adapters.js" "$SCRIPT_DIR" "$CLAUDE_DIR" "$OPENCODE_TARGET" "$OMP_TARGET"
 
 # 3. graphify — the code graph spec-driven and both reviewers search with
 if command -v graphify >/dev/null 2>&1; then

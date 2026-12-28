@@ -216,3 +216,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Research notes stay local: the skill audit, the trial reports and the loop reports.
+# sdd-comparison.md stays tracked, because the adopt-sdd-ideas plan links it.
+/docs/research/*
+!/docs/research/sdd-comparison.md

@@ -1,0 +1,28 @@
+import unittest
+
+
+class Alpha(unittest.TestCase):
+
+    def test_alpha_lists_open_reviews(self):
+        """
+        Scenario: ALPHA-01.S1 alpha lists open reviews
+          Given two open reviews
+          When the alpha report runs
+          Then it lists both reviews
+        """
+
+    def test_alpha_says_when_no_review_is_open(self):
+        """
+        Scenario: ALPHA-03.S1 alpha says when no review is open
+          Given no open review
+          When the alpha report runs
+          Then it prints "no open reviews"
+        """
+
+    def test_alpha_prints_no_open_reviews(self):
+        """
+        Scenario: ALPHA-03.S1 alpha says when no review is open
+          Given no open review
+          When the alpha report runs
+          Then it prints "no open reviews"
+        """

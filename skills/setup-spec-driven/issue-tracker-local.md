@@ -1,21 +1,9 @@
 # Issue tracker: Local Markdown
 
-Issues for this repo live as markdown files in `.scratch/`.
+Issues for this repository are Markdown files under `.scratch/`.
 
-## Conventions
-
-- One feature per directory: `.scratch/<feature-slug>/`
-- Issues are one file each at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined file
-- An issue's ID is its file path from the repo root
-- The Spec is not copied here: it stays at `.specs/features/<feature>/spec.md`, and each issue file links to it
-- An issue's state is recorded as a `Status:` line near the top of its file (`open` or `closed`)
-- A `Blocked by:` line near the top lists the IDs of the issues that block it
-- Comments and conversation history append to the bottom of the file under a `## Comments` heading
-
-## When a skill says "publish to the issue tracker"
-
-Create a new file under `.scratch/<feature-slug>/issues/` (creating the directories if needed).
-
-## When a skill says "fetch the relevant ticket"
-
-Read the file at the referenced path. The user will normally pass the path or the issue number directly.
+- Each feature has a folder named like its spec folder: `.scratch/<feature>/`.
+- Each issue is one file, `.scratch/<feature>/issues/<NN>-<slug>.md`, numbered from `01`. Its ID is that path from the repository root.
+- A file starts with `# <NN>: <title>`, a `Status:` line (`open` or `closed`) and a `Blocked by:` line listing the IDs of the issues that block it.
+- The spec is never copied: it stays at `.specs/features/<feature>/spec.md`, and each issue links to it.
+- **Create**: write the file, creating the folders if needed. **Read**: open the file at its path. **Edit in place**: edit that file.

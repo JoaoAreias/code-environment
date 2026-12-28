@@ -6,94 +6,53 @@ disable-model-invocation: true
 
 # Setup spec-driven
 
-Scaffold the per-repo configuration that spec-driven and the skills around it read:
+Write the per-repository configuration that spec-driven reads: `docs/agents/issue-tracker.md`, which says where "publish tickets" creates issues and with which commands, and `docs/agents/domain.md`, which points agents at the glossary and the Decisions. Explore, present what you found, let the user confirm, then write.
 
-- **Issue tracker**: where spec-driven publishes Tickets (GitHub by default; GitLab and local markdown are also supported out of the box)
-- **Domain docs**: where the glossary (`CONTEXT.md`) and the Decisions (`.specs/decisions/`) live, and the consumer rules for reading them
+## 1. Explore
 
-This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
+Read what exists; do not assume:
 
-## Process
+- `git remote -v`: a GitHub or a GitLab remote (`gitlab.com` or a self-hosted host)?
+- `CLAUDE.md` and `AGENTS.md` at the root: does either exist, and does it already hold an `## Agent skills` section?
+- `docs/agents/`: did an earlier run already write its files?
+- `.scratch/`: a sign that local Markdown issues are already in use.
 
-### 1. Explore
+## 2. Ask for the issue tracker
 
-Look at the current repo to understand its starting state. Read whatever exists; don't assume:
+Summarise what you found, then ask one question: where does the team follow this repository's work? When the user says "publish tickets", spec-driven creates one issue there per Ticket of a reviewed plan. Recommend the tracker the remote points at, so the user can accept it in a word; with no such remote, offer the list without a recommendation:
 
-- `git remote -v` and `.git/config`: is this a GitHub or GitLab repo? Which one?
-- `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist? Is there already an `## Agent skills` section in either?
-- `CONTEXT.md` and `CONTEXT-MAP.md` at the repo root
-- `.specs/decisions/`: are there Grilling Records and a `summary.md` index already?
-- `docs/agents/`: does this skill's prior output already exist?
-- `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
-- Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
+- **GitHub**: the repository's GitHub Issues, through the `gh` CLI.
+- **GitLab**: the repository's GitLab Issues, through the [`glab`](https://gitlab.com/gitlab-org/cli) CLI.
+- **Local Markdown**: files under `.scratch/<feature>/` in this repository, for solo projects or repositories without a remote.
+- **Other** (Jira, Linear and so on): the user describes the workflow in one paragraph, and you record it as written.
 
-### 2. Present findings and ask
+The domain docs need no question. A repository has one context unless a `CONTEXT-MAP.md` at the root lists several, and every skill infers that from the file.
 
-Summarise what's present and what's missing. Then take the sections in order. One section, one answer, then the next.
+## 3. Confirm
 
-Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when there's no monorepo).
+Show the user a draft of the `## Agent skills` block and of the two `docs/agents/` files, and let them edit it before you write.
 
-**Section A: Issue tracker.**
+## 4. Write
 
-> Explainer: The "issue tracker" is where the product team follows this repo's work. When you say "publish tickets", spec-driven creates one issue there per Ticket of a reviewed plan. It needs to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
-
-If a `git remote` points at GitHub, propose GitHub. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. Otherwise (or if the user prefers), offer:
-
-- **GitHub**: issues live in the repo's GitHub Issues (uses the `gh` CLI)
-- **GitLab**: issues live in the repo's GitLab Issues (uses the [`glab`](https://gitlab.com/gitlab-org/cli) CLI)
-- **Local markdown**: issues live as files under `.scratch/<feature>/` in this repo (good for solo projects or repos without a remote)
-- **Other** (Jira, Linear, etc.): ask the user to describe the workflow in one paragraph; the skill will record it as freeform prose
-
-Record the choice in `docs/agents/issue-tracker.md`.
-
-**Section B: Domain docs.** Default to **single-context** (one `CONTEXT.md` at the repo root, Decisions in `.specs/decisions/`). This fits almost every repo; write it without asking.
-
-Offer **multi-context** (a root `CONTEXT-MAP.md` pointing to per-context `CONTEXT.md` files) only when exploration found monorepo signals. Then confirm which layout they want. Decisions stay in the one root `.specs/decisions/` folder in both layouts.
-
-### 3. Confirm and edit
-
-Show the user a draft of:
-
-- The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules)
-- The contents of `docs/agents/issue-tracker.md` and `docs/agents/domain.md`
-
-Let them edit before writing.
-
-### 4. Write
-
-**Pick the file to edit:**
-
-- If `CLAUDE.md` exists, edit it.
-- Else if `AGENTS.md` exists, edit it.
-- If neither exists, ask the user which one to create; don't pick for them.
-
-Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa); always edit the one that's already there.
-
-If an `## Agent skills` block already exists in the chosen file, update its contents in-place rather than appending a duplicate. Don't overwrite user edits to the surrounding sections.
-
-The block:
+**The file to edit:** `CLAUDE.md` if it exists, else `AGENTS.md` if it exists. If neither exists, ask the user which to create. Never create one when the other exists. If the file already has an `## Agent skills` section, update it in place, and leave the surrounding sections alone.
 
 ```markdown
 ## Agent skills
 
 ### Issue tracker
 
-[one-line summary of where issues are tracked]. See `docs/agents/issue-tracker.md`.
+[One line: where issues are tracked.] See `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 
-[one-line summary of layout: "single-context" or "multi-context"]. See `docs/agents/domain.md`.
+See `docs/agents/domain.md`.
 ```
 
-Then write the docs files using the seed templates in this skill folder as a starting point:
+Then write the two files from the seeds in this skill's folder:
 
-- [issue-tracker-github.md](./issue-tracker-github.md): GitHub issue tracker
-- [issue-tracker-gitlab.md](./issue-tracker-gitlab.md): GitLab issue tracker
-- [issue-tracker-local.md](./issue-tracker-local.md): local-markdown issue tracker
-- [domain.md](./domain.md): domain doc consumer rules + layout
+- `docs/agents/issue-tracker.md` from [issue-tracker-github.md](issue-tracker-github.md), [issue-tracker-gitlab.md](issue-tracker-gitlab.md) or [issue-tracker-local.md](issue-tracker-local.md); for another tracker, from the user's description.
+- `docs/agents/domain.md` from [domain.md](domain.md).
 
-For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
+## 5. Done
 
-### 5. Done
-
-Tell the user the setup is complete: spec-driven will publish Tickets to the configured tracker when they say "publish tickets", and every skill that explores the codebase will read the domain docs. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
+Tell the user the setup is complete: spec-driven publishes Tickets to the configured tracker when they say "publish tickets". They can edit `docs/agents/*.md` directly later; running this skill again is needed only to switch trackers or start over.

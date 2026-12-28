@@ -184,7 +184,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      And the text says a criterion whose Scenarios are all retired keeps its text
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
    **Changed**: 2026-12-10 by adopt-sdd-ideas: a fully retired criterion keeps its text, because the rewrite to "no longer applies" failed `validate_spec.py` (change-review-1 CR1-F4).
 
@@ -198,7 +200,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      And that Task's single commit holds the spec rewrite, its Changed line and the test updates or removals
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **XSPEC-06**: The spec-driven references SHALL state that an earlier `inspect` Scenario is retired and restated in the later feature instead of rewritten, that a retired Scenario returns only through a later feature's `## Changes to Earlier Specs` row, that the rules apply to legacy specs, and that foreign plans are never changed this way.
 
@@ -212,7 +216,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      And they say foreign plans are never changed this way
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 6. **XSPEC-07**: WHEN a spec has a `## Changes to Earlier Specs` section THEN the Spec Reviewer SHALL judge each row against the earlier spec and its tests.
 
@@ -223,7 +229,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      Then it tells the reviewer to check each Changes to Earlier Specs row against the earlier spec and the tests that claim the ID
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: retire a Scenario in a fixture spec, run both validators, and see a stale test reported by name.
 
@@ -328,7 +336,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      And each failure becomes a fix Task in the feature's fix Ticket
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
    **Changed**: 2026-12-10 by adopt-sdd-ideas: the Verifier runs `--all` without a base comparison, and no warning class is left (change-review-1 CR1-F1, CR1-F2, CR1-F3).
 
@@ -419,7 +429,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      And they say Execute stops and the feature stays not done when no sub-agent can be started
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 3. **SENSOR-01**: The Verifier procedure SHALL treat a surviving mutant as a gap only when it breaks behavior an Acceptance Criterion states, and SHALL list any other survivor in `validation.md` as unproven behavior without failing verification.
 
@@ -431,7 +443,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      And a surviving mutant on behavior no criterion states is listed in validation.md as unproven behavior and does not fail verification
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: run `validate_state.py` on a fixture report without the line.
 
@@ -478,7 +492,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      Then a Spec Review report opens with both summary sections of two to five sentences, before the dimension table
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **SUMM-02**: The Change Reviewer SHALL open each report with "What this Change does", at the top of the report before the dimension table.
 
@@ -489,7 +505,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      Then a Change Review report opens with "What this Change does" before the dimension table
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **SUMM-03**: WHEN the human says a reviewer's summary is wrong THEN `references/review.md` SHALL record it as a Finding against the plan with a Disposition like any other.
 
@@ -500,7 +518,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      Then a summary the human calls wrong is recorded as a Finding that the plan can be misread, and it gets a Disposition
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: run `install.sh` into a temp directory and read the rendered agent frontmatter.
 
@@ -524,7 +544,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      And they say the section is written only when the grill settled such a behavior
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 2. **UNCH-02**: IF an `## Unchanged Behavior` criterion has no Scenario THEN `validate_spec.py` SHALL fail with a message naming that criterion's ID.
 
@@ -548,7 +570,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      And it says each one becomes a grill question, never a criterion by default
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 4. **PBT-01**: The `references/standards.md` section 3 and the `tdd` skill SHALL allow a property-based test to prove a Scenario whose Given ranges over many inputs, with one Scenario per test, a fixed seed, the Scenario text in its docstring and the project's own property-testing library.
 
@@ -559,7 +583,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      Then both allow a property-based test as a test proof under those four conditions
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 5. **INTEROP-01**: WHEN `prep_review.py` gathers Repo Standard sources THEN it SHALL list every `.kiro/steering/*.md` file and `openspec/config.yaml` that exist.
 
@@ -603,7 +629,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      Then it lists .kiro/steering/ and openspec/config.yaml among the Repo Standard sources
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 8. **REQS-01**: The `specify.md` reference SHALL define one list of two requirement-set checks (two criteria that conflict; behavior the criteria allow or forbid that the user would find surprising) and run it in the closure gate, raising a surprising behavior only as a question that names the concrete case.
 
@@ -615,7 +643,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      And a surprising behavior is put to the user as a question naming the concrete case, never added as a criterion by default
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 9. **REQS-02**: The Spec Reviewer SHALL run the same list under Verification, raising a conflict as a Finding that names the criteria involved and a surprising behavior as a Thought Partnership Finding that names the concrete case.
 
@@ -627,7 +657,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
       And a conflict is a Finding naming the criterion IDs, while a surprising behavior is a Thought Partnership Finding naming the concrete case
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 10. **CONTEST-01**: WHILE a Finding is being grilled the agent SHALL dispute it only with evidence the reviewer could have read, such as a `file:line` or a command's output.
 
@@ -638,7 +670,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
       Then it says a disagreement without evidence the reviewer could have read is not offered as an argument
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 11. **CONTEST-02**: IF a disagreement rests on knowledge outside the repository THEN the agent SHALL mark it `ESCALATE: <what only the human knows>` and put it to the human without arguing either side, and the `**Grill notes**:` line SHALL record whether it was a contest or an escalation.
 
@@ -649,7 +683,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
       Then it describes the ESCALATE marker and says the Grill notes line records contest or escalation
     ```
 
-    **Proof**: inspect
+    **Proof**: retired
+
+    **Changed**: 2026-12-16 by fit-smaller-models: the skill files this Scenario was proven on are rewritten into Pieces and Trigger files, so its PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: each criterion is checked alone by its test or by reading its file.
 
@@ -672,7 +708,9 @@ Full text, reasons and trade-offs live in the Grilling Record.
      Then it describes those four rules
    ```
 
-   **Proof**: inspect
+   **Proof**: retired
+
+   **Changed**: 2026-12-16 by fit-smaller-models: the README is rewritten by DOC-01 of fit-smaller-models, so the PASS row cites text that no longer exists (D-fit-smaller-models.11).
 
 **Independent Test**: read the README.
 

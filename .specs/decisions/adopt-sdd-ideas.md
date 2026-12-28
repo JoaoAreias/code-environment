@@ -220,16 +220,18 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Binds**: project · **Decided by**: user
 
 ### D-adopt-sdd-ideas.4 · Cross-spec changes are declared in the plan and applied by a Task
-- **Choice**: a feature that changes or retires another feature's Scenario lists it in its own `spec.md` under `## Changes to Earlier Specs`, one row per Scenario with the ID, the new text or `retired`, and the reason. The Spec Reviewer judges that section. During Execute, one Task rewrites the earlier `spec.md` with the `Changed` line and updates or removes the affected tests in the same commit.
+- **Choice**: a feature that changes or retires another feature's Scenario lists it in its own `spec.md` under `## Changes to Earlier Specs`, one row per Scenario with the ID, the new text or `retired`, and the reason. D-fit-smaller-models.11 makes one exception: that feature retires all the `inspect` Scenarios about skill text of each earlier feature in one row per feature. The Spec Reviewer judges that section. During Execute, one Task rewrites the earlier `spec.md` with the `Changed` line and updates or removes the affected tests in the same commit.
 - **Reason**: The change stays inside the plan the human reviews, nothing is edited before Execution Approval (ADR 0001), and the spec text and its tests change together in one commit, so no validator is ever red in between.
 - **Trade-off**: A new spec section to write and review, and a later feature edits a file another feature owns.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-15 by fit-smaller-models (grill Q9): records the bulk exception the user chose for `fit-smaller-models`. The rule itself is unchanged.
 
 ### D-adopt-sdd-ideas.5 · The Verifier checks every feature's `test` Scenarios
-- **Choice**: `validate_scenarios.py` gains an `--all` mode that checks the `test` Scenarios of every feature in `.specs/features/`: each has its test and the test's text has not drifted. The Verifier runs it on every Change. No `/drift-report` command is added, and `inspect` Scenarios are still not re-checked on later Changes (D-grill-in-spec-driven.38 stands).
+- **Choice**: `validate_scenarios.py` gains an `--all` mode that checks the `test` Scenarios of every feature in `.specs/features/`: each has its test and the test's text has not drifted. The completion gate, `validate_state.py`, runs it whenever a feature is checked for completion (D-fit-smaller-models.9). No `/drift-report` command is added, and `inspect` Scenarios are still not re-checked on later Changes (D-grill-in-spec-driven.38 stands).
 - **Reason**: A deterministic, cheap check catches cross-feature regressions of `test` Scenarios on every Change. The user chose not to add a model-run drift report.
 - **Trade-off**: `inspect` Scenarios can drift unseen on later Changes, as before, and every Verifier run checks every feature.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-15 by fit-smaller-models (grill Q8): the check moved from the Verifier's instructions into the completion gate, because the trial's Verifier waived it.
 
 ### D-adopt-sdd-ideas.6 · No same-agent Verifier
 - **Choice**: when no sub-agent can be started, Execute stops, says independent verification cannot run, and leaves the feature not done. The standalone fallback in `SKILL.md` and `sub-agents.md` is removed. `validate_state.py` fails a `validation.md` that lacks the `**Verifier**: independent sub-agent` line.
@@ -283,11 +285,12 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Binds**: project · **Decided by**: user
 
 ### D-adopt-sdd-ideas.14 · `--all` fails on any break
-- **Choice**: `validate_scenarios.py --all` fails on every `test` Scenario, in any feature, whose test is missing or drifted, whenever the break happened. There is no comparison with the base commit and no pre-existing warning. Each failure the Verifier finds becomes a fix Task in the feature's fix Ticket.
+- **Choice**: `validate_scenarios.py --all` fails on every `test` Scenario, in any feature, whose test is missing or drifted, whenever the break happened. There is no comparison with the base commit and no pre-existing warning. Each failure is a failed verification item, which the user decides before any fix is planned (D-fit-smaller-models.23).
 - **Reason**: sorting breaks into "made by this Change" and "older than the base" drew a Finding in the Spec Review, a defect from the Verifier and three Findings in the Change Review; a check that fails on any break is one a reader can predict, and drift already blocked every per-feature run.
 - **Trade-off**: a repository with an existing broken test must fix it before any feature passes verification.
 - **Binds**: project · **Decided by**: user
 - **Changed**: 2026-12-10 by adopt-sdd-ideas (change-review-1 CR1-F1, CR1-F2, CR1-F3): "blocks only on breaks the Change made, older ones warn" became "fails on any break". The user asked for the simpler rule.
+- **Changed**: 2026-12-15 by fit-smaller-models (grill Q20): failures no longer become fix Tasks at once; they are written down and decided by the user one by one.
 
 ### D-adopt-sdd-ideas.15 · A mistyped proof type fails the spec gate (no longer applies)
 - **Choice**: this Decision no longer applies. A `**Proof**:` line with an unknown value is treated as it is today: the line is ignored and the Scenario counts as `test`, so the check for a missing test reports that Scenario.
@@ -328,11 +331,12 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 - **Binds**: project · **Decided by**: agent (listed at the shared-understanding check, not objected to)
 
 ### D-adopt-sdd-ideas.21 · Implicit-requirement sweep for this feature (no longer applies)
-- **Choice**: this Decision no longer applies. The implicit-requirement dimensions are a private risk check (D-prevent-overengineering.5), so the spec carries no sweep table and no `N/A` rows. The outcomes that are Decisions of their own stand where they are: D-adopt-sdd-ideas.16 to .20.
+- **Choice**: this Decision no longer applies. The implicit-requirement dimensions are a written risk check (D-prevent-overengineering.5), so the spec carries no sweep table and no `N/A` rows. The outcomes that are Decisions of their own stand where they are: D-adopt-sdd-ideas.16 to .20.
 - **Reason**: the form this Decision filled in was removed.
 - **Trade-off**: none: nothing it listed is lost.
 - **Binds**: feature · **Decided by**: agent (listed in the re-grill assessment of 2026-12-03, not objected to)
 - **Changed**: 2026-12-03 by adopt-sdd-ideas (re-grill after prevent-overengineering): the sweep table was replaced by the private risk check.
+- **Changed**: 2026-12-22 by fit-smaller-models (spec-review-3 SR3-F13): the risk check is written into the Grilling Record (D-prevent-overengineering.5) and is no longer called private.
 
 ### D-adopt-sdd-ideas.22 · The Core is keeping Scenarios true and proven
 - **Choice**: the Core of this feature is the part that keeps Scenarios true and proven: a later feature changes or retires an earlier Scenario, every feature's `test` Scenarios are checked on every Change, and only an independent Verifier passes a Change (items 4, 5 and 2). Every other item is Periphery and is still built.
@@ -414,10 +418,11 @@ The user asked to assess what the `prevent-overengineering` revamp changed and h
 ## Review
 
 ### D-adopt-sdd-ideas.34 · A surviving mutant is a gap only for behavior a criterion states
-- **Choice**: in the Verifier's discrimination sensor, a surviving mutant is a gap, and becomes a fix Task, only when it breaks behavior an Acceptance Criterion of the Spec states. A survivor on behavior no criterion states is listed in `validation.md` as unproven behavior and does not fail verification. For this feature, the five such survivors of Verifier round 4 are accepted as unproven.
+- **Choice**: in the Verifier's discrimination sensor, a surviving mutant is a gap, and so a failed verification item the user decides (D-fit-smaller-models.23), only when it breaks behavior an Acceptance Criterion of the Spec states. A survivor on behavior no criterion states is listed in `validation.md` as unproven behavior and does not fail verification. For this feature, the five such survivors of Verifier round 4 are accepted as unproven.
 - **Reason**: a test exists only to prove a Scenario (D-prevent-overengineering.40); treating every survivor as a gap added Scenarios nobody asked for in three rounds running.
 - **Trade-off**: behavior the code has but no criterion names stays untested, and a regression in it is caught by nothing.
 - **Binds**: project · **Decided by**: user
+- **Changed**: 2026-12-15 by fit-smaller-models (grill Q20): a gap no longer becomes a fix Task at once; the user decides each failed item first.
 
 ## Consequences
 
